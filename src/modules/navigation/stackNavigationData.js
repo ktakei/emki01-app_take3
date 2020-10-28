@@ -13,6 +13,7 @@ import AvailableInFullVersion from '../../modules/availableInFullVersion/Availab
 // import AuthScreen from '../auth/AuthViewContainer';
 
 import { colors, fonts } from '../../styles';
+import SignInScreen from '../sign-in/SignIn';
 
 const headerLeftComponent = (props) => {
   return (
@@ -128,6 +129,18 @@ const StackNavigationData = [
   {
     name: 'Auth',
     component: AvailableInFullVersion,
+    headerLeft: headerLeftComponent,
+    headerBackground: { source: headerBackground },
+    headerTitleStyle: {
+      fontFamily: fonts.primaryRegular,
+      color: colors.white,
+      fontSize: 18,
+    },
+  },
+
+  {
+    name: 'SignInScreen',
+    component: SignInScreen,
     headerLeft: headerLeftComponent,
     headerBackground: { source: headerBackground },
     headerTitleStyle: {

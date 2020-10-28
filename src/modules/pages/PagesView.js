@@ -10,6 +10,7 @@ const galleryIcon = require('../../../assets/images/pages/gallery.png');
 const profileIcon = require('../../../assets/images/pages/profile.png');
 const loginIcon = require('../../../assets/images/pages/login.png');
 const blogIcon = require('../../../assets/images/pages/blog.png');
+const Icon = require('../../../assets/images/icon.png');
 
 export default function PagesScreen(props) {
   return (
@@ -82,7 +83,7 @@ export default function PagesScreen(props) {
             tintColor={colors.primary}
             style={styles.itemImage}
           />
-          <Text style={styles.itemText}>Login</Text>
+          <Text style={styles.itemText}>Sign Out</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.row}>
@@ -97,6 +98,19 @@ export default function PagesScreen(props) {
             style={styles.itemImage}
           />
           <Text style={styles.itemText}>Blog</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => props.navigation.navigate('SignInScreen')}
+          style={styles.blogItem}
+        >
+          <Image
+            resizeMode="contain"
+            source={Icon}
+            tintColor={colors.primary}
+            style={styles.itemImage}
+          />
+          <Text style={styles.itemText}>SignIn</Text>
         </TouchableOpacity>
       </View>
     </View>
