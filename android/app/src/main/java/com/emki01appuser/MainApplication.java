@@ -1,4 +1,4 @@
-package com.reactnativestarter;
+package com.emki01appuser;
 
 import android.app.Application;
 import android.content.Context;
