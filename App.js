@@ -2,7 +2,6 @@
 // import React from 'react';
 // // import { StyleSheet } from 'react-native';
 // // import { PersistGate } from 'redux-persist/integration/react';
-// // import { NavigationContainer } from '@react-navigation/native';
 // // import { colors } from './src/styles';
 // // import { store, persistor } from './src/redux/store';
 // // import AppView from './src/modules/AppViewContainer';
@@ -49,6 +48,8 @@
 
 
 import React, { Component } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import AuthStackScreen from './src/routers/AuthStackScreen';
 // Redux
 import { createStore, applyMiddleware } from 'redux';
 import { Provider } from 'react-redux';
@@ -64,7 +65,9 @@ const sagaMiddleware = createSagaMiddleware();
 const store = createStore(allReducers, applyMiddleware(sagaMiddleware));
 const App = () => (
   <Provider store={store}>
-    <CounterContainer />
+    <NavigationContainer>
+      <AuthStackScreen />
+    </NavigationContainer>
   </Provider>
 );
 
