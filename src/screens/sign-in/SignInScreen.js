@@ -12,7 +12,7 @@ import {
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
 import InputText from '../../components/TextInput';
 import { Button } from '../../components';
-import Strings from '../../translations';
+import i18n from '../../translations';
 
 const SignInScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -50,19 +50,19 @@ const SignInScreen = ({ navigation }) => {
             />
           </View>
 
-          <View style={{width: '100%', flexDirection: 'row'}}>
-            <View style={{width: '10%'}} />
-            <View style={{width: '80%', backgroundColor: '#f40a51', padding: 10}}>
+          <View style={styles.width_100_row}>
+            <View style={styles.width_10} />
+            <View style={styles.width_80_padding_10}>
               <Text style={styles.kitchenCarOwnerLogin}>
-                {Strings.t('loginScreen.kitchenCarOwnerLogin')}
+                {i18n.t('loginScreen.kitchenCarOwnerLogin')}
               </Text>
             </View>
-            <View style={{width: '10%'}} />
+            <View style={styles.width_10} />
           </View>
 
           <View style={[styles.inputContainer, styles.marginTop_20]}>
             <Text style={styles.textEmail}>
-              {Strings.t('loginScreen.mailAddress')}
+              {i18n.t('loginScreen.mailAddress')}
             </Text>
             <InputText
               style={styles.textInput}
@@ -74,7 +74,7 @@ const SignInScreen = ({ navigation }) => {
 
           <View style={[styles.inputContainer, styles.marginTop_20]}>
             <Text style={styles.textEmail}>
-              {Strings.t('loginScreen.password')}
+              {i18n.t('loginScreen.password')}
             </Text>
             <InputText
               style={styles.textInput}
@@ -86,19 +86,19 @@ const SignInScreen = ({ navigation }) => {
           </View>
 
           <View style={styles.loginButton}>
-            <View style={{width: '30%'}} />
+            <View style={styles.width_30} />
             <Button
               style={[styles.demoButton]}
               // secondary
-              caption={Strings.t('loginScreen.login')}
+              caption={i18n.t('loginScreen.login')}
               onPress={() => onLogin}
             />
-            <View style={{width: '30%'}} />
+            <View style={styles.width_30} />
           </View>
 
-          <View style={{width: '100%', flexDirection: 'row'}}>
-            <View style={{width: '10%'}} />
-            <View style={{width: '80%'}}>
+          <View style={styles.width_100_row}>
+            <View style={styles.width_10} />
+            <View style={styles.width_80}>
               <TouchableOpacity
                 // onPress={() => navigation.navigate('????')}
               >
@@ -106,16 +106,16 @@ const SignInScreen = ({ navigation }) => {
                   style={styles.textForgetYourPassword}
                   // onPress={() => Linking.openURL('#')}
                 >
-                  {Strings.t('loginScreen.clickHereIfYouForgetYourPassword')}
+                  {i18n.t('loginScreen.clickHereIfYouForgetYourPassword')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={{width: '10%'}} />
+            <View style={styles.width_10} />
           </View>
 
-          <View style={{width: '100%', flexDirection: 'row'}}>
-            <View style={{width: '10%'}} />
-            <View style={{width: '80%'}}>
+          <View style={styles.width_100_row}>
+            <View style={styles.width_10} />
+            <View style={styles.width_80}>
               <TouchableOpacity
                 // onPress={() => navigation.navigate('????')}
               >
@@ -123,11 +123,11 @@ const SignInScreen = ({ navigation }) => {
                   style={styles.textForgetYourPassword}
                   // onPress={() => Linking.openURL('#')}
                 >
-                  {Strings.t('loginScreen.newUserRegistration')}
+                  {i18n.t('loginScreen.newUserRegistration')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={{width: '10%'}} />
+            <View style={styles.width_10} />
           </View>
 
         </View>
@@ -232,4 +232,15 @@ const styles = StyleSheet.create({
   width_100: {
     width: '100%',
   },
+
+  width_100_row: {
+    width: '100%',
+    flexDirection: 'row',
+  },
+
+  width_80_padding_10: {
+    width: '80%',
+    backgroundColor: '#f40a51',
+    padding: 10,
+  }
 });
