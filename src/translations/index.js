@@ -1,14 +1,14 @@
 import * as RNLocalize from 'react-native-localize';
 import i18n from 'i18n-js';
 
-import en from './en.json';
-import ru from './ru.json';
+import en from './en';
+import ja from './ja';
 
-const translations = { en, ru };
+const translations = { en, ja };
 
 const { languageTag } = RNLocalize.findBestAvailableLanguage(
-  Object.keys(translations),
-) || { languageTag: 'en' };
+  Object.keys("ja"),
+) || { languageTag: 'ja' };
 
 i18n.locale = languageTag;
 i18n.fallbacks = true;
