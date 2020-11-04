@@ -2,7 +2,6 @@ import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   Image,
   StatusBar,
   TouchableOpacity,
@@ -13,6 +12,7 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
 import InputText from '../../components/TextInput';
 import { Button } from '../../components';
 import i18n from '../../translations';
+import signInScreen from '../../styles/sign-in/signInScreen';
 
 const SignInScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -30,7 +30,7 @@ const SignInScreen = ({ navigation }) => {
   return (
     <>
       <KeyboardAwareScrollView
-        style={styles.container}
+        style={signInScreen.container}
         scrollEnabled
         enableOnAndroid
         showsVerticalScrollIndicator={false}
@@ -38,46 +38,46 @@ const SignInScreen = ({ navigation }) => {
       >
         <StatusBar barStyle="dark-content" />
         <Image
-          style={styles.backgroundImage}
+          style={signInScreen.backgroundImage}
           // source={require('../../../assets/images/background.png')}
         />
-        <View style={styles.col_1}>
-          <View style={styles.headerLogo}>
+        <View style={signInScreen.col_1}>
+          <View style={signInScreen.headerLogo}>
             <Image
-              style={styles.logoImage}
+              style={signInScreen.logoImage}
               source={require('../../../assets/images/kitchen_car_login.png')}
               resizeMode="contain"
             />
           </View>
 
-          <View style={styles.width_100_row}>
-            <View style={styles.width_10} />
-            <View style={styles.width_80_padding_10}>
-              <Text style={styles.kitchenCarOwnerLogin}>
+          <View style={signInScreen.width_100_row}>
+            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_80_padding_10}>
+              <Text style={signInScreen.kitchenCarOwnerLogin}>
                 {i18n.t('loginScreen.kitchenCarOwnerLogin')}
               </Text>
             </View>
-            <View style={styles.width_10} />
+            <View style={signInScreen.width_10} />
           </View>
 
-          <View style={[styles.inputContainer, styles.marginTop_20]}>
-            <Text style={styles.textEmail}>
+          <View style={[signInScreen.inputContainer, signInScreen.marginTop_20]}>
+            <Text style={signInScreen.textEmail}>
               {i18n.t('loginScreen.mailAddress')}
             </Text>
             <InputText
-              style={styles.textInput}
+              style={signInScreen.textInput}
               placeholderTextColor="#ffffff"
               value={email}
               onChangeText={text => setEmail(text)}
             />
           </View>
 
-          <View style={[styles.inputContainer, styles.marginTop_20]}>
-            <Text style={styles.textEmail}>
+          <View style={[signInScreen.inputContainer, signInScreen.marginTop_20]}>
+            <Text style={signInScreen.textEmail}>
               {i18n.t('loginScreen.password')}
             </Text>
             <InputText
-              style={styles.textInput}
+              style={signInScreen.textInput}
               placeholderTextColor="#ffffff"
               value={password}
               onChangeText={text => setPassword(text)}
@@ -85,49 +85,49 @@ const SignInScreen = ({ navigation }) => {
             />
           </View>
 
-          <View style={styles.loginButton}>
-            <View style={styles.width_30} />
+          <View style={signInScreen.loginButton}>
+            <View style={signInScreen.width_30} />
             <Button
-              style={[styles.demoButton]}
+              style={[signInScreen.demoButton]}
               // secondary
               caption={i18n.t('loginScreen.login')}
               onPress={() => onLogin}
             />
-            <View style={styles.width_30} />
+            <View style={signInScreen.width_30} />
           </View>
 
-          <View style={styles.width_100_row}>
-            <View style={styles.width_10} />
-            <View style={styles.width_80}>
+          <View style={signInScreen.width_100_row}>
+            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_80}>
               <TouchableOpacity
                 // onPress={() => navigation.navigate('????')}
               >
                 <Text
-                  style={styles.textForgetYourPassword}
+                  style={signInScreen.textForgetYourPassword}
                   // onPress={() => Linking.openURL('#')}
                 >
                   {i18n.t('loginScreen.clickHereIfYouForgetYourPassword')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={styles.width_10} />
+            <View style={signInScreen.width_10} />
           </View>
 
-          <View style={styles.width_100_row}>
-            <View style={styles.width_10} />
-            <View style={styles.width_80}>
+          <View style={signInScreen.width_100_row}>
+            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_80}>
               <TouchableOpacity
                 // onPress={() => navigation.navigate('????')}
               >
                 <Text
-                  style={styles.textForgetYourPassword}
+                  style={signInScreen.textForgetYourPassword}
                   // onPress={() => Linking.openURL('#')}
                 >
                   {i18n.t('loginScreen.newUserRegistration')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={styles.width_10} />
+            <View style={signInScreen.width_10} />
           </View>
 
         </View>
@@ -137,110 +137,3 @@ const SignInScreen = ({ navigation }) => {
 };
 
 export default SignInScreen;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFEF6C',
-  },
-
-  col_1: {
-    flex: 1,
-    marginBottom: 20,
-  },
-
-  backgroundImage: {
-    position: 'absolute',
-    resizeMode: 'contain',
-    width: '100%',
-    flexDirection: 'column',
-  },
-
-  headerLogo: {
-    alignItems: 'center',
-  },
-
-  logoImage: {
-    width: '80%',
-  },
-
-  inputContainer: {
-    width: '80%',
-    marginLeft: '10%',
-  },
-
-  textInput: {
-    color: '#000000',
-    borderWidth: 1,
-    backgroundColor: '#E6E6E6',
-    height: 35,
-    borderColor: '#BBBBBB',
-  },
-
-  textForgetYourPassword: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginTop: 25,
-    textDecorationLine: 'underline',
-    color: '#3F51B5',
-  },
-
-  textEmail: {
-    fontSize: 16,
-    color: '#000000',
-    marginBottom: 10,
-    fontWeight: 'bold',
-  },
-
-  kitchenCarOwnerLogin: {
-    fontSize: 28,
-    textAlign: 'center',
-    color: '#ffffff',
-    fontWeight: 'bold',
-  },
-
-  loginButton: {
-    flexDirection: 'row',
-    width: '100%',
-    paddingTop: 20,
-  },
-
-  demoButton: {
-    marginTop: 10,
-    marginBottom: 10,
-    width: '40%',
-    backgroundColor: '#3F51B5',
-    borderRadius: 5,
-  },
-
-  marginTop_20: {
-    marginTop: 20,
-  },
-
-  width_10: {
-    width: '10%',
-  },
-
-  width_30: {
-    width: '30%',
-  },
-
-  width_80: {
-    width: '80%',
-  },
-
-  width_100: {
-    width: '100%',
-  },
-
-  width_100_row: {
-    width: '100%',
-    flexDirection: 'row',
-  },
-
-  width_80_padding_10: {
-    width: '80%',
-    backgroundColor: '#f40a51',
-    padding: 10,
-  }
-});
