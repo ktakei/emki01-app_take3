@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
+import colors from '../colors';
 
 const signInScreen = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFEF6C',
+    backgroundColor: colors.yellow,
   },
 
   col_1: {
@@ -32,11 +33,11 @@ const signInScreen = StyleSheet.create({
   },
 
   textInput: {
-    color: '#000000',
+    color: colors.black,
     borderWidth: 1,
-    backgroundColor: '#E6E6E6',
+    backgroundColor: colors.white,
     height: 35,
-    borderColor: '#BBBBBB',
+    borderColor: colors.borderColor,
   },
 
   textForgetYourPassword: {
@@ -44,12 +45,12 @@ const signInScreen = StyleSheet.create({
     fontWeight: 'bold',
     marginTop: 25,
     textDecorationLine: 'underline',
-    color: '#3F51B5',
+    color: colors.lightBlue,
   },
 
   textEmail: {
     fontSize: 16,
-    color: '#000000',
+    color: colors.black,
     marginBottom: 10,
     fontWeight: 'bold',
   },
@@ -57,7 +58,7 @@ const signInScreen = StyleSheet.create({
   kitchenCarOwnerLogin: {
     fontSize: 28,
     textAlign: 'center',
-    color: '#ffffff',
+    color:  colors.white,
     fontWeight: 'bold',
   },
 
@@ -71,7 +72,7 @@ const signInScreen = StyleSheet.create({
     marginTop: 10,
     marginBottom: 10,
     width: '40%',
-    backgroundColor: '#3F51B5',
+    backgroundColor: colors.lightBlue,
     borderRadius: 5,
   },
 
@@ -102,7 +103,7 @@ const signInScreen = StyleSheet.create({
 
   width_80_padding_10: {
     width: '80%',
-    backgroundColor: '#f40a51',
+    backgroundColor: colors.lightRed,
     padding: 10,
   }
 });
