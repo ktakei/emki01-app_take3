@@ -27,6 +27,8 @@ const colors = {
   darkGrey: 'rgba(32, 31, 31, 1)',
   colorDisabled: 'rgba(187, 187, 187, 1)',
   red: '#FF0000',
+  lightRed: '#f40a51',
+  borderColor: '#BBBBBB',
 
   headerOptions: {
     headerTintColor: '#000',
