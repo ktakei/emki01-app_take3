@@ -26,7 +26,6 @@ const resetPasswordStyle = StyleSheet.create({
 
   iconRequire: {
     color: colors.red,
-    fontWeight: 'bold',
   },
 
   marginTop_20: {
