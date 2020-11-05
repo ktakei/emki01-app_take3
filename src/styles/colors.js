@@ -1,4 +1,6 @@
-const blueVersion = {
+import { fonts } from './index';
+
+const colors = {
   primary: '#555CC4',
   primaryLight: '#829BF8',
   primaryGradientStart: '#4f44b6',
@@ -16,8 +18,27 @@ const blueVersion = {
   blue: '#5A81F7',
   bluish: '#F1F1F7',
   black: '#000000',
-  green: '#6DD0A3',
-  yellow: '#ffc247',
+  green: 'rgba(63, 81, 181, 1)',
+  yellow: '#FFEF6C',
+  aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
+  colorInput: '#E6E6E6',
+  colorButtonBack: 'rgba(26, 50, 183, 1)',
+  darkGrey: 'rgba(32, 31, 31, 1)',
+  colorDisabled: 'rgba(187, 187, 187, 1)',
+  red: '#FF0000',
+
+  headerOptions: {
+    headerTintColor: '#000',
+    headerTitleAlign: 'center',
+    headerTitleStyle: {
+      fontSize: 25,
+      fontWeight: 'normal',
+      color: '#000',
+    },
+    headerStyle: {
+      backgroundColor: '#FFEF6C',
+    },
+  },
 };
 
-export default blueVersion;
+export default colors;

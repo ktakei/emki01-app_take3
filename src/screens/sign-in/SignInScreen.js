@@ -7,12 +7,12 @@ import {
   TouchableOpacity,
   Linking,
 } from 'react-native';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
 import InputText from '../../components/TextInput';
 import { Button } from '../../components';
 import i18n from '../../translations';
 import signInScreen from '../../styles/sign-in/signInScreen';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const SignInScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -28,7 +28,7 @@ const SignInScreen = ({ navigation }) => {
   };
 
   return (
-    <>
+    <SafeAreaView style={signInScreen.container}>
       <KeyboardAwareScrollView
         style={signInScreen.container}
         scrollEnabled
@@ -99,13 +99,8 @@ const SignInScreen = ({ navigation }) => {
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_10} />
             <View style={signInScreen.width_80}>
-              <TouchableOpacity
-                // onPress={() => navigation.navigate('????')}
-              >
-                <Text
-                  style={signInScreen.textForgetYourPassword}
-                  // onPress={() => Linking.openURL('#')}
-                >
+              <TouchableOpacity onPress={() => navigation.navigate('ResetPassword')}>
+                <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.clickHereIfYouForgetYourPassword')}
                 </Text>
               </TouchableOpacity>
@@ -132,7 +127,7 @@ const SignInScreen = ({ navigation }) => {
 
         </View>
       </KeyboardAwareScrollView>
-    </>
+    </SafeAreaView>
   );
 };
 
