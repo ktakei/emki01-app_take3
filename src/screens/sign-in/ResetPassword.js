@@ -27,7 +27,7 @@ const ResetPassword = ({ navigation }) => {
         <VerticalContainer style={resetPasswordStyle.paddingHorizontal_15}>
           <TextWrapper>{i18n.t('resetPasswords.pleaseEnterYourEmailAddress')}</TextWrapper>
           <TextWrapper marginTop={50} textAlign="left">{i18n.t('resetPasswords.mailAddress')}
-            <Text style={resetPasswordStyle.iconRequire}>※</Text>
+            <Text style={resetPasswordStyle.iconRequire}>{'  '}※</Text>
           </TextWrapper>
           <InputTextElement
             placeholder={i18n.t('resetPasswords.enterYourEmail')}
@@ -39,7 +39,7 @@ const ResetPassword = ({ navigation }) => {
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
               title={i18n.t('resetPasswords.passwordReissueEmail')}
-              backgroundColor={colors.green}
+              backgroundColor={colors.lightBlue}
               // onPress={() => navigation.navigate('ResetPasswordSuccess')}
             />
           </View>

@@ -21,7 +21,7 @@ function ButtonComponent(props){
         paddingRight={props.paddingRight}
         borderRadius={props.borderRadius}
       >
-        <Label fontSize={props.fontSize}>{props.title || ''}</Label>
+        <Label fontWeight={props.fontWeight} fontSize={props.fontSize}>{props.title || ''}</Label>
         {props.title1 && <Label fontSize={props.fontSize}>{props.title1|| ''}</Label>}
       </ButtonContainer>
     </TouchableOpacity>

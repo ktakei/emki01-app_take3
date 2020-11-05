@@ -18,7 +18,7 @@ const AuthStackScreen = () => (
       options={{
         ...colors.headerOptions,
         title: i18n.t('resetPasswords.forgotPassword'),
-        headerBackTitle: i18n.t('resetPasswords.return'),
+        headerBackTitleVisible: false,
       }}
       name="ResetPassword"
       component={ResetPassword}

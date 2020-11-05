@@ -18,7 +18,8 @@ const colors = {
   blue: '#5A81F7',
   bluish: '#F1F1F7',
   black: '#000000',
-  green: 'rgba(63, 81, 181, 1)',
+  green: '#6DD0A3',
+  lightBlue: 'rgba(63, 81, 181, 1)',
   yellow: '#FFEF6C',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
@@ -31,7 +32,7 @@ const colors = {
     headerTintColor: '#000',
     headerTitleAlign: 'center',
     headerTitleStyle: {
-      fontSize: 25,
+      fontSize: 20,
       fontWeight: 'normal',
       color: '#000',
     },

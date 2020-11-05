@@ -17,5 +17,6 @@ export const ButtonContainer = styled.View({
 
 export const Label = styled.Text({
   color: 'white',
+  fontWeight: (props) => props.fontWeight || 'bold',
   fontSize: (props) => props.fontSize || 18,
 });

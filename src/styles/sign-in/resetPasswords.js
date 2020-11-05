@@ -38,7 +38,7 @@ export const InputTextElement = styled.TextInput({
   borderRadius: 4,
   padding: 6,
   fontSize: 16,
-  backgroundColor: colors.colorInput,
+  backgroundColor: colors.white,
   borderColor: colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
