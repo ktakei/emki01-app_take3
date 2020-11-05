@@ -40,7 +40,7 @@ const ResetPassword = ({ navigation }) => {
             <ButtonComponent
               title={i18n.t('resetPasswords.passwordReissueEmail')}
               backgroundColor={colors.lightBlue}
-              // onPress={() => navigation.navigate('ResetPasswordSuccess')}
+              onPress={() => navigation.navigate('ResetPasswordSuccess')}
             />
           </View>
           <View style={resetPasswordStyle.stylesHr} />

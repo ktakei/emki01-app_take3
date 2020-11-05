@@ -1,5 +1,3 @@
-import { fonts } from './index';
-
 const colors = {
   primary: '#555CC4',
   primaryLight: '#829BF8',
