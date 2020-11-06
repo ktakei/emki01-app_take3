@@ -3,6 +3,7 @@ import {createStackNavigator} from '@react-navigation/stack';
 import SignInScreen from '../screens/sign-in/SignInScreen';
 import ResetPassword from '../screens/sign-in/ResetPassword';
 import ResetPasswordSuccess from '../screens/sign-in/ResetPasswordSuccess';
+import RegisterUser from '../screens/sign-in/RegisterUser';
 import i18n from '../translations';
 import colors from '../styles/colors';
 
@@ -32,6 +33,15 @@ const AuthStackScreen = () => (
       }}
       name="ResetPasswordSuccess"
       component={ResetPasswordSuccess}
+    />
+    <AuthStack.Screen
+      options={{
+        ...colors.headerOptions,
+        title: i18n.t('registerSeller.newUserRegistration'),
+        headerBackTitleVisible: false,
+      }}
+      name="RegisterUser"
+      component={RegisterUser}
     />
   </AuthStack.Navigator>
 );

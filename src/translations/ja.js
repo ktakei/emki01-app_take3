@@ -20,5 +20,13 @@ export default {
     notificationSendPassword: '以下のメールアドレス宛に、パスワード変更メールを送信しました。',
     notificationClickInTheEmail: 'メールに記載されたURLをクリックし、パスワードを変更してください。',
     ReturnLoginScreen: 'ログイン画面に戻る',
-  }
+  },
+  registerSeller: {
+    newUserRegistration: '新規ユーザー登録',
+    passwordRequired: 'パスワード(8文字以上15文字以下)',
+    passwordRequiredConfirm: 'パスワード(8文字以上15文字以下)(確認用)',
+    acceptTheTermsOfUse: '利用規約に同意します。',
+    registration: '登録',
+    accountRegistration: 'アカウント登録',
+  },
 }

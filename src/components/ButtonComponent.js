@@ -13,6 +13,7 @@ function ButtonComponent(props){
       activeOpacity={0.8}
     >
       <ButtonContainer
+        {...props}
         backgroundColor={props.backgroundColor}
         width={props.width}
         height={props.height}

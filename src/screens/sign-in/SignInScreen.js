@@ -111,13 +111,8 @@ const SignInScreen = ({ navigation }) => {
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_10} />
             <View style={signInScreen.width_80}>
-              <TouchableOpacity
-                // onPress={() => navigation.navigate('????')}
-              >
-                <Text
-                  style={signInScreen.textForgetYourPassword}
-                  // onPress={() => Linking.openURL('#')}
-                >
+              <TouchableOpacity onPress={() => navigation.navigate('RegisterUser')}>
+                <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.newUserRegistration')}
                 </Text>
               </TouchableOpacity>

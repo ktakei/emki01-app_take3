@@ -20,5 +20,13 @@ export default {
     notificationSendPassword: 'A password change email has been sent to the following email address.',
     notificationClickInTheEmail: 'Click the URL in the email and change your password.',
     ReturnLoginScreen: 'Return to login screen',
-  }
+  },
+  registerSeller: {
+    newUserRegistration: 'New user registration',
+    passwordRequired: 'Password (8 to 15 characters)',
+    passwordRequiredConfirm: 'Password (8 to 15 characters) (for confirmation)',
+    acceptTheTermsOfUse: 'I accept the terms of use.',
+    registration: 'Registration',
+    accountRegistration: 'account registration',
+  },
 }
