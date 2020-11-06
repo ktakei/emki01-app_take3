@@ -1,0 +1,141 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  StatusBar,
+  Platform,
+} from 'react-native';
+import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
+import colors from '../../styles/colors';
+import styles, { InputTextElement } from '../../styles/sign-in/registerUser';
+import ButtonComponent from '../../components/ButtonComponent';
+import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
+import i18n from '../../translations';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import CheckBox from 'react-native-check-box';
+
+function RegisterUser (props){
+  const { navigation } = props;
+  const [isSelected, setIsSelected] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [mailAddress, setMailAddress] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+
+  useEffect(() => {
+    //
+  }, []);
+
+  return (
+    <>
+      <KeyboardAwareScrollView
+        style={styles.container}
+        scrollEnabled={true}
+        enableOnAndroid={true}
+        enableAutomaticScroll={true}
+        showsVerticalScrollIndicator={false}
+      >
+        <StatusBar barStyle="dark-content" />
+        <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
+
+          <View style={styles.wrapperSteps}>
+            <StepIndicatorComponent
+              currentPosition={0}
+            />
+          </View>
+
+          <View>
+            <TextWrapper fontSize={20} fontWeight="bold">{i18n.t('registerSeller.accountRegistration')}</TextWrapper>
+            <TextWrapper textAlign="left" fontWeight="bold">
+              {i18n.t('resetPasswords.mailAddress')} {' '}
+              <Text style={styles.iconRequire}>
+                ※
+              </Text>
+            </TextWrapper>
+            <InputTextElement onChangeText={(text) => setMailAddress(text)}/>
+            <TextWrapper textAlign="left" fontWeight="bold">
+              {i18n.t('registerSeller.passwordRequired')} {' '}
+              <Text style={styles.iconRequire}>
+                ※
+              </Text>
+            </TextWrapper>
+            <InputTextElement
+              secureTextEntry
+              onChangeText={(text) => setPassword(text)}
+            />
+            <TextWrapper textAlign="left" fontWeight="bold">
+              {i18n.t('registerSeller.passwordRequiredConfirm')} {' '}
+              <Text style={styles.iconRequire}>
+                ※
+              </Text>
+            </TextWrapper>
+            <InputTextElement
+              secureTextEntry
+              onChangeText={(text) => setConfirmPassword(text)}
+            />
+          </View>
+
+          <View style={styles.checkboxContainer}>
+            <CheckBox
+              style={{marginRight: 5}}
+              checkBoxColor={colors.lightBlue}
+              onClick={() => setIsSelected(!isSelected)}
+              isChecked={isSelected}
+            />
+            <TouchableOpacity onPress={() => setModalVisible(true)}>
+              <TextWrapper
+                textDecorationLine="underline"
+                marginTop={Platform.OS === 'ios' ? 5 : 2}
+                color={colors.colorButtonBack}
+              >{i18n.t('registerSeller.acceptTheTermsOfUse')}
+              </TextWrapper>
+            </TouchableOpacity>
+          </View>
+        </VerticalContainer>
+        <View style={styles.wrapperSteps}/>
+      </KeyboardAwareScrollView>
+
+      <View style={styles.buttonContainer}>
+        <View style={styles.wrapperButton}>
+          <ButtonComponent
+            style={styles.height_45}
+            onPress={() => navigation.navigate('RegisterSellerInformation')}
+            title={i18n.t('registerSeller.registration')}
+            backgroundColor={colors.lightBlue}
+          />
+        </View>
+      </View>
+
+      <Modal
+        animationType="slide"
+        transparent
+        visible={modalVisible}
+      >
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            <Text style={styles.modalText}>
+              Lorem Ipsumは、印刷および植字業界の単なるダミーテキストです。
+              Lorem Ipsumは、1500秒以来、業界標準のダミーテキストです。
+              未知の印刷業者がタイプのギャレーを取り、それをスクランブルしてタイプの見本帳を作成したとき。
+              それは5世紀を生き延びただけでなく、電子植字への飛躍も本質的に変わらずに残っています。
+              1960年代に、Lorem Ipsumのパッセージを含むLetrasetシートがリリースされ、最近では、LoremIpsumのバージョンを含むAldusPageMakerなどのデスクトップパブリッシングソフトウェアで普及しました 。
+            </Text>
+
+            <TouchableOpacity
+              style={{ ...styles.openButton }}
+              onPress={() => { setModalVisible(false) }}
+            >
+              <Text style={styles.textStyle}>
+                OK
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
+export default RegisterUser;
