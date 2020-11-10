@@ -4,6 +4,7 @@ import SignInScreen from '../screens/sign-in/SignInScreen';
 import ResetPassword from '../screens/sign-in/ResetPassword';
 import ResetPasswordSuccess from '../screens/sign-in/ResetPasswordSuccess';
 import RegisterUser from '../screens/sign-in/RegisterUser';
+import RegisterUserInformation from '../screens/sign-in/RegisterUserInformation';
 import i18n from '../translations';
 import colors from '../styles/colors';
 
@@ -42,6 +43,15 @@ const AuthStackScreen = () => (
       }}
       name="RegisterUser"
       component={RegisterUser}
+    />
+    <AuthStack.Screen
+      options={{
+        ...colors.headerOptions,
+        title: i18n.t('registerSeller.newUserRegistration'),
+        headerBackTitleVisible: false,
+      }}
+      name="RegisterUserInformation"
+      component={RegisterUserInformation}
     />
   </AuthStack.Navigator>
 );
