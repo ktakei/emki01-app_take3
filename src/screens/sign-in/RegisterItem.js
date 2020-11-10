@@ -1,0 +1,186 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  StatusBar,
+} from 'react-native';
+import CheckBox from 'react-native-check-box';
+import RadioForm from 'react-native-simple-radio-button';
+import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
+import colors from '../../styles/colors';
+import styles, {InputTextElement} from '../../styles/sign-in/registerItem';
+import ButtonComponent from '../../components/ButtonComponent';
+import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
+import i18n from '../../translations';
+
+
+function RegisterItem(props){
+  const { navigation } = props;
+  const [restaurantBusiness, setRestaurantBusiness] = useState(false);
+  const [meatBusiness, setMeatBusiness] = useState(false);
+  const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(false);
+  const [dairyBusiness, setDairyBusiness] = useState(false);
+  const [coffeeBusiness, setCoffeeBusiness] = useState(false);
+  const [seafoodBusiness, setSeafoodBusiness] = useState(false);
+  const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
+  const [selectIdentity, setSelectIdentity] = useState(0);
+
+    return (
+      <>
+        <StatusBar barStyle="dark-content" />
+        <VerticalContainer backgroundColor={colors.yellow} style={styles.container}>
+          <View style={styles.headerContainer}>
+            <View style={styles.wrapperSteps}>
+              <StepIndicatorComponent
+                currentPosition={2}
+              />
+            </View>
+            <TextWrapper marginTop="0" fontSize={25} fontWeight="bold">{i18n.t('registerItem.saleItemRegistration')}</TextWrapper>
+          </View>
+          <View style={styles.wrapperItemContainer}>
+            <View style={styles.wrapperMessage}>
+              <TextWrapper textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+                {i18n.t('registerItem.saleItemInformationRegistration')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="20" fontSize="14" fontWeight="bold">
+                {i18n.t('registerItem.pleaseCheckIndustryList')}
+              </TextWrapper>
+              <View style={styles.wrapperCheckBox}>
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setRestaurantBusiness(!restaurantBusiness)}
+                    isChecked={restaurantBusiness}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setMeatBusiness(!meatBusiness)}
+                    isChecked={meatBusiness}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setConfectioneryManufacturing(!confectioneryManufacturing)}
+                    isChecked={confectioneryManufacturing}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setDairyBusiness(!dairyBusiness)}
+                    isChecked={dairyBusiness}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setCoffeeBusiness(!coffeeBusiness)}
+                    isChecked={coffeeBusiness}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setSeafoodBusiness(!seafoodBusiness)}
+                    isChecked={seafoodBusiness}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
+                </View>
+
+                <View style={styles.wrapperItemCheckBox}>
+                  <CheckBox
+                    style={{marginRight: 5}}
+                    checkBoxColor={colors.lightBlue}
+                    onClick={() => setFoodstuffsIndustry(!foodstuffsIndustry)}
+                    isChecked={foodstuffsIndustry}
+                  />
+                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
+                </View>
+              </View>
+              <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
+              <InputTextElement placeholder={i18n.t('registerItem.pleaseEnterHere')} />
+
+              <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
+              <View style={styles.wrapperLabelFooter}>
+                <View style={styles.wrapperInputPrice}>
+                  <View style={styles.inputPrice}>
+                    <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
+                    <InputTextElement marginLeft="15" width="50" />
+                  </View>
+                  <TextWrapper marginTop="5" fontWeight="bold">〜</TextWrapper>
+                  <View style={styles.inputPrice}>
+                    <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
+                    <InputTextElement marginLeft="15" width="50" />
+                  </View>
+                </View>
+
+                <View style={styles.wrapperRadio}>
+                  <RadioForm
+                    buttonSize={10}
+                    selectedButtonColor={colors.lightBlue}
+                    selectedLabelColor={colors.lightBlue}
+                    labelStyle={{ fontSize: 12, marginLeft: -8, marginRight: 10 }}
+                    buttonColor={colors.colorDisabled}
+                    labelColor={colors.colorDisabled}
+                    radio_props={[
+                    {
+                        label: i18n.t('registerItem.taxIncluded'),
+                        value: 0
+                    },
+                    {
+                        label: i18n.t('registerItem.taxation'),
+                        value: 1
+                    }
+                  ]}
+                    initial={0}
+                    formHorizontal
+                    labelHorizontal
+                    onPress={(item) => setSelectIdentity(item)}
+                  />
+                </View>
+              </View>
+            </View>
+          </View>
+          <View style={styles.wrapperButton}>
+            <ButtonComponent
+              fontSize="25"
+              height="45"
+              width="100"
+              backgroundColor={colors.lightBlue}
+              title={i18n.t('resetPasswords.return')}
+            />
+            <View style={{ marginLeft: 50 }}>
+              <ButtonComponent
+                fontSize="25"
+                height="45"
+                width="100"
+                backgroundColor={colors.lightBlue}
+                title={i18n.t('registerItem.next')}
+                onPress={() => navigation.navigate('RegisterActivityField')}
+              />
+            </View>
+          </View>
+        </VerticalContainer>
+      </>
+    );
+}
+
+export default RegisterItem;

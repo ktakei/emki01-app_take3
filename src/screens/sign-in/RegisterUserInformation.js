@@ -353,7 +353,6 @@ const RegisterUserInformation = ({ navigation }) => {
             width="100"
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerSellerInformation.return')}
-            // onPress={() => navigation.goBack()}
           />
         </View>
         <View style={styles.marginLeft_20}>
@@ -363,7 +362,7 @@ const RegisterUserInformation = ({ navigation }) => {
             width="100"
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerSellerInformation.next')}
-            // onPress={() => navigation.navigator(selectIndividual === 0 ? 'step_3' : 'step_5')}
+            onPress={() => navigation.navigate('RegisterItem')}
           />
         </View>
       </View>
