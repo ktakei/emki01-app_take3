@@ -7,6 +7,7 @@ import RegisterUser from '../screens/sign-in/RegisterUser';
 import RegisterItem from '../screens/sign-in/RegisterItem';
 import RegisterActivityField from '../screens/sign-in/RegisterActivityField';
 import RegisterInformationFinished from '../screens/sign-in/RegisterInformationFinished';
+import RegisterUserInformation from '../screens/sign-in/RegisterUserInformation';
 import i18n from '../translations';
 import colors from '../styles/colors';
 
@@ -72,6 +73,15 @@ const AuthStackScreen = () => (
       }}
       name="RegisterInformationFinished"
       component={RegisterInformationFinished}
+    />
+    <AuthStack.Screen
+      options={{
+        ...colors.headerOptions,
+        title: i18n.t('registerSeller.newUserRegistration'),
+        headerBackTitleVisible: false,
+      }}
+      name="RegisterUserInformation"
+      component={RegisterUserInformation}
     />
   </AuthStack.Navigator>
 );

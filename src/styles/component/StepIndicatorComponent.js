@@ -1,28 +1,28 @@
 import React from 'react';
 import StepIndicator from 'react-native-step-indicator';
-import Colors from '../../styles/colors';
+import Colors from "../colors";
 
 const customStyles = {
   stepIndicatorSize: 25,
   currentStepIndicatorSize:30,
   separatorStrokeWidth: 2,
   currentStepStrokeWidth: 3,
-  stepStrokeCurrentColor: Colors.green,
+  stepStrokeCurrentColor: Colors.lightBlue,
   stepStrokeWidth: 3,
-  stepStrokeFinishedColor: Colors.green,
+  stepStrokeFinishedColor: Colors.lightBlue,
   stepStrokeUnFinishedColor: Colors.colorDisabled,
-  separatorFinishedColor: Colors.green,
+  separatorFinishedColor: Colors.lightBlue,
   separatorUnFinishedColor: Colors.colorDisabled,
-  stepIndicatorFinishedColor: Colors.green,
+  stepIndicatorFinishedColor: Colors.lightBlue,
   stepIndicatorUnFinishedColor: Colors.white,
   stepIndicatorCurrentColor: Colors.white,
   stepIndicatorLabelFontSize: 13,
   currentStepIndicatorLabelFontSize: 13,
-  stepIndicatorLabelCurrentColor: Colors.green,
+  stepIndicatorLabelCurrentColor: Colors.lightBlue,
   stepIndicatorLabelFinishedColor: Colors.white,
   stepIndicatorLabelUnFinishedColor: Colors.colorDisabled,
-  currentStepLabelColor: Colors.green,
-  labelColor: Colors.green,
+  currentStepLabelColor: Colors.lightBlue,
+  labelColor: Colors.lightBlue,
   labelSize: 11,
 }
 
