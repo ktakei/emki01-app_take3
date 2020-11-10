@@ -24,12 +24,12 @@ const signInScreen = StyleSheet.create({
   },
 
   logoImage: {
-    width: '80%',
+    width: '90%',
   },
 
   inputContainer: {
-    width: '80%',
-    marginLeft: '10%',
+    width: '90%',
+    marginLeft: '5%',
   },
 
   textInput: {
@@ -80,16 +80,16 @@ const signInScreen = StyleSheet.create({
     marginTop: 20,
   },
 
-  width_10: {
-    width: '10%',
+  width_5: {
+    width: '5%',
   },
 
   width_30: {
     width: '30%',
   },
 
-  width_80: {
-    width: '80%',
+  width_90: {
+    width: '90%',
   },
 
   width_100: {
@@ -101,8 +101,8 @@ const signInScreen = StyleSheet.create({
     flexDirection: 'row',
   },
 
-  width_80_padding_10: {
-    width: '80%',
+  width_90_padding_10: {
+    width: '90%',
     backgroundColor: colors.lightRed,
     padding: 10,
   }

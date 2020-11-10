@@ -7,14 +7,14 @@ import {
   StatusBar,
   Platform,
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import CheckBox from 'react-native-check-box';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles, { InputTextElement } from '../../styles/sign-in/registerUser';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
-import CheckBox from 'react-native-check-box';
 
 function RegisterUser (props){
   const { navigation } = props;
@@ -32,9 +32,9 @@ function RegisterUser (props){
     <>
       <KeyboardAwareScrollView
         style={styles.container}
-        scrollEnabled={true}
-        enableOnAndroid={true}
-        enableAutomaticScroll={true}
+        scrollEnabled
+        enableOnAndroid
+        enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
         <StatusBar barStyle="dark-content" />
@@ -54,7 +54,7 @@ function RegisterUser (props){
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement onChangeText={(text) => setMailAddress(text)}/>
+            <InputTextElement onChangeText={(text) => setMailAddress(text)} />
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('registerSeller.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
@@ -94,14 +94,14 @@ function RegisterUser (props){
             </TouchableOpacity>
           </View>
         </VerticalContainer>
-        <View style={styles.wrapperSteps}/>
+        <View style={styles.wrapperSteps} />
       </KeyboardAwareScrollView>
 
       <View style={styles.buttonContainer}>
         <View style={styles.wrapperButton}>
           <ButtonComponent
             style={styles.height_45}
-            onPress={() => navigation.navigate('RegisterSellerInformation')}
+            onPress={() => navigation.navigate('RegisterUserInformation')}
             title={i18n.t('registerSeller.registration')}
             backgroundColor={colors.lightBlue}
           />

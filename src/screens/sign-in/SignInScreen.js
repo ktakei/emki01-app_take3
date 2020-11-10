@@ -5,14 +5,13 @@ import {
   Image,
   StatusBar,
   TouchableOpacity,
-  Linking,
 } from 'react-native';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import InputText from '../../components/TextInput';
 import { Button } from '../../components';
 import i18n from '../../translations';
 import signInScreen from '../../styles/sign-in/signInScreen';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 const SignInScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -51,13 +50,13 @@ const SignInScreen = ({ navigation }) => {
           </View>
 
           <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_10} />
-            <View style={signInScreen.width_80_padding_10}>
+            <View style={signInScreen.width_5} />
+            <View style={signInScreen.width_90_padding_10}>
               <Text style={signInScreen.kitchenCarOwnerLogin}>
                 {i18n.t('loginScreen.kitchenCarOwnerLogin')}
               </Text>
             </View>
-            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_5} />
           </View>
 
           <View style={[signInScreen.inputContainer, signInScreen.marginTop_20]}>
@@ -97,27 +96,27 @@ const SignInScreen = ({ navigation }) => {
           </View>
 
           <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_10} />
-            <View style={signInScreen.width_80}>
+            <View style={signInScreen.width_5} />
+            <View style={signInScreen.width_90}>
               <TouchableOpacity onPress={() => navigation.navigate('ResetPassword')}>
                 <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.clickHereIfYouForgetYourPassword')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_5} />
           </View>
 
           <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_10} />
-            <View style={signInScreen.width_80}>
+            <View style={signInScreen.width_5} />
+            <View style={signInScreen.width_90}>
               <TouchableOpacity onPress={() => navigation.navigate('RegisterUser')}>
                 <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.newUserRegistration')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={signInScreen.width_10} />
+            <View style={signInScreen.width_5} />
           </View>
 
         </View>
