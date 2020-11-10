@@ -112,6 +112,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper marginTop="0" />
               <View style={styles.calendarStyles}>
                 <Calendar
+                  language="ja"
                   markedDates={colorCalendar}
                   onDayPress={(day) => {handleChangeCalendar(day)}}
                 />
@@ -293,7 +294,7 @@ const RegisterUserInformation = ({ navigation }) => {
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
         <View style={styles.width_100_align_center}>
-          <InputTextElement width="90%" placeholder={i18n.t('registerSellerInformation.pleaseExplainTheProduct')} />
+          <InputTextElement width="100%" placeholder={i18n.t('registerSellerInformation.pleaseExplainTheProduct')} />
         </View>
       </HorizontalContainer>
     </>
