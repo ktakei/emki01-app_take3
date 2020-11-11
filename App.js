@@ -13,6 +13,7 @@ import rootSaga from './src/sagas/rootSaga';
 const sagaMiddleware = createSagaMiddleware();
 // Từ applyMiddleware vào Reducers thì tạo một store, sagaMiddleware nằm giữa Action và Reducers.
 const store = createStore(allReducers, applyMiddleware(sagaMiddleware));
+console.disableYellowBox = true;
 const App = () => (
   <Provider store={store}>
     <NavigationContainer>
