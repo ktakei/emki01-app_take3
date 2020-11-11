@@ -53,7 +53,10 @@ const SignInScreen = ({ navigation }) => {
             <View style={signInScreen.width_5} />
             <View style={signInScreen.width_90_padding_10}>
               <Text style={signInScreen.kitchenCarOwnerLogin}>
-                {i18n.t('loginScreen.kitchenCarOwnerLogin')}
+                {i18n.t('loginScreen.kitchenCarOwner')}
+              </Text>
+              <Text style={signInScreen.kitchenCarOwnerLogin}>
+                {i18n.t('loginScreen.login')}
               </Text>
             </View>
             <View style={signInScreen.width_5} />

@@ -17,6 +17,7 @@ import i18n from '../../translations';
 
 function RegisterActivityField(props){
   const { navigation } = props;
+  const [selectIndividual, setSelectIndividual] = useState(props.route.params.individual);
 
     return (
       <>
@@ -45,43 +46,48 @@ function RegisterActivityField(props){
                 <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
                   ※ {i18n.t('registerActivityField.requiredItem')}
                 </TextWrapper>
-                <TextWrapper textAlign='left' fontWeight="bold">
-                  {i18n.t('registerActivityField.postalCode')}
-                </TextWrapper>
-                <InputTextElement placeholder={i18n.t('registerActivityField.EnterYourZipCode')} />
+                <>
+                  <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='16' textAlign='left' fontWeight="bold">
+                    {i18n.t('registerActivityField.address')} 1
+                  </TextWrapper>
+                  <TextWrapper marginTop='20' textAlign='left' fontWeight="bold">
+                    {i18n.t('registerActivityField.postalCode')}
+                  </TextWrapper>
+                  <InputTextElement placeholder={i18n.t('registerActivityField.EnterYourZipCode')} />
 
-                <TextWrapper textAlign='left' fontWeight="bold">
-                  {i18n.t('registerActivityField.Prefectures')}
-                  <TextWrapper color={colors.red}> ※</TextWrapper>
-                </TextWrapper>
-                <RNPickerSelect
-                  placeholder={{}}
-                  items={[
+                  <TextWrapper textAlign='left' fontWeight="bold">
+                    {i18n.t('registerActivityField.Prefectures')}
+                    <TextWrapper color={colors.red}> ※</TextWrapper>
+                  </TextWrapper>
+                  <RNPickerSelect
+                    placeholder={{}}
+                    items={[
                       { label: i18n.t('registerActivityField.Gifu'), value: 1 },
                       { label: i18n.t('registerActivityField.Osaka'), value: 2 },
                       { label: i18n.t('registerActivityField.Tokyo'), value: 3 },
                     ]}
-                  onValueChange={(value) => console.log(value)}
-                  style={pickerSelectStyles}
-                  useNativeAndroidPickerStyle={false}
-                  Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
-                />
-                <TextWrapper textAlign='left' fontWeight="bold">
-                  {i18n.t('registerActivityField.metropolitanArea')}
-                  <TextWrapper color={colors.red}> ※</TextWrapper>
-                </TextWrapper>
-                <RNPickerSelect
-                  placeholder={{}}
-                  items={[
+                    onValueChange={(value) => console.log(value)}
+                    style={pickerSelectStyles}
+                    useNativeAndroidPickerStyle={false}
+                    Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
+                  />
+                  <TextWrapper textAlign='left' fontWeight="bold">
+                    {i18n.t('registerActivityField.metropolitanArea')}
+                    <TextWrapper color={colors.red}> ※</TextWrapper>
+                  </TextWrapper>
+                  <RNPickerSelect
+                    placeholder={{}}
+                    items={[
                       { label: i18n.t('registerActivityField.GifuCity'), value: 4 },
                       { label: i18n.t('registerActivityField.HozumiCity'), value: 5 },
                       { label: i18n.t('registerActivityField.NagoyaCity'), value: 6 },
                     ]}
-                  onValueChange={(value) => console.log(value)}
-                  style={pickerSelectStyles}
-                  useNativeAndroidPickerStyle={false}
-                  Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
-                />
+                    onValueChange={(value) => console.log(value)}
+                    style={pickerSelectStyles}
+                    useNativeAndroidPickerStyle={false}
+                    Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
+                  />
+                </>
                 <View style={styles.buttonAddAddress}>
                   <ButtonComponent
                     fontSize="25"
@@ -102,7 +108,9 @@ function RegisterActivityField(props){
               isArrowRight
               backgroundColor={colors.lightBlue}
               title={i18n.t('registerItem.next')}
-              onPress={() => navigation.navigate('CertificateUpload')}
+              onPress={() => navigation.navigate('CertificateUpload', {
+                selectIndividual
+              })}
             />
           </View>
         </View>

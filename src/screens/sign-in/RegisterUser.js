@@ -48,6 +48,9 @@ function RegisterUser (props){
 
           <View>
             <TextWrapper fontSize={20} fontWeight="bold">{i18n.t('registerUser.accountRegistration')}</TextWrapper>
+            <TextWrapper marginTop="20" color={colors.red} textAlign="left">
+              ※ {i18n.t('registerUserInformation.isRequiredItem')}
+            </TextWrapper>
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('resetPasswords.mailAddress')} {' '}
               <Text style={styles.iconRequire}>
