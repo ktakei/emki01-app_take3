@@ -41,6 +41,32 @@ const styles = StyleSheet.create({
   headerContainer: {
     display: 'flex', flex: 0.6,
   },
+  horizontalLine: {
+    height: 20,
+    backgroundColor: 'white',
+    borderWidth: 1,
+    borderColor: 'rgba(16, 16, 16, 1)',
+    borderRadius: 1,
+    borderStyle: 'dashed',
+    zIndex: 0
+  },
+  hideTopLine: {
+    position: 'absolute',
+    left: -1, top: -1,
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'white',
+    zIndex: 1,
+  },
+  hideLeftLine: {
+    position: 'absolute',
+    right: -1,
+    top: -1,
+    width: 1,
+    height: '100%',
+    backgroundColor: 'white',
+    zIndex: 1
+  },
 });
 
 export default styles;

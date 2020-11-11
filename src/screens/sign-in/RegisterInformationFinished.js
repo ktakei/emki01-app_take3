@@ -37,20 +37,9 @@ function RegisterInformationFinished(props){
               <TextWrapper textAlign='left' marginTop="5">
                 {i18n.t('registerInformationFinished.pleaseConfirm')}
               </TextWrapper>
-              <View
-                style={{ 
-                    height: 20,
-                    backgroundColor: 'white',
-                    borderWidth: 1,
-                    borderColor: 'rgba(16, 16, 16, 1)',
-                    borderRadius: 1,
-                    borderStyle: 'dashed',
-                    zIndex: 0
-                }}
-              >
-                <View style={{ position: 'absolute', left: -1, top: -1, width: '100%', height: '100%', backgroundColor: 'white', zIndex: 1 }} />
-                <View style={{ position: 'absolute', left: -1, top: -1, width: 1, height: '100%', backgroundColor: 'white', zIndex: 1 }} />
-                <View style={{ position: 'absolute', right: -1, top: -1, width: 1, height: '100%', backgroundColor: 'white', zIndex: 1 }} />
+              <View style={styles.horizontalLine}>
+                <View style={styles.hideTopLine} />
+                <View style={styles.hideLeftLine} />
               </View>
               <TextWrapper textAlign='left'>
                 {i18n.t('registerInformationFinished.messtemporaryRegistration')}
