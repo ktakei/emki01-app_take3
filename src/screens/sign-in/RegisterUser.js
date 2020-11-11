@@ -101,6 +101,8 @@ function RegisterUser (props){
         <View style={styles.wrapperButton}>
           <ButtonComponent
             style={styles.height_45}
+            width="120"
+            isArrowRight
             onPress={() => navigation.navigate('RegisterUserInformation')}
             title={i18n.t('registerSeller.registration')}
             backgroundColor={colors.lightBlue}

@@ -14,6 +14,7 @@ import i18n from '../../translations';
 import CalendarInput from '../../../assets/images/icons/calendar';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
+import { DatepickerComponent } from '../../styles/component/DatepickerComponent';
 
 const RegisterUserInformation = ({ navigation }) => {
   const [selectGender, setSelectGender] = useState(0);
@@ -28,6 +29,9 @@ const RegisterUserInformation = ({ navigation }) => {
   const [signboard, setSignboard] = useState(false);
   const [relationship, setRelationship] = useState(false);
   const [other, setOther] = useState(false);
+
+  const [birthday, SetBirthday] = useState(null);
+  const [disabledButton, setDisabledButton] = useState(true);
 
   const toggleShowHideCalendar = () => {
     setValueShowHideCalendar(!showHideCalendar)
@@ -96,29 +100,42 @@ const RegisterUserInformation = ({ navigation }) => {
             </View>
           </HorizontalContainer>
 
+          {/* <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
+          {/*  <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.birthday')} */}
+          {/*    <TextWrapper color={colors.red}> ※</TextWrapper> */}
+          {/*  </TextWrapper> */}
+          {/*  <InputTextElement editable={false} defaultValue={valueCalendar} /> */}
+          {/*  <CalendarInput */}
+          {/*    style={styles.iconCalendar} */}
+          {/*    onPress={toggleShowHideCalendar} */}
+          {/*  /> */}
+          {/* </HorizontalContainer> */}
+
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.birthday')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-            <InputTextElement editable={false} defaultValue={valueCalendar} />
-            <CalendarInput
-              style={styles.iconCalendar}
-              onPress={toggleShowHideCalendar}
+            <DatepickerComponent
+              date={birthday}
+              labelStyle={{ width: 85 }}
+              onSelect={(date) => {
+                SetBirthday(date);
+                setDisabledButton(false);
+              }}
+              labelInput={i18n.t('registerSellerInformation.birthday')}
+              isRequired
             />
           </HorizontalContainer>
 
-          {showHideCalendar && (
-            <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-              <TextWrapper marginTop="0" />
-              <View style={styles.calendarStyles}>
-                <Calendar
-                  language="ja"
-                  markedDates={colorCalendar}
-                  onDayPress={(day) => {handleChangeCalendar(day)}}
-                />
-              </View>
-            </HorizontalContainer>
-          )}
+          {/* {showHideCalendar && ( */}
+          {/*  <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
+          {/*    <TextWrapper marginTop="0" /> */}
+          {/*    <View style={styles.calendarStyles}> */}
+          {/*      <Calendar */}
+          {/*        language="ja" */}
+          {/*        markedDates={colorCalendar} */}
+          {/*        onDayPress={(day) => {handleChangeCalendar(day)}} */}
+          {/*      /> */}
+          {/*    </View> */}
+          {/*  </HorizontalContainer> */}
+          {/* )} */}
         </>
       ) : (
         <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
@@ -347,20 +364,12 @@ const RegisterUserInformation = ({ navigation }) => {
         <View style={styles.marginTop_20} />
       </KeyboardAwareScrollView>
       <View style={styles.wrapperButton} backgroundColor={colors.yellow}>
-        <View>
-          <ButtonComponent
-            fontSize="25"
-            height="45"
-            width="100"
-            backgroundColor={colors.lightBlue}
-            title={i18n.t('registerSellerInformation.return')}
-          />
-        </View>
         <View style={styles.marginLeft_20}>
           <ButtonComponent
             fontSize="25"
             height="45"
-            width="100"
+            width="120"
+            isArrowRight
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerSellerInformation.next')}
             onPress={() => navigation.navigate('RegisterItem')}

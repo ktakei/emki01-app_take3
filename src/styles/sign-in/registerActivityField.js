@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
-    
+
     elevation: 7,
   },
   wrapperItemContainer: {
@@ -47,6 +47,9 @@ const styles = StyleSheet.create({
   },
   buttonAddAddress: {
     marginTop: 40, paddingHorizontal: 85
+  },
+  alignItems_center: {
+    alignItems: 'center',
   },
 });
 

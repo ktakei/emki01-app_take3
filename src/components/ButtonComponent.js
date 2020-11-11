@@ -1,9 +1,12 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { View } from 'react-native-animatable';
 import {
   ButtonContainer,
   Label,
 } from '../styles/component/buttonComponent';
+import { colors } from '../styles';
 
 function ButtonComponent(props){
   return (
@@ -24,6 +27,11 @@ function ButtonComponent(props){
       >
         <Label fontWeight={props.fontWeight} fontSize={props.fontSize}>{props.title || ''}</Label>
         {props.title1 && <Label fontSize={props.fontSize}>{props.title1|| ''}</Label>}
+        {props.isArrowRight && (
+          <View style={{marginLeft: 10}}>
+            <AntDesign name="arrowright" size={30} color={colors.white} />
+          </View>
+        )}
       </ButtonContainer>
     </TouchableOpacity>
   );

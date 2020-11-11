@@ -41,7 +41,7 @@ function RegisterActivityField(props){
                 {i18n.t('registerActivityField.postalCode')}
               </TextWrapper>
               <InputTextElement placeholder={i18n.t('registerActivityField.EnterYourZipCode')} />
-            
+
               <TextWrapper textAlign='left' fontWeight="bold">
                 {i18n.t('registerActivityField.Prefectures')}
                 <TextWrapper color={colors.red}> ※</TextWrapper>
@@ -85,18 +85,11 @@ function RegisterActivityField(props){
             </View>
           </View>
           <View style={styles.wrapperButton}>
-            <ButtonComponent
-              fontSize="25"
-              height="45"
-              width="100"
-              backgroundColor={colors.lightBlue}
-              title={i18n.t('resetPasswords.return')}
-            />
-            <View style={{ marginLeft: 50 }}>
+            <View style={styles.alignItems_center}>
               <ButtonComponent
                 fontSize="25"
-                height="45"
-                width="100"
+                width="120"
+                isArrowRight
                 backgroundColor={colors.lightBlue}
                 title={i18n.t('registerItem.next')}
               />
