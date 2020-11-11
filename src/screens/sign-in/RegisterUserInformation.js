@@ -27,6 +27,7 @@ const RegisterUserInformation = ({ navigation }) => {
   const [worksHomepage, setWorksHomepage] = useState(false);
   const [sns, setSns] = useState(false);
   const [signboard, setSignboard] = useState(false);
+  const [acquaintances, setAcquaintances] = useState(false);
   const [relationship, setRelationship] = useState(false);
   const [other, setOther] = useState(false);
 
@@ -277,8 +278,8 @@ const RegisterUserInformation = ({ navigation }) => {
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
         <CheckBox
-          onClick={() => setRelationship(!relationship)}
-          isChecked={relationship}
+          onClick={() => setAcquaintances(!acquaintances)}
+          isChecked={acquaintances}
           checkBoxColor={colors.lightBlue}
         />
         <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
