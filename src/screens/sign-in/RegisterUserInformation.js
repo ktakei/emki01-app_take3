@@ -46,21 +46,21 @@ const RegisterUserInformation = ({ navigation }) => {
   const renderInformationRegister = () => (
     <>
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.name')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
         <InputTextElement />
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.friGaNa')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.friGaNa')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
         <InputTextElement />
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.mailAddress')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
         <InputTextElement
@@ -70,7 +70,7 @@ const RegisterUserInformation = ({ navigation }) => {
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.phoneNumber')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
         <InputTextElement />
@@ -79,7 +79,7 @@ const RegisterUserInformation = ({ navigation }) => {
       {selectIndividual === 0 ? (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.gender')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <View>
@@ -100,46 +100,46 @@ const RegisterUserInformation = ({ navigation }) => {
             </View>
           </HorizontalContainer>
 
-          {/* <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
-          {/*  <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.birthday')} */}
-          {/*    <TextWrapper color={colors.red}> ※</TextWrapper> */}
-          {/*  </TextWrapper> */}
-          {/*  <InputTextElement editable={false} defaultValue={valueCalendar} /> */}
-          {/*  <CalendarInput */}
-          {/*    style={styles.iconCalendar} */}
-          {/*    onPress={toggleShowHideCalendar} */}
-          {/*  /> */}
-          {/* </HorizontalContainer> */}
-
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <DatepickerComponent
-              date={birthday}
-              labelStyle={{ width: 85 }}
-              onSelect={(date) => {
-                SetBirthday(date);
-                setDisabledButton(false);
-              }}
-              labelInput={i18n.t('registerSellerInformation.birthday')}
-              isRequired
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement editable={false} defaultValue={valueCalendar} />
+            <CalendarInput
+              style={styles.iconCalendar}
+              onPress={toggleShowHideCalendar}
             />
           </HorizontalContainer>
 
-          {/* {showHideCalendar && ( */}
-          {/*  <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
-          {/*    <TextWrapper marginTop="0" /> */}
-          {/*    <View style={styles.calendarStyles}> */}
-          {/*      <Calendar */}
-          {/*        language="ja" */}
-          {/*        markedDates={colorCalendar} */}
-          {/*        onDayPress={(day) => {handleChangeCalendar(day)}} */}
-          {/*      /> */}
-          {/*    </View> */}
-          {/*  </HorizontalContainer> */}
-          {/* )} */}
+          {/* <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
+          {/*  <DatepickerComponent */}
+          {/*    date={birthday} */}
+          {/*    labelStyle={{ width: 85 }} */}
+          {/*    onSelect={(value) => { */}
+          {/*      SetBirthday(value); */}
+          {/*      setDisabledButton(false); */}
+          {/*    }} */}
+          {/*    labelInput={i18n.t('registerUserInformation.birthday')} */}
+          {/*    isRequired */}
+          {/*  /> */}
+          {/* </HorizontalContainer> */}
+
+          {showHideCalendar && (
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper marginTop="0" />
+            <View style={styles.calendarStyles}>
+              <Calendar
+                language="ja"
+                markedDates={colorCalendar}
+                onDayPress={(day) => {handleChangeCalendar(day)}}
+              />
+            </View>
+          </HorizontalContainer>
+           )}
         </>
       ) : (
         <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.landlineNumber')}
+          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.landlineNumber')}
             <TextWrapper color={colors.red}> ※</TextWrapper>
           </TextWrapper>
           <InputTextElement />
@@ -147,7 +147,7 @@ const RegisterUserInformation = ({ navigation }) => {
       )}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.streetAddress')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
         <InputTextElement />
@@ -155,13 +155,13 @@ const RegisterUserInformation = ({ navigation }) => {
 
       {selectIndividual === 0 ? (
         <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.currentOccupation')}
+          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
             <TextWrapper color={colors.red}> ※</TextWrapper>
           </TextWrapper>
           <View style={styles.width_65}>
             <RNPickerSelect
               placeholder={{
-                label: i18n.t('registerSellerInformation.pleaseSelect'),
+                label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
               items={common.mainBusiness}
@@ -175,13 +175,13 @@ const RegisterUserInformation = ({ navigation }) => {
         </HorizontalContainer>
        ) : (
          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-           <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.occupation')}
+           <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
              <TextWrapper color={colors.red}> ※</TextWrapper>
            </TextWrapper>
            <View style={styles.width_65}>
              <RNPickerSelect
                placeholder={{
-                label: i18n.t('registerSellerInformation.pleaseSelect'),
+                label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
                items={common.mainBusiness}
@@ -198,13 +198,13 @@ const RegisterUserInformation = ({ navigation }) => {
       {selectIndividual === 0 ? (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.aboutStoreOpeningExperience')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.howManyTimesHaveYouOpenedAStore')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -223,18 +223,18 @@ const RegisterUserInformation = ({ navigation }) => {
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
 
           <TextWrapper marginTop="5" fontSize='13'>
-            {i18n.t('registerSellerInformation.ifThereIsNoEventNamePleaseEnterNone')}
+            {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
           </TextWrapper>
 
           <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
             <View style={styles.width_100_align_center}>
-              <InputTextElement width="90%" placeholder={i18n.t('registerSellerInformation.pleaseFillIn')} />
+              <InputTextElement width="90%" placeholder={i18n.t('registerUserInformation.pleaseFillIn')} />
             </View>
           </HorizontalContainer>
         </>
@@ -243,7 +243,7 @@ const RegisterUserInformation = ({ navigation }) => {
       )}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.questionOpenAStore')}
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
@@ -254,7 +254,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={worksHomepage}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.EWorksHomepage')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -263,7 +263,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={sns}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.SNS')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -272,7 +272,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={signboard}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.Signboard')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -281,7 +281,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={relationship}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.FamilyFriendsAcquaintances')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -290,7 +290,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={relationship}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.flyer')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.yellow}>
@@ -300,18 +300,18 @@ const RegisterUserInformation = ({ navigation }) => {
             isChecked={other}
             checkBoxColor={colors.lightBlue}
           />
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerSellerInformation.Other')}</TextWrapper>
+          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
         </View>
-        <InputTextElement placeholder={i18n.t('registerSellerInformation.EntryField')} />
+        <InputTextElement placeholder={i18n.t('registerUserInformation.EntryField')} />
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="20">{i18n.t('registerSellerInformation.pRAboutProductsForSale')}</TextWrapper>
+        <TextWrapper fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
         <View style={styles.width_100_align_center}>
-          <InputTextElement width="100%" placeholder={i18n.t('registerSellerInformation.pleaseExplainTheProduct')} />
+          <InputTextElement width="100%" placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')} />
         </View>
       </HorizontalContainer>
     </>
@@ -334,7 +334,7 @@ const RegisterUserInformation = ({ navigation }) => {
             />
           </View>
           <TextWrapper marginTop="0" fontSize={20} fontWeight="bold">
-            {i18n.t('registerSellerInformation.basicInformationRegistration')}
+            {i18n.t('registerUserInformation.basicInformationRegistration')}
           </TextWrapper>
 
           <View>
@@ -355,7 +355,7 @@ const RegisterUserInformation = ({ navigation }) => {
           </View>
 
           <TextWrapper color={colors.red} textAlign="left">
-            ※ {i18n.t('registerSellerInformation.isRequiredItem')}
+            ※ {i18n.t('registerUserInformation.isRequiredItem')}
           </TextWrapper>
 
           {renderInformationRegister()}
@@ -363,15 +363,15 @@ const RegisterUserInformation = ({ navigation }) => {
         </VerticalContainer>
         <View style={styles.marginTop_20} />
       </KeyboardAwareScrollView>
-      <View style={styles.wrapperButton} backgroundColor={colors.yellow}>
-        <View style={styles.marginLeft_20}>
+      <View style={styles.wrapperButton}>
+        <View style={styles.alignItems_center}>
           <ButtonComponent
             fontSize="25"
             height="45"
             width="120"
             isArrowRight
             backgroundColor={colors.lightBlue}
-            title={i18n.t('registerSellerInformation.next')}
+            title={i18n.t('registerUserInformation.next')}
             onPress={() => navigation.navigate('RegisterItem')}
           />
         </View>

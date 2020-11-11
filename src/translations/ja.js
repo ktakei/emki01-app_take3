@@ -21,7 +21,7 @@ export default {
     notificationClickInTheEmail: 'メールに記載されたURLをクリックし、パスワードを変更してください。',
     ReturnLoginScreen: 'ログイン画面に戻る',
   },
-  registerSeller: {
+  registerUser: {
     newUserRegistration: '新規ユーザー登録',
     passwordRequired: 'パスワード(8文字以上15文字以下)',
     passwordRequiredConfirm: 'パスワード(8文字以上15文字以下)(確認用)',
@@ -74,7 +74,7 @@ export default {
     messSendYouTheRequiredUsageID: '必要な利用IDをお送りします。',
     messReturnloggin: 'ログインする際には利用IDとご設定いただ',
   },
-  registerSellerInformation: {
+  registerUserInformation: {
     basicInformationRegistration: '基本情報登録',
     certificateUpload: '証明書アップロード',
     informationRegistrationFinished: '情報登録完了',
@@ -138,5 +138,29 @@ export default {
     keyword: 'キーワード',
     EntryField: '記入欄',
     next: '次へ',
+  },
+  certificateUpload: {
+    certificateUpload: '証明書のアップロード',
+    AttachmentCertificate: '印鑑証明書の添付',
+    selectCertificate: '印鑑証明書を選択してください',
+    attachmentRegister: "登記簿の添付",
+    selectRegister: '登記簿を選択してください',
+    attachmentVehicleVerification: '車検証の添付',
+    selectVehicleInspection: '車検を選択してください',
+    attachmentBusinessPermit: '営業許可証の添付',
+    selectBusinessPermit: '営業許可証を選択してください',
+    attachmentFoodHygieneManager: '食品衛生責任者の添付',
+    chooseFoodHygieneOfficer: '食品衛生責任者を選択してください',
+    attachmentAboutPLInsurance: 'PL保険（任意保険）についての添付',
+    selectPLInsurance: 'PL保険を選択してください',
+    FaceOwnerOrSeller: 'オーナー様・販売者様の顔写真',
+    photography: '写真撮影',
+    carPhoto: '車の写真(キッチンカー写真)',
+  },
+  pickerImageOptions: {
+    title: '写真を選択',
+    cancelButtonTitle: 'キャンセル',
+    takePhotoButtonTitle: '写真を撮る',
+    chooseFromLibraryButtonTitle: 'ライブラリから選択',
   },
 }

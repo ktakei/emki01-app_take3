@@ -8,6 +8,7 @@ import RegisterItem from '../screens/sign-in/RegisterItem';
 import RegisterActivityField from '../screens/sign-in/RegisterActivityField';
 import RegisterInformationFinished from '../screens/sign-in/RegisterInformationFinished';
 import RegisterUserInformation from '../screens/sign-in/RegisterUserInformation';
+import CertificateUpload from '../screens/sign-in/CertificateUpload';
 import i18n from '../translations';
 import colors from '../styles/colors';
 
@@ -41,7 +42,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterUser"
@@ -50,7 +51,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterItem"
@@ -59,7 +60,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterActivityField"
@@ -68,7 +69,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterInformationFinished"
@@ -77,11 +78,20 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterUserInformation"
       component={RegisterUserInformation}
+    />
+    <AuthStack.Screen
+      options={{
+        ...colors.headerOptions,
+        title: i18n.t('registerUser.newUserRegistration'),
+        headerBackTitleVisible: false,
+      }}
+      name="CertificateUpload"
+      component={CertificateUpload}
     />
   </AuthStack.Navigator>
 );

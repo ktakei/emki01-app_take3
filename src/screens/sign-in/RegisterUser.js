@@ -47,7 +47,7 @@ function RegisterUser (props){
           </View>
 
           <View>
-            <TextWrapper fontSize={20} fontWeight="bold">{i18n.t('registerSeller.accountRegistration')}</TextWrapper>
+            <TextWrapper fontSize={20} fontWeight="bold">{i18n.t('registerUser.accountRegistration')}</TextWrapper>
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('resetPasswords.mailAddress')} {' '}
               <Text style={styles.iconRequire}>
@@ -56,7 +56,7 @@ function RegisterUser (props){
             </TextWrapper>
             <InputTextElement onChangeText={(text) => setMailAddress(text)} />
             <TextWrapper textAlign="left" fontWeight="bold">
-              {i18n.t('registerSeller.passwordRequired')} {' '}
+              {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
@@ -66,7 +66,7 @@ function RegisterUser (props){
               onChangeText={(text) => setPassword(text)}
             />
             <TextWrapper textAlign="left" fontWeight="bold">
-              {i18n.t('registerSeller.passwordRequiredConfirm')} {' '}
+              {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
@@ -89,7 +89,7 @@ function RegisterUser (props){
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
                 color={colors.colorButtonBack}
-              >{i18n.t('registerSeller.acceptTheTermsOfUse')}
+              >{i18n.t('registerUser.acceptTheTermsOfUse')}
               </TextWrapper>
             </TouchableOpacity>
           </View>
@@ -97,14 +97,15 @@ function RegisterUser (props){
         <View style={styles.wrapperSteps} />
       </KeyboardAwareScrollView>
 
-      <View style={styles.buttonContainer}>
-        <View style={styles.wrapperButton}>
+      <View style={styles.wrapperButton}>
+        <View style={styles.alignItems_center}>
           <ButtonComponent
-            style={styles.height_45}
+            fontSize="25"
+            height="45"
             width="120"
             isArrowRight
             onPress={() => navigation.navigate('RegisterUserInformation')}
-            title={i18n.t('registerSeller.registration')}
+            title={i18n.t('registerItem.next')}
             backgroundColor={colors.lightBlue}
           />
         </View>

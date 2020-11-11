@@ -4,39 +4,34 @@ import colors from "../colors";
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+    backgroundColor: colors.yellow,
+  },
+  paddingHorizontal_15: {
     paddingHorizontal: 15,
+    backgroundColor: colors.yellow,
   },
   wrapperButton: {
     justifyContent: 'center',
     display: 'flex',
     flexDirection: 'row',
-    flex: 0.6,
-    alignItems: 'center',
+    backgroundColor: colors.yellow,
+    paddingBottom: 20,
   },
   wrapperSteps: {
     marginTop: 20,
     marginBottom: 25
   },
   wrapperMessage: {
-    backgroundColor: "white",
-    marginHorizontal: 15,
+    backgroundColor: colors.yellow,
+    marginHorizontal: 5,
     paddingHorizontal: 10,
     paddingVertical: 20,
-    borderRadius: 10,
-    shadowColor: "#000",
-    shadowOffset: {
-        width: 0,
-        height: 3,
-    },
-    shadowOpacity: 0.29,
-    shadowRadius: 4.65,
-
-    elevation: 7,
   },
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    justifyContent: 'center',
+    // justifyContent: 'center',
   },
   wrapperCheckBox: {
     display: 'flex',
@@ -50,7 +45,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   wrapperLabelFooter: {
-    display: 'flex', flexDirection: 'row'
+    display: 'flex',
+    flexDirection: 'row'
   },
   wrapperInputPrice: {
     width: '60%',
@@ -73,7 +69,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap'
   },
   headerContainer: {
-    display: 'flex', flex: 0.6,
+    display: 'flex',
+    flex: 0.6,
+    paddingBottom: 10,
   },
   alignItems_center: {
     alignItems: 'center',
