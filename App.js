@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import AuthStackScreen from './src/routers/AuthStackScreen';
 // Redux
 import { createStore, applyMiddleware } from 'redux';
 import { Provider } from 'react-redux';
 
 import createSagaMiddleware from 'redux-saga';
+import AuthStackScreen from './src/routers/AuthStackScreen';
 import allReducers from './src/reducers';
 // Redux saga
 import rootSaga from './src/sagas/rootSaga';
@@ -13,6 +13,7 @@ import rootSaga from './src/sagas/rootSaga';
 const sagaMiddleware = createSagaMiddleware();
 // Từ applyMiddleware vào Reducers thì tạo một store, sagaMiddleware nằm giữa Action và Reducers.
 const store = createStore(allReducers, applyMiddleware(sagaMiddleware));
+console.disableYellowBox = true;
 const App = () => (
   <Provider store={store}>
     <NavigationContainer>

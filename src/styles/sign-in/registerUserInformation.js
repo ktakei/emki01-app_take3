@@ -72,9 +72,10 @@ export const styles = StyleSheet.create({
   },
 
   calendarStyles: {
+    flexGrow: 0.1,
     marginTop: -5,
     justifyContent: 'center',
-    width: 235,
+    alignContent: 'center',
   },
 
   iconStyle: {
