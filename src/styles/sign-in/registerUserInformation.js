@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
   },
 
   wrapperButton: {
+    backgroundColor: colors.yellow,
     justifyContent: 'center',
     display: 'flex',
     flexDirection: 'row',
@@ -135,6 +136,10 @@ export const styles = StyleSheet.create({
 
   marginLeft_20: {
     marginLeft: 20,
+  },
+
+  alignItems_center: {
+    alignItems: 'center',
   },
 
   inputIOS: {

@@ -9,13 +9,13 @@ import {
 import _ from 'lodash';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import ImagePicker from 'react-native-image-picker';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/sign-in/certificateUpload';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-
 
 function CertificateUpload(props){
   const { navigation } = props;
@@ -26,13 +26,17 @@ function CertificateUpload(props){
   const [selectBusinessPermit, setSelectBusinessPermit] = useState('');
   const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState('');
   const [selectPLInsurance, setSelectPLInsurance] = useState('');
-  
+
   const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState('');
   const [carPhoto, setCarPhoto] = useState('');
 
 
   const pickerImage = () => {
     const options = {
+      title: i18n.t('pickerImageOptions.title'),
+      cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
+      takePhotoButtonTitle: i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+      chooseFromLibraryButtonTitle: i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
       storageOptions: {
         skipBackup: true,
         path: 'images',
@@ -61,7 +65,7 @@ const attachmentCertificatePicker =  async () => {
     const data = await pickerImage();
     setAttachmentCertificate(data);
   }
-  
+
 const selectRegisterPicker =  async () => {
     const data = await pickerImage();
     setSelectRegister(data);
@@ -123,10 +127,17 @@ const carPhotoCamera =  async () => {
   setCarPhoto(data);
 }
 
-    return (
-      <>
+  return (
+    <>
+      <KeyboardAwareScrollView
+        style={styles.container}
+        scrollEnabled
+        enableOnAndroid
+        enableAutomaticScroll
+        showsVerticalScrollIndicator={false}
+      >
         <StatusBar barStyle="dark-content" />
-        <VerticalContainer backgroundColor={colors.yellow} style={styles.container}>
+        <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
             <View style={styles.wrapperSteps}>
               <StepIndicatorComponent
@@ -137,310 +148,302 @@ const carPhotoCamera =  async () => {
           </View>
 
           <View style={styles.wrapperItemContainer}>
-            <ScrollView>
-              <View style={styles.wrapperMessage}>
-                <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
-                  {i18n.t('certificateUpload.certificateUpload')}
+            <View style={styles.wrapperMessage}>
+              <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+                {i18n.t('certificateUpload.certificateUpload')}
+              </TextWrapper>
+              {/* 1 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.AttachmentCertificate')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
                 </TextWrapper>
-                {/* 1 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.AttachmentCertificate')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(attachmentCertificate) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => attachmentCertificatePicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper marginTop="0" fontSize="12" textAlign="left">
-                    {i18n.t('certificateUpload.selectCertificate')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: attachmentCertificate}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setAttachmentCertificate('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-                {/* 2 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentRegister')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(selectRegister) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentVehicleVerification')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectRegisterPicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: selectRegister}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setSelectRegister('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-
-                {/* 3 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentVehicleVerification')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(selectVehicleInspection) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectRegister')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: selectVehicleInspection}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setSelectVehicleInspection('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-                
-                {/* 4 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentBusinessPermit')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(selectBusinessPermit) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectBusinessPermitPicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectBusinessPermit')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectBusinessPermitPicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: selectBusinessPermit}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setSelectBusinessPermit('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-
-                {/* 5 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentFoodHygieneManager')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(chooseFoodHygieneOfficer) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectBusinessPermit')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => chooseFoodHygieneOfficerPicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: chooseFoodHygieneOfficer}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setChooseFoodHygieneOfficer('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-
-                {/* 6 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.attachmentAboutPLInsurance')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(selectPLInsurance) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
-                  </View>
-                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectBusinessPermit')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectPLInsurancePicker()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: selectPLInsurance}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setSelectPLInsurance('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-                {/* Footer */}
-                <View style={styles.hrStyle} />
-                <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
-                  {i18n.t('certificateUpload.certificateUpload')}
-                </TextWrapper>
-                {/* 7 */}
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.FaceOwnerOrSeller')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(faceOwnerOrSeller) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImgFooter}>
-                    <Icon onPress={() => faceOwnerOrSellerCamera()} name="camera-retro" size={20} color={colors.blue} />
-                  </View>
-                  <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.photography')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => faceOwnerOrSellerCamera()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: faceOwnerOrSeller}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setFaceOwnerOrSeller('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-                <View style={styles.wrapperTitle}>
-                  <View
-                    style={styles.verticleLine}
-                  />
-                  <TextWrapper marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.carPhoto')}
-                    <TextWrapper color={colors.red}>※</TextWrapper>
-                  </TextWrapper>
-                </View>
-
-                {_.isEmpty(carPhoto) ? 
-              (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImgFooter}>
-                    <Icon onPress={() => carPhotoCamera()} name="camera-retro" size={20} color={colors.blue} />
-                  </View>
-                  <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.photography')}
-                  </TextWrapper>
-                </View>
-              ) : (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => carPhotoCamera()}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: carPhoto}}
-                    />
-                  </TouchableOpacity>
-                  <Icon style={styles.iconDelete} onPress={() => setCarPhoto('')} name="times" size={20} color={colors.colorDisabled} />
-                </View>
-              )
-            }
-
               </View>
-            </ScrollView>
-          </View>
 
-          <View style={styles.wrapperButton}>
-            <ButtonComponent
-              fontSize="25"
-              height="45"
-              width="100"
-              backgroundColor={colors.lightBlue}
-              title={i18n.t('resetPasswords.return')}
-            />
-            <View style={{ marginLeft: 50 }}>
-              <ButtonComponent
-                fontSize="25"
-                height="45"
-                width="100"
-                backgroundColor={colors.lightBlue}
-                title={i18n.t('registerItem.next')}
-                onPress={() => navigation.navigate('RegisterInformationFinished')}
-              />
+              {_.isEmpty(attachmentCertificate) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => attachmentCertificatePicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper marginTop="0" fontSize="12" textAlign="left">
+                        {i18n.t('certificateUpload.selectCertificate')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: attachmentCertificate}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setAttachmentCertificate('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+              {/* 2 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.attachmentRegister')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(selectRegister) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.attachmentVehicleVerification')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectRegisterPicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: selectRegister}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setSelectRegister('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+
+              {/* 3 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.attachmentVehicleVerification')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(selectVehicleInspection) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectRegister')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: selectVehicleInspection}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setSelectVehicleInspection('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+
+              {/* 4 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.attachmentBusinessPermit')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(selectBusinessPermit) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectBusinessPermitPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectBusinessPermitPicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: selectBusinessPermit}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setSelectBusinessPermit('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+
+              {/* 5 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.attachmentFoodHygieneManager')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(chooseFoodHygieneOfficer) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => chooseFoodHygieneOfficerPicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: chooseFoodHygieneOfficer}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setChooseFoodHygieneOfficer('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+
+              {/* 6 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.attachmentAboutPLInsurance')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(selectPLInsurance) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
+                      </View>
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectPLInsurancePicker()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: selectPLInsurance}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setSelectPLInsurance('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+              {/* Footer */}
+              <View style={styles.hrStyle} />
+              <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+                {i18n.t('certificateUpload.certificateUpload')}
+              </TextWrapper>
+              {/* 7 */}
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.FaceOwnerOrSeller')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(faceOwnerOrSeller) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImgFooter}>
+                        <Icon onPress={() => faceOwnerOrSellerCamera()} name="camera-retro" size={20} color={colors.blue} />
+                      </View>
+                      <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.photography')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => faceOwnerOrSellerCamera()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: faceOwnerOrSeller}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setFaceOwnerOrSeller('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.carPhoto')}
+                  <TextWrapper color={colors.red}>※</TextWrapper>
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(carPhoto) ?
+                  (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImgFooter}>
+                        <Icon onPress={() => carPhotoCamera()} name="camera-retro" size={20} color={colors.blue} />
+                      </View>
+                      <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.photography')}
+                      </TextWrapper>
+                    </View>
+                  ) : (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => carPhotoCamera()}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: carPhoto}}
+                        />
+                      </TouchableOpacity>
+                      <Icon style={styles.iconDelete} onPress={() => setCarPhoto('')} name="times" size={20} color={colors.colorDisabled} />
+                    </View>
+                  )
+                }
+
             </View>
           </View>
         </VerticalContainer>
-      </>
-    );
+      </KeyboardAwareScrollView>
+      <View style={styles.wrapperButton}>
+        <View style={styles.alignItems_center}>
+          <ButtonComponent
+            fontSize="25"
+            height="45"
+            width="120"
+            isArrowRight
+            backgroundColor={colors.lightBlue}
+            title={i18n.t('registerUser.registration')}
+            onPress={() => navigation.navigate('RegisterInformationFinished')}
+          />
+        </View>
+      </View>
+    </>
+  );
 }
 
 export default CertificateUpload;

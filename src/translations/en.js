@@ -21,7 +21,7 @@ export default {
     notificationClickInTheEmail: 'Click the URL in the email and change your password.',
     ReturnLoginScreen: 'Return to login screen',
   },
-  registerSeller: {
+  registerUser: {
     newUserRegistration: 'New user registration',
     passwordRequired: 'Password (8 to 15 characters)',
     passwordRequiredConfirm: 'Password (8 to 15 characters) (for confirmation)',
@@ -74,7 +74,7 @@ export default {
     messSendYouTheRequiredUsageID: 'We will send you the required usage ID.',
     messReturnloggin: 'I set it as a usage ID when logging in',
   },
-  registerSellerInformation: {
+  registerUserInformation: {
     basicInformationRegistration: 'Basic information registration',
     certificateUpload: 'Certificate upload',
     informationRegistrationFinished: 'Information registration finished',
@@ -156,5 +156,11 @@ export default {
     FaceOwnerOrSeller: 'Face photo of owner / seller',
     photography: 'photography',
     carPhoto: 'Car photo (kitchen car photo)',
+  },
+  pickerImageOptions: {
+    title: 'Select a Photo',
+    cancelButtonTitle: 'Cancel',
+    takePhotoButtonTitle: 'Take Photo…',
+    chooseFromLibraryButtonTitle: 'Choose from Library…',
   },
 }

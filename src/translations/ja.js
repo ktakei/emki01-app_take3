@@ -21,7 +21,7 @@ export default {
     notificationClickInTheEmail: 'メールに記載されたURLをクリックし、パスワードを変更してください。',
     ReturnLoginScreen: 'ログイン画面に戻る',
   },
-  registerSeller: {
+  registerUser: {
     newUserRegistration: '新規ユーザー登録',
     passwordRequired: 'パスワード(8文字以上15文字以下)',
     passwordRequiredConfirm: 'パスワード(8文字以上15文字以下)(確認用)',
@@ -74,7 +74,7 @@ export default {
     messSendYouTheRequiredUsageID: '必要な利用IDをお送りします。',
     messReturnloggin: 'ログインする際には利用IDとご設定いただ',
   },
-  registerSellerInformation: {
+  registerUserInformation: {
     basicInformationRegistration: '基本情報登録',
     certificateUpload: '証明書アップロード',
     informationRegistrationFinished: '情報登録完了',
@@ -156,5 +156,11 @@ export default {
     FaceOwnerOrSeller: 'オーナー様・販売者様の顔写真',
     photography: '写真撮影',
     carPhoto: '車の写真(キッチンカー写真)',
+  },
+  pickerImageOptions: {
+    title: '写真を選択',
+    cancelButtonTitle: 'キャンセル',
+    takePhotoButtonTitle: '写真を撮る',
+    chooseFromLibraryButtonTitle: 'ライブラリから選択',
   },
 }

@@ -13,13 +13,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.yellow,
   },
 
-  buttonContainer: {
+  wrapperButton: {
     backgroundColor: colors.yellow,
+    justifyContent: 'center',
+    display: 'flex',
+    flexDirection: 'row',
+    paddingBottom: 20,
   },
 
-  wrapperButton: {
-    paddingHorizontal: 120,
-    backgroundColor: colors.yellow,
+  alignItems_center: {
+    alignItems: 'center',
   },
 
   iconRequire: {
@@ -75,11 +78,6 @@ const styles = StyleSheet.create({
   modalText: {
     marginBottom: 15,
     textAlign: "left"
-  },
-
-  height_45: {
-    height: 45,
-    marginBottom: 30,
   },
 });
 

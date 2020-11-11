@@ -42,7 +42,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterUser"
@@ -51,7 +51,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterItem"
@@ -60,7 +60,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterActivityField"
@@ -69,7 +69,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterInformationFinished"
@@ -78,7 +78,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="RegisterUserInformation"
@@ -87,7 +87,7 @@ const AuthStackScreen = () => (
     <AuthStack.Screen
       options={{
         ...colors.headerOptions,
-        title: i18n.t('registerSeller.newUserRegistration'),
+        title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
       name="CertificateUpload"

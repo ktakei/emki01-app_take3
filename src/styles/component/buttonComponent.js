@@ -2,6 +2,7 @@ import styled from 'styled-components/native';
 
 export const ButtonContainer = styled.View({
   display: 'flex',
+  flexDirection: (props) => props.flexDirection || 'row',
   borderRadius: (props) => props.borderRadius || 4,
   backgroundColor: (props) => props.backgroundColor || 'rgba(244, 10, 81, 0.96)',
   height: (props) => props.height || 40,
