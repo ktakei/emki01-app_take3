@@ -36,14 +36,14 @@ const styles = StyleSheet.create({
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    justifyContent: 'center',
+    // justifyContent: 'center',
   },
   iconStyle: {
     top: 15,
-    right: 100,
+    right: 5,
   },
   headerContainer: {
-    display: 'flex', flex: 0.6,
+    display: 'flex', flex: 0.8,
   },
   buttonAddAddress: {
     marginTop: 40, paddingHorizontal: 85
@@ -59,7 +59,6 @@ export const InputTextElement = styled.TextInput({
   borderWidth: 1,
   position: 'relative',
   marginTop: 10,
-  width: props => props.width || "70%",
   height: 30,
   marginLeft: props => props.marginLeft || 0,
 });
