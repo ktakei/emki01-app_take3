@@ -161,6 +161,9 @@ export default {
     FaceOwnerOrSeller: 'オーナー様・販売者様の顔写真',
     photography: '写真撮影',
     carPhoto: '車の写真(キッチンカー写真)',
+    pleaseSelectCarVerification: '車検証を選択してください',
+    photosToUseOnYourAccount: 'アカウント上で使用するお写真',
+    OthersUpTo3PhotosCanBeUploaded: 'その他（3枚までアップロードできる）',
   },
   pickerImageOptions: {
     title: '写真を選択',

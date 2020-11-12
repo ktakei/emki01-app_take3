@@ -18,7 +18,7 @@ const colors = {
   black: '#000000',
   green: '#6DD0A3',
   lightBlue: 'rgba(63, 81, 181, 1)',
-  yellow: '#FFEF6C',
+  yellow: '#fdefb6',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
   colorButtonBack: 'rgba(26, 50, 183, 1)',
@@ -37,7 +37,7 @@ const colors = {
       color: '#000',
     },
     headerStyle: {
-      backgroundColor: '#FFEF6C',
+      backgroundColor: '#fdefb6',
     },
   },
 };

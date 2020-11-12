@@ -9,9 +9,10 @@ import {
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import InputText from '../../components/TextInput';
-import { Button } from '../../components';
 import i18n from '../../translations';
 import signInScreen from '../../styles/sign-in/signInScreen';
+import colors from '../../styles/colors';
+import ButtonComponent from '../../components/ButtonComponent';
 
 const SignInScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
@@ -88,14 +89,14 @@ const SignInScreen = ({ navigation }) => {
           </View>
 
           <View style={signInScreen.loginButton}>
-            <View style={signInScreen.width_30} />
-            <Button
-              style={[signInScreen.demoButton]}
-              // secondary
-              caption={i18n.t('loginScreen.login')}
+            <ButtonComponent
+              fontSize="30"
+              height="55"
+              width="180"
+              backgroundColor={colors.lightBlue}
+              title={i18n.t('loginScreen.login')}
               onPress={() => onLogin}
             />
-            <View style={signInScreen.width_30} />
           </View>
 
           <View style={signInScreen.width_100_row}>

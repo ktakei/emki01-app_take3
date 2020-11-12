@@ -103,9 +103,9 @@ function RegisterUser (props){
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            fontSize="25"
-            height="45"
-            width="120"
+            fontSize="30"
+            height="55"
+            width="130"
             isArrowRight
             onPress={() => navigation.navigate('RegisterUserInformation')}
             title={i18n.t('registerItem.next')}

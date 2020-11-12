@@ -33,6 +33,7 @@ function CertificateUpload(props){
 
   const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState('');
   const [carPhoto, setCarPhoto] = useState('');
+  const [Others, setOthers] = useState('');
 
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
 
@@ -146,6 +147,11 @@ const selectAnotherEtcPicker =  async () => {
   const data = await pickerImage();
   setSelectAnotherEtc(data);
 }
+
+  const othersCamera =  async () => {
+    const data = await launchCamera();
+    setOthers(data);
+  }
 
   return (
     <>
@@ -311,7 +317,7 @@ const selectAnotherEtcPicker =  async () => {
                           <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
                         </View>
                         <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                          {i18n.t('certificateUpload.attachmentVehicleVerification')}
+                          {i18n.t('certificateUpload.selectRegister')}
                         </TextWrapper>
                       </View>
                     ) : (
@@ -347,7 +353,7 @@ const selectAnotherEtcPicker =  async () => {
                         <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
                       </View>
                       <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectRegister')}
+                        {i18n.t('certificateUpload.pleaseSelectCarVerification')}
                       </TextWrapper>
                     </View>
                   ) : (
@@ -415,7 +421,7 @@ const selectAnotherEtcPicker =  async () => {
                         <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
                       </View>
                       <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                        {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                       </TextWrapper>
                     </View>
                   ) : (
@@ -438,7 +444,6 @@ const selectAnotherEtcPicker =  async () => {
                 />
                 <TextWrapper marginTop="0" textAlign="left">
                   {i18n.t('certificateUpload.attachmentAboutPLInsurance')}
-                  <TextWrapper color={colors.red}>※</TextWrapper>
                 </TextWrapper>
               </View>
 
@@ -449,7 +454,7 @@ const selectAnotherEtcPicker =  async () => {
                         <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
                       </View>
                       <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                        {i18n.t('certificateUpload.selectPLInsurance')}
                       </TextWrapper>
                     </View>
                   ) : (
@@ -467,7 +472,7 @@ const selectAnotherEtcPicker =  async () => {
               {/* Footer */}
               <View style={styles.hrStyle} />
               <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
-                {i18n.t('certificateUpload.certificateUpload')}
+                {i18n.t('certificateUpload.photosToUseOnYourAccount')}
               </TextWrapper>
               {/* 7 */}
               <View style={styles.wrapperTitle}>
@@ -535,6 +540,38 @@ const selectAnotherEtcPicker =  async () => {
                   )
                 }
 
+              <View style={styles.wrapperTitle}>
+                <View
+                  style={styles.verticalLine}
+                />
+                <TextWrapper marginTop="0" textAlign="left">
+                  {i18n.t('certificateUpload.OthersUpTo3PhotosCanBeUploaded')}
+                </TextWrapper>
+              </View>
+
+              {_.isEmpty(Others) ?
+                (
+                  <View style={styles.wrapperItem}>
+                    <View style={styles.wrapperImgFooter}>
+                      <Icon onPress={() => othersCamera()} name="camera-retro" size={20} color={colors.blue} />
+                    </View>
+                    <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.photography')}
+                    </TextWrapper>
+                  </View>
+                ) : (
+                  <View style={styles.wrapperItem}>
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => othersCamera()}>
+                      <Image
+                        style={styles.imageStyle}
+                        source={{uri: Others}}
+                      />
+                    </TouchableOpacity>
+                    <Icon style={styles.iconDelete} onPress={() => setCarPhoto('')} name="times" size={20} color={colors.colorDisabled} />
+                  </View>
+                )
+              }
+
             </View>
           </View>
         </VerticalContainer>
@@ -542,9 +579,9 @@ const selectAnotherEtcPicker =  async () => {
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            fontSize="25"
-            height="45"
-            width="120"
+            fontSize="30"
+            height="55"
+            width="130"
             isArrowRight
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerUser.registration')}
