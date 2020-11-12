@@ -1,6 +1,6 @@
 export default {
   loginScreen: {
-    kitchenCarOwnerLogin: "Kitchen car owner login",
+    kitchenCarOwner: "Kitchen car owner",
     mailAddress: "mail address",
     password: "password",
     login: "Login",
@@ -62,6 +62,7 @@ export default {
     HozumiCity: 'Hozumi City',
     NagoyaCity: 'Nagoya city',
     addAddress: 'Add address',
+    address: 'Address',
   },
   registerInformationFinished: {
     registerInformationFinished: 'Information registration finished',
@@ -140,6 +141,10 @@ export default {
     next: 'next',
   },
   certificateUpload: {
+    attachmentOfID: 'Attachment of ID',
+    pleaseSelectADriverIsLicenseTable: 'Please select a driver\'s is license (table)',
+    pleaseSelectADriverIsLicenseBack: 'Please select a driver\'s license (back)',
+    pleaseSelectAnotherDocument: 'Please select another document (passport, etc.)',
     certificateUpload: 'Certificate upload',
     AttachmentCertificate: 'Attachment of seal certificate',
     selectCertificate: 'Please select a seal certificate',

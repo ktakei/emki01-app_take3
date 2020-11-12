@@ -23,7 +23,7 @@ function RegisterItem(props){
   const [seafoodBusiness, setSeafoodBusiness] = useState(false);
   const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
   const [selectIdentity, setSelectIdentity] = useState(0);
-
+  const [individual, setIndividual] = useState(props.route.params.selectIndividual);
     return (
       <>
         <KeyboardAwareScrollView
@@ -177,7 +177,9 @@ function RegisterItem(props){
               isArrowRight
               backgroundColor={colors.lightBlue}
               title={i18n.t('registerItem.next')}
-              onPress={() => navigation.navigate('RegisterActivityField')}
+              onPress={() => navigation.navigate('RegisterActivityField', {
+                individual
+              })}
             />
           </View>
         </View>

@@ -1,6 +1,6 @@
 export default {
   loginScreen:{
-    kitchenCarOwnerLogin: "キッチンカーオーナー ログイン",
+    kitchenCarOwner: "キッチンカーオーナー",
     mailAddress: "メールアドレス",
     password: "パスワード",
     login: "ログイン",
@@ -62,6 +62,7 @@ export default {
     HozumiCity: '穂積市',
     NagoyaCity: '名古屋市',
     addAddress: '住所追加',
+    address: '住所',
   },
   registerInformationFinished: {
     registerInformationFinished: '情報登録完了',
@@ -140,6 +141,10 @@ export default {
     next: '次へ',
   },
   certificateUpload: {
+    attachmentOfID: ' 身分証明書の添付',
+    pleaseSelectADriverIsLicenseTable: '運転免許(表)を選択してください',
+    pleaseSelectADriverIsLicenseBack: '運転免許(裏)を選択してください',
+    pleaseSelectAnotherDocument: '他の書類（パスポートなど）を選択してくだい',
     certificateUpload: '証明書のアップロード',
     AttachmentCertificate: '印鑑証明書の添付',
     selectCertificate: '印鑑証明書を選択してください',

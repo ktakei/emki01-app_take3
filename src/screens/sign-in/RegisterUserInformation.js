@@ -373,7 +373,9 @@ const RegisterUserInformation = ({ navigation }) => {
             isArrowRight
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerUserInformation.next')}
-            onPress={() => navigation.navigate('RegisterItem')}
+            onPress={() => navigation.navigate('RegisterItem', {
+              selectIndividual
+            })}
           />
         </View>
       </View>
