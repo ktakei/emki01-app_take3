@@ -161,6 +161,9 @@ export default {
     FaceOwnerOrSeller: 'Face photo of owner / seller',
     photography: 'photography',
     carPhoto: 'Car photo (kitchen car photo)',
+    pleaseSelectCarVerification: 'Please select car verification',
+    photosToUseOnYourAccount: 'Photos to use on your account',
+    OthersUpTo3PhotosCanBeUploaded: 'Others (up to 3 photos can be uploaded)',
   },
   pickerImageOptions: {
     title: 'Select a Photo',

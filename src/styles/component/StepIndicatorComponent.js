@@ -2,6 +2,7 @@ import React from 'react';
 import StepIndicator from 'react-native-step-indicator';
 import Colors from "../colors";
 
+const labels = ["ステップ","ステップ","ステップ","ステップ","ステップ","ステップ"];
 const customStyles = {
   stepIndicatorSize: 25,
   currentStepIndicatorSize:30,
@@ -33,6 +34,7 @@ function StepIndicatorComponent(props){
         stepCount={6}
         customStyles={customStyles}
         currentPosition={props.currentPosition}
+        labels={labels}
       />
     </>
   );

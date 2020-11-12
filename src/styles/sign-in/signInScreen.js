@@ -66,14 +66,7 @@ const signInScreen = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     paddingTop: 20,
-  },
-
-  demoButton: {
-    marginTop: 10,
-    marginBottom: 10,
-    width: '40%',
-    backgroundColor: colors.lightBlue,
-    borderRadius: 5,
+    justifyContent: 'center',
   },
 
   marginTop_20: {
@@ -84,16 +77,8 @@ const signInScreen = StyleSheet.create({
     width: '5%',
   },
 
-  width_30: {
-    width: '30%',
-  },
-
   width_90: {
     width: '90%',
-  },
-
-  width_100: {
-    width: '100%',
   },
 
   width_100_row: {

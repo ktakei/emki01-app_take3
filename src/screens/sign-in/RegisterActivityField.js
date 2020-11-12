@@ -90,8 +90,8 @@ function RegisterActivityField(props){
                 </>
                 <View style={styles.buttonAddAddress}>
                   <ButtonComponent
-                    fontSize="25"
-                    height="50"
+                    fontSize="30"
+                    height="55"
                     backgroundColor={colors.red}
                     title={i18n.t('registerActivityField.addAddress')}
                   />
@@ -103,8 +103,9 @@ function RegisterActivityField(props){
         <View style={styles.wrapperButton}>
           <View style={styles.alignItems_center}>
             <ButtonComponent
-              fontSize="25"
-              width="120"
+              fontSize="30"
+              height="55"
+              width="130"
               isArrowRight
               backgroundColor={colors.lightBlue}
               title={i18n.t('registerItem.next')}

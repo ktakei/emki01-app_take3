@@ -70,9 +70,9 @@ function RegisterInformationFinished(props){
         <View style={styles.wrapperButton}>
           <View style={styles.alignItems_center}>
             <ButtonComponent
-              fontSize="25"
-              height="45"
-              width="250"
+              fontSize="30"
+              height="55"
+              width="280"
               backgroundColor={colors.lightBlue}
               title={i18n.t('resetPasswords.ReturnLoginScreen')}
               onPress={() => navigation.navigate('SignInScreen')}
