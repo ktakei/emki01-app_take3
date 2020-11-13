@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { View, StatusBar } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import RadioForm from 'react-native-simple-radio-button';
-import {Calendar} from 'react-native-calendars';
 import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
 import moment from 'moment';
@@ -13,10 +12,8 @@ import { styles, InputTextElement } from '../../styles/sign-in/registerUserInfor
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import CalendarInput from '../../../assets/images/icons/calendar';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
-import { DatepickerComponent } from '../../styles/component/DatepickerComponent';
 
 const currentDate = moment()
   .utcOffset('+08:00')
@@ -52,39 +49,39 @@ const RegisterUserInformation = ({ navigation }) => {
 
   const renderInformationRegister = () => (
     <>
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-        <InputTextElement />
-      </HorizontalContainer>
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.friGaNa')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-        <InputTextElement />
-      </HorizontalContainer>
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-        <InputTextElement
-          defaultValue="dien.nv@deha-soft.com"
-          backgroundColor={colors.colorDisabled}
-        />
-      </HorizontalContainer>
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-        <InputTextElement />
-      </HorizontalContainer>
-
       {selectIndividual === 0 ? (
         <>
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.friGaNa')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement
+              defaultValue="dien.nv@deha-soft.com"
+              backgroundColor={colors.colorDisabled}
+            />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
@@ -132,109 +129,117 @@ const RegisterUserInformation = ({ navigation }) => {
             />
           </HorizontalContainer>
 
-          {/* <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}> */}
-          {/*  <DatepickerComponent */}
-          {/*    date={birthday} */}
-          {/*    labelStyle={{ width: 85 }} */}
-          {/*    onSelect={(value) => { */}
-          {/*      SetBirthday(value); */}
-          {/*      setDisabledButton(false); */}
-          {/*    }} */}
-          {/*    labelInput={i18n.t('registerUserInformation.birthday')} */}
-          {/*    isRequired */}
-          {/*  /> */}
-          {/* </HorizontalContainer> */}
-
-          {showHideCalendar && (
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper marginTop="0" />
-            <View style={styles.calendarStyles}>
-              <Calendar
-                language="ja"
-                markedDates={colorCalendar}
-                onDayPress={(day) => {handleChangeCalendar(day)}}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <View style={styles.width_65}>
+              <RNPickerSelect
+                placeholder={{
+                  label: i18n.t('registerUserInformation.pleaseSelect'),
+                  value: null,
+                }}
+                items={common.mainBusiness}
+                onValueChange={(value) => setSelectBusiness(value)}
+                style={styles}
+                useNativeAndroidPickerStyle={false}
+                Icon={() => <DownBack style={styles.iconStyle} />}
               />
             </View>
           </HorizontalContainer>
-           )}
         </>
       ) : (
-        <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.landlineNumber')}
-            <TextWrapper color={colors.red}> ※</TextWrapper>
-          </TextWrapper>
-          <InputTextElement />
-        </HorizontalContainer>
-      )}
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-        <InputTextElement />
-      </HorizontalContainer>
-
-      {selectIndividual === 0 ? (
-        <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
-            <TextWrapper color={colors.red}> ※</TextWrapper>
-          </TextWrapper>
-          <View style={styles.width_65}>
-            <RNPickerSelect
-              placeholder={{
-                label: i18n.t('registerUserInformation.pleaseSelect'),
-                value: null,
-              }}
-              items={common.mainBusiness}
-              onValueChange={(value) => setSelectBusiness(value)}
-              style={styles}
-              // value={shipperInfo.vehicle_id || ''}
-              useNativeAndroidPickerStyle={false}
-              Icon={() => <DownBack style={styles.iconStyle} />}
-            />
-          </View>
-        </HorizontalContainer>
-       ) : (
-         <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-           <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
-             <TextWrapper color={colors.red}> ※</TextWrapper>
-           </TextWrapper>
-           <View style={styles.width_65}>
-             <RNPickerSelect
-               placeholder={{
-                label: i18n.t('registerUserInformation.pleaseSelect'),
-                value: null,
-              }}
-               items={common.mainBusiness}
-               onValueChange={(value) => setSelectCompany(value)}
-               style={styles}
-              // value={shipperInfo.vehicle_id || ''}
-               useNativeAndroidPickerStyle={false}
-               Icon={() => <DownBack style={styles.iconStyle} />}
-             />
-           </View>
-         </HorizontalContainer>
-       )}
-
-      {selectIndividual === 0 ? (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
+            <InputTextElement />
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
+            <InputTextElement />
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <View style={styles.width_100_pl_5_pr_5}>
+            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+              {i18n.t('registerUserInformation.representative_furi_name')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement width="50%" />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+              {i18n.t('registerUserInformation.representative_phone')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+              {i18n.t('registerUserInformation.person_in_charge_name')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+              {i18n.t('registerUserInformation.person_in_charge_furi_name')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement width="50%" />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+              {i18n.t('registerUserInformation.contact_phone')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement width="50%" />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <InputTextElement
+              defaultValue="dien.nv@deha-soft.com"
+              backgroundColor={colors.colorDisabled}
+            />
+          </HorizontalContainer>
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+            <View style={styles.width_65}>
               <RNPickerSelect
-                placeholder={{}}
-                items={common.annualIncomeInformation}
+                placeholder={{
+                  label: i18n.t('registerUserInformation.pleaseSelect'),
+                  value: null,
+                }}
+                items={common.mainBusiness}
+                onValueChange={(value) => setSelectCompany(value)}
                 style={styles}
                 // value={shipperInfo.vehicle_id || ''}
                 useNativeAndroidPickerStyle={false}
@@ -242,26 +247,49 @@ const RegisterUserInformation = ({ navigation }) => {
               />
             </View>
           </HorizontalContainer>
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-
-          <TextWrapper marginTop="5" fontSize='13'>
-            {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
-          </TextWrapper>
-
-          <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-            <View style={styles.width_100_align_center}>
-              <InputTextElement width="90%" placeholder={i18n.t('registerUserInformation.pleaseFillIn')} />
-            </View>
-          </HorizontalContainer>
         </>
-      ) : (
-        <View style={styles.marginTop_20} />
       )}
+
+      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
+          <TextWrapper color={colors.red}> ※</TextWrapper>
+        </TextWrapper>
+      </HorizontalContainer>
+
+      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
+          <TextWrapper color={colors.red}> ※</TextWrapper>
+        </TextWrapper>
+      </HorizontalContainer>
+
+      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+        <View style={styles.width_100_pl_5_pr_5}>
+          <RNPickerSelect
+            placeholder={{}}
+            items={common.annualIncomeInformation}
+            style={styles}
+            // value={shipperInfo.vehicle_id || ''}
+            useNativeAndroidPickerStyle={false}
+            Icon={() => <DownBack style={styles.iconStyle} />}
+          />
+        </View>
+      </HorizontalContainer>
+
+      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
+          <TextWrapper color={colors.red}> ※</TextWrapper>
+        </TextWrapper>
+      </HorizontalContainer>
+
+      <TextWrapper marginTop="5" fontSize='13'>
+        {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
+      </TextWrapper>
+
+      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
+        <View style={styles.width_100_align_center}>
+          <InputTextElement width="90%" placeholder={i18n.t('registerUserInformation.pleaseFillIn')} />
+        </View>
+      </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
         <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
