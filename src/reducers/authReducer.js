@@ -1,14 +1,48 @@
-export const initialAuthState = {
-  user: null,
-  accessToken: null,
+import actionTypes from '../actions/actionTypes';
+
+const initialState = {
+  isLogged: false,
+  hasError: false,
+  isLoading: false,
+  messageError: "",
 };
 
-export const initAuth = (initArg) => initArg;
-
-export const authReducer = (state, action) => {
-  switch (action.type) {
-    case 'login': return { ...state, user: action.payload.user, accessToken: action.payload.accessToken };
-    case 'logout': return { ...state, ...initialAuthState };
-    default: throw new Error('Unexpected action');
+const authReducer = (state = initialState, action) => {
+  const { type, payload } = action;
+  switch (type) {
+    case actionTypes.IS_LOGGED:
+      return {
+        ...state,
+        isLogged: action.isLogged,
+        isLoading: false,
+        hasError: false
+      };
+    case actionTypes.LOGIN_SUCCESS:
+      return {
+        ...state,
+        ...action.payload,
+      };
+    case actionTypes.LOGIN_ERROR:
+      return {
+        ...state,
+        hasError: action.hasError,
+        isLoading: false,
+        messageError: action.messageError,
+      };
+    case actionTypes.LOGIN_IS_LOADING:
+      return {
+        ...state,
+        isLoading: action.isLoading,
+        hasError: false
+      };
+    case actionTypes.LOGOUT:
+      return {
+        ...state,
+        isLogged: action.isLogged,
+      };
+    default:
+      return state;
   }
 };
+
+export default authReducer;

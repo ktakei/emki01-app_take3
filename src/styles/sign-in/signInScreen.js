@@ -90,7 +90,13 @@ const signInScreen = StyleSheet.create({
     width: '90%',
     backgroundColor: colors.lightRed,
     padding: 10,
-  }
+  },
+
+  errorInput: {
+    color: colors.red,
+    fontSize: 12,
+    marginTop: 6,
+  },
 });
 
 export default signInScreen;

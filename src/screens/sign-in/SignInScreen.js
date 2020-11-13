@@ -5,7 +5,9 @@ import {
   Image,
   StatusBar,
   TouchableOpacity,
+  Keyboard,
 } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import InputText from '../../components/TextInput';
@@ -13,22 +15,60 @@ import i18n from '../../translations';
 import signInScreen from '../../styles/sign-in/signInScreen';
 import colors from '../../styles/colors';
 import ButtonComponent from '../../components/ButtonComponent';
+import {asyncLoginAction} from "../../actions/authAction";
+import Validator from '../../utils/validation';
+import LoadingComponent from '../../components/LoadingComponent';
 
 const SignInScreen = ({ navigation }) => {
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [validationErrors, setValidationErrors] = useState('');
+  const dispatch = useDispatch();
+  let onSubmitting = false;
+
+  const messageError = useSelector((state) => state.authReducer.messageError);
+
+  const isInvalid = () => {
+    let isError = false;
+    const validationInputErrors = {};
+    const errorEmail = Validator.isInvalidEmail(email);
+    const errorPassword = Validator.isInvalidPassword(password);
+
+    if (errorEmail) {
+      validationInputErrors.email = errorEmail;
+      isError = true;
+    }
+
+    if (errorPassword) {
+      validationInputErrors.password = errorPassword;
+      isError = true;
+    }
+    setValidationErrors(validationInputErrors);
+    onSubmitting = false;
+
+    return isError;
+  };
 
   useEffect(() => {
     //
   }, []);
 
   const onLogin = () => {
-    // eslint-disable-next-line no-console
-    console.log(1);
+    Keyboard.dismiss();
+    if (onSubmitting) {
+      return;
+    }
+    onSubmitting = true;
+    if (!isInvalid()) {
+      onSubmitting = false;
+      dispatch(asyncLoginAction({email, password}))
+    }
   };
 
   return (
     <SafeAreaView style={signInScreen.container}>
+      <LoadingComponent loading={isLoading} />
       <KeyboardAwareScrollView
         style={signInScreen.container}
         scrollEnabled
@@ -73,6 +113,9 @@ const SignInScreen = ({ navigation }) => {
               value={email}
               onChangeText={text => setEmail(text)}
             />
+            {validationErrors.email ? (
+              <Text style={signInScreen.errorInput}>{validationErrors.email}</Text>
+            ) : null}
           </View>
 
           <View style={[signInScreen.inputContainer, signInScreen.marginTop_20]}>
@@ -86,6 +129,16 @@ const SignInScreen = ({ navigation }) => {
               onChangeText={text => setPassword(text)}
               secureTextEntry
             />
+            {validationErrors.password ? (
+              <Text style={signInScreen.errorInput}>
+                {validationErrors.password}
+              </Text>
+            ) : null}
+            {messageError ? (
+              <Text style={signInScreen.errorInput}>
+                {messageError}
+              </Text>
+            ) : null}
           </View>
 
           <View style={signInScreen.loginButton}>
@@ -95,7 +148,7 @@ const SignInScreen = ({ navigation }) => {
               width="180"
               backgroundColor={colors.lightBlue}
               title={i18n.t('loginScreen.login')}
-              onPress={() => onLogin}
+              onPress={() => onLogin()}
             />
           </View>
 

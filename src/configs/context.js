@@ -1,5 +1,5 @@
 import React, {useContext, useReducer} from "react";
-import { authReducer, initAuth, initialAuthState } from "../reducers/authReducer";
+import { authReducer, initAuth, initialAuthState } from "../reducers/AuthReducer";
 
 const AuthContext = React.createContext([]);
 
