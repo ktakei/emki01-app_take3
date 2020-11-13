@@ -5,6 +5,8 @@ import RadioForm from 'react-native-simple-radio-button';
 import {Calendar} from 'react-native-calendars';
 import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
+import moment from 'moment';
+import DatePicker from 'react-native-datepicker';
 import { VerticalContainer, TextWrapper, HorizontalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import { styles, InputTextElement } from '../../styles/sign-in/registerUserInformation';
@@ -15,6 +17,10 @@ import CalendarInput from '../../../assets/images/icons/calendar';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
 import { DatepickerComponent } from '../../styles/component/DatepickerComponent';
+
+const currentDate = moment()
+  .utcOffset('+08:00')
+  .format('YYYY-MM-DD');
 
 const RegisterUserInformation = ({ navigation }) => {
   const [selectGender, setSelectGender] = useState(0);
@@ -31,7 +37,7 @@ const RegisterUserInformation = ({ navigation }) => {
   const [relationship, setRelationship] = useState(false);
   const [other, setOther] = useState(false);
 
-  const [birthday, SetBirthday] = useState(null);
+  const [birthday, SetBirthday] = useState(currentDate);
   const [disabledButton, setDisabledButton] = useState(true);
 
   const toggleShowHideCalendar = () => {
@@ -105,10 +111,24 @@ const RegisterUserInformation = ({ navigation }) => {
             <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement editable={false} defaultValue={valueCalendar} />
-            <CalendarInput
-              style={styles.iconCalendar}
-              onPress={toggleShowHideCalendar}
+            <DatePicker
+              style={styles.stylesSelectDate}
+              date={birthday}
+              mode="date"
+              placeholder="yyyy/mm/dd"
+              confirmBtnText="確認"
+              cancelBtnText="キャンセル"
+              format="YYYY/MM/DD"
+              minDate="1900-01-01"
+              customStyles={{
+                dateIcon: {
+                  position: 'absolute',
+                  right: 0,
+                  top: 4,
+                  marginLeft: 0
+                },
+              }}
+              onDateChange={(date) => SetBirthday(date)}
             />
           </HorizontalContainer>
 

@@ -142,6 +142,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  stylesSelectDate: {
+    width: '65%',
+    backgroundColor: colors.white,
+  },
+
   inputIOS: {
     fontSize: 14,
     paddingVertical: 5,
