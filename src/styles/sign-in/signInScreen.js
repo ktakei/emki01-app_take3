@@ -24,7 +24,10 @@ const signInScreen = StyleSheet.create({
   },
 
   logoImage: {
-    width: '90%',
+    width: '100%',
+    height: 300,
+    marginVertical: 20,
+    borderRadius: 5
   },
 
   inputContainer: {
