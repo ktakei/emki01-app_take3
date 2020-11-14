@@ -1,0 +1,36 @@
+import LoginRequest from '../request/auth/LoginRequest';
+import urls from '../urls';
+import { post } from "../network/index";
+import headersConst from "../network/headers";
+
+function login(loginRequest: LoginRequest) {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
+  };
+  const params = loginRequest.getParams();
+  return post(urls.LOGIN, params, requestHeaders);
+}
+
+function resetPassword(resetPassword: ResetPassword) {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
+  };
+  const params = resetPassword.getParams();
+  return post(urls.RESET_PASSWORD, params, requestHeaders);
+}
+
+function logout() {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
+  };
+  return post(urls.LOGOUT, {}, requestHeaders);
+}
+
+module.exports = {
+  login,
+  resetPassword,
+  logout
+};
