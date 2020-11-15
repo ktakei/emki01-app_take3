@@ -87,7 +87,9 @@ function RegisterUser (props){
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
             />
-            <TouchableOpacity onPress={() => setModalVisible(true)}>
+            <TouchableOpacity
+              // onPress={() => setModalVisible(true)}
+            >
               <TextWrapper
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
