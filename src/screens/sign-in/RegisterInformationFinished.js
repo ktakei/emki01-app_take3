@@ -4,6 +4,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import { useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/sign-in/registerInformationFinished';
@@ -13,7 +14,7 @@ import i18n from '../../translations';
 
 function RegisterInformationFinished(props){
   const { navigation } = props;
-
+  console.log('zzzz', useSelector((state) => state.createUser.imageData));
     return (
       <>
         <KeyboardAwareScrollView

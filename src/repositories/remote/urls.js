@@ -8,6 +8,7 @@ const urls = {
   LOGIN: `${AUTHENTICATION}/auth`,
   RESET_PASSWORD: `${AUTHENTICATION}/reset-password`,
   LOGOUT: `${AUTHENTICATION}/auth/logout`,
+  UPLOAD_IMAGE: `${AUTHENTICATION}/upload-file`,
 };
 
 export default urls;

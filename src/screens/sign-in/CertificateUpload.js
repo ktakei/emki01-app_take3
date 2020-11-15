@@ -10,34 +10,37 @@ import _ from 'lodash';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import ImagePicker from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/sign-in/certificateUpload';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
+import { uploadImageAction, updateImageData } from '../../actions/createUserActions';
 
 function CertificateUpload(props){
   const { navigation } = props;
+  const dispatch = useDispatch();
 
   const [attachmentCertificate, setAttachmentCertificate] = useState('');
-  const [selectRegister, setSelectRegister] = useState('');
-  const [selectVehicleInspection, setSelectVehicleInspection] = useState('');
-  const [selectBusinessPermit, setSelectBusinessPermit] = useState('');
-  const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState('');
-  const [selectPLInsurance, setSelectPLInsurance] = useState('');
+  const [selectRegister, setSelectRegister] = useState([]);
+  const [selectVehicleInspection, setSelectVehicleInspection] = useState([]);
+  const [selectBusinessPermit, setSelectBusinessPermit] = useState([]);
+  const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState([]);
+  const [selectPLInsurance, setSelectPLInsurance] = useState([]);
 
   const [selectADriverTable, setSelectADriverTable] = useState('');
   const [selectADriverBack, setSelectADriverBack] = useState('');
-  const [selectAnotherEtc, setSelectAnotherEtc] = useState('');
+  const [selectAnotherEtc, setSelectAnotherEtc] = useState([]);
 
-  const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState('');
-  const [carPhoto, setCarPhoto] = useState('');
-  const [Others, setOthers] = useState('');
+  const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState([]);
+  const [carPhoto, setCarPhoto] = useState([]);
+  const [Others, setOthers] = useState([]);
+  const [dataImage, setDataImage] = useState({});
 
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
-
-  const pickerImage = () => {
+  const pickerImage = (position, imageId) => {
     const options = {
       title: i18n.t('pickerImageOptions.title'),
       cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
@@ -52,7 +55,7 @@ function CertificateUpload(props){
       maxHeight: 240,
     };
     return new Promise(((resolve, reject) => {
-      ImagePicker.showImagePicker(options, (response) => {
+      ImagePicker.showImagePicker(options, async (response) => {
           if (response.didCancel) {
               reject('User cancelled image picker');
           } else if (response.error) {
@@ -60,41 +63,99 @@ function CertificateUpload(props){
           } else if (response.camera) {
               reject('User tapped custom button: ', response.camera);
           } else {
-              const source = response.uri;
+            const uploadImageRes = await dispatch(uploadImageAction({uri: response.uri}));
+            if (uploadImageRes) {
+              const dataIdImage = dataImage;
+              dataIdImage[uploadImageRes.data.id] = position;
+              if (imageId) {
+                delete dataIdImage[imageId];
+              }
+              setDataImage(dataIdImage);
+
+              const source = {
+                uri: response.uri,
+                id: uploadImageRes.data.id
+              };
               resolve(source);
+            }
           }
       })
   }))
 };
 
-const attachmentCertificatePicker =  async () => {
-    const data = await pickerImage();
+const attachmentCertificatePicker =  async (imageId) => {
+    const data = await pickerImage('attachment_seal_certificate', imageId);
     setAttachmentCertificate(data);
   }
 
-const selectRegisterPicker =  async () => {
-    const data = await pickerImage();
-    setSelectRegister(data);
+const selectRegisterPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_registry', imageId);
+
+  if (imageId && data) {
+    const imageData = [...selectRegister];
+    const dataIndex = selectRegister.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setSelectRegister(imageData);
+
+  } else {
+    setSelectRegister(selectRegister.concat(data));
+  }
 }
 
-const selectVehicleInspectionPicker =  async () => {
-    const data = await pickerImage();
-    setSelectVehicleInspection(data);
+const selectVehicleInspectionPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_vehicle', imageId);
+
+  if (imageId && data) {
+    const imageData = [...selectVehicleInspection];
+    const dataIndex = selectVehicleInspection.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setSelectVehicleInspection(imageData);
+
+  } else {
+    setSelectVehicleInspection(selectVehicleInspection.concat(data));
+  }
 }
 
-const selectBusinessPermitPicker =  async () => {
-    const data = await pickerImage();
-    setSelectBusinessPermit(data);
+const selectBusinessPermitPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_business', imageId);
+
+  if (imageId && data) {
+    const imageData = [...selectBusinessPermit];
+    const dataIndex = selectBusinessPermit.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setSelectBusinessPermit(imageData);
+
+  } else {
+    setSelectBusinessPermit(selectBusinessPermit.concat(data));
+  }
 }
 
-const chooseFoodHygieneOfficerPicker =  async () => {
-    const data = await pickerImage();
-    setChooseFoodHygieneOfficer(data);
+const chooseFoodHygieneOfficerPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_food_hygiene', imageId);
+
+  if (imageId && data) {
+    const imageData = [...chooseFoodHygieneOfficer];
+    const dataIndex = chooseFoodHygieneOfficer.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setChooseFoodHygieneOfficer(imageData);
+
+  } else {
+    setChooseFoodHygieneOfficer(chooseFoodHygieneOfficer.concat(data));
+  }
 }
 
-const selectPLInsurancePicker =  async () => {
-    const data = await pickerImage();
-    setSelectPLInsurance(data);
+const selectPLInsurancePicker =  async (imageId) => {
+  const data = await pickerImage('attachment_insurance', imageId);
+
+  if (imageId && data) {
+    const imageData = [...selectPLInsurance];
+    const dataIndex = selectPLInsurance.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setSelectPLInsurance(imageData);
+
+  } else {
+    setSelectPLInsurance(selectPLInsurance.concat(data));
+  }
 }
 
 const launchCamera = () => {
@@ -123,34 +184,69 @@ const launchCamera = () => {
   }))
 };
 
-const faceOwnerOrSellerCamera =  async () => {
-  const data = await launchCamera();
-  setFaceOwnerOrSeller(data);
+const faceOwnerOrSellerCamera =  async (imageId) => {
+  const data = await launchCamera('attachment_face_photo', imageId);
+
+  if (imageId && data) {
+    const imageData = [...faceOwnerOrSeller];
+    const dataIndex = faceOwnerOrSeller.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setFaceOwnerOrSeller(imageData);
+
+  } else {
+    setFaceOwnerOrSeller(faceOwnerOrSeller.concat(data));
+  }
 }
 
-const carPhotoCamera =  async () => {
-  const data = await launchCamera();
-  setCarPhoto(data);
+const carPhotoCamera =  async (imageId) => {
+  const data = await launchCamera('attachment_car_photo', imageId);
+
+  if (imageId && data) {
+    const imageData = [...carPhoto];
+    const dataIndex = carPhoto.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setCarPhoto(imageData);
+
+  } else {
+    setCarPhoto(carPhoto.concat(data));
+  }
 }
 
-const selectADriverTablePicker =  async () => {
-  const data = await pickerImage();
+const selectADriverTablePicker =  async (imageId) => {
+  const data = await pickerImage('attachment_id', imageId);
   setSelectADriverTable(data);
 }
 
-const selectADriverBackPicker =  async () => {
-  const data = await pickerImage();
+const selectADriverBackPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_id', imageId);
   setSelectADriverBack(data);
 }
 
-const selectAnotherEtcPicker =  async () => {
-  const data = await pickerImage();
-  setSelectAnotherEtc(data);
+const selectAnotherEtcPicker =  async (imageId) => {
+  const data = await pickerImage('attachment_id', imageId);
+  if (imageId && data) {
+    const imageData = [...selectAnotherEtc];
+    const dataIndex = selectAnotherEtc.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setSelectAnotherEtc(imageData);
+
+  } else {
+    setSelectAnotherEtc(selectAnotherEtc.concat(data));
+  }
 }
 
-  const othersCamera =  async () => {
-    const data = await launchCamera();
-    setOthers(data);
+  const othersCamera =  async (imageId) => {
+    const data = await launchCamera('attachment_other_photo', imageId);
+
+    if (imageId && data) {
+      const imageData = [...Others];
+      const dataIndex = Others.findIndex(item => item.id === imageId);
+      imageData[dataIndex] = data;
+      setOthers(imageData);
+
+    } else {
+      setOthers(Others.concat(data));
+    }
   }
 
   return (
@@ -207,13 +303,24 @@ const selectAnotherEtcPicker =  async () => {
                       </View>
                     ) : (
                       <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectADriverTablePicker()}>
+                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectADriverTablePicker(selectADriverTable.id)}>
                           <Image
                             style={styles.imageStyle}
-                            source={{uri: selectADriverTable}}
+                            source={{uri: selectADriverTable.uri}}
                           />
                         </TouchableOpacity>
-                        <Icon style={styles.iconDelete} onPress={() => setSelectADriverTable('')} name="times" size={20} color={colors.colorDisabled} />
+                        <Icon
+                          style={styles.iconDelete}
+                          name="times"
+                          size={20}
+                          color={colors.colorDisabled}
+                          onPress={() => {
+                            setSelectADriverTable('');
+                            const data = {...dataImage};
+                            delete data[selectADriverTable.id];
+                            setDataImage(data);
+                          }}
+                        />
                       </View>
                     )
                   }
@@ -230,39 +337,59 @@ const selectAnotherEtcPicker =  async () => {
                       </View>
                     ) : (
                       <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectADriverBackPicker()}>
+                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectADriverBackPicker(selectADriverBack.id)}>
                           <Image
                             style={styles.imageStyle}
-                            source={{uri: selectADriverBack}}
+                            source={{uri: selectADriverBack.uri}}
                           />
                         </TouchableOpacity>
-                        <Icon style={styles.iconDelete} onPress={() => setSelectADriverBack('')} name="times" size={20} color={colors.colorDisabled} />
+                        <Icon
+                          style={styles.iconDelete}
+                          name="times"
+                          size={20}
+                          color={colors.colorDisabled}
+                          onPress={() => {
+                            setSelectADriverBack('');
+                            const data = {...dataImage};
+                            delete data[selectADriverBack.id];
+                            setDataImage(data);
+                          }}
+                        />
                       </View>
                     )
                   }
-
-                  {_.isEmpty(selectAnotherEtc) ?
-                    (
-                      <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImg}>
-                          <Icon onPress={() => selectAnotherEtcPicker()} name="image" size={20} color={colors.colorDisabled} />
-                        </View>
-                        <TextWrapper marginTop="0" fontSize="12" textAlign="left">
-                          {i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
-                        </TextWrapper>
+                  {selectAnotherEtc.map((image) => (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectAnotherEtcPicker(image.id)}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: image.uri}}
+                        />
+                      </TouchableOpacity>
+                      <Icon
+                        style={styles.iconDelete}
+                        name="times"
+                        size={20}
+                        color={colors.colorDisabled}
+                        onPress={() => {
+                          setSelectAnotherEtc(selectAnotherEtc.filter(item => item.id !== image.id));
+                          const data = {...dataImage};
+                          delete data[image.id];
+                          setDataImage(data);
+                        }}
+                      />
+                    </View>
+                  ))}
+                  {selectAnotherEtc.length < 3 && (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectAnotherEtcPicker()} name="image" size={20} color={colors.colorDisabled} />
                       </View>
-                    ) : (
-                      <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectAnotherEtcPicker()}>
-                          <Image
-                            style={styles.imageStyle}
-                            source={{uri: selectAnotherEtc}}
-                          />
-                        </TouchableOpacity>
-                        <Icon style={styles.iconDelete} onPress={() => setSelectAnotherEtc('')} name="times" size={20} color={colors.colorDisabled} />
-                      </View>
-                    )
-                  }
+                      <TextWrapper marginTop="0" fontSize="12" textAlign="left">
+                        {i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
+                      </TextWrapper>
+                    </View>
+                  )}
                 </>
               ) : (
                 <>
@@ -289,13 +416,24 @@ const selectAnotherEtcPicker =  async () => {
                       </View>
                     ) : (
                       <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker()}>
+                        <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker(attachmentCertificate.id)}>
                           <Image
                             style={styles.imageStyle}
-                            source={{uri: attachmentCertificate}}
+                            source={{uri: attachmentCertificate.uri}}
                           />
                         </TouchableOpacity>
-                        <Icon style={styles.iconDelete} onPress={() => setAttachmentCertificate('')} name="times" size={20} color={colors.colorDisabled} />
+                        <Icon
+                          style={styles.iconDelete}
+                          name="times"
+                          size={20}
+                          color={colors.colorDisabled}
+                          onPress={() => {
+                            setAttachmentCertificate('');
+                            const data = {...dataImage};
+                            delete data[attachmentCertificate.id];
+                            setDataImage(data);
+                          }}
+                        />
                       </View>
                     )
                   }
@@ -310,28 +448,38 @@ const selectAnotherEtcPicker =  async () => {
                     </TextWrapper>
                   </View>
 
-                  {_.isEmpty(selectRegister) ?
-                    (
-                      <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImg}>
-                          <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
-                        </View>
-                        <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                          {i18n.t('certificateUpload.selectRegister')}
-                        </TextWrapper>
+                  {selectRegister.map(image => (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectRegisterPicker(image.id)}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: image.uri}}
+                        />
+                      </TouchableOpacity>
+                      <Icon
+                        style={styles.iconDelete}
+                        name="times"
+                        size={20}
+                        color={colors.colorDisabled}
+                        onPress={() => {
+                          setSelectRegister(selectRegister.filter(item => item.id !== image.id));
+                          const data = {...dataImage};
+                          delete data[image.id];
+                          setDataImage(data);
+                        }}
+                      />
+                    </View>
+                  ))}
+                  {selectRegister.length < 4 && (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImg}>
+                        <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
                       </View>
-                    ) : (
-                      <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => selectRegisterPicker()}>
-                          <Image
-                            style={styles.imageStyle}
-                            source={{uri: selectRegister}}
-                          />
-                        </TouchableOpacity>
-                        <Icon style={styles.iconDelete} onPress={() => setSelectRegister('')} name="times" size={20} color={colors.colorDisabled} />
-                      </View>
-                    )
-                  }
+                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectRegister')}
+                      </TextWrapper>
+                    </View>
+                  )}
                 </>
               )}
 
@@ -346,28 +494,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(selectVehicleInspection) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
-                      </View>
-                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: selectVehicleInspection}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setSelectVehicleInspection('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {selectVehicleInspection.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {selectVehicleInspection.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImg}>
+                    <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  </View>
+                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                  </TextWrapper>
+                </View>
+              )}
 
               {/* 4 */}
               <View style={styles.wrapperTitle}>
@@ -380,28 +538,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(selectBusinessPermit) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => selectBusinessPermitPicker()} name="image" size={20} color={colors.colorDisabled} />
-                      </View>
-                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectBusinessPermit')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectBusinessPermitPicker()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: selectBusinessPermit}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setSelectBusinessPermit('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {selectBusinessPermit.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectBusinessPermitPicker(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setSelectBusinessPermit(selectBusinessPermit.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {selectBusinessPermit.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImg}>
+                    <Icon onPress={() => selectBusinessPermitPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  </View>
+                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.selectBusinessPermit')}
+                  </TextWrapper>
+                </View>
+              )}
 
               {/* 5 */}
               <View style={styles.wrapperTitle}>
@@ -414,28 +582,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(chooseFoodHygieneOfficer) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
-                      </View>
-                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => chooseFoodHygieneOfficerPicker()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: chooseFoodHygieneOfficer}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setChooseFoodHygieneOfficer('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {chooseFoodHygieneOfficer.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() =>  chooseFoodHygieneOfficerPicker(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setChooseFoodHygieneOfficer(chooseFoodHygieneOfficer.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {chooseFoodHygieneOfficer.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImg}>
+                    <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  </View>
+                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
+                  </TextWrapper>
+                </View>
+              )}
 
               {/* 6 */}
               <View style={styles.wrapperTitle}>
@@ -447,28 +625,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(selectPLInsurance) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
-                      </View>
-                      <TextWrapper fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectPLInsurance')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectPLInsurancePicker()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: selectPLInsurance}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setSelectPLInsurance('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {selectPLInsurance.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectPLInsurancePicker(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setSelectPLInsurance(selectPLInsurance.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {selectPLInsurance.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImg}>
+                    <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
+                  </View>
+                  <TextWrapper fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.selectPLInsurance')}
+                  </TextWrapper>
+                </View>
+              )}
               {/* Footer */}
               <View style={styles.hrStyle} />
               <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
@@ -485,28 +673,39 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(faceOwnerOrSeller) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImgFooter}>
-                        <Icon onPress={() => faceOwnerOrSellerCamera()} name="camera-retro" size={20} color={colors.blue} />
-                      </View>
-                      <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.photography')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => faceOwnerOrSellerCamera()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: faceOwnerOrSeller}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setFaceOwnerOrSeller('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {faceOwnerOrSeller.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => faceOwnerOrSellerCamera(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setFaceOwnerOrSeller(faceOwnerOrSeller.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {faceOwnerOrSeller.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => faceOwnerOrSellerCamera()} name="camera-retro" size={20} color={colors.blue} />
+                  </View>
+                  <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.photography')}
+                  </TextWrapper>
+                </View>
+              )}
+
               <View style={styles.wrapperTitle}>
                 <View
                   style={styles.verticalLine}
@@ -517,28 +716,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(carPhoto) ?
-                  (
-                    <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImgFooter}>
-                        <Icon onPress={() => carPhotoCamera()} name="camera-retro" size={20} color={colors.blue} />
-                      </View>
-                      <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.photography')}
-                      </TextWrapper>
-                    </View>
-                  ) : (
-                    <View style={styles.wrapperItem}>
-                      <TouchableOpacity activeOpacity={0.8} onPress={() => carPhotoCamera()}>
-                        <Image
-                          style={styles.imageStyle}
-                          source={{uri: carPhoto}}
-                        />
-                      </TouchableOpacity>
-                      <Icon style={styles.iconDelete} onPress={() => setCarPhoto('')} name="times" size={20} color={colors.colorDisabled} />
-                    </View>
-                  )
-                }
+              {carPhoto.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => carPhotoCamera(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setCarPhoto(carPhoto.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {carPhoto.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => carPhotoCamera()} name="camera-retro" size={20} color={colors.blue} />
+                  </View>
+                  <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.photography')}
+                  </TextWrapper>
+                </View>
+              )}
 
               <View style={styles.wrapperTitle}>
                 <View
@@ -549,28 +758,38 @@ const selectAnotherEtcPicker =  async () => {
                 </TextWrapper>
               </View>
 
-              {_.isEmpty(Others) ?
-                (
-                  <View style={styles.wrapperItem}>
-                    <View style={styles.wrapperImgFooter}>
-                      <Icon onPress={() => othersCamera()} name="camera-retro" size={20} color={colors.blue} />
-                    </View>
-                    <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
-                      {i18n.t('certificateUpload.photography')}
-                    </TextWrapper>
+              {Others.map(image => (
+                <View style={styles.wrapperItem}>
+                  <TouchableOpacity activeOpacity={0.8} onPress={() => othersCamera(image.id)}>
+                    <Image
+                      style={styles.imageStyle}
+                      source={{uri: image.uri}}
+                    />
+                  </TouchableOpacity>
+                  <Icon
+                    style={styles.iconDelete}
+                    name="times"
+                    size={20}
+                    color={colors.colorDisabled}
+                    onPress={() => {
+                      setOthers(Others.filter(item => item.id !== image.id));
+                      const data = {...dataImage};
+                      delete data[image.id];
+                      setDataImage(data);
+                    }}
+                  />
+                </View>
+              ))}
+              {Others.length < 3 && (
+                <View style={styles.wrapperItem}>
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => othersCamera()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                ) : (
-                  <View style={styles.wrapperItem}>
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => othersCamera()}>
-                      <Image
-                        style={styles.imageStyle}
-                        source={{uri: Others}}
-                      />
-                    </TouchableOpacity>
-                    <Icon style={styles.iconDelete} onPress={() => setCarPhoto('')} name="times" size={20} color={colors.colorDisabled} />
-                  </View>
-                )
-              }
+                  <TextWrapper color={colors.blue} fontSize="12" marginTop="0" textAlign="left">
+                    {i18n.t('certificateUpload.photography')}
+                  </TextWrapper>
+                </View>
+              )}
 
             </View>
           </View>
@@ -578,15 +797,38 @@ const selectAnotherEtcPicker =  async () => {
       </KeyboardAwareScrollView>
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
-          <ButtonComponent
-            fontSize="30"
-            height="55"
-            width="130"
-            isArrowRight
-            backgroundColor={colors.lightBlue}
-            title={i18n.t('registerUser.registration')}
-            onPress={() => navigation.navigate('RegisterInformationFinished')}
-          />
+          {((selectADriverTable && selectADriverBack && selectAnotherEtc)
+          || (attachmentCertificate && selectRegister))
+          && selectVehicleInspection
+          && selectBusinessPermit
+          && chooseFoodHygieneOfficer
+          && faceOwnerOrSeller
+          && carPhoto
+            ? (
+              <ButtonComponent
+                fontSize="30"
+                height="55"
+                width="130"
+                isArrowRight
+                backgroundColor={colors.lightBlue}
+                title={i18n.t('registerUser.registration')}
+                onPress={() => {
+                  dispatch(updateImageData(dataImage));
+                  navigation.navigate('RegisterInformationFinished');
+                }}
+              />
+          ) : (
+            <ButtonComponent
+              fontSize="30"
+              height="55"
+              width="130"
+              isArrowRight
+              backgroundColor={colors.colorDisabled}
+              title={i18n.t('registerUser.registration')}
+              disabled
+            />
+          )}
+
         </View>
       </View>
     </>
