@@ -189,7 +189,7 @@ const selectPLInsurancePicker =  async (imageId) => {
   }
 }
 
-const launchCamera = () => {
+const launchCamera = (position, imageId) => {
     const options = {
       storageOptions: {
         skipBackup: true,
@@ -200,7 +200,7 @@ const launchCamera = () => {
       maxHeight: 240,
     };
     return new Promise(((resolve, reject) => {
-      ImagePicker.launchCamera(options, (response) => {
+      ImagePicker.launchCamera(options, async (response) => {
           if (response.didCancel) {
               reject('User cancelled image picker');
           } else if (response.error) {
@@ -208,8 +208,21 @@ const launchCamera = () => {
           } else if (response.camera) {
               reject('User tapped custom button: ', response.camera);
           } else {
-              const source = response.uri;
+            const uploadImageRes = await dispatch(uploadImageAction({uri: response.uri}));
+            if (uploadImageRes) {
+              const dataIdImage = dataImage;
+              dataIdImage[uploadImageRes.data.id] = position;
+              if (imageId) {
+                delete dataIdImage[imageId];
+              }
+              setDataImage(dataIdImage);
+
+              const source = {
+                uri: response.uri,
+                id: uploadImageRes.data.id
+              };
               resolve(source);
+            }
           }
       })
   }))
