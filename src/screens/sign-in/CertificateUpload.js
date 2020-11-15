@@ -84,8 +84,8 @@ function CertificateUpload(props){
         path: 'images',
         privateDirectory: true,
       },
-      maxWidth: 240,
-      maxHeight: 240,
+      maxWidth: 1000,
+      maxHeight: 1000,
     };
     return new Promise(((resolve, reject) => {
       ImagePicker.showImagePicker(options, async (response) => {
@@ -198,8 +198,8 @@ const launchCamera = (position, imageId) => {
         path: 'images',
         privateDirectory: true,
       },
-      maxWidth: 240,
-      maxHeight: 240,
+      maxWidth: 1000,
+      maxHeight: 1000,
     };
     return new Promise(((resolve, reject) => {
       ImagePicker.launchCamera(options, async (response) => {
