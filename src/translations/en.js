@@ -74,6 +74,7 @@ export default {
     messRegisteredEmailAddress: 'When logging in to the registered email address',
     messSendYouTheRequiredUsageID: 'We will send you the required usage ID.',
     messReturnloggin: 'I set it as a usage ID when logging in',
+    messLast: 'Dont forget',
   },
   registerUserInformation: {
     basicInformationRegistration: 'Basic information registration',

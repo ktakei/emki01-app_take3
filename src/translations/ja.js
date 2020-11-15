@@ -71,9 +71,10 @@ export default {
     pleaseConfirm: 'ご確認ください。',
     messtemporaryRegistration: '現在仮登録状態です。',
     messRegistrationOfCustomerInformationCompleted: 'お客様情報のご登録が完了になりましたら',
-    messRegisteredEmailAddress: '登録メールアドレスにアプリログインの際',
+    messRegisteredEmailAddress: '登録メールアドレスにアプリログインの際に',
     messSendYouTheRequiredUsageID: '必要な利用IDをお送りします。',
-    messReturnloggin: 'ログインする際には利用IDとご設定いただ',
+    messReturnloggin: 'ログインする際には利用IDとご設定いただいたパスワードが必要となります。',
+    messLast: 'お忘れのないようによろしくお願いします。',
   },
   registerUserInformation: {
     basicInformationRegistration: '基本情報登録',

@@ -128,7 +128,6 @@ function RegisterActivityField(props){
                   <InputTextElement
                     placeholder=""
                     value={item.district}
-                    keyboardType="phone-pad"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];

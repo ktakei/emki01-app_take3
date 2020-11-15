@@ -105,6 +105,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              editable={false}
               defaultValue="dien.nv@deha-soft.com"
               backgroundColor={colors.colorDisabled}
             />
