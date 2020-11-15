@@ -41,7 +41,36 @@ function CertificateUpload(props){
   const [Others, setOthers] = useState([]);
   const [dataImage, setDataImage] = useState({});
 
+  const [canNext, setCanNext] = useState(false);
+
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
+
+  useEffect(() => {
+    if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
+      || (attachmentCertificate !== '' && selectRegister.length > 0))
+      && selectVehicleInspection.length > 0
+      && selectBusinessPermit.length > 0
+      && chooseFoodHygieneOfficer.length > 0
+      && faceOwnerOrSeller.length > 0
+      && carPhoto.length > 0
+    ) {
+      setCanNext(true);
+    } else {
+      setCanNext(false);
+    }
+  }, [
+    selectADriverTable,
+    selectADriverBack,
+    selectAnotherEtc,
+    attachmentCertificate,
+    selectRegister,
+    selectVehicleInspection,
+    selectBusinessPermit,
+    chooseFoodHygieneOfficer,
+    faceOwnerOrSeller,
+    carPhoto
+  ]);
+
   const pickerImage = (position, imageId) => {
     const options = {
       title: i18n.t('pickerImageOptions.title'),
@@ -215,12 +244,12 @@ const carPhotoCamera =  async (imageId) => {
 }
 
 const selectADriverTablePicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id', imageId);
+  const data = await pickerImage('attachment_id_front', imageId);
   setSelectADriverTable(data);
 }
 
 const selectADriverBackPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id', imageId);
+  const data = await pickerImage('attachment_id_back', imageId);
   setSelectADriverBack(data);
 }
 
@@ -799,13 +828,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
       </KeyboardAwareScrollView>
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
-          {((selectADriverTable && selectADriverBack && selectAnotherEtc)
-          || (attachmentCertificate && selectRegister))
-          && selectVehicleInspection
-          && selectBusinessPermit
-          && chooseFoodHygieneOfficer
-          && faceOwnerOrSeller
-          && carPhoto
+          {canNext
             ? (
               <ButtonComponent
                 fontSize="30"

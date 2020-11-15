@@ -110,7 +110,7 @@ const RegisterUserInformation = ({ navigation }) => {
             </TextWrapper>
             <InputTextElement
               editable={false}
-              defaultValue="dien.nv@deha-soft.com"
+              defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
             />
           </HorizontalContainer>
@@ -292,7 +292,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
-              defaultValue="dien.nv@deha-soft.com"
+              defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
             />
           </HorizontalContainer>
@@ -506,7 +506,7 @@ const RegisterUserInformation = ({ navigation }) => {
             title={i18n.t('registerUserInformation.next')}
             onPress={() => {
               let info = {
-                open_store_times: openStoreTime,
+                open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
                 store_description: storeDesc,
                 type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
                 type_know_other: typeKnowOther,
@@ -521,7 +521,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   gender: selectGender,
                   birthday,
                   address: streetAddress,
-                  occupation: selectBusiness,
+                  occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
                   ...info
                 };
               } else {
