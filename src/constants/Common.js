@@ -24,11 +24,11 @@ const mainBusiness = [
 ];
 
 const annualIncomeInformation = [
-  { label: i18n.t('registerUserInformation.LessThan3Million'), value: 1 },
-  { label: i18n.t('registerUserInformation.from3MillionTo5Million'), value: 2 },
-  { label: i18n.t('registerUserInformation.from5MillionTo75million'), value: 3 },
-  { label: i18n.t('registerUserInformation.from75millionTo10million'), value: 4 },
-  { label: i18n.t('registerUserInformation.Over10Million'), value: 5 },
+  { label: i18n.t('registerUserInformation.oneTime'), value: 1 },
+  { label: i18n.t('registerUserInformation.twoTime'), value: 2 },
+  { label: i18n.t('registerUserInformation.from3To5Time'), value: 3 },
+  { label: i18n.t('registerUserInformation.from5To10Time'), value: 4 },
+  { label: i18n.t('registerUserInformation.over10Time'), value: 5 },
 ];
 
 const genderData = [
