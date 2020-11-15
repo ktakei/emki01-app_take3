@@ -19,6 +19,7 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import { uploadImageAction, updateImageData } from '../../actions/createUserActions';
 import { post } from '../../repositories/remote/network';
+import LoadingComponent from '../../components/LoadingComponent';
 
 function CertificateUpload(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -42,6 +43,7 @@ function CertificateUpload(props){
   const [dataImage, setDataImage] = useState({});
 
   const [canNext, setCanNext] = useState(false);
+  const [isLoading, setLoading] = useState(false);
 
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
 
@@ -303,6 +305,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
         showsVerticalScrollIndicator={false}
       >
         <StatusBar barStyle="dark-content" />
+        <LoadingComponent loading={isLoading} />
         <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
             <View style={styles.wrapperSteps}>
@@ -853,6 +856,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
                 onPress={() => {
                   dispatch(updateImageData(dataImage));
                   userData.images = dataImage;
+                  setLoading(true);
                   post('https://emki.ml/api/users', userData, {
                     'Api-secure-key': 'zZh2Yg93rR3uTA4p88th24v2st3CVcdSwK13nuVbg8A=',
                     'Accept': 'application/json',
@@ -862,6 +866,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                     navigation.navigate('RegisterInformationFinished');
                   }).catch(error => {
                     console.log(error);
+                  }).finally(() => {
+                    setLoading(false);
                   });
                 }}
               />
