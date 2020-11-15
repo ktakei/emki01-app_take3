@@ -15,6 +15,9 @@ import styles, { InputTextElement } from '../../styles/sign-in/registerUser';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
+import Validator from '../../utils/validation';
+import { registerUser } from '../../repositories/remote/service/authService';
+import LoadingComponent from '../../components/LoadingComponent';
 
 function RegisterUser (props){
   const { navigation } = props;
@@ -23,10 +26,40 @@ function RegisterUser (props){
   const [mailAddress, setMailAddress] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [canNext, setCanNext] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    //
-  }, []);
+    if (password === '' ||
+      confirmPassword === '' ||
+      password !== confirmPassword ||
+      !isSelected ||
+      password.length < 8 ||
+      confirmPassword.length < 8 ||
+      !Validator.email(mailAddress)
+    ) {
+      setCanNext(false);
+    } else {
+      setCanNext(true);
+    }
+  }, [mailAddress, password, confirmPassword, isSelected]);
+
+  const onNextPress = async () => {
+    await setErrorMessage(null);
+    await setIsLoading(true);
+    const response = await registerUser({
+      email: mailAddress,
+      password,
+      password_confirmation: confirmPassword,
+    });
+    await setIsLoading(false);
+    if (response.errors && response.errors.email) {
+      setErrorMessage(response.errors.email[0]);
+    } else {
+      navigation.navigate('RegisterUserInformation');
+    }
+  };
 
   return (
     <>
@@ -38,6 +71,7 @@ function RegisterUser (props){
         showsVerticalScrollIndicator={false}
       >
         <StatusBar barStyle="dark-content" />
+        <LoadingComponent loading={isLoading} />
         <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
 
           <View style={styles.wrapperSteps}>
@@ -57,7 +91,7 @@ function RegisterUser (props){
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement onChangeText={(text) => setMailAddress(text)} />
+            <InputTextElement autoCapitalize="none" onChangeText={(text) => setMailAddress(text)} />
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
@@ -87,9 +121,7 @@ function RegisterUser (props){
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
             />
-            <TouchableOpacity
-              // onPress={() => setModalVisible(true)}
-            >
+            <TouchableOpacity>
               <TextWrapper
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
@@ -98,6 +130,12 @@ function RegisterUser (props){
               </TextWrapper>
             </TouchableOpacity>
           </View>
+
+          <View>
+            <TextWrapper marginTop="20" color={colors.red} textAlign="left">
+              {errorMessage && (`※${  errorMessage}`)}
+            </TextWrapper>
+          </View>
         </VerticalContainer>
         <View style={styles.wrapperSteps} />
       </KeyboardAwareScrollView>
@@ -105,13 +143,14 @@ function RegisterUser (props){
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
+            disabled={!canNext}
             fontSize="30"
             height="55"
             width="130"
             isArrowRight
-            onPress={() => navigation.navigate('RegisterUserInformation')}
+            onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={colors.lightBlue}
+            backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
           />
         </View>
       </View>

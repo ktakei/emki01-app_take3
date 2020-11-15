@@ -29,8 +29,17 @@ function logout() {
   return post(urls.LOGOUT, {}, requestHeaders);
 }
 
+function registerUser(data) {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
+  };
+  return post(urls.REGISTER_USER, data, requestHeaders);
+}
+
 module.exports = {
   login,
   resetPassword,
-  logout
+  logout,
+  registerUser,
 };
