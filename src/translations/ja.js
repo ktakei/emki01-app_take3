@@ -178,4 +178,7 @@ export default {
     takePhotoButtonTitle: '写真を撮る',
     chooseFromLibraryButtonTitle: 'ライブラリから選択',
   },
+  home: {
+    logout: 'ログアウト'
+  },
 }

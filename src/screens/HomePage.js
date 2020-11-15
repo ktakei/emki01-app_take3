@@ -13,6 +13,7 @@ import colors from '../styles/colors';
 import styles from '../styles/RegisterInformationFinished';
 import ButtonComponent from '../components/ButtonComponent';
 import {asyncLogoutAction} from '../actions/authAction';
+import i18n from '../translations';
 
 
 function HomePage(props){
@@ -36,7 +37,7 @@ function HomePage(props){
             flexDirection="row"
             fontSize="25"
             fontWeight="bold"
-            title="LOGOUT"
+            title={i18n.t('home.logout')}
             onPress={() => logout()}
           />
         </View>

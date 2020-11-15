@@ -178,4 +178,7 @@ export default {
     takePhotoButtonTitle: 'Take Photo…',
     chooseFromLibraryButtonTitle: 'Choose from Library…',
   },
+  home: {
+    logout: 'Logout'
+  },
 }
