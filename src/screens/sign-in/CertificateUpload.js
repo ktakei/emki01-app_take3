@@ -18,8 +18,10 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import { uploadImageAction, updateImageData } from '../../actions/createUserActions';
+import { post } from '../../repositories/remote/network';
 
 function CertificateUpload(props){
+  const userData = useSelector((state) => state.createUser.userData);
   const { navigation } = props;
   const dispatch = useDispatch();
 
@@ -814,7 +816,17 @@ const selectAnotherEtcPicker =  async (imageId) => {
                 title={i18n.t('registerUser.registration')}
                 onPress={() => {
                   dispatch(updateImageData(dataImage));
-                  navigation.navigate('RegisterInformationFinished');
+                  userData.images = dataImage;
+                  post('https://emki.ml/api/users', userData, {
+                    'Api-secure-key': 'zZh2Yg93rR3uTA4p88th24v2st3CVcdSwK13nuVbg8A=',
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                  }).then(data => {
+                    console.log(data);
+                    navigation.navigate('RegisterInformationFinished');
+                  }).catch(error => {
+                    console.log(error);
+                  });
                 }}
               />
           ) : (

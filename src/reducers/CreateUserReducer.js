@@ -1,6 +1,7 @@
 import actionTypes from '../actions/actionTypes';
 
 const initialState = {
+  userData: [],
   imageData: [],
 };
 
@@ -11,6 +12,11 @@ const createUser = (state = initialState, action) => {
       return {
         ...state,
         imageData: payload,
+      };
+    case actionTypes.UPDATE_USER_DATA:
+      return {
+        ...state,
+        userData: payload,
       };
     default:
       return state;

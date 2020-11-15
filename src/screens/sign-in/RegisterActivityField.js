@@ -8,6 +8,7 @@ import {
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles, {InputTextElement} from '../../styles/sign-in/registerActivityField';
@@ -15,16 +16,19 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import provinces from '../../constants/provinces';
+import { updateUserData } from '../../actions/createUserActions';
 
 function RegisterActivityField(props){
+  const userData = useSelector((state) => state.createUser.userData);
   const { navigation } = props;
   const [selectIndividual, setSelectIndividual] = useState(props.route.params.individual);
   const [addresses, setAddresses] = useState([{
-    zipCode: '',
+    zip_code: '',
     province: '',
     district: '',
   }]);
   const [canNext, setCanNext] = useState(false);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     for (let i = 0; i < addresses.length; i++) {
@@ -93,12 +97,12 @@ function RegisterActivityField(props){
                   </TextWrapper>
                   <InputTextElement
                     placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
-                    value={item.zipCode}
+                    value={item.zip_code}
                     keyboardType="phone-pad"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];
-                      editingAddress.zipCode = text;
+                      editingAddress.zip_code = text;
                       setAddresses(copyAddresses);
                     }}
                   />
@@ -146,7 +150,7 @@ function RegisterActivityField(props){
                   onPress={() => {
                     const copyAddresses = [...addresses];
                     copyAddresses.push({
-                      zipCode: '',
+                      zip_code: '',
                       province: '',
                       district: '',
                     });
@@ -167,9 +171,20 @@ function RegisterActivityField(props){
             width="130"
             isArrowRight
             title={i18n.t('registerItem.next')}
-            onPress={() => navigation.navigate('CertificateUpload', {
-              selectIndividual
-            })}
+            onPress={() => {
+              const copyAddress = [...addresses];
+              copyAddress.map((item, index) => {
+                const thisProvince = provinces.find(province => province.value === item.province);
+                if (thisProvince) {
+                  copyAddress[index].province = thisProvince.label;
+                }
+              });
+              userData.address = copyAddress;
+              dispatch(updateUserData(userData));
+              navigation.navigate('CertificateUpload', {
+                selectIndividual,
+              });
+            }}
             backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
           />
         </View>

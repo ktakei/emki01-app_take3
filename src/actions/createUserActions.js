@@ -10,6 +10,11 @@ export const updateImageData = (payload) => ({
   payload,
 });
 
+export const updateUserData = (payload) => ({
+  type: actionTypes.UPDATE_USER_DATA,
+  payload,
+});
+
 export const uploadImageAction = (payload) => (dispatch) => {
   const uploadImageRequest = new UploadImage();
   uploadImageRequest.addParam(UploadImage.Keys.URI, payload.uri);
