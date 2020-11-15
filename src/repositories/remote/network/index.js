@@ -15,7 +15,7 @@ const timeOutResponse = {
 async function getDefaultHeader() {
   const accessToken = await getToken();
   return {
-    Accept: '*/*',
+    Accept: 'application/json',
     Authorization: `Bearer ${accessToken}`,
     'Content-Type': 'multipart/form-data',
   };
@@ -92,10 +92,12 @@ export async function post(url, params, headers) {
         responseType: 'json',
       },
     );
+    console.log(response);
     // if (response.status === 401 || response.status === 403) {
     //   handleUnAuthorize();
     // }
   } catch (error) {
+    console.log(error);
     // if (error.response?.status === 401 || error.response?.status === 403) {
     //   handleUnAuthorize();
     // }

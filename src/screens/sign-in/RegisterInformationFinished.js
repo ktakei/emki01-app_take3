@@ -64,6 +64,9 @@ function RegisterInformationFinished(props){
                 <TextWrapper textAlign='left' marginTop="5">
                   {i18n.t('registerInformationFinished.messReturnloggin')}
                 </TextWrapper>
+                <TextWrapper textAlign='left' marginTop="5">
+                  {i18n.t('registerInformationFinished.messLast')}
+                </TextWrapper>
               </View>
             </View>
           </VerticalContainer>

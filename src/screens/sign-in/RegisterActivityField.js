@@ -14,46 +14,94 @@ import styles, {InputTextElement} from '../../styles/sign-in/registerActivityFie
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
+import provinces from '../../constants/provinces';
 
 function RegisterActivityField(props){
   const { navigation } = props;
   const [selectIndividual, setSelectIndividual] = useState(props.route.params.individual);
+  const [addresses, setAddresses] = useState([{
+    zipCode: '',
+    province: '',
+    district: '',
+  }]);
+  const [canNext, setCanNext] = useState(false);
 
-    return (
-      <>
-        <KeyboardAwareScrollView
-          style={styles.container}
-          scrollEnabled
-          enableOnAndroid
-          enableAutomaticScroll
-          showsVerticalScrollIndicator={false}
-        >
-          <StatusBar barStyle="dark-content" />
-          <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
-            <View style={styles.headerContainer}>
-              <View style={styles.wrapperSteps}>
-                <StepIndicatorComponent
-                  currentPosition={3}
-                />
-              </View>
-              <TextWrapper marginTop="0" fontSize={25} fontWeight="bold">{i18n.t('registerActivityField.registerActivityField')}</TextWrapper>
+  useEffect(() => {
+    for (let i = 0; i < addresses.length; i++) {
+      if (addresses[i].district === '') {
+        setCanNext(false);
+        break;
+      } else {
+        setCanNext(true);
+      }
+    }
+  }, [addresses]);
+
+  return (
+    <>
+      <KeyboardAwareScrollView
+        style={styles.container}
+        scrollEnabled
+        enableOnAndroid
+        enableAutomaticScroll
+        showsVerticalScrollIndicator={false}
+      >
+        <StatusBar barStyle="dark-content" />
+        <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
+          <View style={styles.headerContainer}>
+            <View style={styles.wrapperSteps}>
+              <StepIndicatorComponent
+                currentPosition={3}
+              />
             </View>
-            <View style={styles.wrapperItemContainer}>
-              <View style={styles.wrapperMessage}>
-                <TextWrapper textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
-                  {i18n.t('registerActivityField.ActivityFieldInformationRegistration')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
-                  ※ {i18n.t('registerActivityField.requiredItem')}
-                </TextWrapper>
+            <TextWrapper marginTop="0" fontSize={25} fontWeight="bold">{i18n.t('registerActivityField.registerActivityField')}</TextWrapper>
+          </View>
+          <View style={styles.wrapperItemContainer}>
+            <View style={styles.wrapperMessage}>
+              <TextWrapper textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+                {i18n.t('registerActivityField.ActivityFieldInformationRegistration')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
+                ※ {i18n.t('registerActivityField.requiredItem')}
+              </TextWrapper>
+              {addresses.length > 0 && addresses.map((item, index) => (
                 <>
-                  <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='16' textAlign='left' fontWeight="bold">
-                    {i18n.t('registerActivityField.address')} 1
-                  </TextWrapper>
+                  <View style={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row',
+                  }}
+                  >
+                    <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='16' textAlign='left' fontWeight="bold">
+                      {i18n.t('registerActivityField.address')} {index + 1}
+                    </TextWrapper>
+                    {index > 0 && (
+                      <Icon
+                        name="trash"
+                        size={20}
+                        style={styles.iconStyle}
+                        color={colors.red}
+                        onPress={() => {
+                          const copyAddresses = [...addresses];
+                          copyAddresses.splice(index, 1);
+                          setAddresses(copyAddresses);
+                        }}
+                      />
+                    )}
+                  </View>
                   <TextWrapper marginTop='20' textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.postalCode')}
                   </TextWrapper>
-                  <InputTextElement placeholder={i18n.t('registerActivityField.EnterYourZipCode')} />
+                  <InputTextElement
+                    placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
+                    value={item.zipCode}
+                    keyboardType="phone-pad"
+                    onChangeText={text => {
+                      const copyAddresses = [...addresses];
+                      const editingAddress = copyAddresses[index];
+                      editingAddress.zipCode = text;
+                      setAddresses(copyAddresses);
+                    }}
+                  />
 
                   <TextWrapper textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.Prefectures')}
@@ -61,12 +109,14 @@ function RegisterActivityField(props){
                   </TextWrapper>
                   <RNPickerSelect
                     placeholder={{}}
-                    items={[
-                      { label: i18n.t('registerActivityField.Gifu'), value: 1 },
-                      { label: i18n.t('registerActivityField.Osaka'), value: 2 },
-                      { label: i18n.t('registerActivityField.Tokyo'), value: 3 },
-                    ]}
-                    onValueChange={(value) => console.log(value)}
+                    items={provinces}
+                    onValueChange={(value) => {
+                      const copyAddresses = [...addresses];
+                      const editingAddress = copyAddresses[index];
+                      editingAddress.province = value;
+                      setAddresses(copyAddresses);
+                    }}
+                    value={item.province}
                     style={pickerSelectStyles}
                     useNativeAndroidPickerStyle={false}
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
@@ -75,48 +125,57 @@ function RegisterActivityField(props){
                     {i18n.t('registerActivityField.metropolitanArea')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
-                  <RNPickerSelect
-                    placeholder={{}}
-                    items={[
-                      { label: i18n.t('registerActivityField.GifuCity'), value: 4 },
-                      { label: i18n.t('registerActivityField.HozumiCity'), value: 5 },
-                      { label: i18n.t('registerActivityField.NagoyaCity'), value: 6 },
-                    ]}
-                    onValueChange={(value) => console.log(value)}
-                    style={pickerSelectStyles}
-                    useNativeAndroidPickerStyle={false}
-                    Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
+                  <InputTextElement
+                    placeholder=""
+                    value={item.district}
+                    onChangeText={text => {
+                      const copyAddresses = [...addresses];
+                      const editingAddress = copyAddresses[index];
+                      editingAddress.district = text;
+                      setAddresses(copyAddresses);
+                    }}
                   />
                 </>
-                <View style={styles.buttonAddAddress}>
-                  <ButtonComponent
-                    fontSize="30"
-                    height="55"
-                    backgroundColor={colors.red}
-                    title={i18n.t('registerActivityField.addAddress')}
-                  />
-                </View>
+              ))}
+              <View style={styles.buttonAddAddress}>
+                <ButtonComponent
+                  fontSize="30"
+                  height="55"
+                  backgroundColor={colors.red}
+                  title={i18n.t('registerActivityField.addAddress')}
+                  onPress={() => {
+                    const copyAddresses = [...addresses];
+                    copyAddresses.push({
+                      zipCode: '',
+                      province: '',
+                      district: '',
+                    });
+                    setAddresses(copyAddresses);
+                  }}
+                />
               </View>
             </View>
-          </VerticalContainer>
-        </KeyboardAwareScrollView>
-        <View style={styles.wrapperButton}>
-          <View style={styles.alignItems_center}>
-            <ButtonComponent
-              fontSize="30"
-              height="55"
-              width="130"
-              isArrowRight
-              backgroundColor={colors.lightBlue}
-              title={i18n.t('registerItem.next')}
-              onPress={() => navigation.navigate('CertificateUpload', {
-                selectIndividual
-              })}
-            />
           </View>
+        </VerticalContainer>
+      </KeyboardAwareScrollView>
+      <View style={styles.wrapperButton}>
+        <View style={styles.alignItems_center}>
+          <ButtonComponent
+            disabled={!canNext}
+            fontSize="30"
+            height="55"
+            width="130"
+            isArrowRight
+            title={i18n.t('registerItem.next')}
+            onPress={() => navigation.navigate('CertificateUpload', {
+              selectIndividual
+            })}
+            backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
+          />
         </View>
-      </>
-    );
+      </View>
+    </>
+  );
 }
 
 const pickerSelectStyles = StyleSheet.create({

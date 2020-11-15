@@ -24,6 +24,10 @@ function RegisterItem(props){
   const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
   const [selectIdentity, setSelectIdentity] = useState(0);
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
+  const [productName, setProductName] = useState('');
+  const [priceFrom, setPriceFrom] = useState('');
+  const [priceTo, setPriceTo] = useState('');
+
     return (
       <>
         <KeyboardAwareScrollView
@@ -123,19 +127,35 @@ function RegisterItem(props){
                   </View>
                 </View>
                 <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
-                <InputTextElement placeholder={i18n.t('registerItem.pleaseEnterHere')} />
+                <InputTextElement
+                  placeholder={i18n.t('registerItem.pleaseEnterHere')}
+                  value={productName}
+                  onChangeText={setProductName}
+                />
 
                 <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
                 <View style={styles.wrapperLabelFooter}>
                   <View style={styles.wrapperInputPrice}>
                     <View style={styles.inputPrice}>
                       <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
-                      <InputTextElement marginLeft="15" width="50" />
+                      <InputTextElement
+                        marginLeft="15"
+                        width="50"
+                        value={priceFrom}
+                        onChangeText={setPriceFrom}
+                        keyboardType="phone-pad"
+                      />
                     </View>
                     <TextWrapper marginTop="5" fontWeight="bold">〜</TextWrapper>
                     <View style={styles.inputPrice}>
                       <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
-                      <InputTextElement marginLeft="15" width="50" />
+                      <InputTextElement
+                        marginLeft="15"
+                        width="50"
+                        value={priceTo}
+                        onChangeText={setPriceTo}
+                        keyboardType="phone-pad"
+                      />
                     </View>
                   </View>
 
