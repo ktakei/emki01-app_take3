@@ -171,14 +171,14 @@ export default {
     photography: '写真撮影',
     carPhoto: '車の写真(キッチンカー写真)',
     pleaseSelectCarVerification: '車検証を選択してください',
-    photosToUseOnYourAccount: 'アカウント上で使用するお写真',
+    photosToUseOnYourAccount: 'プロフィール用　画像アップロード',
     OthersUpTo3PhotosCanBeUploaded: 'その他（3枚までアップロードできる）',
   },
   pickerImageOptions: {
     title: '写真を選択',
-    cancelButtonTitle: 'キャンセル',
-    takePhotoButtonTitle: '写真を撮る',
-    chooseFromLibraryButtonTitle: 'ライブラリから選択',
+    cancelButtonTitle: '戻る',
+    takePhotoButtonTitle: '撮影',
+    chooseFromLibraryButtonTitle: 'アルバムから選択',
   },
   home: {
     logout: 'ログアウト'
