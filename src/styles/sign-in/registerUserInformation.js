@@ -93,6 +93,10 @@ export const styles = StyleSheet.create({
     width: '65%',
   },
 
+  width_50: {
+    width: '50%',
+  },
+
   width_215_px: {
     width: 215,
   },

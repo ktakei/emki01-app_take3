@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StatusBar } from 'react-native';
+import { View, StatusBar, Keyboard } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import RadioForm from 'react-native-simple-radio-button';
 import RNPickerSelect from 'react-native-picker-select';
@@ -109,9 +109,10 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
-              editable={false}
               defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
+              value={userData.email}
+              onFocus={() => Keyboard.dismiss()}
             />
           </HorizontalContainer>
 
@@ -203,6 +204,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={companyName}
               onChangeText={setCompanyName}
             />
@@ -213,6 +215,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={representativeName}
               onChangeText={setRepresentativeName}
             />
@@ -234,6 +237,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={streetAddress}
               onChangeText={setStreetAddress}
             />
@@ -245,6 +249,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               keyboardType="phone-pad"
               value={representativePhone}
               onChangeText={setRepresentativePhone}
@@ -257,6 +262,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={curator}
               onChangeText={setCurator}
             />
@@ -292,6 +298,8 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              editable={false}
+              width="50%"
               defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
             />
@@ -301,7 +309,7 @@ const RegisterUserInformation = ({ navigation }) => {
             <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <View style={styles.width_65}>
+            <View style={styles.width_50}>
               <RNPickerSelect
                 placeholder={{
                   label: i18n.t('registerUserInformation.pleaseSelect'),
