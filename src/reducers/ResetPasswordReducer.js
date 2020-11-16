@@ -14,7 +14,6 @@ const resetPassword = (state = initialState, action) => {
         ...state,
         dataReset: payload,
         isLoading: false,
-        hasError: false
       };
     case actionTypes.RESET_PASSWORD_ERROR:
       return {
@@ -26,7 +25,6 @@ const resetPassword = (state = initialState, action) => {
       return {
         ...state,
         isLoading: action.isLoading,
-        hasError: false
       };
     default:
       return state;

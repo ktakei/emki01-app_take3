@@ -1,6 +1,7 @@
 import axios from 'axios';
 import headerConst from './headers';
 import {getToken} from "../../local/sessionLocal";
+import headers from './headers';
 
 const TIMEOUT = 60000;
 export const networkState = {
@@ -18,6 +19,7 @@ async function getDefaultHeader() {
     Accept: 'application/json',
     Authorization: `Bearer ${accessToken}`,
     'Content-Type': 'multipart/form-data',
+    'Api-secure-key': headers.API_KEY,
   };
 }
 

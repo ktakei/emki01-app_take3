@@ -12,7 +12,7 @@ function HomeStackScreen(props) {
         <Stack.Screen
           options={{
         ...colors.headerOptions,
-        title: i18n.t('resetPasswords.forgotPassword'),
+        title: i18n.t('home.title'),
         headerBackTitleVisible: false,
       }}
           name="HomePage"

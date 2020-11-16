@@ -181,6 +181,7 @@ export default {
     chooseFromLibraryButtonTitle: 'アルバムから選択',
   },
   home: {
-    logout: 'ログアウト'
+    logout: 'ログアウト',
+    title: 'Home',
   },
 }
