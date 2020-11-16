@@ -24,7 +24,7 @@ function RegisterActivityField(props){
   const [selectIndividual, setSelectIndividual] = useState(props.route.params.individual);
   const [addresses, setAddresses] = useState([{
     zip_code: '',
-    province: '',
+    province: null,
     district: '',
   }]);
   const [canNext, setCanNext] = useState(false);
@@ -32,7 +32,7 @@ function RegisterActivityField(props){
 
   useEffect(() => {
     for (let i = 0; i < addresses.length; i++) {
-      if (addresses[i].district === '') {
+      if (addresses[i].district === '' || addresses[i].zip_code === '' || addresses[i].province === null) {
         setCanNext(false);
         break;
       } else {
@@ -112,7 +112,10 @@ function RegisterActivityField(props){
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
                   <RNPickerSelect
-                    placeholder={{}}
+                    placeholder={{
+                      label: i18n.t('registerUserInformation.none'),
+                      value: null
+                    }}
                     items={provinces}
                     onValueChange={(value) => {
                       const copyAddresses = [...addresses];
@@ -151,7 +154,7 @@ function RegisterActivityField(props){
                     const copyAddresses = [...addresses];
                     copyAddresses.push({
                       zip_code: '',
-                      province: '',
+                      province: null,
                       district: '',
                     });
                     setAddresses(copyAddresses);
