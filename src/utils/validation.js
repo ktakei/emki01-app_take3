@@ -47,11 +47,11 @@ const maxLength = (text, limit = 255) => {
 const isInvalidEmailResetPass = (mail) => {
   let error = '';
   if (!required(mail)) {
-    error = 'enterYourEmail';
+    error = 'メールアドレスを入力してください。';
   } else if (!email(mail)) {
-    error = 'invalidEmail';
+    error = '正しいメールの形式で入力してください。';
   } else if (!maxLength(mail)) {
-    error = 'maxLengthEmail';
+    error = '正しいメールの形式で入力してください。';
   }
 
   return error;
@@ -60,9 +60,9 @@ const isInvalidEmailResetPass = (mail) => {
 const isInvalidEmail = (mail) => {
   let error = '';
   if (!required(mail)) {
-    error = 'enterYourEmail'
+    error = 'メールアドレスを入力してください。'
   } else if (!maxLength(mail)) {
-    error = 'maxLengthEmail'
+    error = '正しいメールの形式で入力してください。'
   }
 
   return error;
@@ -72,11 +72,11 @@ const isInvalidPassword = (pass) => {
   let error = '';
 
   if (!required(pass)) {
-    error = 'enterPass'
+    error = 'パスワードを入力してください。'
   } else if (!password(pass)) {
-    error = 'maxLengthPass'
+    error = '正しいパスワードの形式で入力してください。'
   } else if (!isPassword(pass)) {
-    error = 'minLengthPass'
+    error = '正しいパスワードの形式で入力してください。'
   }
 
   return error;
