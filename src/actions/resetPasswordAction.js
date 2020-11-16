@@ -31,21 +31,15 @@ export const asyncResetPasswordAction = (payload) => (dispatch) => {
       dispatch(resetPasswordLoadingAction(false));
       dispatch(resetPasswordErrorAction(false));
       dispatch(resetPasswordSuccessAction(res));
-      Alert.alert('', res.message, [
-        {
-          text: 'OK',
-          onPress: () =>  dispatch(
-            navigateAction({
-              name: 'ResetPasswordSuccess',
-              params: {},
-            }),
-          )
-        },
-      ]);
+      dispatch(
+        navigateAction({
+          name: 'ResetPasswordSuccess',
+          params: {},
+        }),
+      )
     } else {
       dispatch(resetPasswordErrorAction(true));
       dispatch(resetPasswordLoadingAction(false));
-      Alert.alert(res.message)
     }
   });
 };

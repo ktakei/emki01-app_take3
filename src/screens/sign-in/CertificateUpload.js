@@ -18,8 +18,11 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import { uploadImageAction, updateImageData } from '../../actions/createUserActions';
+import { post } from '../../repositories/remote/network';
+import LoadingComponent from '../../components/LoadingComponent';
 
 function CertificateUpload(props){
+  const userData = useSelector((state) => state.createUser.userData);
   const { navigation } = props;
   const dispatch = useDispatch();
 
@@ -39,7 +42,37 @@ function CertificateUpload(props){
   const [Others, setOthers] = useState([]);
   const [dataImage, setDataImage] = useState({});
 
+  const [canNext, setCanNext] = useState(false);
+  const [isLoading, setLoading] = useState(false);
+
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
+
+  useEffect(() => {
+    if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
+      || (attachmentCertificate !== '' && selectRegister.length > 0))
+      && selectVehicleInspection.length > 0
+      && selectBusinessPermit.length > 0
+      && chooseFoodHygieneOfficer.length > 0
+      && faceOwnerOrSeller.length > 0
+      && carPhoto.length > 0
+    ) {
+      setCanNext(true);
+    } else {
+      setCanNext(false);
+    }
+  }, [
+    selectADriverTable,
+    selectADriverBack,
+    selectAnotherEtc,
+    attachmentCertificate,
+    selectRegister,
+    selectVehicleInspection,
+    selectBusinessPermit,
+    chooseFoodHygieneOfficer,
+    faceOwnerOrSeller,
+    carPhoto
+  ]);
+
   const pickerImage = (position, imageId) => {
     const options = {
       title: i18n.t('pickerImageOptions.title'),
@@ -51,8 +84,8 @@ function CertificateUpload(props){
         path: 'images',
         privateDirectory: true,
       },
-      maxWidth: 240,
-      maxHeight: 240,
+      maxWidth: 1000,
+      maxHeight: 1000,
     };
     return new Promise(((resolve, reject) => {
       ImagePicker.showImagePicker(options, async (response) => {
@@ -158,18 +191,18 @@ const selectPLInsurancePicker =  async (imageId) => {
   }
 }
 
-const launchCamera = () => {
+const launchCamera = (position, imageId) => {
     const options = {
       storageOptions: {
         skipBackup: true,
         path: 'images',
         privateDirectory: true,
       },
-      maxWidth: 240,
-      maxHeight: 240,
+      maxWidth: 1000,
+      maxHeight: 1000,
     };
     return new Promise(((resolve, reject) => {
-      ImagePicker.launchCamera(options, (response) => {
+      ImagePicker.launchCamera(options, async (response) => {
           if (response.didCancel) {
               reject('User cancelled image picker');
           } else if (response.error) {
@@ -177,8 +210,21 @@ const launchCamera = () => {
           } else if (response.camera) {
               reject('User tapped custom button: ', response.camera);
           } else {
-              const source = response.uri;
+            const uploadImageRes = await dispatch(uploadImageAction({uri: response.uri}));
+            if (uploadImageRes) {
+              const dataIdImage = dataImage;
+              dataIdImage[uploadImageRes.data.id] = position;
+              if (imageId) {
+                delete dataIdImage[imageId];
+              }
+              setDataImage(dataIdImage);
+
+              const source = {
+                uri: response.uri,
+                id: uploadImageRes.data.id
+              };
               resolve(source);
+            }
           }
       })
   }))
@@ -213,12 +259,12 @@ const carPhotoCamera =  async (imageId) => {
 }
 
 const selectADriverTablePicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id', imageId);
+  const data = await pickerImage('attachment_id_front', imageId);
   setSelectADriverTable(data);
 }
 
 const selectADriverBackPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id', imageId);
+  const data = await pickerImage('attachment_id_back', imageId);
   setSelectADriverBack(data);
 }
 
@@ -259,6 +305,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
         showsVerticalScrollIndicator={false}
       >
         <StatusBar barStyle="dark-content" />
+        <LoadingComponent loading={isLoading} />
         <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
             <View style={styles.wrapperSteps}>
@@ -797,13 +844,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
       </KeyboardAwareScrollView>
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
-          {((selectADriverTable && selectADriverBack && selectAnotherEtc)
-          || (attachmentCertificate && selectRegister))
-          && selectVehicleInspection
-          && selectBusinessPermit
-          && chooseFoodHygieneOfficer
-          && faceOwnerOrSeller
-          && carPhoto
+          {canNext
             ? (
               <ButtonComponent
                 fontSize="30"
@@ -814,7 +855,20 @@ const selectAnotherEtcPicker =  async (imageId) => {
                 title={i18n.t('registerUser.registration')}
                 onPress={() => {
                   dispatch(updateImageData(dataImage));
-                  navigation.navigate('RegisterInformationFinished');
+                  userData.images = dataImage;
+                  setLoading(true);
+                  post('https://emki.ml/api/users', userData, {
+                    'Api-secure-key': 'zZh2Yg93rR3uTA4p88th24v2st3CVcdSwK13nuVbg8A=',
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                  }).then(data => {
+                    console.log(data);
+                    navigation.navigate('RegisterInformationFinished');
+                  }).catch(error => {
+                    console.log(error);
+                  }).finally(() => {
+                    setLoading(false);
+                  });
                 }}
               />
           ) : (

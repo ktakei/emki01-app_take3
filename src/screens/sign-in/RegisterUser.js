@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
+import { useDispatch } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles, { InputTextElement } from '../../styles/sign-in/registerUser';
@@ -18,6 +19,7 @@ import i18n from '../../translations';
 import Validator from '../../utils/validation';
 import { registerUser } from '../../repositories/remote/service/authService';
 import LoadingComponent from '../../components/LoadingComponent';
+import { updateUserData } from '../../actions/createUserActions';
 
 function RegisterUser (props){
   const { navigation } = props;
@@ -29,6 +31,8 @@ function RegisterUser (props){
   const [canNext, setCanNext] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (password === '' ||
@@ -57,6 +61,11 @@ function RegisterUser (props){
     if (response.errors && response.errors.email) {
       setErrorMessage(response.errors.email[0]);
     } else {
+      dispatch(updateUserData({
+        email: mailAddress,
+        password,
+        password_confirmation: confirmPassword,
+      }));
       navigation.navigate('RegisterUserInformation');
     }
   };

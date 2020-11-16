@@ -181,6 +181,7 @@ export default {
     chooseFromLibraryButtonTitle: 'Choose from Library…',
   },
   home: {
-    logout: 'Logout'
+    logout: 'Logout',
+    title: 'Home',
   },
 }

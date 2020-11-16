@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, StatusBar } from 'react-native';
+import { View, StatusBar, Keyboard } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import RadioForm from 'react-native-simple-radio-button';
 import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
 import moment from 'moment';
 import DatePicker from 'react-native-datepicker';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper, HorizontalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import { styles, InputTextElement } from '../../styles/sign-in/registerUserInformation';
@@ -14,12 +15,15 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
+import { updateUserData } from '../../actions/createUserActions';
 
 const currentDate = moment()
   .utcOffset('+08:00')
   .format('YYYY-MM-DD');
 
 const RegisterUserInformation = ({ navigation }) => {
+  const userData = useSelector((state) => state.createUser.userData);
+
   const [name, setName] = useState('');
   const [furiName, setFuriName] = useState('');
   const [phone, setPhone] = useState('');
@@ -53,6 +57,8 @@ const RegisterUserInformation = ({ navigation }) => {
 
   const [canNext, setCanNext] = useState(false);
 
+  const dispatch = useDispatch();
+
   useEffect(() => {
     if (selectIndividual === 0) {
       if (name === '' || furiName === '' ||
@@ -63,8 +69,7 @@ const RegisterUserInformation = ({ navigation }) => {
       } else {
         setCanNext(true);
       }
-    } else {
-      if (companyName === '' || representativeName === '' ||
+    } else if (companyName === '' || representativeName === '' ||
         representativeFuriName === '' || representativePhone === '' ||
         curator === '' || curatorFurigana === '' || landlineNumber === '' ||
         selectCompany === null || openStoreTime === null || storeDesc === '' ||
@@ -74,7 +79,6 @@ const RegisterUserInformation = ({ navigation }) => {
       } else {
         setCanNext(true);
       }
-    }
   }, [selectIndividual, name, furiName, phone,
     selectGender, streetAddress, selectBusiness, openStoreTime, storeDesc,
     worksHomepage, sns, signboard, acquaintances, relationship, other,
@@ -105,9 +109,10 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
-              editable={false}
-              defaultValue="dien.nv@deha-soft.com"
+              defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
+              value={userData.email}
+              onFocus={() => Keyboard.dismiss()}
             />
           </HorizontalContainer>
 
@@ -199,6 +204,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={companyName}
               onChangeText={setCompanyName}
             />
@@ -209,6 +215,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={representativeName}
               onChangeText={setRepresentativeName}
             />
@@ -230,6 +237,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={streetAddress}
               onChangeText={setStreetAddress}
             />
@@ -241,6 +249,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               keyboardType="phone-pad"
               value={representativePhone}
               onChangeText={setRepresentativePhone}
@@ -253,6 +262,7 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
+              width="50%"
               value={curator}
               onChangeText={setCurator}
             />
@@ -288,7 +298,9 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <InputTextElement
-              defaultValue="dien.nv@deha-soft.com"
+              editable={false}
+              width="50%"
+              defaultValue={userData.email}
               backgroundColor={colors.colorDisabled}
             />
           </HorizontalContainer>
@@ -297,7 +309,7 @@ const RegisterUserInformation = ({ navigation }) => {
             <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <View style={styles.width_65}>
+            <View style={styles.width_50}>
               <RNPickerSelect
                 placeholder={{
                   label: i18n.t('registerUserInformation.pleaseSelect'),
@@ -500,9 +512,46 @@ const RegisterUserInformation = ({ navigation }) => {
             isArrowRight
             backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
             title={i18n.t('registerUserInformation.next')}
-            onPress={() => navigation.navigate('RegisterItem', {
-              selectIndividual
-            })}
+            onPress={() => {
+              let info = {
+                open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+                store_description: storeDesc,
+                type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+                type_know_other: typeKnowOther,
+                pro_product: prProduct,
+              };
+              if (selectIndividual === 0) {
+                userData.name = name;
+                userData.phone = phone;
+                info = {
+                  user_type: selectIndividual,
+                  furigana: furiName,
+                  gender: selectGender,
+                  birthday,
+                  address: streetAddress,
+                  occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
+                  ...info
+                };
+              } else {
+                info = {
+                  company_name: companyName,
+                  representative_name: representativeName,
+                  representative_name_furigana: representativeFuriName,
+                  address: streetAddress,
+                  representative_phone_number: representativePhone,
+                  curator,
+                  curator_furigana: curatorFurigana,
+                  landline_number: landlineNumber,
+                  occupation: selectCompany,
+                  ...info
+                };
+              }
+              userData.info = info;
+              dispatch(updateUserData(userData));
+              navigation.navigate('RegisterItem', {
+                selectIndividual,
+              });
+            }}
           />
         </View>
       </View>

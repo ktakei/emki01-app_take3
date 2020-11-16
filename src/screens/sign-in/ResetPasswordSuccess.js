@@ -6,8 +6,10 @@ import styles, { InputTextElement } from '../../styles/sign-in/resetPasswordSucc
 import ButtonComponent from '../../components/ButtonComponent';
 import i18n from '../../translations';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import { useDispatch, useSelector } from 'react-redux';
 
 function ResetPasswordSuccess({ navigation }){
+  const dataReset = useSelector((state) => state.resetPassword.dataReset);
   return (
     <>
       <KeyboardAwareScrollView
@@ -28,7 +30,7 @@ function ResetPasswordSuccess({ navigation }){
           >{i18n.t('resetPasswords.notificationClickInTheEmail')}
           </TextWrapper>
           <View style={styles.wrapperInput}>
-            <InputTextElement editable={false} value="dien.nv@deha-soft.com" />
+            <InputTextElement editable={false} value={dataReset.data || ''} />
           </View>
           <View style={styles.wrapperButton}>
             <ButtonComponent
