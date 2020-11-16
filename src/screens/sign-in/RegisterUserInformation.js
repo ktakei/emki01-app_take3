@@ -16,6 +16,7 @@ import i18n from '../../translations';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
 import { updateUserData } from '../../actions/createUserActions';
+import companyBusiness from '../../constants/companyBusiness';
 
 const currentDate = moment()
   .utcOffset('+08:00')
@@ -315,7 +316,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   label: i18n.t('registerUserInformation.pleaseSelect'),
                   value: null,
                 }}
-                items={common.mainBusiness}
+                items={companyBusiness}
                 onValueChange={(value) => setSelectCompany(value)}
                 style={styles}
                 useNativeAndroidPickerStyle={false}
@@ -542,7 +543,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   curator,
                   curator_furigana: curatorFurigana,
                   landline_number: landlineNumber,
-                  occupation: selectCompany,
+                  occupation: companyBusiness.find(item => item.value === selectCompany).label,
                   ...info
                 };
               }

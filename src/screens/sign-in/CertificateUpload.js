@@ -231,7 +231,7 @@ const launchCamera = (position, imageId) => {
 };
 
 const faceOwnerOrSellerCamera =  async (imageId) => {
-  const data = await launchCamera('attachment_face_photo', imageId);
+  const data = await pickerImage('attachment_face_photo', imageId);
 
   if (imageId && data) {
     const imageData = [...faceOwnerOrSeller];
@@ -245,7 +245,7 @@ const faceOwnerOrSellerCamera =  async (imageId) => {
 }
 
 const carPhotoCamera =  async (imageId) => {
-  const data = await launchCamera('attachment_car_photo', imageId);
+  const data = await pickerImage('attachment_car_photo', imageId);
 
   if (imageId && data) {
     const imageData = [...carPhoto];
@@ -282,7 +282,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
 }
 
   const othersCamera =  async (imageId) => {
-    const data = await launchCamera('attachment_other_photo', imageId);
+    const data = await pickerImage('attachment_other_photo', imageId);
 
     if (imageId && data) {
       const imageData = [...Others];
@@ -341,8 +341,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                   {_.isEmpty(selectADriverTable) ?
                     (
                       <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImg}>
-                          <Icon onPress={() => selectADriverTablePicker()} name="image" size={20} color={colors.colorDisabled} />
+                        <View style={styles.wrapperImgFooter}>
+                          <Icon onPress={() => selectADriverTablePicker()} name="camera-retro" size={20} color={colors.blue} />
                         </View>
                         <TextWrapper marginTop="0" fontSize="12" textAlign="left">
                           {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
@@ -375,8 +375,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                   {_.isEmpty(selectADriverBack) ?
                     (
                       <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImg}>
-                          <Icon onPress={() => selectADriverBackPicker()} name="image" size={20} color={colors.colorDisabled} />
+                        <View style={styles.wrapperImgFooter}>
+                          <Icon onPress={() => selectADriverBackPicker()} name="camera-retro" size={20} color={colors.blue} />
                         </View>
                         <TextWrapper marginTop="0" fontSize="12" textAlign="left">
                           {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
@@ -429,8 +429,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                   ))}
                   {selectAnotherEtc.length < 3 && (
                     <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => selectAnotherEtcPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      <View style={styles.wrapperImgFooter}>
+                        <Icon onPress={() => selectAnotherEtcPicker()} name="camera-retro" size={20} color={colors.blue} />
                       </View>
                       <TextWrapper marginTop="0" fontSize="12" textAlign="left">
                         {i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
@@ -454,8 +454,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                   {_.isEmpty(attachmentCertificate) ?
                     (
                       <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImg}>
-                          <Icon onPress={() => attachmentCertificatePicker()} name="image" size={20} color={colors.colorDisabled} />
+                        <View style={styles.wrapperImgFooter}>
+                          <Icon onPress={() => attachmentCertificatePicker()} name="camera-retro" size={20} color={colors.blue} />
                         </View>
                         <TextWrapper marginTop="0" fontSize="12" textAlign="left">
                           {i18n.t('certificateUpload.selectCertificate')}
@@ -519,8 +519,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
                   ))}
                   {selectRegister.length < 4 && (
                     <View style={styles.wrapperItem}>
-                      <View style={styles.wrapperImg}>
-                        <Icon onPress={() => selectRegisterPicker()} name="image" size={20} color={colors.colorDisabled} />
+                      <View style={styles.wrapperImgFooter}>
+                        <Icon onPress={() => selectRegisterPicker()} name="camera-retro" size={20} color={colors.blue} />
                       </View>
                       <TextWrapper fontSize="12" marginTop="0" textAlign="left">
                         {i18n.t('certificateUpload.selectRegister')}
@@ -565,8 +565,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
               ))}
               {selectVehicleInspection.length < 3 && (
                 <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectVehicleInspectionPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => selectVehicleInspectionPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
                   <TextWrapper fontSize="12" marginTop="0" textAlign="left">
                     {i18n.t('certificateUpload.pleaseSelectCarVerification')}
@@ -609,8 +609,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
               ))}
               {selectBusinessPermit.length < 3 && (
                 <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectBusinessPermitPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => selectBusinessPermitPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
                   <TextWrapper fontSize="12" marginTop="0" textAlign="left">
                     {i18n.t('certificateUpload.selectBusinessPermit')}
@@ -653,8 +653,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
               ))}
               {chooseFoodHygieneOfficer.length < 3 && (
                 <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="image" size={20} color={colors.colorDisabled} />
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
                   <TextWrapper fontSize="12" marginTop="0" textAlign="left">
                     {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
@@ -696,8 +696,8 @@ const selectAnotherEtcPicker =  async (imageId) => {
               ))}
               {selectPLInsurance.length < 3 && (
                 <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImg}>
-                    <Icon onPress={() => selectPLInsurancePicker()} name="image" size={20} color={colors.colorDisabled} />
+                  <View style={styles.wrapperImgFooter}>
+                    <Icon onPress={() => selectPLInsurancePicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
                   <TextWrapper fontSize="12" marginTop="0" textAlign="left">
                     {i18n.t('certificateUpload.selectPLInsurance')}
