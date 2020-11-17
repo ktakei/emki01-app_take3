@@ -1,8 +1,7 @@
-import { Alert } from 'react-native';
-import actionTypes from "./actionTypes";
+import actionTypes from './actionTypes';
 import { save, clearAccessToken } from '../repositories/sessionRepo';
 import {
-  login
+  login,
 } from '../repositories/authRepo';
 import LoginRequest from '../repositories/remote/request/auth/LoginRequest';
 
@@ -15,13 +14,13 @@ export const loginSuccessAction = (payload) => ({
 
 export const isLoggedSuccess = (bool) => ({
   type: actionTypes.IS_LOGGED,
-  isLogged: bool
+  isLogged: bool,
 });
 
 export const loginErrorAction = (bool, messageError) => ({
   type: actionTypes.LOGIN_ERROR,
   hasError: bool,
-  messageError
+  messageError,
 });
 
 export const loginLoadingAction = (bool) => ({
@@ -53,11 +52,10 @@ export const asyncLoginAction = (payload) => (dispatch) => {
 // Logout
 export const logoutAction = (bool) => ({
   type: actionTypes.LOGOUT,
-  isLogged: bool
+  isLogged: bool,
 });
 
 export const asyncLogoutAction = (payload) => (dispatch) => authService.logout().then((res) => {
-    console.log(res);
-    clearAccessToken();
-    dispatch(logoutAction());
-  });
+  clearAccessToken();
+  dispatch(logoutAction());
+});

@@ -2,26 +2,21 @@ import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
-  TouchableOpacity,
-  CheckBox,
-  Modal,
   FlatList,
   StatusBar,
   Image
 } from 'react-native';
 import { useDispatch } from 'react-redux';
-import { VerticalContainer, TextWrapper } from '../styles/styledComponent';
+import { VerticalContainer } from '../styles/styledComponent';
 import colors from '../styles/colors';
 import styles from '../styles/RegisterInformationFinished';
 import ButtonComponent from '../components/ButtonComponent';
 import {asyncLogoutAction} from '../actions/authAction';
 import i18n from '../translations';
-import { get } from '../repositories/remote/network';
+import getList from '../repositories/remote/service/seller';
 
 
-function HomePage(props){
-  const { navigation } = props;
-
+function HomePage() {
   const [sellers, setSellers] = useState([]);
 
   const dispatch = useDispatch();
@@ -30,21 +25,44 @@ function HomePage(props){
   };
 
   useEffect(() => {
-    get('https://emki.ml/api/sellers').then(data => {
+    getList().then(data => {
       setSellers(data.data.data);
-      console.log(data.data.data);
-    }).catch(error => console.log(error));
+    });
   }, []);
+
+  const renderDataUser = (value) => {
+    return (
+      <View style={{backgroundColor:
+        colors.colorDisabled,
+        borderRadius: 20,
+        marginTop: 10,
+        display: 'flex',
+        flexDirection: 'row',
+      }}
+      >
+        <Image
+          source={{
+            uri: value.item.profile_photo_url
+          }}
+          style={{width: 100, height: '100%'}}
+        />
+        <View style={{ marginLeft: 20 }}>
+          <Text>Name: {value.item.name}</Text>
+          <Text>Phone: {value.item.phone}</Text>
+          <Text>Email: {value.item.email}</Text>
+        </View>
+      </View>
+    )
+  }
 
   return (
     <>
       <StatusBar barStyle="dark-content" />
       <VerticalContainer backgroundColor={colors.yellow} style={styles.container}>
         <FlatList
-          style={{flex: 1, marginTop: 200}}
           data={sellers}
-          renderItem={(item) => <Text>{item.name}</Text>}
-          keyExtractor={(item) => item.id}
+          renderItem={renderDataUser}
+          keyExtractor={(item) => item.id.toString()}
         />
         <View style={styles.wrapperItemContainer} />
         <View style={styles.wrapperButton}>
