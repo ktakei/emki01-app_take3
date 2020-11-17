@@ -33,6 +33,7 @@ export const asyncLoginAction = (payload) => (dispatch) => {
   const loginRequest = new LoginRequest();
   loginRequest.addParam(LoginRequest.Keys.EMAIL, payload.email);
   loginRequest.addParam(LoginRequest.Keys.PASSWORD, payload.password);
+  loginRequest.addParam(LoginRequest.Keys.LOGIN_TYPE, 'user');
   return login(loginRequest).then((res) => {
     if (res && res.user) {
       dispatch(loginLoadingAction(false));
