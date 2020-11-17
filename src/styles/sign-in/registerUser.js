@@ -79,6 +79,12 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     textAlign: "left"
   },
+
+  errorInput: {
+    color: colors.red,
+    fontSize: 12,
+    marginTop: 6,
+  }
 });
 
 export const InputTextElement = styled.TextInput({

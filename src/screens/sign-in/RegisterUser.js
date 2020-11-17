@@ -6,10 +6,11 @@ import {
   Modal,
   StatusBar,
   Platform,
+  Keyboard,
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles, { InputTextElement } from '../../styles/sign-in/registerUser';
@@ -17,56 +18,61 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
-import { registerUser } from '../../repositories/remote/service/authService';
-import LoadingComponent from '../../components/LoadingComponent';
-import { updateUserData } from '../../actions/createUserActions';
+import { updateUserData, asyncCheckEmailAction } from '../../actions/createUserActions';
 
 function RegisterUser (props){
   const { navigation } = props;
+
   const [isSelected, setIsSelected] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [mailAddress, setMailAddress] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [canNext, setCanNext] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-
+  let onSubmitting = false;
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (password === '' ||
-      confirmPassword === '' ||
-      password !== confirmPassword ||
-      !isSelected ||
-      password.length < 8 ||
-      confirmPassword.length < 8 ||
-      !Validator.email(mailAddress)
-    ) {
-      setCanNext(false);
-    } else {
-      setCanNext(true);
+  const [validationErrors, setValidationErrors] = useState('');
+
+  const [messageError, setMessageError] = useState('');
+
+  const isInvalid = () => {
+    let isError = false;
+    const validationInputErrors = {};
+    const errorEmail = Validator.isInvalidEmailResetPass(mailAddress);
+    const errorPassword = Validator.isInvalidPassword(password);
+    const errorConfirmPassword = Validator.isInvalidPasswordConfirm(password, confirmPassword);
+    if (errorEmail) {
+      validationInputErrors.mailAddress = errorEmail;
+      isError = true;
     }
-  }, [mailAddress, password, confirmPassword, isSelected]);
+    if (errorPassword) {
+      validationInputErrors.password = errorPassword;
+      isError = true;
+    }
+    if (errorConfirmPassword) {
+      validationInputErrors.confirmPassword = errorConfirmPassword;
+      isError = true;
+    }
+    setValidationErrors(validationInputErrors);
+    onSubmitting = false;
+
+    return isError;
+  };
 
   const onNextPress = async () => {
-    await setErrorMessage(null);
-    await setIsLoading(true);
-    const response = await registerUser({
-      email: mailAddress,
-      password,
-      password_confirmation: confirmPassword,
-    });
-    await setIsLoading(false);
-    if (response.errors && response.errors.email) {
-      setErrorMessage(response.errors.email[0]);
-    } else {
-      dispatch(updateUserData({
-        email: mailAddress,
-        password,
-        password_confirmation: confirmPassword,
-      }));
-      navigation.navigate('RegisterUserInformation');
+    Keyboard.dismiss();
+    if (onSubmitting) {
+      return;
+    }
+    onSubmitting = true;
+    if (!isInvalid()) {
+      if(!isSelected) {
+        setMessageError(i18n.t('registerUser.PleaseCheckermsUse'))
+      } else {
+        onSubmitting = false;
+        const data ={email: mailAddress, password, password_confirmation: confirmPassword};
+        dispatch(asyncCheckEmailAction(data));
+      }
     }
   };
 
@@ -80,7 +86,7 @@ function RegisterUser (props){
         showsVerticalScrollIndicator={false}
       >
         <StatusBar barStyle="dark-content" />
-        <LoadingComponent loading={isLoading} />
+
         <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
 
           <View style={styles.wrapperSteps}>
@@ -101,6 +107,9 @@ function RegisterUser (props){
               </Text>
             </TextWrapper>
             <InputTextElement autoCapitalize="none" onChangeText={(text) => setMailAddress(text)} />
+            {validationErrors.mailAddress ? (
+              <Text style={styles.errorInput}>※{validationErrors.mailAddress}</Text>
+                    ) : null}
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
@@ -111,6 +120,9 @@ function RegisterUser (props){
               secureTextEntry
               onChangeText={(text) => setPassword(text)}
             />
+            {validationErrors.password ? (
+              <Text style={styles.errorInput}>※{validationErrors.password}</Text>
+                    ) : null}
             <TextWrapper textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
               <Text style={styles.iconRequire}>
@@ -121,6 +133,13 @@ function RegisterUser (props){
               secureTextEntry
               onChangeText={(text) => setConfirmPassword(text)}
             />
+
+            {messageError ? (
+              <Text style={styles.errorInput}>※{messageError}</Text>
+            ) : null}
+            {validationErrors.confirmPassword ? (
+              <Text style={styles.errorInput}>※{validationErrors.confirmPassword}</Text>
+                    ) : null}
           </View>
 
           <View style={styles.checkboxContainer}>
@@ -140,11 +159,6 @@ function RegisterUser (props){
             </TouchableOpacity>
           </View>
 
-          <View>
-            <TextWrapper marginTop="20" color={colors.red} textAlign="left">
-              {errorMessage && (`※${  errorMessage}`)}
-            </TextWrapper>
-          </View>
         </VerticalContainer>
         <View style={styles.wrapperSteps} />
       </KeyboardAwareScrollView>
@@ -152,14 +166,13 @@ function RegisterUser (props){
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            disabled={!canNext}
             fontSize="30"
             height="55"
             width="130"
             isArrowRight
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
+            backgroundColor={colors.lightBlue}
           />
         </View>
       </View>
