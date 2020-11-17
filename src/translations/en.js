@@ -20,6 +20,7 @@ export default {
     notificationSendPassword: 'A password change email has been sent to the following email address.',
     notificationClickInTheEmail: 'Click the URL in the email and change your password.',
     ReturnLoginScreen: 'Return to login screen',
+    userNotFound: 'User not found',
   },
   registerUser: {
     newUserRegistration: 'New user registration',

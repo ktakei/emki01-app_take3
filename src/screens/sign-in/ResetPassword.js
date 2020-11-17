@@ -20,6 +20,7 @@ const ResetPassword = ({ navigation }) => {
   const [mailAddress, setMailAddress] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
   const isLoading = useSelector((state) => state.resetPassword.isLoading);
+  const hasError = useSelector((state) => state.resetPassword.hasError);
   let onSubmitting = false;
   const dispatch = useDispatch();
 
@@ -74,7 +75,7 @@ const ResetPassword = ({ navigation }) => {
             <Text style={resetPasswordStyle.iconRequire}>{'  '}※</Text>
           </TextWrapper>
           <InputTextElement
-            borderColor={validationErrors.mailAddress ? colors.red : colors.colorDisabled}
+            borderColor={validationErrors.mailAddress || hasError ? colors.red : colors.colorDisabled}
             placeholder={i18n.t('resetPasswords.enterYourEmail')}
             returnKeyType="done"
             autoCapitalize="none"
@@ -84,6 +85,7 @@ const ResetPassword = ({ navigation }) => {
           {validationErrors.mailAddress ? (
             <Text style={resetPasswordStyle.errorInput}>{validationErrors.mailAddress}</Text>
           ) : null}
+          {hasError && <Text style={resetPasswordStyle.errorInput}>{i18n.t('resetPasswords.userNotFound')}</Text>}
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
               title={i18n.t('resetPasswords.passwordReissueEmail')}

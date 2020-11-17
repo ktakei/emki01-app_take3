@@ -20,6 +20,7 @@ export default {
     notificationSendPassword: '以下のメールアドレス宛に、パスワード変更メールを送信しました。',
     notificationClickInTheEmail: 'メールに記載されたURLをクリックし、パスワードを変更してください。',
     ReturnLoginScreen: 'ログイン画面に戻る',
+    userNotFound: 'このメールアドレスがまだ登録してないのです。',
   },
   registerUser: {
     newUserRegistration: '新規ユーザー登録',

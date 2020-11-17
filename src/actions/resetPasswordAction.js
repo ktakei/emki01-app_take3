@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import actionTypes from "./actionTypes";
 import {
   resetPassword
