@@ -85,7 +85,7 @@ const SignInScreen = ({ navigation }) => {
           <View style={signInScreen.headerLogo}>
             <Image
               style={signInScreen.logoImage}
-              source={require('../../../assets/images/kitchen_car_login.png')}
+              source={require('../../../assets/images/logo.jpg')}
               resizeMode="contain"
             />
           </View>
