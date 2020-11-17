@@ -24,6 +24,7 @@ const mainBusiness = [
 ];
 
 const annualIncomeInformation = [
+  { label: i18n.t('registerUserInformation.noTime'), value: 0 },
   { label: i18n.t('registerUserInformation.oneTime'), value: 1 },
   { label: i18n.t('registerUserInformation.twoTime'), value: 2 },
   { label: i18n.t('registerUserInformation.from3To5Time'), value: 3 },

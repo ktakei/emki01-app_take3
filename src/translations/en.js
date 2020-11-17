@@ -124,6 +124,7 @@ export default {
     ForStudents: 'For students',
     AnnualIncomeInformation: 'Annual income information',
     none: '---',
+    noTime: 'No time',
     oneTime: 'One time',
     twoTime: 'Two time',
     from3To5Time: 'More than 3 to less than 5 time',

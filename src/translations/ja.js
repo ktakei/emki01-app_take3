@@ -124,6 +124,7 @@ export default {
     ForStudents: '学生の方',
     AnnualIncomeInformation: '年収情報',
     none: '---',
+    noTime: '0回',
     oneTime: '１回',
     twoTime: '２回',
     from3To5Time: '３回〜５回未満',
