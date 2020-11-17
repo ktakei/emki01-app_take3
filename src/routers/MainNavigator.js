@@ -50,7 +50,7 @@ function MainNavigator(props) {
           ]}
         >
           <AppStatusBar
-            backgroundColor={colors.aquamarineBlue}
+            backgroundColor={colors.yellow}
             barStyle="light-content"
           />
           {renderNavigator()}
