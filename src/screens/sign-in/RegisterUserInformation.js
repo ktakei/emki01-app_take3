@@ -154,6 +154,7 @@ const RegisterUserInformation = ({ navigation }) => {
               style={styles.stylesSelectDate}
               date={birthday}
               mode="date"
+              locale="ja"
               placeholder="yyyy/mm/dd"
               confirmBtnText="確認"
               cancelBtnText="キャンセル"
