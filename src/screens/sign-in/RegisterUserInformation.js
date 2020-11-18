@@ -17,6 +17,7 @@ import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/Common';
 import { updateUserData } from '../../actions/createUserActions';
 import companyBusiness from '../../constants/companyBusiness';
+import Validator from '../../utils/validation';
 
 const currentDate = moment()
   .utcOffset('+08:00')
@@ -60,33 +61,188 @@ const RegisterUserInformation = ({ navigation }) => {
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (selectIndividual === 0) {
-      if (name === '' || furiName === '' ||
-        phone === '' || streetAddress === '' ||
-        selectBusiness === null || openStoreTime === null ||
-        storeDesc === '' || (!worksHomepage && !sns && !signboard && !acquaintances && !relationship && !other)) {
-          setCanNext(false);
-      } else {
-        setCanNext(true);
-      }
-    } else if (companyName === '' || representativeName === '' ||
-        representativeFuriName === '' || representativePhone === '' ||
-        curator === '' || curatorFurigana === '' || landlineNumber === '' ||
-        selectCompany === null || openStoreTime === null || storeDesc === '' ||
-        (!worksHomepage && !sns && !signboard && !acquaintances && !relationship && !other)
-      ) {
-        setCanNext(false);
-      } else {
-        setCanNext(true);
-      }
-  }, [selectIndividual, name, furiName, phone,
-    selectGender, streetAddress, selectBusiness, openStoreTime, storeDesc,
-    worksHomepage, sns, signboard, acquaintances, relationship, other,
-    companyName, representativeName, representativeFuriName, representativePhone,
-    curator, curatorFurigana, landlineNumber, selectCompany
-  ]);
+  const [validationErrorsIndividual, setValidationErrorsIndividual] = useState('');
+  let onSubmittingIndividual = false;
 
+  const [validationErrorsCorporation, setValidationErrorsCorporation] = useState('');
+  let onSubmittingCorporation = false;
+
+    const isInvalidCorporation = () => {
+    let isError = false;
+    const validationInputErrors = {};
+    const errorCompanyName = Validator.isInvalidName(companyName);
+    const errorRepresentativeName = Validator.isInvalidRepresentativeName(representativeName);
+    const errorRepresentativeFuriName = Validator.isInvalidRepresentativeNameFrigana(representativeFuriName);
+    const errorStreetAddress = Validator.isInvalidAddress(streetAddress);
+    const errorRepresentativePhone = Validator.isInvalidPhone(representativePhone);
+    const errorCurator = Validator.isInvalidCurator(curator);
+    const errorCuratorFurigana = Validator.isInvalidCuratorFurigana(curatorFurigana);
+    const errorLandlineNumber = Validator.isInvalidPhone(landlineNumber);
+    const errorSelectCompany = Validator.isInvalidSelectCompany(selectCompany);
+    const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
+    const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
+    if (errorCompanyName) {
+      validationInputErrors.companyName = errorCompanyName;
+      isError = true;
+    }
+    if (errorRepresentativeName) {
+      validationInputErrors.representativeName = errorRepresentativeName;
+      isError = true;
+    }
+    if (errorRepresentativeFuriName) {
+      validationInputErrors.representativeFuriName = errorRepresentativeFuriName;
+      isError = true;
+    }
+    if (errorStreetAddress) {
+      validationInputErrors.streetAddress = errorStreetAddress;
+      isError = true;
+    }
+    if (errorRepresentativePhone) {
+      validationInputErrors.representativePhone = errorRepresentativePhone;
+      isError = true;
+    }
+    if (errorCuratorFurigana) {
+      validationInputErrors.curatorFurigana = errorCuratorFurigana;
+      isError = true;
+    }
+    if (errorCurator) {
+      validationInputErrors.curator = errorCurator;
+      isError = true;
+    }
+    if (errorLandlineNumber) {
+      validationInputErrors.landlineNumber = errorLandlineNumber;
+      isError = true;
+    }
+    if (errorSelectCompany) {
+      validationInputErrors.selectCompany = errorSelectCompany;
+      isError = true;
+    }
+    if (errorStoreTime) {
+      validationInputErrors.openStoreTime = errorStoreTime;
+      isError = true;
+    }
+    if (errorStoreDesc) {
+      validationInputErrors.storeDesc = errorStoreDesc;
+      isError = true;
+    }
+    setValidationErrorsCorporation(validationInputErrors);
+    onSubmittingCorporation = false;
+
+    return isError;
+  };
+
+  const isInvalidIndividual = () => {
+    let isError = false;
+    const validationInputErrors = {};
+    const errorName = Validator.isInvalidName(name);
+    const errorFrigana = Validator.isInvalidFrigana(furiName);
+    const errorPhone = Validator.isInvalidPhone(phone);
+    const errorStreetAddress = Validator.isInvalidAddress(streetAddress);
+    const errorSelectBusiness = Validator.isInvalidMainBusiness(selectBusiness);
+    const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
+    const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
+    if (errorName) {
+      validationInputErrors.name = errorName;
+      isError = true;
+    }
+    if (errorFrigana) {
+      validationInputErrors.furiName = errorFrigana;
+      isError = true;
+    }
+    if (errorPhone) {
+      validationInputErrors.phone = errorPhone;
+      isError = true;
+    }
+    if (errorStreetAddress) {
+      validationInputErrors.streetAddress = errorStreetAddress;
+      isError = true;
+    }
+    if (errorSelectBusiness) {
+      validationInputErrors.selectBusiness = errorSelectBusiness;
+      isError = true;
+    }
+    if (errorStoreTime) {
+      validationInputErrors.openStoreTime = errorStoreTime;
+      isError = true;
+    }
+    if (errorStoreDesc) {
+      validationInputErrors.storeDesc = errorStoreDesc;
+      isError = true;
+    }
+    setValidationErrorsIndividual(validationInputErrors);
+    onSubmittingIndividual = false;
+
+    return isError;
+  };
+
+  const onSubmit = () => {
+    if (selectIndividual === 0) {
+      Keyboard.dismiss();
+      if (onSubmittingIndividual) {
+        return;
+      }
+      onSubmittingIndividual = true;
+      if (!isInvalidIndividual()) {
+        let info = {
+          open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+          store_description: storeDesc,
+          type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+          type_know_other: typeKnowOther,
+          pro_product: prProduct,
+        };
+        if (selectIndividual === 0) {
+          userData.name = name;
+          userData.phone = phone;
+          info = {
+            user_type: selectIndividual,
+            furigana: furiName,
+            gender: selectGender,
+            birthday,
+            address: streetAddress,
+            occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
+            ...info
+          };
+        }
+        userData.info = info;
+        dispatch(updateUserData(userData));
+        navigation.navigate('RegisterItem', {
+          selectIndividual,
+        });
+      }
+    } else {
+      Keyboard.dismiss();
+      if (onSubmittingCorporation) {
+        return;
+      }
+      onSubmittingCorporation = true;
+      if (!isInvalidCorporation()) {
+        let infos = {
+          open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+          store_description: storeDesc,
+          type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+          type_know_other: typeKnowOther,
+          pro_product: prProduct,
+        };
+        infos = {
+          company_name: companyName,
+          representative_name: representativeName,
+          representative_name_furigana: representativeFuriName,
+          address: streetAddress,
+          representative_phone_number: representativePhone,
+          curator,
+          curator_furigana: curatorFurigana,
+          landline_number: landlineNumber,
+          occupation: companyBusiness.find(item => item.value === selectCompany).label,
+          ...infos
+        };
+        userData.infos = infos;
+        dispatch(updateUserData(userData));
+        navigation.navigate('RegisterItem', {
+          selectIndividual,
+        });
+    }
+  }
+}
   const renderInformationRegister = () => (
     <>
       {selectIndividual === 0 ? (
@@ -477,7 +633,160 @@ const RegisterUserInformation = ({ navigation }) => {
           <TextWrapper marginTop="0" fontSize={20} fontWeight="bold">
             {i18n.t('registerUserInformation.basicInformationRegistration')}
           </TextWrapper>
-
+          <TextWrapper color={colors.red} textAlign="left">
+            ※ {i18n.t('registerUserInformation.isRequiredItem')}
+          </TextWrapper>
+          {selectIndividual === 0 ? (
+            <View>
+              {validationErrorsIndividual.name ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.name}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.furiName ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.furiName}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.phone ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.phone}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.streetAddress ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.streetAddress}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.selectBusiness ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.selectBusiness}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.openStoreTime ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.openStoreTime}
+                </TextWrapper>
+                    ) : null}
+              {validationErrorsIndividual.storeDesc ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.storeDesc}
+                </TextWrapper>
+                    ) : null}
+            </View>
+          ) : (
+            <View>
+              {validationErrorsCorporation.companyName ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.companyName}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.representativeName ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.representativeName}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.representativeFuriName ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.representativeFuriName}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.streetAddress ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.streetAddress}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.representativePhone ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.representativePhone}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.curator ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.curator}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.curatorFurigana ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.curatorFurigana}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.landlineNumber ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.landlineNumber}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.selectCompany ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.selectCompany}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.openStoreTime ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.openStoreTime}
+                </TextWrapper>
+               ) : null}
+              {validationErrorsCorporation.storeDesc ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.storeDesc}
+                </TextWrapper>
+               ) : null}
+            </View>
+          )}
           <View>
             <RadioForm
               style={styles.width_100_space_around}
@@ -495,10 +804,6 @@ const RegisterUserInformation = ({ navigation }) => {
             />
           </View>
 
-          <TextWrapper color={colors.red} textAlign="left">
-            ※ {i18n.t('registerUserInformation.isRequiredItem')}
-          </TextWrapper>
-
           {renderInformationRegister()}
 
         </VerticalContainer>
@@ -507,53 +812,13 @@ const RegisterUserInformation = ({ navigation }) => {
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            disabled={!canNext}
             fontSize="30"
             height="55"
             width="130"
             isArrowRight
-            backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
+            backgroundColor={colors.lightBlue}
             title={i18n.t('registerUserInformation.next')}
-            onPress={() => {
-              let info = {
-                open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
-                store_description: storeDesc,
-                type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
-                type_know_other: typeKnowOther,
-                pro_product: prProduct,
-              };
-              if (selectIndividual === 0) {
-                userData.name = name;
-                userData.phone = phone;
-                info = {
-                  user_type: selectIndividual,
-                  furigana: furiName,
-                  gender: selectGender,
-                  birthday,
-                  address: streetAddress,
-                  occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
-                  ...info
-                };
-              } else {
-                info = {
-                  company_name: companyName,
-                  representative_name: representativeName,
-                  representative_name_furigana: representativeFuriName,
-                  address: streetAddress,
-                  representative_phone_number: representativePhone,
-                  curator,
-                  curator_furigana: curatorFurigana,
-                  landline_number: landlineNumber,
-                  occupation: companyBusiness.find(item => item.value === selectCompany).label,
-                  ...info
-                };
-              }
-              userData.info = info;
-              dispatch(updateUserData(userData));
-              navigation.navigate('RegisterItem', {
-                selectIndividual,
-              });
-            }}
+            onPress={() => onSubmit()}
           />
         </View>
       </View>
