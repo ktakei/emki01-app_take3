@@ -23,14 +23,12 @@ const styles = StyleSheet.create({
   },
   wrapperMessage: {
     backgroundColor: colors.yellow,
-    marginHorizontal: 15,
-    paddingHorizontal: 10,
-    paddingVertical: 20,
+    marginTop: 40,
   },
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    // justifyContent: 'center',
+    marginTop: 40,
   },
   headerContainer: {
     display: 'flex', flex: 0.6,

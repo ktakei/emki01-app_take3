@@ -35,53 +35,51 @@ function RegisterInformationFinished(props){
               <TextWrapper marginTop="0" fontSize={25} fontWeight="bold">{i18n.t('registerInformationFinished.registerInformationFinished')}</TextWrapper>
             </View>
             <View style={styles.wrapperItemContainer}>
-              <View style={styles.wrapperMessage}>
-                <TextWrapper textAlign='left' marginTop="0">
-                  {i18n.t('registerInformationFinished.messThankYouRegistration')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messSentEmailToYourRegisteredAddress')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.pleaseConfirm')}
-                </TextWrapper>
-                <View style={styles.horizontalLine}>
-                  <View style={styles.hideTopLine} />
-                  <View style={styles.hideLeftLine} />
-                </View>
-                <TextWrapper textAlign='left'>
-                  {i18n.t('registerInformationFinished.messtemporaryRegistration')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messRegistrationOfCustomerInformationCompleted')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messRegisteredEmailAddress')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messSendYouTheRequiredUsageID')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messReturnloggin')}
-                </TextWrapper>
-                <TextWrapper textAlign='left' marginTop="5">
-                  {i18n.t('registerInformationFinished.messLast')}
-                </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="0" fontSize={18}>
+                {i18n.t('registerInformationFinished.messThankYouRegistration')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messSentEmailToYourRegisteredAddress')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.pleaseConfirm')}
+              </TextWrapper>
+              <View style={styles.horizontalLine}>
+                <View style={styles.hideTopLine} />
+                <View style={styles.hideLeftLine} />
               </View>
+              <TextWrapper textAlign='left' fontSize={18}>
+                {i18n.t('registerInformationFinished.messtemporaryRegistration')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messRegistrationOfCustomerInformationCompleted')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messRegisteredEmailAddress')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messSendYouTheRequiredUsageID')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messReturnloggin')}
+              </TextWrapper>
+              <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+                {i18n.t('registerInformationFinished.messLast')}
+              </TextWrapper>
             </View>
           </VerticalContainer>
         </KeyboardAwareScrollView>
         <View style={styles.wrapperButton}>
-          <View style={styles.alignItems_center}>
-            <ButtonComponent
-              fontSize="30"
-              height="55"
-              width="280"
-              backgroundColor={colors.lightBlue}
-              title={i18n.t('resetPasswords.ReturnLoginScreen')}
-              onPress={() => navigation.navigate('SignInScreen')}
-            />
-          </View>
+          <ButtonComponent
+            fontSize="30"
+            paddingLeft="10"
+            paddingRight="10"
+            height="55"
+            fontWeight="bold"
+            backgroundColor={colors.lightBlue}
+            title={i18n.t('resetPasswords.ReturnLoginScreen')}
+            onPress={() => navigation.navigate('SignInScreen')}
+          />
         </View>
       </>
     );

@@ -25,6 +25,7 @@ export const asyncResetPasswordAction = (payload) => (dispatch) => {
   dispatch(resetPasswordLoadingAction(true));
   const resetPasswordRequest = new ResetPassword();
   resetPasswordRequest.addParam(ResetPassword.Keys.EMAIL, payload.email);
+  resetPasswordRequest.addParam(ResetPassword.Keys.LOGIN_TYPE, 'user');
   return resetPassword(resetPasswordRequest).then((res) => {
     if (res.status === 200) {
       dispatch(resetPasswordLoadingAction(false));
