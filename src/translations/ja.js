@@ -29,6 +29,7 @@ export default {
     acceptTheTermsOfUse: '利用規約に同意します。',
     registration: '登録',
     accountRegistration: 'アカウント登録',
+    PleaseCheckermsUse: '利用規約をチェックしてください。',
   },
   registerItem: {
     next: '次へ',

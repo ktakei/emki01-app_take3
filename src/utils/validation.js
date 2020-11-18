@@ -5,7 +5,7 @@ function isEmail(email) {
 }
 
 function isPassword(password) {
-  const re = /^.{6,}$/;
+  const re = /^.{8,}$/;
   return re.test(password);
 }
 
@@ -82,13 +82,13 @@ const isInvalidPassword = (pass) => {
   return error;
 };
 
-const isInvalidPasswordConfirm = (pass, passConfirm, translate) => {
+const isInvalidPasswordConfirm = (pass, passConfirm) => {
   let error = '';
 
   if (!required(passConfirm)) {
-    error = translate('enterPassConfirm');
+    error = 'パスワードを入力してください。';
   } else if (pass !== passConfirm) {
-    error = translate('passwordNotMatch');
+    error = 'パスワードが間違っています。';
   }
 
   return error;

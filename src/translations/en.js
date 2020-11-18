@@ -29,6 +29,7 @@ export default {
     acceptTheTermsOfUse: 'I accept the terms of use.',
     registration: 'Registration',
     accountRegistration: 'account registration',
+    PleaseCheckermsUse: 'Please check the terms of use.',
   },
   registerItem: {
     next: 'next',
