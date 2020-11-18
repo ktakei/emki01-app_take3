@@ -4,6 +4,8 @@ import {
   StatusBar,
   StyleSheet,
   ScrollView,
+  Alert,
+  Keyboard,
 } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -17,6 +19,7 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import provinces from '../../constants/provinces';
 import { updateUserData } from '../../actions/createUserActions';
+import Validator from '../../utils/validation';
 
 function RegisterActivityField(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -28,18 +31,46 @@ function RegisterActivityField(props){
     district: '',
   }]);
   const [canNext, setCanNext] = useState(false);
+  const [messageError, setMessageError] = useState('');
   const dispatch = useDispatch();
 
-  useEffect(() => {
+  let onSubmitting = false;
+
+  const isInvalid = () => {
+    let isError = false;
     for (let i = 0; i < addresses.length; i++) {
       if (addresses[i].district === '' || addresses[i].zip_code === '' || addresses[i].province === null) {
-        setCanNext(false);
-        break;
-      } else {
-        setCanNext(true);
+          setMessageError('住所を入力してください。')
+          isError = true;
       }
     }
-  }, [addresses]);
+    onSubmitting = false;
+
+    return isError;
+  };
+
+  const onSubmit = () => {
+    Keyboard.dismiss();
+    if (onSubmitting) {
+      return;
+    }
+    onSubmitting = true;
+    if (!isInvalid()) {
+      onSubmitting = false;
+      const copyAddress = [...addresses];
+      copyAddress.map((item, index) => {
+        const thisProvince = provinces.find(province => province.value === item.province);
+        if (thisProvince) {
+          copyAddress[index].province = thisProvince.label;
+        }
+      });
+      userData.address = copyAddress;
+      dispatch(updateUserData(userData));
+      navigation.navigate('CertificateUpload', {
+        selectIndividual,
+      });
+    }
+  }
 
   return (
     <>
@@ -68,6 +99,9 @@ function RegisterActivityField(props){
               <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
                 ※ {i18n.t('registerActivityField.requiredItem')}
               </TextWrapper>
+              {messageError ? (
+                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {messageError}</TextWrapper>
+            ) : null}
               {addresses.length > 0 && addresses.map((item, index) => (
                 <>
                   <View style={{
@@ -168,27 +202,13 @@ function RegisterActivityField(props){
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            disabled={!canNext}
             fontSize="30"
             height="55"
             width="130"
             isArrowRight
             title={i18n.t('registerItem.next')}
-            onPress={() => {
-              const copyAddress = [...addresses];
-              copyAddress.map((item, index) => {
-                const thisProvince = provinces.find(province => province.value === item.province);
-                if (thisProvince) {
-                  copyAddress[index].province = thisProvince.label;
-                }
-              });
-              userData.address = copyAddress;
-              dispatch(updateUserData(userData));
-              navigation.navigate('CertificateUpload', {
-                selectIndividual,
-              });
-            }}
-            backgroundColor={!canNext ? colors.colorDisabled : colors.lightBlue}
+            onPress={() => onSubmit()}
+            backgroundColor={colors.lightBlue}
           />
         </View>
       </View>
