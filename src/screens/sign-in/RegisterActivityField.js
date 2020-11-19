@@ -31,6 +31,7 @@ function RegisterActivityField(props){
     district: '',
   }]);
   const [canNext, setCanNext] = useState(false);
+  const [messageError, setMessageError] = useState('');
   const dispatch = useDispatch();
 
   let onSubmitting = false;
@@ -39,7 +40,7 @@ function RegisterActivityField(props){
     let isError = false;
     for (let i = 0; i < addresses.length; i++) {
       if (addresses[i].district === '' || addresses[i].zip_code === '' || addresses[i].province === null) {
-          Alert.alert('住所を入力してください。')
+          setMessageError('住所を入力してください。')
           isError = true;
       }
     }
@@ -98,6 +99,9 @@ function RegisterActivityField(props){
               <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
                 ※ {i18n.t('registerActivityField.requiredItem')}
               </TextWrapper>
+              {messageError ? (
+                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {messageError}</TextWrapper>
+            ) : null}
               {addresses.length > 0 && addresses.map((item, index) => (
                 <>
                   <View style={{
