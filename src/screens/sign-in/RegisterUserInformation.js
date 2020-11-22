@@ -248,40 +248,40 @@ const RegisterUserInformation = ({ navigation }) => {
       {selectIndividual === 0 ? (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement value={name} onChangeText={setName} />
           </HorizontalContainer>
+          <InputTextElement value={name} onChangeText={setName} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement value={furiName} onChangeText={setFuriName} />
           </HorizontalContainer>
+          <InputTextElement value={furiName} onChangeText={setFuriName} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              defaultValue={userData.email}
-              backgroundColor={colors.colorDisabled}
-              value={userData.email}
-              onFocus={() => Keyboard.dismiss()}
-            />
           </HorizontalContainer>
+          <InputTextElement
+            defaultValue={userData.email}
+            backgroundColor={colors.colorDisabled}
+            value={userData.email}
+            onFocus={() => Keyboard.dismiss()}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
           </HorizontalContainer>
+          <InputTextElement value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <View>
@@ -303,201 +303,175 @@ const RegisterUserInformation = ({ navigation }) => {
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <DatePicker
-              style={styles.stylesSelectDate}
-              date={birthday}
-              mode="date"
-              locale="ja"
-              placeholder="yyyy/mm/dd"
-              confirmBtnText="確認"
-              cancelBtnText="キャンセル"
-              format="YYYY/MM/DD"
-              minDate="1900-01-01"
-              maxDate={currentDate}
-              customStyles={{
-                dateIcon: {
-                  position: 'absolute',
-                  right: 0,
-                  top: 4,
-                  marginLeft: 0
-                },
+          </HorizontalContainer>
+          <View style={styles.wrapperCheckbox} />
+          <DatePicker
+            style={styles.calendarStyles}
+            date={birthday}
+            mode="date"
+            locale="ja"
+            placeholder="yyyy/mm/dd"
+            confirmBtnText="確認"
+            cancelBtnText="キャンセル"
+            format="YYYY/MM/DD"
+            minDate="1900-01-01"
+            maxDate={currentDate}
+            customStyles={{
+              dateIcon: {
+                position: 'absolute',
+                right: 0,
+                top: 4,
+                marginLeft: 0
+              },
+            }}
+            onDateChange={setBirthday}
+          />
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+          </HorizontalContainer>
+          <InputTextElement value={streetAddress} onChangeText={setStreetAddress} />
+
+          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
+              <TextWrapper color={colors.red}> ※</TextWrapper>
+            </TextWrapper>
+          </HorizontalContainer>
+          <View style={styles.wrapperCheckbox}>
+            <RNPickerSelect
+              placeholder={{
+                label: i18n.t('registerUserInformation.pleaseSelect'),
+                value: null,
               }}
-              onDateChange={setBirthday}
+              items={common.mainBusiness}
+              onValueChange={setSelectBusiness}
+              style={styles}
+              useNativeAndroidPickerStyle={false}
+              Icon={() => <DownBack style={styles.iconStyle} />}
             />
-          </HorizontalContainer>
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-            <InputTextElement value={streetAddress} onChangeText={setStreetAddress} />
-          </HorizontalContainer>
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-            <View style={styles.width_65}>
-              <RNPickerSelect
-                placeholder={{
-                  label: i18n.t('registerUserInformation.pleaseSelect'),
-                  value: null,
-                }}
-                items={common.mainBusiness}
-                onValueChange={setSelectBusiness}
-                style={styles}
-                useNativeAndroidPickerStyle={false}
-                Icon={() => <DownBack style={styles.iconStyle} />}
-              />
-            </View>
-          </HorizontalContainer>
+          </View>
         </>
       ) : (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={companyName}
-              onChangeText={setCompanyName}
-            />
           </HorizontalContainer>
+          <InputTextElement value={companyName} onChangeText={setCompanyName} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={representativeName}
-              onChangeText={setRepresentativeName}
-            />
           </HorizontalContainer>
+          <InputTextElement value={representativeName} onChangeText={setRepresentativeName} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={representativeFuriName}
-              onChangeText={setRepresentativeFuriName}
-            />
           </HorizontalContainer>
+          <InputTextElement value={representativeFuriName} onChangeText={setRepresentativeFuriName} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={streetAddress}
-              onChangeText={setStreetAddress}
-            />
           </HorizontalContainer>
+          <InputTextElement value={streetAddress} onChangeText={setStreetAddress} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.representative_phone')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              keyboardType="phone-pad"
-              value={representativePhone}
-              onChangeText={setRepresentativePhone}
-            />
           </HorizontalContainer>
+          <InputTextElement
+            keyboardType="phone-pad"
+            value={representativePhone}
+            onChangeText={setRepresentativePhone}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.person_in_charge_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={curator}
-              onChangeText={setCurator}
-            />
           </HorizontalContainer>
+          <InputTextElement value={curator} onChangeText={setCurator} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.person_in_charge_furi_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              value={curatorFurigana}
-              onChangeText={setCuratorFurigana}
-            />
           </HorizontalContainer>
+          <InputTextElement value={curatorFurigana} onChangeText={setCuratorFurigana} />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.contact_phone')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              width="50%"
-              keyboardType="phone-pad"
-              value={landlineNumber}
-              onChangeText={setLandlineNumber}
-            />
           </HorizontalContainer>
+          <InputTextElement
+            keyboardType="phone-pad"
+            value={landlineNumber}
+            onChangeText={setLandlineNumber}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <InputTextElement
-              editable={false}
-              width="50%"
-              defaultValue={userData.email}
-              backgroundColor={colors.colorDisabled}
-            />
           </HorizontalContainer>
+          <InputTextElement
+            editable={false}
+            defaultValue={userData.email}
+            backgroundColor={colors.colorDisabled}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
+            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
-            <View style={styles.width_50}>
-              <RNPickerSelect
-                placeholder={{
-                  label: i18n.t('registerUserInformation.pleaseSelect'),
-                  value: null,
-                }}
-                items={companyBusiness}
-                onValueChange={(value) => setSelectCompany(value)}
-                style={styles}
-                useNativeAndroidPickerStyle={false}
-                Icon={() => <DownBack style={styles.iconStyle} />}
-              />
-            </View>
           </HorizontalContainer>
+          <View style={styles.wrapperCheckbox}>
+            <RNPickerSelect
+              placeholder={{
+                label: i18n.t('registerUserInformation.pleaseSelect'),
+                value: null,
+              }}
+              items={companyBusiness}
+              onValueChange={(value) => setSelectCompany(value)}
+              style={styles}
+              useNativeAndroidPickerStyle={false}
+              Icon={() => <DownBack style={styles.iconStyle} />}
+            />
+          </View>
         </>
       )}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <View style={styles.width_100_pl_5_pr_5}>
+        <View style={styles.col_1}>
           <RNPickerSelect
             placeholder={{
               label: i18n.t('registerUserInformation.none'),
@@ -513,27 +487,22 @@ const RegisterUserInformation = ({ navigation }) => {
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
 
-      <TextWrapper marginTop="5" fontSize='13'>
+      <TextWrapper marginTop="5" fontSize='14'>
         {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
       </TextWrapper>
 
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <View style={styles.width_100_align_center}>
-          <InputTextElement
-            onChangeText={setStoreDesc}
-            width="90%"
-            placeholder={i18n.t('registerUserInformation.pleaseFillIn')}
-          />
-        </View>
-      </HorizontalContainer>
+      <InputTextElement
+        onChangeText={setStoreDesc}
+        placeholder={i18n.t('registerUserInformation.pleaseFillIn')}
+      />
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
@@ -544,7 +513,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={worksHomepage}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -553,7 +522,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={sns}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -562,7 +531,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={signboard}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -571,7 +540,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={acquaintances}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -580,7 +549,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={relationship}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.yellow}>
@@ -590,27 +559,24 @@ const RegisterUserInformation = ({ navigation }) => {
             isChecked={other}
             checkBoxColor={colors.lightBlue}
           />
-          <TextWrapper fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
+          <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
         </View>
         <InputTextElement
+          width="65%"
+          marginTop="0"
           onChangeText={setTypeKnowOther}
           placeholder={i18n.t('registerUserInformation.EntryField')}
         />
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
+        <TextWrapper fontSize="18" fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
       </HorizontalContainer>
 
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <View style={styles.width_100_align_center}>
-          <InputTextElement
-            width="100%"
-            placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
-            onChangeText={setPrProduct}
-          />
-        </View>
-      </HorizontalContainer>
+      <InputTextElement
+        placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
+        onChangeText={setPrProduct}
+      />
     </>
   )
 
@@ -643,7 +609,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.name}
+                >※ {validationErrorsIndividual.name}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.furiName ? (
@@ -651,7 +617,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.furiName}
+                >※ {validationErrorsIndividual.furiName}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.phone ? (
@@ -659,7 +625,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.phone}
+                >※ {validationErrorsIndividual.phone}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.streetAddress ? (
@@ -667,7 +633,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.streetAddress}
+                >※ {validationErrorsIndividual.streetAddress}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.selectBusiness ? (
@@ -675,7 +641,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.selectBusiness}
+                >※ {validationErrorsIndividual.selectBusiness}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.openStoreTime ? (
@@ -683,7 +649,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.openStoreTime}
+                >※ {validationErrorsIndividual.openStoreTime}
                 </TextWrapper>
                     ) : null}
               {validationErrorsIndividual.storeDesc ? (
@@ -691,7 +657,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsIndividual.storeDesc}
+                >※ {validationErrorsIndividual.storeDesc}
                 </TextWrapper>
                     ) : null}
             </View>
@@ -702,7 +668,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.companyName}
+                >※ {validationErrorsCorporation.companyName}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.representativeName ? (
@@ -710,7 +676,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.representativeName}
+                >※ {validationErrorsCorporation.representativeName}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.representativeFuriName ? (
@@ -718,7 +684,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.representativeFuriName}
+                >※ {validationErrorsCorporation.representativeFuriName}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.streetAddress ? (
@@ -726,7 +692,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.streetAddress}
+                >※ {validationErrorsCorporation.streetAddress}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.representativePhone ? (
@@ -734,7 +700,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.representativePhone}
+                >※ {validationErrorsCorporation.representativePhone}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.curator ? (
@@ -742,7 +708,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.curator}
+                >※ {validationErrorsCorporation.curator}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.curatorFurigana ? (
@@ -750,7 +716,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.curatorFurigana}
+                >※ {validationErrorsCorporation.curatorFurigana}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.landlineNumber ? (
@@ -758,7 +724,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.landlineNumber}
+                >※ {validationErrorsCorporation.landlineNumber}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.selectCompany ? (
@@ -766,7 +732,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.selectCompany}
+                >※ {validationErrorsCorporation.selectCompany}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.openStoreTime ? (
@@ -774,7 +740,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.openStoreTime}
+                >※ {validationErrorsCorporation.openStoreTime}
                 </TextWrapper>
                ) : null}
               {validationErrorsCorporation.storeDesc ? (
@@ -782,7 +748,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   marginTop="10"
                   color={colors.red}
                   textAlign="left"
-                >※{validationErrorsCorporation.storeDesc}
+                >※ {validationErrorsCorporation.storeDesc}
                 </TextWrapper>
                ) : null}
             </View>
