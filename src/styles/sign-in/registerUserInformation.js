@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.yellow,
   },
 
+  col_1: {
+    flex: 1,
+  },
+
   paddingHorizontal_15: {
     paddingHorizontal: 15,
     backgroundColor: colors.yellow,
@@ -73,10 +77,8 @@ export const styles = StyleSheet.create({
   },
 
   calendarStyles: {
-    flexGrow: 0.1,
-    marginTop: -5,
-    justifyContent: 'center',
-    alignContent: 'center',
+    width: '100%',
+    backgroundColor: colors.white,
   },
 
   iconStyle: {
@@ -87,14 +89,6 @@ export const styles = StyleSheet.create({
   wrapperCheckbox: {
     alignItems: 'center',
     marginTop: 10,
-  },
-
-  width_65: {
-    width: '65%',
-  },
-
-  width_50: {
-    width: '50%',
   },
 
   width_215_px: {
@@ -109,17 +103,6 @@ export const styles = StyleSheet.create({
 
   fontSize_20: {
     fontSize: 20,
-  },
-
-  width_100_pl_5_pr_5: {
-    width: '100%',
-    paddingLeft: '5%',
-    paddingRight: '5%',
-  },
-
-  width_100_align_center: {
-    width: '100%',
-    alignItems: 'center',
   },
 
   width_100_space_around: {
@@ -138,17 +121,8 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
 
-  marginLeft_20: {
-    marginLeft: 20,
-  },
-
   alignItems_center: {
     alignItems: 'center',
-  },
-
-  stylesSelectDate: {
-    width: '65%',
-    backgroundColor: colors.white,
   },
 
   inputIOS: {
@@ -187,8 +161,9 @@ export const InputTextElement = styled.TextInput({
   borderWidth: 1,
   position: 'relative',
   paddingLeft: (props) => props.paddingLeft || 6,
+  marginTop: (props) => props.marginTop || 10,
   height: 28,
-  width: (props) => props.width || '65%',
+  width: (props) => props.width || '100%',
   color: colors.black
 });
 
