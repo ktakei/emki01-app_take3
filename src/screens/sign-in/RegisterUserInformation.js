@@ -216,14 +216,14 @@ const RegisterUserInformation = ({ navigation }) => {
       }
       onSubmittingCorporation = true;
       if (!isInvalidCorporation()) {
-        let infos = {
+        let info = {
           open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
           store_description: storeDesc,
           type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
           type_know_other: typeKnowOther,
           pro_product: prProduct,
         };
-        infos = {
+        info = {
           company_name: companyName,
           representative_name: representativeName,
           representative_name_furigana: representativeFuriName,
@@ -233,9 +233,9 @@ const RegisterUserInformation = ({ navigation }) => {
           curator_furigana: curatorFurigana,
           landline_number: landlineNumber,
           occupation: companyBusiness.find(item => item.value === selectCompany).label,
-          ...infos
+          ...info
         };
-        userData.infos = infos;
+        userData.info = info;
         dispatch(updateUserData(userData));
         navigation.navigate('RegisterItem', {
           selectIndividual,
@@ -564,6 +564,8 @@ const RegisterUserInformation = ({ navigation }) => {
         <InputTextElement
           width="65%"
           marginTop="0"
+          editable={!!other}
+          backgroundColor={other ? colors.white : colors.colorDisabled}
           onChangeText={setTypeKnowOther}
           placeholder={i18n.t('registerUserInformation.EntryField')}
         />
