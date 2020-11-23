@@ -564,6 +564,8 @@ const RegisterUserInformation = ({ navigation }) => {
         <InputTextElement
           width="65%"
           marginTop="0"
+          editable={!!other}
+          backgroundColor={other ? colors.white : colors.colorDisabled}
           onChangeText={setTypeKnowOther}
           placeholder={i18n.t('registerUserInformation.EntryField')}
         />

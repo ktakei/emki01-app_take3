@@ -204,7 +204,7 @@ function RegisterItem(props){
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerItem.next')}
             onPress={() => {
-              userData.info.registration_information = [
+              userData.infos.registration_information = [
                 restaurantBusiness,
                 confectioneryManufacturing,
                 coffeeBusiness,
@@ -213,10 +213,10 @@ function RegisterItem(props){
                 dairyBusiness,
                 seafoodBusiness,
               ];
-              userData.info.product_name = productName;
-              userData.info.price_from = priceFrom;
-              userData.info.price_to = priceTo;
-              userData.info.price_type = selectIdentity;
+              userData.infos.product_name = productName;
+              userData.infos.price_from = priceFrom;
+              userData.infos.price_to = priceTo;
+              userData.infos.price_type = selectIdentity;
               dispatch(updateUserData(userData));
               navigation.navigate('RegisterActivityField', {
                 individual,
