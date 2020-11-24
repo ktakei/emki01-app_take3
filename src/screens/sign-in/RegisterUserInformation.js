@@ -67,6 +67,11 @@ const RegisterUserInformation = ({ navigation }) => {
   const [validationErrorsCorporation, setValidationErrorsCorporation] = useState('');
   let onSubmittingCorporation = false;
 
+  useEffect(() => {
+    setValidationErrorsIndividual('')
+    setValidationErrorsCorporation('')
+  }, [selectIndividual]);
+
     const isInvalidCorporation = () => {
     let isError = false;
     const validationInputErrors = {};
