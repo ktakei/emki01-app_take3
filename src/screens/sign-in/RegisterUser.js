@@ -106,7 +106,11 @@ function RegisterUser (props){
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement autoCapitalize="none" onChangeText={(text) => setMailAddress(text)} />
+            <InputTextElement
+              autoCapitalize="none"
+              value={mailAddress}
+              onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
+            />
             {validationErrors.mailAddress ? (
               <Text style={styles.errorInput}>※{validationErrors.mailAddress}</Text>
                     ) : null}
@@ -118,7 +122,8 @@ function RegisterUser (props){
             </TextWrapper>
             <InputTextElement
               secureTextEntry
-              onChangeText={(text) => setPassword(text)}
+              value={password}
+              onChangeText={text => setPassword(text.replace(/\s/g, ''))}
             />
             {validationErrors.password ? (
               <Text style={styles.errorInput}>※{validationErrors.password}</Text>
@@ -131,7 +136,8 @@ function RegisterUser (props){
             </TextWrapper>
             <InputTextElement
               secureTextEntry
-              onChangeText={(text) => setConfirmPassword(text)}
+              value={confirmPassword}
+              onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
             />
 
             {messageError ? (

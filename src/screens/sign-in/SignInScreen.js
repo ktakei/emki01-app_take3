@@ -111,7 +111,7 @@ const SignInScreen = ({ navigation }) => {
               style={signInScreen.textInput}
               placeholderTextColor="#ffffff"
               value={email}
-              onChangeText={text => setEmail(text)}
+              onChangeText={text => setEmail(text.replace(/\s/g, ''))}
             />
             {validationErrors.email ? (
               <Text style={signInScreen.errorInput}>{validationErrors.email}</Text>
@@ -126,7 +126,7 @@ const SignInScreen = ({ navigation }) => {
               style={signInScreen.textInput}
               placeholderTextColor="#ffffff"
               value={password}
-              onChangeText={text => setPassword(text)}
+              onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               secureTextEntry
             />
             {validationErrors.password ? (

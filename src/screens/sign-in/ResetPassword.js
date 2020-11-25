@@ -80,7 +80,7 @@ const ResetPassword = ({ navigation }) => {
             returnKeyType="done"
             autoCapitalize="none"
             value={mailAddress}
-            onChangeText={(text) => setMailAddress(text)}
+            onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
           />
           {validationErrors.mailAddress ? (
             <Text style={resetPasswordStyle.errorInput}>{validationErrors.mailAddress}</Text>

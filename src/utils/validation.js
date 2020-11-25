@@ -1,11 +1,10 @@
-import { Alert } from 'react-native';
 function isEmail(email) {
   const re = /^[a-z0-9]+(?:[\.\-_][a-z0-9]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
   return re.test(email);
 }
 
 function isPassword(password) {
-  const re = /^.{8,}$/;
+  const re = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
   return re.test(password);
 }
 
@@ -19,34 +18,22 @@ function isNumberForPhone(string) {
   return re.test(string);
 }
 
-const required = (text) => {
-  return !!(text && text.trim() !== '');
-};
+const required = (text) => !!(text && text.trim() !== '');
 
-const password = (text) => {
-  return !!(text && text !== '' && text.length <= 255);
-};
+const password = (text) => !!(text && text !== '' && text.length <= 255);
 
 const isValidName = (name) => {
   const regex = /^[a-zA-z一-龯ぁ-んァ-ン ]+$/;
   return regex.test(name);
 };
 
-const email = (text) => {
-  return !!(text && text !== '' && isEmail(text));
-};
+const email = (text) => !!(text && text !== '' && isEmail(text));
 
-const phone = (text) => {
-  return !!(text && text !== '' && text.length <= 16 && text.length >= 10);
-};
+const phone = (text) => !!(text && text !== '' && text.length <= 16 && text.length >= 10);
 
-const isValue = (text) => {
-  return !!(text && text !== '');
-};
+const isValue = (text) => !!(text && text !== '');
 
-const maxLength = (text, limit = 255) => {
-  return !!(text && text.length <= limit);
-};
+const maxLength = (text, limit = 255) => !!(text && text.length <= limit);
 
 const isInvalidEmailResetPass = (mail) => {
   let error = '';
@@ -234,7 +221,7 @@ const Validator = {
   isInvalidCurator,
   isInvalidCuratorFurigana,
   isInvalidSelectCompany,
-  
+
 };
 
 export default Validator;
