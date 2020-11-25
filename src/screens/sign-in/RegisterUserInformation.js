@@ -70,9 +70,6 @@ const RegisterUserInformation = ({ navigation }) => {
   useEffect(() => {
     setValidationErrorsIndividual('')
     setValidationErrorsCorporation('')
-    setPrProduct('')
-    setOther(false)
-    setTypeKnowOther('')
   }, [selectIndividual]);
 
     const isInvalidCorporation = () => {
