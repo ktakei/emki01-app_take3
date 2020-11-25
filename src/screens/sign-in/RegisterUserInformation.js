@@ -86,7 +86,10 @@ const RegisterUserInformation = ({ navigation }) => {
     const errorSelectCompany = Validator.isInvalidSelectCompany(selectCompany);
     const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
     const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
-    if (errorCompanyName) {
+    const errorTypeKnowOther = Validator.isInvalidOther(typeKnowOther);
+    const errorPrProduct = Validator.isInvalidPrProduct(prProduct);
+
+      if (errorCompanyName) {
       validationInputErrors.companyName = errorCompanyName;
       isError = true;
     }
@@ -130,6 +133,23 @@ const RegisterUserInformation = ({ navigation }) => {
       validationInputErrors.storeDesc = errorStoreDesc;
       isError = true;
     }
+    if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
+      validationInputErrors.messageQuestionError = 'キーワードを入力してください。';
+      isError = true;
+    }
+    if (other) {
+      if (errorTypeKnowOther) {
+        validationInputErrors.other = errorTypeKnowOther;
+        isError = true;
+      }
+    }
+    if (prProduct.length > 255) {
+      if (errorPrProduct) {
+        validationInputErrors.prProduct = errorPrProduct;
+        isError = true;
+      }
+    }
+
     setValidationErrorsCorporation(validationInputErrors);
     onSubmittingCorporation = false;
 
@@ -146,6 +166,9 @@ const RegisterUserInformation = ({ navigation }) => {
     const errorSelectBusiness = Validator.isInvalidMainBusiness(selectBusiness);
     const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
     const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
+    const errorTypeKnowOther = Validator.isInvalidOther(typeKnowOther);
+    const errorPrProduct = Validator.isInvalidPrProduct(prProduct);
+
     if (errorName) {
       validationInputErrors.name = errorName;
       isError = true;
@@ -174,6 +197,23 @@ const RegisterUserInformation = ({ navigation }) => {
       validationInputErrors.storeDesc = errorStoreDesc;
       isError = true;
     }
+    if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
+      validationInputErrors.messageQuestionError = 'キーワードを入力してください。';
+      isError = true;
+    }
+    if (other) {
+      if (errorTypeKnowOther) {
+        validationInputErrors.other = errorTypeKnowOther;
+        isError = true;
+      }
+    }
+    if (prProduct.length > 255) {
+      if (errorPrProduct) {
+        validationInputErrors.prProduct = errorPrProduct;
+        isError = true;
+      }
+    }
+
     setValidationErrorsIndividual(validationInputErrors);
     onSubmittingIndividual = false;
 
@@ -667,6 +707,30 @@ const RegisterUserInformation = ({ navigation }) => {
                 >※ {validationErrorsIndividual.storeDesc}
                 </TextWrapper>
                     ) : null}
+              {validationErrorsIndividual.messageQuestionError ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{ validationErrorsIndividual.messageQuestionError}
+                </TextWrapper>
+              ) : null}
+              {validationErrorsIndividual.other ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.other}
+                </TextWrapper>
+              ) : null}
+              {validationErrorsIndividual.prProduct ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsIndividual.prProduct}
+                </TextWrapper>
+              ) : null}
             </View>
           ) : (
             <View>
@@ -758,6 +822,30 @@ const RegisterUserInformation = ({ navigation }) => {
                 >※ {validationErrorsCorporation.storeDesc}
                 </TextWrapper>
                ) : null}
+              {validationErrorsCorporation.messageQuestionError ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※ {validationErrorsCorporation.messageQuestionError}
+                </TextWrapper>
+              ) : null}
+              {validationErrorsCorporation.other ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.other}
+                </TextWrapper>
+              ) : null}
+              {validationErrorsCorporation.prProduct ? (
+                <TextWrapper
+                  marginTop="10"
+                  color={colors.red}
+                  textAlign="left"
+                >※{validationErrorsCorporation.prProduct}
+                </TextWrapper>
+              ) : null}
             </View>
           )}
           <View>

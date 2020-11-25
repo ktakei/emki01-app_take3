@@ -20,7 +20,7 @@ function isNumberForPhone(string) {
 
 const required = (text) => !!(text && text.trim() !== '');
 
-const password = (text) => !!(text && text !== '' && text.length <= 255);
+const password = (text) => !!(text && text !== '' && text.length <= 15);
 
 const isValidName = (name) => {
   const regex = /^[a-zA-z一-龯ぁ-んァ-ン ]+$/;
@@ -29,7 +29,7 @@ const isValidName = (name) => {
 
 const email = (text) => !!(text && text !== '' && isEmail(text));
 
-const phone = (text) => !!(text && text !== '' && text.length <= 16 && text.length >= 10);
+const phone = (text) => !!(text && text !== '' && text.length <= 15 && text.length >= 10);
 
 const isValue = (text) => !!(text && text !== '');
 
@@ -89,6 +89,8 @@ const isInvalidName = (text) => {
   let error = '';
   if (!required(text)) {
     error = 'お名前を入力してください。';
+  } else if (!maxLength(text)) {
+    error = 'お名前が255文字以下で入力してください。';
   }
 
   return error;
@@ -98,6 +100,8 @@ const isInvalidFrigana = (text) => {
   let error = '';
   if (!required(text)) {
     error = 'フリガナを入力してください。';
+  } else if (!maxLength(text)) {
+    error = '会社名が255文字以下で入力してください。';
   }
 
   return error;
@@ -106,8 +110,10 @@ const isInvalidFrigana = (text) => {
 
 const isInvalidPhone = (text) => {
   let error = '';
-  if (!phone(text)) {
+  if (!required(text)) {
     error = '電話番号を入力してください。';
+  } else if (!phone(text)) {
+    error = '電話番号を正しく入力してください。';
   } else if (!isNumberForPhone(text)) {
     error = '電話番号を正しく入力してください。';
   }
@@ -119,6 +125,8 @@ const isInvalidAddress = (text) => {
   let error = '';
   if (!required(text)) {
     error = '住所を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '住所が255文字以下で入力してください。';
   }
 
   return error;
@@ -146,6 +154,8 @@ const isInvalidStoreDesc = (text) => {
   let error = '';
   if (!required(text)) {
     error = '出店詳細を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '出店詳細が255文字以下で入力してください。';
   }
 
   return error;
@@ -155,6 +165,8 @@ const isInvalidRepresentativeName = (text) => {
   let error = '';
   if (!required(text)) {
     error = '代表者名を入力してください。';
+  }else if (!maxLength(text)) {
+    error = '担当者名が255文字以下で入力してください。';
   }
 
   return error;
@@ -164,6 +176,8 @@ const isInvalidRepresentativeNameFrigana = (text) => {
   let error = '';
   if (!required(text)) {
     error = '代表者名（フリガナ）を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '担当者名（フリガナ）が255文字以下で入力してください。';
   }
 
   return error;
@@ -173,6 +187,8 @@ const isInvalidCurator = (text) => {
   let error = '';
   if (!required(text)) {
     error = '担当者名を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '担当者名が255文字以下で入力してください。';
   }
 
   return error;
@@ -182,6 +198,8 @@ const isInvalidCuratorFurigana = (text) => {
   let error = '';
   if (!required(text)) {
     error = '担当者名(フリガナ)を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '担当者名(フリガナ)が255文字以下で入力してください。';
   }
 
   return error;
@@ -191,6 +209,26 @@ const isInvalidSelectCompany = (text) => {
   let error = '';
   if (!isValue(text)) {
     error = 'メインの事業を選択してください。';
+  }
+
+  return error;
+};
+
+const isInvalidOther = (text) => {
+  let error = '';
+  if (!required(text)) {
+    error = 'そのほかの記入欄を入力してください。';
+  } else if (!maxLength(text)) {
+    error = 'その他の記入欄が255文字以下で入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidPrProduct = (text) => {
+  let error = '';
+  if (!maxLength(text)) {
+    error = '販売商品が255文字以下で入力してください。';
   }
 
   return error;
@@ -221,6 +259,8 @@ const Validator = {
   isInvalidCurator,
   isInvalidCuratorFurigana,
   isInvalidSelectCompany,
+  isInvalidOther,
+  isInvalidPrProduct,
 
 };
 
