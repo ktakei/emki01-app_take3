@@ -199,7 +199,7 @@ function RegisterActivityField(props){
                       editingAddress.province = value;
                       setAddresses(copyAddresses);
                     }}
-                    value={item.province}
+                    value={addresses.province}
                     style={pickerSelectStyles}
                     useNativeAndroidPickerStyle={false}
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
