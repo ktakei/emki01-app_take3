@@ -79,10 +79,10 @@ const RegisterUserInformation = ({ navigation }) => {
     const errorRepresentativeName = Validator.isInvalidRepresentativeName(representativeName);
     const errorRepresentativeFuriName = Validator.isInvalidRepresentativeNameFrigana(representativeFuriName);
     const errorStreetAddress = Validator.isInvalidAddress(streetAddress);
-    const errorRepresentativePhone = Validator.isInvalidPhone(representativePhone);
+    const errorRepresentativePhone = Validator.isInvalidRepresentativePhone(representativePhone);
     const errorCurator = Validator.isInvalidCurator(curator);
     const errorCuratorFurigana = Validator.isInvalidCuratorFurigana(curatorFurigana);
-    const errorLandlineNumber = Validator.isInvalidPhone(landlineNumber);
+    const errorLandlineNumber = Validator.isInvalidSmartPhone(landlineNumber);
     const errorSelectCompany = Validator.isInvalidSelectCompany(selectCompany);
     const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
     const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);

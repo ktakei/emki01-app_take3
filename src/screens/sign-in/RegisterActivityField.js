@@ -32,18 +32,49 @@ function RegisterActivityField(props){
   }]);
   const [canNext, setCanNext] = useState(false);
   const [messageError, setMessageError] = useState('');
+  const [district, setDistrict] = useState('');
+  const [zipCode, setZipCode] = useState('');
+  const [province, setProvince] = useState('');
   const dispatch = useDispatch();
 
   let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
+    const validationInputErrors = {};
+
     for (let i = 0; i < addresses.length; i++) {
-      if (addresses[i].district === '' || addresses[i].zip_code === '' || addresses[i].province === null) {
-          setMessageError('住所を入力してください。')
-          isError = true;
+      if (addresses[i].zip_code === '') {
+        setZipCode('郵便番号を入力してください。')
+        validationInputErrors.zipCode = '郵便番号を入力してください。';
+        isError = true;
+      }
+
+      if (addresses[i].zip_code.length > 10) {
+        setZipCode('郵便番号を正しく入力してください。')
+        validationInputErrors.zipCode = '郵便番号を正しく入力してください。';
+        isError = true;
+      }
+
+      if (addresses[i].province === null) {
+        setProvince('都道府県を選択してください。')
+        validationInputErrors.province = '都道府県を選択してください。';
+        isError = true;
+      }
+
+      if (addresses[i].district === '') {
+        setDistrict('都市区を入力してください。')
+        validationInputErrors.district = '都市区を入力してください。';
+        isError = true;
+      }
+
+      if (addresses[i].district.length > 255) {
+        setDistrict('都市区が255文字以下で入力してください。')
+        validationInputErrors.district = '都市区が255文字以下で入力してください。';
+        isError = true;
       }
     }
+    setMessageError(validationInputErrors);
     onSubmitting = false;
 
     return isError;
@@ -99,9 +130,19 @@ function RegisterActivityField(props){
               <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
                 ※ {i18n.t('registerActivityField.requiredItem')}
               </TextWrapper>
-              {messageError ? (
-                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {messageError}</TextWrapper>
-            ) : null}
+
+              {messageError.zipCode ? (
+                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
+              ) : null}
+
+              {messageError.province ? (
+                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
+              ) : null}
+
+              {messageError.district ? (
+                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
+              ) : null}
+
               {addresses.length > 0 && addresses.map((item, index) => (
                 <>
                   <View style={{
@@ -128,6 +169,7 @@ function RegisterActivityField(props){
                   </View>
                   <TextWrapper marginTop='20' textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.postalCode')}
+                    <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
                   <InputTextElement
                     placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
