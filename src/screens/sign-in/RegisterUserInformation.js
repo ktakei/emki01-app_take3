@@ -75,7 +75,7 @@ const RegisterUserInformation = ({ navigation }) => {
     const isInvalidCorporation = () => {
     let isError = false;
     const validationInputErrors = {};
-    const errorCompanyName = Validator.isInvalidName(companyName);
+    const errorCompanyName = Validator.isInvalidCompanyNameName(companyName);
     const errorRepresentativeName = Validator.isInvalidRepresentativeName(representativeName);
     const errorRepresentativeFuriName = Validator.isInvalidRepresentativeNameFrigana(representativeFuriName);
     const errorStreetAddress = Validator.isInvalidAddress(streetAddress);
@@ -134,7 +134,7 @@ const RegisterUserInformation = ({ navigation }) => {
       isError = true;
     }
     if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
-      validationInputErrors.messageQuestionError = 'キーワードを入力してください。';
+      validationInputErrors.messageQuestionError = '出店場を知ったきっかけを選択してください。';
       isError = true;
     }
     if (other) {
@@ -198,7 +198,7 @@ const RegisterUserInformation = ({ navigation }) => {
       isError = true;
     }
     if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
-      validationInputErrors.messageQuestionError = 'キーワードを入力してください。';
+      validationInputErrors.messageQuestionError = '出店場を知ったきっかけを選択してください。';
       isError = true;
     }
     if (other) {
