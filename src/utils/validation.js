@@ -20,7 +20,7 @@ function isNumberForPhone(string) {
 
 const required = (text) => !!(text && text.trim() !== '');
 
-const password = (text) => !!(text && text !== '' && text.length <= 15);
+const password = (text) => !!(text && text !== '' && text.length <= 15 && text.length >= 8);
 
 const isValidName = (name) => {
   const regex = /^[a-zA-z一-龯ぁ-んァ-ン ]+$/;
@@ -65,7 +65,7 @@ const isInvalidPassword = (pass) => {
   if (!required(pass)) {
     error = 'パスワードを入力してください。'
   } else if (!password(pass)) {
-    error = '正しいパスワードの形式で入力してください。'
+    error = '8文字以上15文字以下で入力してください。'
   } else if (!isPassword(pass)) {
     error = '正しいパスワードの形式で入力してください。'
   }
@@ -91,6 +91,17 @@ const isInvalidName = (text) => {
     error = 'お名前を入力してください。';
   } else if (!maxLength(text)) {
     error = 'お名前が255文字以下で入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidCompanyNameName = (text) => {
+  let error = '';
+  if (!required(text)) {
+    error = '会社名を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '会社名が255文字以下で入力してください。';
   }
 
   return error;
@@ -166,7 +177,7 @@ const isInvalidRepresentativeName = (text) => {
   if (!required(text)) {
     error = '代表者名を入力してください。';
   }else if (!maxLength(text)) {
-    error = '担当者名が255文字以下で入力してください。';
+    error = '代表者名が255文字以下で入力してください。';
   }
 
   return error;
@@ -177,7 +188,7 @@ const isInvalidRepresentativeNameFrigana = (text) => {
   if (!required(text)) {
     error = '代表者名（フリガナ）を入力してください。';
   } else if (!maxLength(text)) {
-    error = '担当者名（フリガナ）が255文字以下で入力してください。';
+    error = '代表者名（フリガナ）が255文字以下で入力してください。';
   }
 
   return error;
@@ -248,6 +259,7 @@ const Validator = {
   isNumberForPhone,
   isInvalidEmailResetPass,
   isInvalidName,
+  isInvalidCompanyNameName,
   isInvalidFrigana,
   isInvalidPhone,
   isInvalidAddress,
