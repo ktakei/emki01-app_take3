@@ -132,6 +132,32 @@ const isInvalidPhone = (text) => {
   return error;
 };
 
+const isInvalidRepresentativePhone = (text) => {
+  let error = '';
+  if (!required(text)) {
+    error = '代表電話番号を入力してください。';
+  } else if (!phone(text)) {
+    error = '代表電話番号を正しく入力してください。';
+  } else if (!isNumberForPhone(text)) {
+    error = '代表電話番号を正しく入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidSmartPhone = (text) => {
+  let error = '';
+  if (!required(text)) {
+    error = '担当電話番号（携帯可）を入力してください。';
+  } else if (!phone(text)) {
+    error = '担当電話番号（携帯可）を正しく入力してください。';
+  } else if (!isNumberForPhone(text)) {
+    error = '担当電話番号（携帯可）を正しく入力してください。';
+  }
+
+  return error;
+};
+
 const isInvalidAddress = (text) => {
   let error = '';
   if (!required(text)) {
@@ -262,6 +288,8 @@ const Validator = {
   isInvalidCompanyNameName,
   isInvalidFrigana,
   isInvalidPhone,
+  isInvalidSmartPhone,
+  isInvalidRepresentativePhone,
   isInvalidAddress,
   isInvalidMainBusiness,
   isInvalidStoreTime,
