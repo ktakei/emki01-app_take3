@@ -395,6 +395,7 @@ const RegisterUserInformation = ({ navigation }) => {
               }}
               items={common.mainBusiness}
               onValueChange={setSelectBusiness}
+              value={selectBusiness}
               style={styles}
               useNativeAndroidPickerStyle={false}
               Icon={() => <DownBack style={styles.iconStyle} />}
@@ -495,6 +496,7 @@ const RegisterUserInformation = ({ navigation }) => {
               }}
               items={companyBusiness}
               onValueChange={(value) => setSelectCompany(value)}
+              value={selectCompany}
               style={styles}
               useNativeAndroidPickerStyle={false}
               Icon={() => <DownBack style={styles.iconStyle} />}
@@ -542,6 +544,7 @@ const RegisterUserInformation = ({ navigation }) => {
       </TextWrapper>
 
       <InputTextElement
+        value={storeDesc}
         onChangeText={setStoreDesc}
         placeholder={i18n.t('registerUserInformation.pleaseFillIn')}
       />
@@ -612,6 +615,7 @@ const RegisterUserInformation = ({ navigation }) => {
           editable={!!other}
           backgroundColor={other ? colors.white : colors.colorDisabled}
           onChangeText={setTypeKnowOther}
+          value={typeKnowOther}
           placeholder={i18n.t('registerUserInformation.EntryField')}
         />
       </HorizontalContainer>
@@ -623,6 +627,7 @@ const RegisterUserInformation = ({ navigation }) => {
       <InputTextElement
         placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
         onChangeText={setPrProduct}
+        value={prProduct}
       />
     </>
   )
