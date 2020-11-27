@@ -1,40 +1,29 @@
-import HomeScreen from '../home/HomeViewContainer';
-import CalendarScreen from '../calendar/CalendarViewContainer';
 import GridsScreen from '../grids/GridsViewContainer';
 import PagesScreen from '../pages/PagesViewContainer';
 import ComponentsScreen from '../components/ComponentsViewContainer';
-
-const iconHome = require('../../../assets/images/tabbar/home.png');
-const iconCalendar = require('../../../assets/images/tabbar/calendar.png');
-const iconGrids = require('../../../assets/images/tabbar/grids.png');
-const iconPages = require('../../../assets/images/tabbar/pages.png');
-const iconComponents = require('../../../assets/images/tabbar/components.png');
+import HomeStackScreen from '../../routers/HomeStackScreen';
+import i18n from '../../translations';
 
 const tabNavigationData = [
   {
-    name: 'Home',
-    component: HomeScreen,
-    icon: iconHome,
+    name: i18n.t('tab.home'),
+    component: HomeStackScreen,
+    icon: 'home-variant-outline',
   },
   {
-    name: 'Calendar',
-    component: CalendarScreen,
-    icon: iconCalendar,
-  },
-  {
-    name: 'Grids',
+    name: i18n.t('tab.map'),
     component: GridsScreen,
-    icon: iconGrids,
+    icon: 'map-marker-radius-outline',
   },
   {
-    name: 'Pages',
+    name: i18n.t('tab.chat'),
     component: PagesScreen,
-    icon: iconPages,
+    icon: 'message-outline',
   },
   {
-    name: 'Components',
+    name: i18n.t('tab.setting'),
     component: ComponentsScreen,
-    icon: iconComponents,
+    icon: 'cog-outline',
   },
 ];
 

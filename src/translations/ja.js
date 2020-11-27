@@ -1,4 +1,10 @@
 export default {
+  tab: {
+    home: 'イベント一覧',
+    map: 'マップ',
+    chat: 'チャット',
+    setting: '設定',
+  },
   loginScreen:{
     kitchenCarOwner: "キッチンカーオーナー",
     mailAddress: "メールアドレス",

@@ -1,4 +1,10 @@
 export default {
+  tab: {
+    home: 'Home',
+    map: 'Map',
+    chat: 'Chat',
+    setting: 'Setting',
+  },
   loginScreen: {
     kitchenCarOwner: "Kitchen car owner",
     mailAddress: "mail address",

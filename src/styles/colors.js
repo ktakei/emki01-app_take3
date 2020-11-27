@@ -19,6 +19,7 @@ const colors = {
   green: '#6DD0A3',
   lightBlue: 'rgba(63, 81, 181, 1)',
   yellow: '#fdefb6',
+  darkYellow: '#deb304',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
   colorButtonBack: 'rgba(26, 50, 183, 1)',

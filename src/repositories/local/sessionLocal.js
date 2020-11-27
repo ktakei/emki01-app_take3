@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-community/async-storage';
-import configs from '../../constants/configs';
 
 const KEY_SESSION = 'access_token';
 const KEY_REFRESH = 'refresh_token';
@@ -10,10 +9,8 @@ async function getAccessToken() {
 }
 
 async function getToken() {
-  const session = await AsyncStorage.getItem(KEY_SESSION).then(
-    (token) => token,
-  );
-  return session || '';
+  const token = await AsyncStorage.getItem(KEY_SESSION);
+  return token || null;
 }
 
 async function getRefreshToken() {
@@ -33,7 +30,7 @@ function clearAccessToken() {
   return AsyncStorage.removeItem(KEY_SESSION);
 }
 
-module.exports = {
+export {
   getAccessToken,
   save,
   clearAccessToken,

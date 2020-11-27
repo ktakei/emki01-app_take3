@@ -1,62 +1,28 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { SafeAreaView, View, StatusBar, Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import mainNavigatorStyle from '../styles/mainNavigator';
 import AuthStackScreen from './AuthStackScreen';
-import HomeStackScreen from './HomeStackScreen';
-import colors from '../styles/colors';
 import { getToken } from '../repositories/local/sessionLocal';
-import {isLoggedSuccess} from '../actions/authAction';
-import {navigationRef} from '../actions/navigationActions';
+import { isLoggedSuccess } from '../actions/authAction';
+import { navigationRef } from '../actions/navigationActions';
+import MainTabNavigator from '../modules/navigation/MainTabNavigator';
 
-const AppStatusBar = ({ backgroundColor, ...props }) => (
-  <View style={backgroundColor}>
-    <StatusBar backgroundColor={backgroundColor} {...props} />
-  </View>
-  );
-
-function MainNavigator(props) {
+function MainNavigator() {
   const isLogged = useSelector((state) => state.authReducer.isLogged);
   const dispatch = useDispatch();
 
-  const asyncLoadAppStateAction = useCallback(() => {
-    Promise.all([getToken()])
-      .then(([accessToken]) => {
-        if (accessToken) {
-          dispatch(isLoggedSuccess(true));
-        } else {
-          dispatch(isLoggedSuccess(false));
-        }
-      })
-      .catch(console.log);
-  }, []);
-
   useEffect(() => {
-    asyncLoadAppStateAction();
+    getToken().then(token => dispatch(isLoggedSuccess(!!token)));
   }, []);
 
-  const renderNavigator = () => (
-    <>{!isLogged ? <AuthStackScreen /> : <HomeStackScreen />}</>
-    );
-
-    return (
-      <NavigationContainer ref={navigationRef}>
-        <SafeAreaView style={mainNavigatorStyle.topSafeArea} />
-        <SafeAreaView
-          style={[
-            mainNavigatorStyle.container,
-            mainNavigatorStyle.bottomSafeArea,
-          ]}
-        >
-          <AppStatusBar
-            backgroundColor={colors.yellow}
-            barStyle="light-content"
-          />
-          {renderNavigator()}
-        </SafeAreaView>
-      </NavigationContainer>
-    );
+  return (
+    <NavigationContainer ref={navigationRef}>
+      {!isLogged ?
+        <AuthStackScreen /> :
+        <MainTabNavigator />
+      }
+    </NavigationContainer>
+  );
 }
 
 export default MainNavigator;
