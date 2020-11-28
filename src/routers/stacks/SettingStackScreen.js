@@ -1,8 +1,8 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import i18n from '../../translations';
-import colors from '../../styles/colors';
 import Setting from '../../screens/setting/Setting';
+import { headerOptions } from '../../styles/common';
 
 const Stack = createStackNavigator();
 
@@ -11,7 +11,7 @@ function SettingStackScreen() {
     <Stack.Navigator>
       <Stack.Screen
         options={{
-          ...colors.headerOptions,
+          ...headerOptions,
           title: i18n.t('tab.setting'),
           headerBackTitleVisible: false,
         }}

@@ -1,5 +1,5 @@
 import React from 'react';
-import {createStackNavigator} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import SignInScreen from '../../screens/non-auth/SignInScreen';
 import ResetPassword from '../../screens/non-auth/ResetPassword';
 import ResetPasswordSuccess from '../../screens/non-auth/ResetPasswordSuccess';
@@ -10,20 +10,20 @@ import RegisterInformationFinished from '../../screens/non-auth/RegisterInformat
 import RegisterUserInformation from '../../screens/non-auth/RegisterUserInformation';
 import CertificateUpload from '../../screens/non-auth/CertificateUpload';
 import i18n from '../../translations';
-import colors from '../../styles/colors';
+import { headerOptions } from '../../styles/common';
 
 const AuthStack = createStackNavigator();
 
 const AuthStackScreen = () => (
   <AuthStack.Navigator>
     <AuthStack.Screen
-      options={{headerShown: false}}
+      options={{ headerShown: false }}
       name="SignInScreen"
       component={SignInScreen}
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('resetPasswords.forgotPassword'),
         headerBackTitleVisible: false,
       }}
@@ -32,7 +32,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('resetPasswords.forgotPassword'),
         headerBackTitleVisible: false,
       }}
@@ -41,7 +41,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
@@ -50,7 +50,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
@@ -59,7 +59,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
@@ -68,7 +68,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
@@ -77,7 +77,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}
@@ -86,7 +86,7 @@ const AuthStackScreen = () => (
     />
     <AuthStack.Screen
       options={{
-        ...colors.headerOptions,
+        ...headerOptions,
         title: i18n.t('registerUser.newUserRegistration'),
         headerBackTitleVisible: false,
       }}

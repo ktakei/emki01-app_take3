@@ -28,19 +28,6 @@ const colors = {
   red: '#FF0000',
   lightRed: '#f40a51',
   borderColor: '#BBBBBB',
-
-  headerOptions: {
-    headerTintColor: '#000',
-    headerTitleAlign: 'center',
-    headerTitleStyle: {
-      fontSize: 20,
-      fontWeight: 'normal',
-      color: '#000',
-    },
-    headerStyle: {
-      backgroundColor: '#fdefb6',
-    },
-  },
 };
 
 export default colors;

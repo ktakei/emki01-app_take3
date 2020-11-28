@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import AuthStackScreen from './stacks/AuthStackScreen';
 import { getToken } from '../repositories/local/sessionLocal';
@@ -17,6 +18,7 @@ function MainNavigator() {
 
   return (
     <NavigationContainer ref={navigationRef}>
+      <StatusBar barStyle="dark-content" />
       {!isLogged ?
         <AuthStackScreen /> :
         <MainTabNavigator />
