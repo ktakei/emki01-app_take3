@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavigationContainer } from '@react-navigation/native';
-import AuthStackScreen from './AuthStackScreen';
+import AuthStackScreen from './stacks/AuthStackScreen';
 import { getToken } from '../repositories/local/sessionLocal';
-import { isLoggedSuccess } from '../actions/authAction';
-import { navigationRef } from '../actions/navigationActions';
-import MainTabNavigator from '../modules/navigation/MainTabNavigator';
+import { isLoggedSuccess } from '../store/actions/authAction';
+import { navigationRef } from '../store/actions/navigationActions';
+import MainTabNavigator from './MainTabNavigator';
 
 function MainNavigator() {
   const isLogged = useSelector((state) => state.authReducer.isLogged);

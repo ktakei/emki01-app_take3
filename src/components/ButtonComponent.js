@@ -5,7 +5,7 @@ import { View } from 'react-native-animatable';
 import {
   ButtonContainer,
   Label,
-} from '../styles/component/buttonComponent';
+} from '../styles/component/ButtonComponent';
 import { colors } from '../styles';
 
 function ButtonComponent(props){

@@ -1,8 +1,8 @@
 import * as RNLocalize from 'react-native-localize';
 import i18n from 'i18n-js';
 
-import en from './en';
-import ja from './ja';
+import en from './en.json';
+import ja from './ja.json';
 
 const translations = { en, ja };
 
