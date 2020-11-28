@@ -6,23 +6,14 @@ import {
   StatusBar,
   Image
 } from 'react-native';
-import { useDispatch } from 'react-redux';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/home/homePage';
-import ButtonComponent from '../../components/ButtonComponent';
-import {asyncLogoutAction} from '../../store/actions/authAction';
-import i18n from '../../translations';
 import getList from '../../repositories/remote/service/seller';
 
 
 function HomePage() {
   const [sellers, setSellers] = useState([]);
-
-  const dispatch = useDispatch();
-  const logout = () => {
-    dispatch(asyncLogoutAction())
-  };
 
   useEffect(() => {
     getList().then(data => {
@@ -62,17 +53,6 @@ function HomePage() {
           renderItem={renderDataUser}
           keyExtractor={(item) => item.id.toString()}
         />
-        <View style={styles.wrapperItemContainer} />
-        <View style={styles.wrapperButton}>
-          <ButtonComponent
-            backgroundColor={colors.green}
-            flexDirection="row"
-            fontSize="25"
-            fontWeight="bold"
-            title={i18n.t('home.logout')}
-            onPress={() => logout()}
-          />
-        </View>
       </VerticalContainer>
     </>
   );

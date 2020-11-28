@@ -25,7 +25,7 @@ function ButtonComponent(props){
         paddingRight={props.paddingRight}
         borderRadius={props.borderRadius}
       >
-        <Label fontWeight={props.fontWeight} fontSize={props.fontSize}>{props.title || ''}</Label>
+        <Label labelColor={props.labelColor} fontWeight={props.fontWeight} fontSize={props.fontSize}>{props.title || ''}</Label>
         {props.title1 && <Label fontSize={props.fontSize}>{props.title1|| ''}</Label>}
         {props.isArrowRight && (
           <View style={{marginLeft: 10}}>

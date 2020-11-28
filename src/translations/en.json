@@ -192,5 +192,13 @@
   "home": {
     "logout": "Logout",
     "title": "Home"
+  },
+  "copyRight": "Copyright © 2020 E-works All rights reserved.",
+  "setting": {
+    "eventFavourite": "Favourite event",
+    "termsOfService": "Terms of service",
+    "privacyPolicy": "Privacy policy",
+    "inquiries": "Inquiries",
+    "notice": "Notice"
   }
 }
