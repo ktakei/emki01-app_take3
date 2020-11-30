@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Text, Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/FontAwesome5';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors } from '../styles';
 
 import tabNavigationData from './tabNavigationData';
@@ -18,7 +18,7 @@ export default function BottomTabs() {
           component={item.component}
           options={{
           tabBarIcon: ({ focused }) => (
-            <Icon name={item.icon} size={25} color={focused ? colors.darkYellow : colors.gray} />
+            <Icon name={item.icon} size={30} color={focused ? colors.darkYellow : colors.gray} />
           ),
           tabBarLabel: ({ focused }) => <Text style={{ fontSize: 12, color: focused ? colors.darkYellow : colors.gray }}>{item.name}</Text>,
         }}
