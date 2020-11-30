@@ -19,12 +19,12 @@
     "e2e:test": "detox test --configuration ios.sim.debug"
   },
   "dependencies": {
+    "@react-native-community/async-storage": "^1.12.1",
     "@react-native-community/cli": "^4.10.1",
     "@react-native-community/datetimepicker": "^3.0.4",
     "@react-native-community/masked-view": "^0.1.9",
     "@react-native-community/picker": "^1.8.1",
     "@react-native-community/toolbar-android": "^0.1.0-rc.2",
-    "@react-native-community/async-storage": "^1.12.1",
     "@react-navigation/bottom-tabs": "^5.2.6",
     "@react-navigation/compat": "^5.3.4",
     "@react-navigation/drawer": "^5.4.1",
@@ -52,7 +52,7 @@
     "react-native-modal": "^9.0.0",
     "react-native-modal-datetime-picker": "^6.0.0",
     "react-native-modal-dropdown": "0.7.0",
-    "react-native-paper": "^3.1.1",
+    "react-native-paper": "^4.4.1",
     "react-native-picker-select": "^8.0.2",
     "react-native-reanimated": "^1.8.0",
     "react-native-safe-area-context": "^0.7.3",

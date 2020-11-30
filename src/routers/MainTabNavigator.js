@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Text, Platform } from 'react-native';
+import { Text } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors } from '../styles';
@@ -10,7 +10,7 @@ const Tab = createBottomTabNavigator();
 
 export default function BottomTabs() {
   return (
-    <Tab.Navigator tabBarOptions={{style: {height: Platform.OS === 'ios' ? 90 : 50}}}>
+    <Tab.Navigator tabBarOptions={{style: {minHeight: 55}}}>
       {tabNavigationData.map((item, idx) => (
         <Tab.Screen
           key={`tab_item${idx+1}`}
