@@ -1,57 +1,73 @@
 import React, { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
   FlatList,
-  StatusBar,
-  Image
 } from 'react-native';
+import { Searchbar } from 'react-native-paper';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import styles from '../../styles/home/homePage';
-import getList from '../../repositories/remote/service/seller';
+import Event from './event/Event';
+import i18n from '../../translations';
 
+const fakeEvents = [
+  {
+    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
+    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
+    image: 'https://picsum.photos/700',
+    start_date: '2020/11/17 06:00',
+    end_date: '2020/11/17 21:00',
+    isFavourite: false,
+  },
+  {
+    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
+    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
+    image: 'https://picsum.photos/700',
+    start_date: '2020/11/17 06:00',
+    end_date: '2020/11/17 21:00',
+    isFavourite: true,
+  },
+  {
+    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
+    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
+    image: 'https://picsum.photos/700',
+    start_date: '2020/11/17 06:00',
+    end_date: '2020/11/17 21:00',
+    isFavourite: true,
+  },
+  {
+    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
+    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
+    image: 'https://picsum.photos/700',
+    start_date: '2020/11/17 06:00',
+    end_date: '2020/11/17 21:00',
+    isFavourite: false,
+  },
+];
 
 function HomePage() {
-  const [sellers, setSellers] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const onChangeSearch = query => setSearchQuery(query);
 
   useEffect(() => {
-    getList().then(data => {
-      setSellers(data.data.data);
-    });
+    setEvents(fakeEvents);
   }, []);
-
-  const renderDataUser = (value) => (
-    <View style={{backgroundColor:
-        colors.colorDisabled,
-        borderRadius: 20,
-        marginTop: 10,
-        display: 'flex',
-        flexDirection: 'row',
-      }}
-    >
-      <Image
-        source={{
-            uri: value.item.profile_photo_url
-          }}
-        style={{width: 100, height: '100%'}}
-      />
-      <View style={{ marginLeft: 20 }}>
-        <Text>Name: {value.item.name}</Text>
-        <Text>Phone: {value.item.phone}</Text>
-        <Text>Email: {value.item.email}</Text>
-      </View>
-    </View>
-    )
 
   return (
     <>
-      <StatusBar barStyle="dark-content" />
-      <VerticalContainer backgroundColor={colors.yellow} style={styles.container}>
+      <VerticalContainer>
+        <Searchbar
+          onChangeText={onChangeSearch}
+          selectionColor={colors.darkYellow}
+          value={searchQuery}
+          placeholder={i18n.t('common.search')}
+        />
         <FlatList
-          data={sellers}
-          renderItem={renderDataUser}
-          keyExtractor={(item) => item.id.toString()}
+          data={events}
+          renderItem={(data) => <Event event={data.item} />}
+          keyExtractor={() => Math.random().toString()}
+          onEndReachedThreshold={0.3}
+          onEndReached={() => console.log(1)}
         />
       </VerticalContainer>
     </>

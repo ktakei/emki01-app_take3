@@ -5,6 +5,9 @@
     "chat": "Chat",
     "setting": "Setting"
   },
+  "common": {
+    "search": "Search"
+  },
   "loginScreen": {
     "kitchenCarOwner": "Kitchen car owner",
     "mailAddress": "mail address",

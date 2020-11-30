@@ -5,6 +5,9 @@
     "chat": "チャット",
     "setting": "設定"
   },
+  "common": {
+    "search": "検索"
+  },
   "loginScreen": {
     "kitchenCarOwner": "キッチンカーオーナー",
     "mailAddress": "メールアドレス",
