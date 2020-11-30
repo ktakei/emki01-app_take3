@@ -1,76 +1,88 @@
 import React, { useEffect, useState } from 'react';
 import {
   FlatList,
+  RefreshControl,
 } from 'react-native';
 import { Searchbar } from 'react-native-paper';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import Event from './event/Event';
 import i18n from '../../translations';
-
-const fakeEvents = [
-  {
-    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
-    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
-    image: 'https://picsum.photos/700',
-    start_date: '2020/11/17 06:00',
-    end_date: '2020/11/17 21:00',
-    isFavourite: false,
-  },
-  {
-    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
-    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
-    image: 'https://picsum.photos/700',
-    start_date: '2020/11/17 06:00',
-    end_date: '2020/11/17 21:00',
-    isFavourite: true,
-  },
-  {
-    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
-    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
-    image: 'https://picsum.photos/700',
-    start_date: '2020/11/17 06:00',
-    end_date: '2020/11/17 21:00',
-    isFavourite: true,
-  },
-  {
-    name: '健康づくりプレゼ健康づくりプレゼ健康づくりプレゼ',
-    address: '東京都中野区沼袋1-1-1 東京都中野区沼袋1-1-1',
-    image: 'https://picsum.photos/700',
-    start_date: '2020/11/17 06:00',
-    end_date: '2020/11/17 21:00',
-    isFavourite: false,
-  },
-];
+import getList from '../../repositories/remote/service/event';
+import LoadingComponent from '../../components/LoadingComponent';
 
 function HomePage() {
+  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [events, setEvents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [canLoadMore, setCanLoadMore] = useState(true);
 
   const onChangeSearch = query => setSearchQuery(query);
 
   useEffect(() => {
-    setEvents(fakeEvents);
+    getEvents().then(data => {
+      setEvents(data);
+    });
   }, []);
 
+  const getEvents = async (currentPage = 1, searchText = '') => {
+    await setLoading(true);
+    try {
+      const response = await getList({page: currentPage, search_text: searchText});
+
+      if (response.data.current_page === response.data.last_page) {
+        setCanLoadMore(false);
+      }
+
+      return response.data.data;
+    } catch (e) {
+      return [];
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onLoadMore = async () => {
+    if (canLoadMore) {
+      const newEvents = await getEvents(page + 1, searchQuery);
+      setEvents([...events, ...newEvents]);
+      setPage(oldPage => oldPage + 1);
+    }
+  };
+
+  const onRefresh = async () => {
+    setPage(1);
+    setCanLoadMore(true);
+    const newEvents = await getEvents(1, searchQuery);
+    setEvents(newEvents);
+  };
+
   return (
-    <>
-      <VerticalContainer>
-        <Searchbar
-          onChangeText={onChangeSearch}
-          selectionColor={colors.darkYellow}
-          value={searchQuery}
-          placeholder={i18n.t('common.search')}
-        />
-        <FlatList
-          data={events}
-          renderItem={(data) => <Event event={data.item} />}
-          keyExtractor={() => Math.random().toString()}
-          onEndReachedThreshold={0.3}
-          onEndReached={() => console.log(1)}
-        />
-      </VerticalContainer>
-    </>
+    <VerticalContainer>
+      <LoadingComponent loading={loading} />
+      <Searchbar
+        style={{margin: 10}}
+        onChangeText={onChangeSearch}
+        selectionColor={colors.darkYellow}
+        value={searchQuery}
+        placeholder={i18n.t('common.search')}
+      />
+      <FlatList
+        data={events}
+        renderItem={({item}) => <Event event={item} />}
+        keyExtractor={item => item.id.toString()}
+        onEndReachedThreshold={0.3}
+        onEndReached={() => onLoadMore()}
+        refreshControl={(
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => onRefresh()}
+          />
+        )}
+      />
+    </VerticalContainer>
   );
 }
 

@@ -11,6 +11,7 @@ const urls = {
   UPLOAD_IMAGE: `${API_URL}/upload-file`,
   REGISTER_USER: `${API_URL}/users`,
   SELLERS: `${API_URL}/sellers`,
+  EVENTS: `${API_URL}/events`,
 };
 
 export default urls;
