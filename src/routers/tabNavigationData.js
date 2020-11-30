@@ -8,22 +8,22 @@ const tabNavigationData = [
   {
     name: i18n.t('tab.home'),
     component: HomeStackScreen,
-    icon: 'home-variant-outline',
+    icon: 'home',
   },
   {
     name: i18n.t('tab.map'),
     component: MapStackScreen,
-    icon: 'map-marker-radius-outline',
+    icon: 'map-marker-alt',
   },
   {
     name: i18n.t('tab.chat'),
     component: ChatStackScreen,
-    icon: 'message-outline',
+    icon: 'comment-alt',
   },
   {
     name: i18n.t('tab.setting'),
     component: SettingStackScreen,
-    icon: 'cog-outline',
+    icon: 'cog',
   },
 ];
 

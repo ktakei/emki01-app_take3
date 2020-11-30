@@ -50,10 +50,10 @@ export default function Setting({navigation}) {
             }}
           />
         ))}
-        <View style={{ paddingVertical: 20 }}>
+        <View style={{ paddingVertical: 20, paddingHorizontal: 120 }}>
           <ButtonComponent
             labelColor={colors.red}
-            backgroundColor={colors.white}
+            backgroundColor={colors.colorDisabled}
             flexDirection="row"
             fontSize="20"
             fontWeight="bold"
