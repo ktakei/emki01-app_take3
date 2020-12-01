@@ -15,9 +15,10 @@ import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
 import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
-import colors from '../../styles/colors';
-import { TextWrapper } from '../../styles/styledComponent';
-import i18n from '../../translations';
+import colors from '../../../styles/colors';
+import { TextWrapper } from '../../../styles/styledComponent';
+import i18n from '../../../translations';
+import styles from '../../../styles/home/detailEvent';
 
 const magesSlider = [
   {
@@ -349,109 +350,3 @@ export default function DetailEvent({ route, navigation }) {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  mapStyle: {
-    width: '100%',
-    height: '100%',
-  },
-
-  paddingRight_8: {
-    paddingRight: 8,
-  },
-
-  marginBottom_20: {
-    marginBottom: 20,
-  },
-
-  height_250: {
-    height: 250,
-  },
-
-  col_1: {
-    flex: 1,
-  },
-
-  textTitle: {
-    marginLeft: 5,
-    fontSize: 16,
-    paddingVertical: 5,
-    fontWeight: 'bold',
-  },
-
-  marginTop_3: {
-    marginTop: 3,
-  },
-
-  padding_5: {
-    padding: 5,
-  },
-
-  backgroundBlue: {
-    backgroundColor: colors.blue,
-  },
-
-  textIndexing: {
-    marginLeft: 5,
-    fontSize: 18,
-    fontWeight: 'bold',
-    paddingVertical: 2,
-  },
-
-  textDate: {
-    marginLeft: 5,
-    fontSize: 16,
-    fontWeight: 'bold',
-    paddingVertical: 3,
-  },
-
-  viewCheckBox: {
-    marginLeft: 5,
-    marginBottom: 10,
-  },
-
-  itemCheckBox: {
-    flexDirection: 'row',
-    marginRight: 45,
-    marginTop: 10,
-  },
-
-  marginRight_5: {
-    marginRight: 5
-  },
-
-  marginLeft_5: {
-    marginLeft: 5,
-  },
-
-  marginBottom_3: {
-    marginBottom: 3,
-  },
-
-  textMail: {
-    fontSize: 16,
-    marginTop: 5,
-    fontWeight: 'bold',
-  },
-
-  viewImage: {
-    position: 'absolute',
-    right: 0,
-    zIndex: 1000,
-  },
-
-  col_1_row: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 30,
-  },
-
-});

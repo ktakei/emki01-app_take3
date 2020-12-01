@@ -1,19 +1,20 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import i18n from '../../translations';
 import HomePage from '../../screens/home/HomePage';
-import DetailEvent from '../../screens/home/DetailEvent';
+import DetailEvent from '../../screens/home/event/DetailEvent';
 import { headerOptions } from '../../styles/common';
 
 const Stack = createStackNavigator();
 
+const tabHiddenRoutes = ["DetailEvent"];
+
 function HomeStackScreen({ route, navigation }) {
-  navigation.setOptions({
-    tabBarVisible:
-      !route.state ||
-      (route.state &&
-        route.state.routes[route.state.index].name !== 'DetailEvent'),
-  });
+  useLayoutEffect(() => {
+    const tabBarVisible = !tabHiddenRoutes.includes(getFocusedRouteNameFromRoute(route));
+    navigation.setOptions({tabBarVisible});
+  }, [route]);
 
   return (
     <Stack.Navigator>
