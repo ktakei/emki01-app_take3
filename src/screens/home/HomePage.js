@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { FlatList, Keyboard, RefreshControl } from 'react-native';
 import { Searchbar } from 'react-native-paper';
+import { useFocusEffect } from '@react-navigation/native';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import Event from './event/Event';
@@ -16,11 +17,13 @@ function HomePage() {
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
 
-  useEffect(() => {
-    getEvents().then(data => {
-      setEvents(data);
-    });
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      getEvents().then(data => {
+        setEvents(data);
+      });
+    }, [])
+  );
 
   const getEvents = async (currentPage = 1, searchText = '') => {
     await setLoading(true);
