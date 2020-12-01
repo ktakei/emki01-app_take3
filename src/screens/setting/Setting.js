@@ -47,7 +47,7 @@ export default function Setting({navigation}) {
             title={item.title}
             notice={item.notice || 0}
             onPress={() => {
-              // navigation.navigate(item.component);
+              navigation.navigate(item.component);
             }}
           />
         ))}

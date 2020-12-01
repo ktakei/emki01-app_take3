@@ -2,10 +2,11 @@ import React from 'react';
 import { View, Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
-export default function Event({event, onTapHeart}) {
+export default function Event({event, canRemove, onTapHeart, onRemove}) {
   return (
     <View style={{padding: 10}}>
       <Card onPress={() => {}}>
@@ -23,14 +24,22 @@ export default function Event({event, onTapHeart}) {
                   {event.name}
                 </Text>
                 <TouchableOpacity
-                  onPress={onTapHeart}
+                  onPress={canRemove ? onRemove : onTapHeart}
                   hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
                 >
-                  <Icon
-                    name={event.isFavourite ? 'heart' : 'heart-outline'}
-                    size={25}
-                    color={colors.darkYellow}
-                  />
+                  {canRemove ? (
+                    <Ionicons
+                      name="ios-trash-outline"
+                      size={22}
+                      color={colors.darkYellow}
+                    />
+                  ): (
+                    <Icon
+                      name={event.isFavourite ? 'heart' : 'heart-outline'}
+                      size={25}
+                      color={colors.darkYellow}
+                    />
+                  )}
                 </TouchableOpacity>
               </View>
               <Text numberOfLines={1} style={{paddingVertical: 10}}>

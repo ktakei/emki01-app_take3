@@ -6,7 +6,9 @@
     "setting": "設定"
   },
   "common": {
-    "search": "検索"
+    "search": "検索",
+    "no": "いいえ",
+    "yes": "はい"
   },
   "loginScreen": {
     "kitchenCarOwner": "キッチンカーオーナー",
@@ -202,6 +204,10 @@
     "termsOfService": "利用規約",
     "privacyPolicy": "プライバシーポリシー",
     "inquiries": "お問合せ",
-    "notice": "お知らせ"
+    "notice": "お知らせ",
+    "favouriteEvent": {
+      "confirmDelete": "「気になるイベント」削除しますか？",
+      "deleteSuccess": "イベントが削除しました！"
+    }
   }
 }

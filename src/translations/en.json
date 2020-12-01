@@ -6,7 +6,9 @@
     "setting": "Setting"
   },
   "common": {
-    "search": "Search"
+    "search": "Search",
+    "no": "No",
+    "yes": "Yes"
   },
   "loginScreen": {
     "kitchenCarOwner": "Kitchen car owner",
@@ -202,6 +204,10 @@
     "termsOfService": "Terms of service",
     "privacyPolicy": "Privacy policy",
     "inquiries": "Inquiries",
-    "notice": "Notice"
+    "notice": "Notice",
+    "favouriteEvent": {
+      "confirmDelete": "Do you want remove favourite event?",
+      "deleteSuccess": "Delete success!"
+    }
   }
 }

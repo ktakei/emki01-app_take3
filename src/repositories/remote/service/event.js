@@ -3,6 +3,8 @@ import urls from '../urls';
 
 const getList = (params) => get(urls.EVENTS, params);
 
+const getListFavourite = () => get(urls.LIST_FAVOURITE_EVENT);
+
 const addFavourite = data => post(urls.ADD_FAVOURITE_EVENT, data, {"Content-Type": 'application/json'});
 
 const removeFavourite = data => post(urls.REMOVE_FAVOURITE_EVENT, data, {"Content-Type": 'application/json'});
@@ -11,4 +13,5 @@ export {
   getList,
   addFavourite,
   removeFavourite,
+  getListFavourite,
 };

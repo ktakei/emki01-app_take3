@@ -12,6 +12,7 @@ const urls = {
   REGISTER_USER: `${API_URL}/users`,
   SELLERS: `${API_URL}/sellers`,
   EVENTS: `${API_URL}/events`,
+  LIST_FAVOURITE_EVENT: `${API_URL}/events/favourite/list`,
   ADD_FAVOURITE_EVENT: `${API_URL}/events/favourite/add`,
   REMOVE_FAVOURITE_EVENT: `${API_URL}/events/favourite/remove`,
 };
