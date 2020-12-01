@@ -9,7 +9,7 @@ import i18n from '../../translations';
 import { getList, addFavourite, removeFavourite } from '../../repositories/remote/service/event';
 import LoadingComponent from '../../components/LoadingComponent';
 
-function HomePage() {
+function HomePage ({navigation}) {
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
@@ -106,7 +106,13 @@ function HomePage() {
       />
       <FlatList
         data={events}
-        renderItem={({item}) => <Event event={item} onTapHeart={() => onTapHeart(item)} />}
+        renderItem={({item}) => (
+          <Event
+            event={item}
+            navigation={navigation}
+            onTapHeart={() => onTapHeart(item)}
+          />
+        )}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
         onEndReached={() => onLoadMore()}

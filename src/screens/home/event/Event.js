@@ -6,10 +6,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
-export default function Event({event, canRemove, onTapHeart, onRemove}) {
+export default function Event ({event, navigation, canRemove, onTapHeart, onRemove}) {
   return (
     <View style={{padding: 10}}>
-      <Card onPress={() => {}}>
+      <Card onPress={() => navigation.navigate('DetailEvent')}>
         <Card.Content style={styles.cardContainer}>
           <View style={{flex: 1}}>
             <Image

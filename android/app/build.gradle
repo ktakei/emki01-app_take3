@@ -176,6 +176,15 @@ android {
     aaptOptions { cruncherEnabled = false }
 }
 
+ext {
+      compileSdkVersion   = 26
+      targetSdkVersion    = 26
+      buildToolsVersion   = "26.0.2"
+      supportLibVersion   = "26.1.0"
+      googlePlayServicesVersion = "11.8.0"
+      androidMapsUtilsVersion = "0.5+"
+}
+
 dependencies {
     implementation "com.facebook.react:react-native:+"  // From node_modules
 
