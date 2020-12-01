@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import {
-  FlatList,
-  RefreshControl,
-  Keyboard,
-} from 'react-native';
+import { FlatList, Keyboard, RefreshControl } from 'react-native';
 import { Searchbar } from 'react-native-paper';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import Event from './event/Event';
 import i18n from '../../translations';
-import getList from '../../repositories/remote/service/event';
+import { getList, addFavourite, removeFavourite } from '../../repositories/remote/service/event';
 import LoadingComponent from '../../components/LoadingComponent';
 
 function HomePage() {
   const [loading, setLoading] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+  const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -74,6 +70,24 @@ function HomePage() {
     setEvents(newEvents);
   };
 
+  const onTapHeart = async item => {
+    await setLoading(true);
+    try {
+      const data = {events: [item.id]};
+      const response = item.isFavourite ? await removeFavourite(data) : await addFavourite(data);
+      if (response.status === 200) {
+        const index = events.findIndex(event => event.id === item.id);
+        const copyEvents = [...events];
+        copyEvents[index] = { ...item, isFavourite: !item.isFavourite };
+        setEvents(copyEvents);
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      await setLoading(false);
+    }
+  };
+
   return (
     <VerticalContainer>
       <LoadingComponent loading={loading} />
@@ -89,7 +103,7 @@ function HomePage() {
       />
       <FlatList
         data={events}
-        renderItem={({item}) => <Event event={item} />}
+        renderItem={({item}) => <Event event={item} onTapHeart={() => onTapHeart(item)} />}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
         onEndReached={() => onLoadMore()}

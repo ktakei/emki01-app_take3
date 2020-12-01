@@ -43,6 +43,7 @@ export default function Setting({navigation}) {
       <ScrollView>
         {settingData.map(item => (
           <SettingItem
+            key={item.title}
             title={item.title}
             notice={item.notice || 0}
             onPress={() => {

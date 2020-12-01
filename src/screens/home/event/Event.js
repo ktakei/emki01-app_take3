@@ -5,7 +5,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
-export default function Event({event}) {
+export default function Event({event, onTapHeart}) {
   return (
     <View style={{padding: 10}}>
       <Card onPress={() => {}}>
@@ -23,7 +23,7 @@ export default function Event({event}) {
                   {event.name}
                 </Text>
                 <TouchableOpacity
-                  onPress={() => {}}
+                  onPress={onTapHeart}
                   hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
                 >
                   <Icon

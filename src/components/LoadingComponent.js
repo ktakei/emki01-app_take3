@@ -27,7 +27,7 @@ export default function LoadingComponent(props) {
         <View style={styles.activityIndicatorWrapper}>
           <ActivityIndicator
             animating={props.loading}
-            size="large"
+            // size="large"
             color="black"
           />
         </View>
