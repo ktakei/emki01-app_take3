@@ -1,12 +1,25 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import i18n from '../../translations';
 import Setting from '../../screens/setting/Setting';
 import { headerOptions } from '../../styles/common';
+import FavouriteEvents from '../../screens/setting/FavouriteEvents';
+import TermsOfService from '../../screens/setting/TermsOfService';
+import PrivacyPolicy from '../../screens/setting/PrivacyPolicy';
+import Inquiries from '../../screens/setting/Inquiries';
+import Notice from '../../screens/setting/Notice';
 
 const Stack = createStackNavigator();
 
-function SettingStackScreen() {
+const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "Notice"];
+
+function SettingStackScreen({navigation, route}) {
+  useLayoutEffect(() => {
+    const tabBarVisible = !tabHiddenRoutes.includes(getFocusedRouteNameFromRoute(route));
+    navigation.setOptions({tabBarVisible});
+  }, [route]);
+
   return (
     <Stack.Navigator>
       <Stack.Screen
@@ -17,6 +30,52 @@ function SettingStackScreen() {
         }}
         name="Setting"
         component={Setting}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.eventFavourite'),
+          headerBackTitleVisible: false,
+          tabBarVisible: false,
+        }}
+        name="FavouriteEvents"
+        component={FavouriteEvents}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.termsOfService'),
+          headerBackTitleVisible: false,
+        }}
+        name="TermsOfService"
+        component={TermsOfService}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.privacyPolicy'),
+          headerBackTitleVisible: false,
+        }}
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.inquiries'),
+          headerBackTitleVisible: false,
+        }}
+        name="Inquiries"
+        component={Inquiries}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.notice'),
+          headerBackTitleVisible: false,
+        }}
+        name="Notice"
+        component={Notice}
       />
     </Stack.Navigator>
   );
