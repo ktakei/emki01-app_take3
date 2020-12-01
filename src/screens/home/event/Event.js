@@ -4,10 +4,11 @@ import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors } from '../../../styles';
 
-export default function Event({event}) {
+export default function Event({ event, navigation }) {
+
   return (
     <View style={{padding: 10}}>
-      <Card onPress={() => {}}>
+      <Card onPress={() => navigation.navigate('DetailEvent')}>
         <Card.Content style={styles.cardContainer}>
           <View style={{flex: 1}}>
             <Image

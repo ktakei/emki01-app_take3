@@ -194,7 +194,25 @@
   },
   "home": {
     "logout": "Logout",
-    "title": "Home"
+    "title": "Home",
+    "eventDetails": "Event Details",
+    "eventInformation": "Event Information",
+    "eventDate": "Event Date",
+    "endDate": "End Date",
+    "recruitmentDeadline": "Recruitment Deadline",
+    "venue": "Venue",
+    "storeOpeningFee": "Store Opening Fee",
+    "recruitmentNumber": "Recruitment Number",
+    "recruitmentItems": "Recruitment Items",
+    "itemsThatCanDeUsedInTheField": "Items That Can De Used In The Field",
+    "electrical": "Electrical",
+    "waterSupply": "Water Supply",
+    "garbageDisposal": "Garbage Disposal",
+    "contact": "Contact",
+    "phoneNumber": "phone Number",
+    "mailAddress": "Mail Address",
+    "website": "Website",
+    "remarks": "Remarks"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "setting": {

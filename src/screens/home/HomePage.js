@@ -43,7 +43,7 @@ const fakeEvents = [
   },
 ];
 
-function HomePage() {
+function HomePage({ navigation }) {
   const [events, setEvents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -64,7 +64,12 @@ function HomePage() {
         />
         <FlatList
           data={events}
-          renderItem={(data) => <Event event={data.item} />}
+          renderItem={(data) => (
+            <Event
+              event={data.item}
+              navigation={navigation}
+            />
+          )}
           keyExtractor={() => Math.random().toString()}
           onEndReachedThreshold={0.3}
           onEndReached={() => console.log(1)}

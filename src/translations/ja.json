@@ -194,7 +194,25 @@
   },
   "home": {
     "logout": "ログアウト",
-    "title": "Home"
+    "title": "Home",
+    "eventDetails": "イベント詳細",
+    "eventInformation": "イベント情報",
+    "eventDate": "開催日",
+    "endDate": "終了日",
+    "recruitmentDeadline": "募集期限",
+    "venue": "開催場所",
+    "storeOpeningFee": "出店料金",
+    "recruitmentNumber": "募集台数",
+    "recruitmentItems": "募集品目",
+    "itemsThatCanDeUsedInTheField": "現場で使用できるもの",
+    "electrical": "電気",
+    "waterSupply": "水道",
+    "garbageDisposal": "ゴミ処理",
+    "contact": "お問合せ先",
+    "phoneNumber": "電話番号",
+    "mailAddress": "メールアドレス",
+    "website": "ウェブサイト",
+    "remarks": "備考"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "setting": {

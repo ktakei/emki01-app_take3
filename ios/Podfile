@@ -10,6 +10,11 @@ target 'emki01appuser' do
   config = use_native_modules!
   use_react_native!(:path => config["reactNativePath"])
 
+  rn_maps_path = '../node_modules/react-native-maps'
+  pod 'react-native-maps', path: rn_maps_path
+  pod 'react-native-google-maps', :path => rn_maps_path
+  pod 'GoogleMaps'
+  pod 'Google-Maps-iOS-Utils'
 
   use_native_modules!
 end
