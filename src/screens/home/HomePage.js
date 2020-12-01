@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   RefreshControl,
+  Keyboard,
 } from 'react-native';
 import { Searchbar } from 'react-native-paper';
 import { VerticalContainer } from '../../styles/styledComponent';
@@ -18,8 +19,6 @@ function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
-
-  const onChangeSearch = query => setSearchQuery(query);
 
   useEffect(() => {
     getEvents().then(data => {
@@ -44,6 +43,21 @@ function HomePage() {
     }
   };
 
+  const onChangeSearch = async query => {
+    await setSearchQuery(query);
+    if (query === '') {
+      await onSearch(true);
+    }
+  };
+
+  const onSearch = async (clearQuery = false) => {
+    Keyboard.dismiss();
+    setPage(1);
+    setCanLoadMore(true);
+    const newEvents = await getEvents(1, clearQuery ? '' : searchQuery);
+    setEvents(newEvents);
+  };
+
   const onLoadMore = async () => {
     if (canLoadMore) {
       const newEvents = await getEvents(page + 1, searchQuery);
@@ -55,6 +69,7 @@ function HomePage() {
   const onRefresh = async () => {
     setPage(1);
     setCanLoadMore(true);
+    setSearchQuery('');
     const newEvents = await getEvents(1, searchQuery);
     setEvents(newEvents);
   };
@@ -64,10 +79,13 @@ function HomePage() {
       <LoadingComponent loading={loading} />
       <Searchbar
         style={{margin: 10}}
+        iconColor={colors.darkYellow}
         onChangeText={onChangeSearch}
         selectionColor={colors.darkYellow}
         value={searchQuery}
         placeholder={i18n.t('common.search')}
+        onSubmitEditing={() => onSearch()}
+        onIconPress={() => onSearch()}
       />
       <FlatList
         data={events}
