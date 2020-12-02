@@ -15,6 +15,7 @@ const urls = {
   LIST_FAVOURITE_EVENT: `${API_URL}/events/favourite/list`,
   ADD_FAVOURITE_EVENT: `${API_URL}/events/favourite/add`,
   REMOVE_FAVOURITE_EVENT: `${API_URL}/events/favourite/remove`,
+  EVENT_DETAIL: `${API_URL}/events/`,
 };
 
 export default urls;

@@ -9,9 +9,12 @@ const addFavourite = data => post(urls.ADD_FAVOURITE_EVENT, data, {"Content-Type
 
 const removeFavourite = data => post(urls.REMOVE_FAVOURITE_EVENT, data, {"Content-Type": 'application/json'});
 
+const getEventDetail = id => get(urls.EVENT_DETAIL + id);
+
 export {
   getList,
   addFavourite,
   removeFavourite,
   getListFavourite,
+  getEventDetail,
 };

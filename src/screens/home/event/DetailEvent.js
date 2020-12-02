@@ -5,7 +5,6 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
-  StyleSheet,
   Modal,
   ActivityIndicator,
 } from 'react-native';
@@ -13,60 +12,27 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
-import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
-
-const magesSlider = [
-  {
-    id: 1,
-    name: 'anh 1',
-    url: 'https://source.unsplash.com/1024x768/?nature',
-  },
-  {
-    id: 2,
-    name: 'anh 2',
-    url: 'https://source.unsplash.com/1024x768/?water',
-  },
-  {
-    id: 3,
-    name: 'anh 3',
-    url: 'https://source.unsplash.com/1024x768/?tree',
-  },
-  {
-    id: 4,
-    name: 'anh 4',
-    url: 'https://source.unsplash.com/1024x768/?bridge',
-  },
-  {
-    id: 5,
-    name: 'anh 5',
-    url: 'https://source.unsplash.com/1024x768/?moon',
-  },
-  {
-    id: 6,
-    name: 'anh 6',
-    url: 'https://source.unsplash.com/1024x768/?sunsight',
-  },
-];
+import { getEventDetail } from '../../../repositories/remote/service/event';
+import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
+import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
+import LoadingComponent from '../../../components/LoadingComponent';
 
 export default function DetailEvent({ route, navigation }) {
-
-  const [electrical, setElectrical] = useState(false);
-  const [waterSupply, setWaterSupply] = useState(false);
-  const [garbageDisposal, setGarbageDisposal] = useState(false);
+  const [dataEvent, setDataEvent] = useState(null);
   const [openVisible, setOpenVisible] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
-
-  const [imagesSlider, setImagesSlider] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
-        <View style={{flexDirection: 'row'}}>
+        <View style={styles.row}>
           <TouchableOpacity
             style={styles.paddingRight_8}
             onPress={() => {console.log(1)}}
@@ -93,17 +59,34 @@ export default function DetailEvent({ route, navigation }) {
   }, [navigation, route]);
 
   useEffect(() => {
-    setImagesSlider(magesSlider);
+    eventDetail();
   }, []);
+
+  const eventDetail = async () => {
+    await setLoading(true);
+    try {
+      const id = route.params.idEvent;
+      const response = await getEventDetail(id)
+
+      if (response.status === 200) {
+        setDataEvent(response.data)
+      }
+    } catch (e) {
+      console.log('Error', e)
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
+      <LoadingComponent loading={loading} />
       <ScrollView>
         <View style={styles.marginBottom_20}>
           <>
             <View style={styles.height_250}>
               <ImageSlider
-                images={imagesSlider.map((images) => images.url)}
+                images={dataEvent?.images.length > 0 ? dataEvent.images : [DefaultEvent]}
                 onPress={() => {
                   setOpenVisible(true);
                   setOpenTransparent(true);
@@ -113,26 +96,14 @@ export default function DetailEvent({ route, navigation }) {
 
             <View>
               <Text style={styles.textTitle}>
-                {i18n.t('home.eventInformation')}: 健康づくりでプレゼントが当たる！{'\n'}
-                東京健康チャレンジ
+                {i18n.t('home.eventInformation')}: {' '}
+                {dataEvent?.name && dataEvent.name}
               </Text>
             </View>
 
             <View style={styles.padding_5}>
               <Text>
-                生活習慣病予防対策として今年度で８年目となる
-              </Text>
-              <Text style={styles.marginTop_3}>
-                「健康づくりプログラム」を実施致します。
-              </Text>
-              <Text style={styles.marginTop_3}>
-                この「健康づくりプログラム」には野菜の摂取量を
-              </Text>
-              <Text style={styles.marginTop_3}>
-                増やし食生活を整えるコース、体を動かすコース、歯周病予防のコースなど、生活習慣病予防・
-              </Text>
-              <Text style={styles.marginTop_3}>
-                改善につながる ５つのコースを用意しております。
+                {dataEvent?.description && dataEvent.description}
               </Text>
             </View>
           </>
@@ -140,12 +111,12 @@ export default function DetailEvent({ route, navigation }) {
           <>
             <View style={styles.backgroundBlue}>
               <Text style={styles.textIndexing}>
-                {i18n.t('home.eventDate')}
+                {i18n.t('home.startDate')}
               </Text>
             </View>
 
             <Text style={styles.textDate}>
-              2020年11月17日（火）6：00〜17：30
+              {dataEvent?.start_date && dataEvent.start_date}
             </Text>
           </>
 
@@ -157,19 +128,19 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textTitle}>
-              2020年11月20日（金）6：00〜17：30
+              {dataEvent?.end_date && dataEvent.end_date}
             </Text>
           </>
 
           <>
             <View style={styles.backgroundBlue}>
               <Text style={styles.textIndexing}>
-                {i18n.t('home.recruitmentDeadline')}
+                {i18n.t('home.expiredDate')}
               </Text>
             </View>
 
             <Text style={styles.textDate}>
-              2020年11月19日（木）12時まで
+              {dataEvent?.expired_date && dataEvent.expired_date}
             </Text>
           </>
 
@@ -182,10 +153,7 @@ export default function DetailEvent({ route, navigation }) {
 
             <View>
               <Text style={styles.textDate}>
-                〒2120013
-              </Text>
-              <Text style={styles.textDate}>
-                東京都中野区沼袋1-1-1 沼袋公園
+                {dataEvent?.address && dataEvent.address}
               </Text>
               <View style={styles.height_250}>
                 <View style={styles.col_1}>
@@ -193,13 +161,21 @@ export default function DetailEvent({ route, navigation }) {
                     <MapView
                       style={styles.mapStyle}
                       region={{
-                        latitude: 21.0317669,
-                        longitude: 105.7811182,
+                        latitude: dataEvent?.latitude && dataEvent.latitude,
+                        longitude: dataEvent?.longitude && dataEvent.longitude,
                         latitudeDelta: 0.015,
                         longitudeDelta: 0.0121,
                       }}
                       provider={PROVIDER_GOOGLE}
-                    />
+                    >
+                      <Marker
+                        coordinate={{
+                          latitude: dataEvent?.latitude && dataEvent.latitude,
+                          longitude: dataEvent?.longitude && dataEvent.longitude,
+                        }}
+                        pinColor={colors.red}
+                      />
+                    </MapView>
                   </View>
                 </View>
               </View>
@@ -214,7 +190,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textDate}>
-              3000円
+              {dataEvent?.fee && dataEvent.fee}
             </Text>
           </>
 
@@ -226,7 +202,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textDate}>
-              4台（残り1台）
+              {dataEvent?.number_car && dataEvent.number_car}
             </Text>
           </>
 
@@ -238,7 +214,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textTitle}>
-              ラーメン、カフェ、焼き物など
+              {dataEvent?.main_function && dataEvent.main_function}
             </Text>
           </>
 
@@ -250,41 +226,94 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <View style={styles.viewCheckBox}>
-              <View style={styles.itemCheckBox}>
-                <CheckBox
-                  style={styles.marginRight_5}
-                  checkBoxColor={colors.lightBlue}
-                  onClick={() => setElectrical(!electrical)}
-                  isChecked={electrical}
-                />
-                <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                  {i18n.t('home.electrical')}
-                </TextWrapper>
-              </View>
-
-              <View style={styles.itemCheckBox}>
-                <CheckBox
-                  style={styles.marginRight_5}
-                  checkBoxColor={colors.lightBlue}
-                  onClick={() => setWaterSupply(!waterSupply)}
-                  isChecked={waterSupply}
-                />
-                <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                  {i18n.t('home.waterSupply')}
-                </TextWrapper>
-              </View>
-
-              <View style={styles.itemCheckBox}>
-                <CheckBox
-                  style={styles.marginRight_5}
-                  checkBoxColor={colors.lightBlue}
-                  onClick={() => setGarbageDisposal(!garbageDisposal)}
-                  isChecked={garbageDisposal}
-                />
-                <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                  {i18n.t('home.garbageDisposal')}
-                </TextWrapper>
-              </View>
+              {dataEvent?.services && dataEvent.services[0] === true && (
+                <View style={styles.itemCheckBox}>
+                  <CheckBox
+                    style={styles.marginRight_5}
+                    checkBoxColor={colors.lightBlue}
+                    disabled
+                    isChecked
+                  />
+                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                    {i18n.t('home.electrical')}
+                  </TextWrapper>
+                </View>
+              )}
+              {dataEvent?.services && dataEvent.services[1] === true && (
+                <View style={styles.itemCheckBox}>
+                  <CheckBox
+                    style={styles.marginRight_5}
+                    checkBoxColor={colors.lightBlue}
+                    disabled
+                    isChecked
+                  />
+                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                    {i18n.t('home.waterSupply')}
+                  </TextWrapper>
+                </View>
+              )}
+              {dataEvent?.services && dataEvent.services[2] === true && (
+                <View style={styles.itemCheckBox}>
+                  <CheckBox
+                    style={styles.marginRight_5}
+                    checkBoxColor={colors.lightBlue}
+                    disabled
+                    isChecked
+                  />
+                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                    {i18n.t('home.garbageDisposal')}
+                  </TextWrapper>
+                </View>
+              )}
+              {dataEvent?.services && dataEvent.services[3] === true && (
+                <View style={styles.itemCheckBox}>
+                  <CheckBox
+                    style={styles.marginRight_5}
+                    checkBoxColor={colors.lightBlue}
+                    disabled
+                    isChecked
+                  />
+                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                    {i18n.t('home.toilet')}
+                  </TextWrapper>
+                </View>
+              )}
+              {dataEvent?.services && dataEvent.services[4] === true && (
+                <View style={styles.itemCheckBox}>
+                  <CheckBox
+                    style={styles.marginRight_5}
+                    checkBoxColor={colors.lightBlue}
+                    disabled
+                    isChecked
+                  />
+                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                    {i18n.t('home.nonSmokingPlace')}
+                  </TextWrapper>
+                </View>
+              )}
+              {dataEvent?.services && dataEvent.services[5] === true && (
+                <View style={styles.row}>
+                  <View style={styles.itemCheckBox}>
+                    <CheckBox
+                      style={styles.marginRight_5}
+                      checkBoxColor={colors.lightBlue}
+                      disabled
+                      isChecked
+                    />
+                    <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
+                      {i18n.t('home.other')}
+                    </TextWrapper>
+                  </View>
+                  <InputTextElement
+                    width="65%"
+                    marginTop="10"
+                    editable={false}
+                    backgroundColor={colors.colorDisabled}
+                    value={dataEvent?.others_service && dataEvent.others_service}
+                    placeholder={i18n.t('registerUserInformation.EntryField')}
+                  />
+                </View>
+              )}
             </View>
           </>
 
@@ -297,15 +326,7 @@ export default function DetailEvent({ route, navigation }) {
 
             <View style={styles.marginLeft_5}>
               <Text style={styles.textMail}>
-                {i18n.t('home.phoneNumber')}：0000000000
-              </Text>
-
-              <Text style={styles.textMail}>
-                {i18n.t('home.mailAddress')}：aaa@gmai.com
-              </Text>
-
-              <Text style={[styles.textMail, styles.marginBottom_3]}>
-                {i18n.t('home.website')}：https://aaaaa.com
+                {dataEvent?.contact_info && dataEvent.contact_info}
               </Text>
             </View>
           </>
@@ -316,37 +337,44 @@ export default function DetailEvent({ route, navigation }) {
                 {i18n.t('home.remarks')}
               </Text>
             </View>
+
+            <Text style={styles.textDate}>
+              {dataEvent?.note && dataEvent.note}
+            </Text>
           </>
         </View>
       </ScrollView>
 
-      <Modal visible={openVisible} transparent={openTransparent}>
-        <ImageViewer
-          imageUrls={imagesSlider}
-          enableImageZoom
-          enableSwipeDown
-          onSwipeDown={() => {
-            setOpenVisible(false)
-          }}
-          loadingRender={() => (
-            <ActivityIndicator size="large" color={colors.white} />
-           )}
-          renderHeader={() => (
-            <View style={styles.viewImage}>
-              <View style={styles.col_1_row}>
-                <TouchableOpacity
-                  hitSlop={{top: 5, bottom: 5, left: 5, right: 5}}
-                  onPress={() => {
-                    setOpenVisible(false)
-                  }}
-                >
-                  <AntDesign name="closecircleo" size={25} color={colors.white} />
-                </TouchableOpacity>
+      {dataEvent?.images.length > 0 && (
+        <Modal visible={openVisible} transparent={openTransparent}>
+          <ImageViewer
+            imageUrls={dataEvent?.images ? dataEvent?.images.map(item => ({url: item})) : []}
+            enableImageZoom
+            enableSwipeDown
+            onSwipeDown={() => {
+              setOpenVisible(false)
+            }}
+            loadingRender={() => (
+              <ActivityIndicator size="large" color={colors.white} />
+            )}
+            renderHeader={() => (
+              <View style={styles.viewImage}>
+                <View style={styles.col_1_row}>
+                  <TouchableOpacity
+                    hitSlop={{top: 5, bottom: 5, left: 5, right: 5}}
+                    onPress={() => {
+                      setOpenVisible(false)
+                    }}
+                  >
+                    <AntDesign name="closecircleo" size={25} color={colors.white} />
+                  </TouchableOpacity>
+                </View>
               </View>
-            </View>
-          )}
-        />
-      </Modal>
+            )}
+          />
+        </Modal>
+      )}
+
     </>
   );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -7,9 +7,11 @@ import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
 export default function Event ({event, navigation, canRemove, onTapHeart, onRemove}) {
+  const [idEvent] = useState(event.id);
+
   return (
     <View style={{padding: 10}}>
-      <Card onPress={() => navigation.navigate('DetailEvent')}>
+      <Card onPress={() => navigation.navigate('DetailEvent', {idEvent})}>
         <Card.Content style={styles.cardContainer}>
           <View style={{flex: 1}}>
             <Image
