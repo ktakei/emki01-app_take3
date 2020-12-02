@@ -1,6 +1,7 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { FlatList, Keyboard, RefreshControl } from 'react-native';
 import { Searchbar } from 'react-native-paper';
+import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
@@ -19,11 +20,25 @@ function HomePage ({navigation}) {
 
   useFocusEffect(
     useCallback(() => {
-      getEvents().then(data => {
-        setEvents(data);
-      });
+      checkReload();
+
+      async function checkReload() {
+        const shouldReload = JSON.parse(await AsyncStorage.getItem('shouldReloadListEvent'));
+        if (shouldReload) {
+          getEvents().then(data => {
+            setEvents(data);
+          });
+          await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
+        }
+      }
     }, [])
   );
+
+  useEffect(() => {
+    getEvents().then(data => {
+      setEvents(data);
+    });
+  }, []);
 
   const getEvents = async (currentPage = 1, searchText = '') => {
     await setLoading(true);
