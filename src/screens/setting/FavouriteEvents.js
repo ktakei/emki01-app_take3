@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, Alert } from 'react-native';
+import AsyncStorage from '@react-native-community/async-storage';
 import { VerticalContainer } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import Event from '../home/event/Event';
@@ -47,6 +48,7 @@ export default function FavouriteEvents() {
               const copyEvents = [...events];
               copyEvents.splice(index, 1);
               setEvents(copyEvents);
+              await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(true));
               Alert.alert(null, i18n.t('setting.favouriteEvent.deleteSuccess'), [
                 { text: "OK", onPress: () => setLoading(false)}
               ]);
