@@ -69,7 +69,7 @@ function HomePage ({navigation}) {
     setPage(1);
     setCanLoadMore(true);
     setSearchQuery('');
-    const newEvents = await getEvents(1, searchQuery);
+    const newEvents = await getEvents(1, '');
     setEvents(newEvents);
   };
 
