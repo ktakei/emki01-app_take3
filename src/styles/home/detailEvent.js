@@ -69,6 +69,7 @@ const styles = StyleSheet.create({
   },
 
   itemCheckBox: {
+    flex: 1,
     flexDirection: 'row',
     marginRight: 45,
     marginTop: 10,
@@ -104,6 +105,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     marginTop: 30,
+  },
+
+  row: {
+    flexDirection: 'row',
   },
 
 });

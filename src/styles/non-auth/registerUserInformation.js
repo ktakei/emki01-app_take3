@@ -87,7 +87,6 @@ export const styles = StyleSheet.create({
   },
 
   wrapperCheckbox: {
-    alignItems: 'center',
     marginTop: 10,
   },
 
