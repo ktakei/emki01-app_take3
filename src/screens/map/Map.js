@@ -94,7 +94,7 @@ export default function Map({navigation}) {
                   source={item.images.length > 0 ? {uri: item.images[0]} : DefaultEvent}
                   style={styles.eventImage}
                 />
-                <Callout onPress={() => navigation.navigate('DetailEvent')}>
+                <Callout onPress={() => navigation.navigate('DetailEvent', item.id)}>
                   <View>
                     <Text>
                       {item.name}
