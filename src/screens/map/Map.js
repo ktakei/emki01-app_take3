@@ -4,65 +4,52 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 import MapView, { PROVIDER_GOOGLE, Marker, Callout } from 'react-native-maps';
 import Geolocation from '@react-native-community/geolocation';
 import { colors } from '../../styles';
+import { nearest } from '../../repositories/remote/service/event';
+import LoadingComponent from '../../components/LoadingComponent';
+import DefaultEvent from '../../../assets/images/events/default_events.jpg';
 
-const fakeEvents = [
-  {
-    latitude: 21.030217,
-    longitude: 105.785681,
-    image: 'https://picsum.photos/200',
-    name: 'event 1',
-  },
-  {
-    latitude: 21.029416,
-    longitude: 105.786083,
-    image: 'https://picsum.photos/200',
-    name: 'event 2',
-  },
-  {
-    latitude: 21.030435,
-    longitude: 105.786343,
-    image: 'https://picsum.photos/200',
-    name: 'event 3',
-  },
-  {
-    latitude: 21.030054,
-    longitude: 105.784466,
-    image: 'https://picsum.photos/200',
-    name: 'event 4',
-  },
-  {
-    latitude: 21.029136,
-    longitude: 105.784876,
-    image: 'https://picsum.photos/200',
-    name: 'event 5',
-  }
-];
-
-export default function Map() {
+export default function Map({navigation}) {
   const [latitude, setLatitude] = useState(null);
   const [longitude, setLongitude] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
 
   useEffect(() => {
-    Geolocation.getCurrentPosition(data => {
+    Geolocation.getCurrentPosition(async data => {
       const {coords} = data;
       setLatitude(coords.latitude);
       setLongitude(coords.longitude);
+      await search(coords.latitude, coords.longitude);
     });
   }, []);
 
+  const search = async (lat, lng) => {
+    await setLoading(true);
+    try {
+      const response = await nearest({latitude: lat, longitude: lng});
+      setEvents(response.data);
+    } catch (e) {
+      setEvents([]);
+    } finally {
+      await setLoading(false);
+    }
+  }
+
   return (
     <View style={styles.container}>
+      <LoadingComponent loading={loading} />
       <View style={styles.searchContainer}>
         <GooglePlacesAutocomplete
           ref={inputRef}
           debounce={1000}
           placeholder='Search'
           fetchDetails
-          onPress={(data, details = null) => {
+          onPress={async (data, details = null) => {
             const { location } = details.geometry;
             setLatitude(location.lat);
             setLongitude(location.lng);
+            await search(location.lat, location.lng);
           }}
           GooglePlacesDetailsQuery={{fields: 'geometry'}}
           query={{
@@ -94,16 +81,20 @@ export default function Map() {
               coordinate={{latitude, longitude}}
               pinColor={colors.darkYellow}
             />
-            {fakeEvents.map(item => (
+            {events.map((item, index) => (
               <Marker
-                key={Math.random().toString()}
+                key={item.id.toString()}
+                zIndex={events.length - index + 1}
                 coordinate={{
-                  latitude: item.latitude,
-                  longitude: item.longitude,
+                  latitude: parseFloat(item.latitude),
+                  longitude: parseFloat(item.longitude),
                 }}
               >
-                <Image source={{uri: item.image}} style={styles.eventImage} />
-                <Callout onPress={() => console.log(item.name)}>
+                <Image
+                  source={item.images.length > 0 ? {uri: item.images[0]} : DefaultEvent}
+                  style={styles.eventImage}
+                />
+                <Callout onPress={() => navigation.navigate('DetailEvent')}>
                   <View>
                     <Text>
                       {item.name}
