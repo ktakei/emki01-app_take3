@@ -21,6 +21,7 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload,
+        isLoading: false,
       };
     case actionTypes.LOGIN_ERROR:
       return {
