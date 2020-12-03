@@ -11,7 +11,7 @@ const removeFavourite = data => post(urls.REMOVE_FAVOURITE_EVENT, data, {"Conten
 
 const nearest = params => get(urls.NEAREST_EVENTS, params, {"Content-Type": 'application/json'});
 
-const getEventDetail = id => get(urls.EVENT_DETAIL + id);
+const getEventDetail = id => get(`${urls.EVENTS}/${id}`);
 
 export {
   getList,
