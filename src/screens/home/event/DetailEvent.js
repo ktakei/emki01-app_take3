@@ -14,6 +14,8 @@ import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
+import Moment from 'moment';
+import 'moment/locale/ja';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
@@ -62,10 +64,15 @@ export default function DetailEvent({ route, navigation }) {
     eventDetail();
   }, []);
 
+  const formatDate = (time) => {
+    Moment.locale( 'ja');
+    return Moment(time).format('YYYY年MM月DD日 (dd) HH:mm');
+  }
+
   const eventDetail = async () => {
     await setLoading(true);
     try {
-      const id = route.params.idEvent;
+      const id = route.params;
       const response = await getEventDetail(id)
 
       if (response.status === 200) {
@@ -116,7 +123,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textDate}>
-              {dataEvent?.start_date && dataEvent.start_date}
+              {formatDate(dataEvent?.start_date && dataEvent.start_date)}
             </Text>
           </>
 
@@ -128,7 +135,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textTitle}>
-              {dataEvent?.end_date && dataEvent.end_date}
+              {formatDate(dataEvent?.end_date && dataEvent.end_date)}
             </Text>
           </>
 
@@ -140,7 +147,7 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <Text style={styles.textDate}>
-              {dataEvent?.expired_date && dataEvent.expired_date}
+              {formatDate(dataEvent?.expired_date && dataEvent.expired_date)} 時まで
             </Text>
           </>
 
@@ -155,30 +162,32 @@ export default function DetailEvent({ route, navigation }) {
               <Text style={styles.textDate}>
                 {dataEvent?.address && dataEvent.address}
               </Text>
-              <View style={styles.height_250}>
-                <View style={styles.col_1}>
-                  <View style={styles.container}>
-                    <MapView
-                      style={styles.mapStyle}
-                      region={{
-                        latitude: dataEvent?.latitude && dataEvent.latitude,
-                        longitude: dataEvent?.longitude && dataEvent.longitude,
-                        latitudeDelta: 0.015,
-                        longitudeDelta: 0.0121,
-                      }}
-                      provider={PROVIDER_GOOGLE}
-                    >
-                      <Marker
-                        coordinate={{
+              {dataEvent?.latitude && dataEvent?.longitude && (
+                <View style={styles.height_250}>
+                  <View style={styles.col_1}>
+                    <View style={styles.container}>
+                      <MapView
+                        style={styles.mapStyle}
+                        region={{
                           latitude: dataEvent?.latitude && dataEvent.latitude,
                           longitude: dataEvent?.longitude && dataEvent.longitude,
+                          latitudeDelta: 0.015,
+                          longitudeDelta: 0.0121,
                         }}
-                        pinColor={colors.red}
-                      />
-                    </MapView>
+                        provider={PROVIDER_GOOGLE}
+                      >
+                        <Marker
+                          coordinate={{
+                            latitude: dataEvent?.latitude && dataEvent.latitude,
+                            longitude: dataEvent?.longitude && dataEvent.longitude,
+                          }}
+                          pinColor={colors.red}
+                        />
+                      </MapView>
+                    </View>
                   </View>
                 </View>
-              </View>
+              )}
             </View>
           </>
 

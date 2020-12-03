@@ -38,6 +38,7 @@ function HomePage ({navigation}) {
     getEvents().then(data => {
       setEvents(data);
     });
+    setLoading(false);
   }, []);
 
   const getEvents = async (currentPage = 1, searchText = '') => {

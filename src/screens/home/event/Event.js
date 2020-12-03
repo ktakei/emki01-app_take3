@@ -7,11 +7,10 @@ import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
 export default function Event ({event, navigation, canRemove, onTapHeart, onRemove}) {
-  const [idEvent] = useState(event.id);
 
   return (
     <View style={{padding: 10}}>
-      <Card onPress={() => navigation.navigate('DetailEvent', {idEvent})}>
+      <Card onPress={() => navigation.navigate('DetailEvent', event.id)}>
         <Card.Content style={styles.cardContainer}>
           <View style={{flex: 1}}>
             <Image
