@@ -169,8 +169,8 @@ export default function DetailEvent({ route, navigation }) {
                       <MapView
                         style={styles.mapStyle}
                         region={{
-                          latitude: dataEvent?.latitude && dataEvent.latitude,
-                          longitude: dataEvent?.longitude && dataEvent.longitude,
+                          latitude: parseFloat(dataEvent?.latitude && dataEvent.latitude),
+                          longitude: parseFloat(dataEvent?.longitude && dataEvent.longitude),
                           latitudeDelta: 0.015,
                           longitudeDelta: 0.0121,
                         }}
@@ -178,8 +178,8 @@ export default function DetailEvent({ route, navigation }) {
                       >
                         <Marker
                           coordinate={{
-                            latitude: dataEvent?.latitude && dataEvent.latitude,
-                            longitude: dataEvent?.longitude && dataEvent.longitude,
+                            latitude: parseFloat(dataEvent?.latitude && dataEvent.latitude),
+                            longitude: parseFloat(dataEvent?.longitude && dataEvent.longitude),
                           }}
                           pinColor={colors.red}
                         />
