@@ -592,7 +592,7 @@
 			baseConfigurationReference = D11FA3534CDD4F18ACC10110 /* Pods-emki01appuser.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 18;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = 34XEQ2FAAZ;
 				HEADER_SEARCH_PATHS = (
@@ -621,7 +621,7 @@
 			baseConfigurationReference = 77256A02D70CA211C5EE661E /* Pods-emki01appuser.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_TEAM = 34XEQ2FAAZ;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",

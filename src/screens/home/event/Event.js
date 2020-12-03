@@ -21,7 +21,7 @@ export default function Event ({event, navigation, canRemove, onTapHeart, onRemo
           <View style={styles.contentContainer}>
             <View>
               <View style={styles.topContent}>
-                <Text numberOfLines={1} style={{fontWeight: 'bold'}}>
+                <Text numberOfLines={1} style={{flex: 1, fontWeight: 'bold'}}>
                   {event.name}
                 </Text>
                 <TouchableOpacity
