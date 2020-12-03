@@ -10,7 +10,7 @@ const Tab = createBottomTabNavigator();
 
 export default function BottomTabs() {
   return (
-    <Tab.Navigator tabBarOptions={{style: {minHeight: 55, paddingBottom: 5}}}>
+    <Tab.Navigator tabBarOptions={{style: {minHeight: 55, marginBottom: 5 }}}>
       {tabNavigationData.map((item, idx) => (
         <Tab.Screen
           key={`tab_item${idx+1}`}
