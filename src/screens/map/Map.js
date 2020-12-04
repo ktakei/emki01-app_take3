@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, Image, Text } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import MapView, { PROVIDER_GOOGLE, Marker, Callout } from 'react-native-maps';
-import Geolocation from '@react-native-community/geolocation';
+import GetLocation from 'react-native-get-location';
 import { colors } from '../../styles';
 import { nearest } from '../../repositories/remote/service/event';
 import LoadingComponent from '../../components/LoadingComponent';
 import DefaultEvent from '../../../assets/images/events/default_events.jpg';
+import i18n from '../../translations';
 
 export default function Map({navigation}) {
   const [latitude, setLatitude] = useState(null);
@@ -16,12 +17,19 @@ export default function Map({navigation}) {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    Geolocation.getCurrentPosition(async data => {
-      const {coords} = data;
-      setLatitude(coords.latitude);
-      setLongitude(coords.longitude);
-      await search(coords.latitude, coords.longitude);
-    });
+    GetLocation.getCurrentPosition({
+      enableHighAccuracy: true,
+      timeout: 60000,
+    })
+      .then(async location => {
+        setLatitude(location.latitude);
+        setLongitude(location.longitude);
+        await search(location.latitude, location.longitude);
+      })
+      .catch(error => {
+        const { code, message } = error;
+        console.warn(code, message);
+      })
   }, []);
 
   const search = async (lat, lng) => {
@@ -43,7 +51,7 @@ export default function Map({navigation}) {
         <GooglePlacesAutocomplete
           ref={inputRef}
           debounce={1000}
-          placeholder='Search'
+          placeholder={i18n.t('common.search')}
           fetchDetails
           onPress={async (data, details = null) => {
             const { location } = details.geometry;
