@@ -72,7 +72,7 @@ export default function DetailEvent({ route, navigation }) {
 
   const formatDate = (time) => {
     Moment.locale( 'ja');
-    return Moment(time).format('YYYY年MM月DD日 (dd) HH:mm');
+    return Moment(time, 'YYYY年MM月DD日 (dd) HH:mm').format('YYYY年MM月DD日 (dd) HH:mm');
   }
 
   const eventDetail = async () => {
