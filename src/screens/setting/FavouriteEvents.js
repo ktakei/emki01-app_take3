@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, Alert } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 import { VerticalContainer } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import Event from '../home/event/Event';
@@ -12,18 +13,26 @@ export default function FavouriteEvents({ navigation }) {
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
 
+  useFocusEffect(
+    useCallback(() => {
+      checkReload();
+
+      async function checkReload() {
+        const shouldReload = JSON.parse(await AsyncStorage.getItem('shouldReloadListEvent'));
+        if (shouldReload) {
+          getEvents().then(data => {
+            setEvents(data);
+          });
+          await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
+        }
+      }
+    }, [])
+  );
+
   useEffect(() => {
     getEvents().then(data => {
       setEvents(data);
     });
-  }, []);
-
-  useEffect(() => {
-    navigation.addListener('focus', () => {
-      getEvents().then(data => {
-        setEvents(data);
-      });
-    })
   }, []);
 
   const getEvents = async () => {

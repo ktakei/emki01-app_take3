@@ -13,7 +13,7 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "Notice"];
+const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "Notice", "DetailEvent"];
 
 function SettingStackScreen({navigation, route}) {
   useLayoutEffect(() => {

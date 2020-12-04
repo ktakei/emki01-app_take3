@@ -17,6 +17,7 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Moment from 'moment';
 import 'moment/locale/ja';
+import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
@@ -63,7 +64,7 @@ export default function DetailEvent({ route, navigation }) {
         </View>
       ),
     })
-  }, [navigation, route, dataEvent]);
+  }, [navigation, route, dataEvent?.isFavourite]);
 
   useEffect(() => {
     eventDetail();
@@ -97,10 +98,10 @@ export default function DetailEvent({ route, navigation }) {
       const response = dataEvent?.isFavourite && dataEvent.isFavourite ?
         await removeFavourite(data) : await addFavourite(data);
       if (response.status === 200) {
-        const index = response.data.favourite_events.findIndex(event => event.id === item.id);
-        const copyEvents = [...response.data.favourite_events];
-        copyEvents[index] = { ...item, isFavourite: !item.isFavourite };
-        setDataEvent(copyEvents[index])
+        const copyEvents = {...dataEvent};
+        copyEvents.isFavourite = !dataEvent.isFavourite;
+        setDataEvent(copyEvents);
+        await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(true));
       }
     } catch (e) {
       console.log(e);
@@ -125,15 +126,17 @@ export default function DetailEvent({ route, navigation }) {
               />
             </View>
 
-            <View>
-              <Text style={styles.textTitle}>
-                {i18n.t('home.eventInformation')}: {' '}
-                {dataEvent?.name && dataEvent.name}
+            <View style={styles.backgroundBlue}>
+              <Text style={styles.textIndexing}>
+                {i18n.t('home.eventInformation')}
               </Text>
             </View>
 
-            <View style={styles.padding_5}>
-              <Text>
+            <View>
+              <Text style={styles.textTitle}>
+                {dataEvent?.name && dataEvent.name}
+              </Text>
+              <Text style={[styles.marginLeft_5, styles.marginBottom_3]}>
                 {dataEvent?.description && dataEvent.description}
               </Text>
             </View>
