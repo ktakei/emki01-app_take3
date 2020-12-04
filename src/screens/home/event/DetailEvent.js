@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
@@ -16,11 +17,12 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Moment from 'moment';
 import 'moment/locale/ja';
+import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
-import { getEventDetail } from '../../../repositories/remote/service/event';
+import { addFavourite, getEventDetail, removeFavourite } from '../../../repositories/remote/service/event';
 import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
@@ -37,9 +39,13 @@ export default function DetailEvent({ route, navigation }) {
         <View style={styles.row}>
           <TouchableOpacity
             style={styles.paddingRight_8}
-            onPress={() => {console.log(1)}}
+            onPress={() => onTapHeart( dataEvent )}
           >
-            <FontAwesome5 name="heart" size={25} />
+            <FontAwesome
+              name={dataEvent?.isFavourite && dataEvent.isFavourite ? "heart" : "heart-o"}
+              size={25}
+              color={colors.black}
+            />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -58,7 +64,7 @@ export default function DetailEvent({ route, navigation }) {
         </View>
       ),
     })
-  }, [navigation, route]);
+  }, [navigation, route, dataEvent?.isFavourite]);
 
   useEffect(() => {
     eventDetail();
@@ -85,6 +91,25 @@ export default function DetailEvent({ route, navigation }) {
     }
   }
 
+  const onTapHeart = async (item) => {
+    await setLoading(true);
+    try {
+      const data = { "events": [item.id] };
+      const response = dataEvent?.isFavourite && dataEvent.isFavourite ?
+        await removeFavourite(data) : await addFavourite(data);
+      if (response.status === 200) {
+        const copyEvents = {...dataEvent};
+        copyEvents.isFavourite = !dataEvent.isFavourite;
+        setDataEvent(copyEvents);
+        await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(true));
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      await setLoading(false);
+    }
+  };
+
   return (
     <>
       <LoadingComponent loading={loading} />
@@ -101,15 +126,17 @@ export default function DetailEvent({ route, navigation }) {
               />
             </View>
 
-            <View>
-              <Text style={styles.textTitle}>
-                {i18n.t('home.eventInformation')}: {' '}
-                {dataEvent?.name && dataEvent.name}
+            <View style={styles.backgroundBlue}>
+              <Text style={styles.textIndexing}>
+                {i18n.t('home.eventInformation')}
               </Text>
             </View>
 
-            <View style={styles.padding_5}>
-              <Text>
+            <View>
+              <Text style={styles.textTitle}>
+                {dataEvent?.name && dataEvent.name}
+              </Text>
+              <Text style={[styles.marginLeft_5, styles.marginBottom_3]}>
                 {dataEvent?.description && dataEvent.description}
               </Text>
             </View>

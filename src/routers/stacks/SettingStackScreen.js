@@ -9,10 +9,11 @@ import TermsOfService from '../../screens/setting/TermsOfService';
 import PrivacyPolicy from '../../screens/setting/PrivacyPolicy';
 import Inquiries from '../../screens/setting/Inquiries';
 import Notice from '../../screens/setting/Notice';
+import DetailEvent from '../../screens/home/event/DetailEvent';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "Notice"];
+const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "Notice", "DetailEvent"];
 
 function SettingStackScreen({navigation, route}) {
   useLayoutEffect(() => {
@@ -76,6 +77,15 @@ function SettingStackScreen({navigation, route}) {
         }}
         name="Notice"
         component={Notice}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.eventDetails'),
+          headerBackTitleVisible: false,
+        }}
+        name="DetailEvent"
+        component={DetailEvent}
       />
     </Stack.Navigator>
   );

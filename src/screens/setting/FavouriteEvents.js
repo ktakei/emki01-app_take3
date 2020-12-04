@@ -1,16 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, Alert } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 import { VerticalContainer } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import Event from '../home/event/Event';
 import i18n from '../../translations';
 import { getListFavourite, removeFavourite } from '../../repositories/remote/service/event';
 
-export default function FavouriteEvents() {
+export default function FavouriteEvents({ navigation }) {
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      checkReload();
+
+      async function checkReload() {
+        const shouldReload = JSON.parse(await AsyncStorage.getItem('shouldReloadListEvent'));
+        if (shouldReload) {
+          getEvents().then(data => {
+            setEvents(data);
+          });
+          await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
+        }
+      }
+    }, [])
+  );
 
   useEffect(() => {
     getEvents().then(data => {
@@ -71,7 +88,14 @@ export default function FavouriteEvents() {
       <LoadingComponent loading={loading} />
       <FlatList
         data={events}
-        renderItem={({item}) => <Event event={item} canRemove onRemove={() => onRemove(item)} />}
+        renderItem={({item}) => (
+          <Event
+            event={item}
+            canRemove
+            onRemove={() => onRemove(item)}
+            navigation={navigation}
+          />
+        )}
         keyExtractor={item => item.id.toString()}
         refreshControl={(
           <RefreshControl
