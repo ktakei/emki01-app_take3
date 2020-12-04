@@ -38,6 +38,11 @@ function HomePage ({navigation}) {
     getEvents().then(data => {
       setEvents(data);
     });
+    navigation.addListener('focus', () => {
+      getEvents().then(data => {
+        setEvents(data);
+      });
+    })
   }, []);
 
   const getEvents = async (currentPage = 1, searchText = '') => {

@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
@@ -20,7 +21,7 @@ import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
-import { getEventDetail } from '../../../repositories/remote/service/event';
+import { addFavourite, getEventDetail, removeFavourite } from '../../../repositories/remote/service/event';
 import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
@@ -37,9 +38,13 @@ export default function DetailEvent({ route, navigation }) {
         <View style={styles.row}>
           <TouchableOpacity
             style={styles.paddingRight_8}
-            onPress={() => {console.log(1)}}
+            onPress={() => onTapHeart( dataEvent )}
           >
-            <FontAwesome5 name="heart" size={25} />
+            <FontAwesome
+              name={dataEvent?.isFavourite && dataEvent.isFavourite ? "heart" : "heart-o"}
+              size={25}
+              color={colors.black}
+            />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -58,7 +63,7 @@ export default function DetailEvent({ route, navigation }) {
         </View>
       ),
     })
-  }, [navigation, route]);
+  }, [navigation, route, dataEvent]);
 
   useEffect(() => {
     eventDetail();
@@ -84,6 +89,25 @@ export default function DetailEvent({ route, navigation }) {
       setLoading(false);
     }
   }
+
+  const onTapHeart = async (item) => {
+    await setLoading(true);
+    try {
+      const data = { "events": [item.id] };
+      const response = dataEvent?.isFavourite && dataEvent.isFavourite ?
+        await removeFavourite(data) : await addFavourite(data);
+      if (response.status === 200) {
+        const index = response.data.favourite_events.findIndex(event => event.id === item.id);
+        const copyEvents = [...response.data.favourite_events];
+        copyEvents[index] = { ...item, isFavourite: !item.isFavourite };
+        setDataEvent(copyEvents[index])
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      await setLoading(false);
+    }
+  };
 
   return (
     <>

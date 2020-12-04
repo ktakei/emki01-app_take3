@@ -7,7 +7,7 @@ import Event from '../home/event/Event';
 import i18n from '../../translations';
 import { getListFavourite, removeFavourite } from '../../repositories/remote/service/event';
 
-export default function FavouriteEvents() {
+export default function FavouriteEvents({ navigation }) {
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
@@ -16,6 +16,14 @@ export default function FavouriteEvents() {
     getEvents().then(data => {
       setEvents(data);
     });
+  }, []);
+
+  useEffect(() => {
+    navigation.addListener('focus', () => {
+      getEvents().then(data => {
+        setEvents(data);
+      });
+    })
   }, []);
 
   const getEvents = async () => {
@@ -71,7 +79,14 @@ export default function FavouriteEvents() {
       <LoadingComponent loading={loading} />
       <FlatList
         data={events}
-        renderItem={({item}) => <Event event={item} canRemove onRemove={() => onRemove(item)} />}
+        renderItem={({item}) => (
+          <Event
+            event={item}
+            canRemove
+            onRemove={() => onRemove(item)}
+            navigation={navigation}
+          />
+        )}
         keyExtractor={item => item.id.toString()}
         refreshControl={(
           <RefreshControl
