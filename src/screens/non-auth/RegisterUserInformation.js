@@ -234,12 +234,12 @@ const RegisterUserInformation = ({ navigation }) => {
           type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
           type_know_other: typeKnowOther,
           pro_product: prProduct,
+          user_type: selectIndividual,
         };
         if (selectIndividual === 0) {
           userData.name = name;
           userData.phone = phone;
           info = {
-            user_type: selectIndividual,
             furigana: furiName,
             gender: selectGender,
             birthday,
@@ -267,6 +267,7 @@ const RegisterUserInformation = ({ navigation }) => {
           type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
           type_know_other: typeKnowOther,
           pro_product: prProduct,
+          user_type: selectIndividual,
         };
         info = {
           company_name: companyName,

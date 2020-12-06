@@ -48,6 +48,16 @@ function CertificateUpload(props){
   const [individual, setIndividual] = useState(props.route.params.selectIndividual);
 
   useEffect(() => {
+    const lengthImage = selectVehicleInspection.length +
+      selectBusinessPermit.length +
+      chooseFoodHygieneOfficer.length +
+      selectPLInsurance.length +
+      faceOwnerOrSeller.length +
+      carPhoto.length +
+      Others.length;
+    const lengthPersonal = selectAnotherEtc.length + lengthImage + 2;
+    const lengthLegal = selectRegister.length + lengthImage + 1;
+
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
       || (attachmentCertificate !== '' && selectRegister.length > 0))
       && selectVehicleInspection.length > 0
@@ -55,6 +65,7 @@ function CertificateUpload(props){
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
+      && (lengthPersonal >= 9 || lengthLegal >= 8)
     ) {
       setCanNext(true);
     } else {
@@ -70,7 +81,9 @@ function CertificateUpload(props){
     selectBusinessPermit,
     chooseFoodHygieneOfficer,
     faceOwnerOrSeller,
-    carPhoto
+    carPhoto,
+    selectPLInsurance,
+    Others
   ]);
 
   const pickerImage = (position, imageId) => {
