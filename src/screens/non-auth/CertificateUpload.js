@@ -126,7 +126,7 @@ function CertificateUpload(props){
               resolve(source);
             }
             } else {
-              Alert.alert('画像をアップロードできません。もう一度アップロードしてください。')
+              Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'))
             }
           }
       })

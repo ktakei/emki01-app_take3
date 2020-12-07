@@ -40,7 +40,9 @@
     "acceptTheTermsOfUse": "I accept the terms of use.",
     "registration": "Registration",
     "accountRegistration": "account registration",
-    "pleaseCheckTermsUse": "Please check the terms of use."
+    "pleaseCheckTermsUse": "Please check the terms of use.",
+    "iCanNotUploadAnImage": "I can't upload an image. Please upload again.",
+    "anErrorHasOccurred.": "An error has occurred. Please press the registration button again."
   },
   "registerItem": {
     "next": "next",

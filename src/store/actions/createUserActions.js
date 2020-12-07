@@ -6,6 +6,7 @@ import {
 import UploadImage from '../../repositories/remote/request/auth/UploadImage';
 import actionTypes from './actionTypes';
 import { navigateAction } from './navigationActions';
+import i18n from '../../translations';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -59,7 +60,7 @@ export const asyncRegisterUserAction = (payload) => (dispatch) => {
         }),
       )
     } else {
-      Alert.alert('', 'エラーが発生しました。もう一度登録ボタンを押してください。')
+      Alert.alert(i18n.t('registerUser.anErrorHasOccurred'))
     }
     registerUserLoadingAction(false);
   }).catch(error => {
