@@ -47,3 +47,25 @@ export const asyncCheckEmailAction = (payload) => (dispatch) => {
       }
   });
 };
+
+export const asyncRegisterUserAction = (payload) => (dispatch) => {
+  registerUserLoadingAction(true);
+  return authService.registerUser(payload).then(res => {
+    if (res.status === 200) {
+      dispatch(
+        navigateAction({
+          name: 'RegisterInformationFinished',
+          params: {},
+        }),
+      )
+    } else {
+      Alert.alert('', 'エラーが発生しました。もう一度登録ボタンを押してください。')
+    }
+    registerUserLoadingAction(false);
+  }).catch(error => {
+    console.log(error, 'Error');
+    Alert.alert('', error.message)
+  }).finally(() => {
+    registerUserLoadingAction(false);
+  });
+};
