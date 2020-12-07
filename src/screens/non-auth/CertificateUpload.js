@@ -5,6 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Alert,
 } from 'react-native';
 import _ from 'lodash';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -17,12 +18,12 @@ import styles from '../../styles/non-auth/certificateUpload';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { uploadImageAction, updateImageData } from '../../store/actions/createUserActions';
-import { post } from '../../repositories/remote/network';
+import { uploadImageAction, updateImageData, asyncRegisterUserAction } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
 
 function CertificateUpload(props){
   const userData = useSelector((state) => state.createUser.userData);
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const { navigation } = props;
   const dispatch = useDispatch();
 
@@ -43,9 +44,8 @@ function CertificateUpload(props){
   const [dataImage, setDataImage] = useState({});
 
   const [canNext, setCanNext] = useState(false);
-  const [isLoading, setLoading] = useState(false);
 
-  const [individual, setIndividual] = useState(props.route.params.selectIndividual);
+  const [individual] = useState(props.route.params.selectIndividual);
 
   useEffect(() => {
     const lengthImage = selectVehicleInspection.length +
@@ -110,6 +110,7 @@ function CertificateUpload(props){
               reject('User tapped custom button: ', response.camera);
           } else {
             const uploadImageRes = await dispatch(uploadImageAction({uri: response.uri}));
+            if(uploadImageRes.status === 200) {
             if (uploadImageRes) {
               const dataIdImage = dataImage;
               dataIdImage[uploadImageRes.data.id] = position;
@@ -123,6 +124,9 @@ function CertificateUpload(props){
                 id: uploadImageRes.data.id
               };
               resolve(source);
+            }
+            } else {
+              Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'))
             }
           }
       })
@@ -292,6 +296,12 @@ const selectAnotherEtcPicker =  async (imageId) => {
   } else {
     setSelectAnotherEtc(selectAnotherEtc.concat(data));
   }
+}
+
+const onSubmit = () => {
+  dispatch(updateImageData(dataImage));
+  userData.images = dataImage;
+  dispatch(asyncRegisterUserAction(userData))
 }
 
   const othersCamera =  async (imageId) => {
@@ -866,23 +876,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
                 isArrowRight
                 backgroundColor={colors.lightBlue}
                 title={i18n.t('registerUser.registration')}
-                onPress={() => {
-                  dispatch(updateImageData(dataImage));
-                  userData.images = dataImage;
-                  setLoading(true);
-                  post('https://emki.ml/api/users', userData, {
-                    'Api-secure-key': 'zZh2Yg93rR3uTA4p88th24v2st3CVcdSwK13nuVbg8A=',
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json',
-                  }).then(data => {
-                    console.log(data);
-                    navigation.navigate('RegisterInformationFinished');
-                  }).catch(error => {
-                    console.log(error);
-                  }).finally(() => {
-                    setLoading(false);
-                  });
-                }}
+                onPress={() => onSubmit()}
               />
           ) : (
             <ButtonComponent

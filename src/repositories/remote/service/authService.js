@@ -46,8 +46,9 @@ function uploadImage(uploadImage: UploadImage) {
 
 function registerUser(data) {
   const requestHeaders = {
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY,
+    [headersConst.ACCEPT]: headersConst.APPLICATION_JSON,
     [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
-    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
   };
   return post(urls.REGISTER_USER, data, requestHeaders);
 }
