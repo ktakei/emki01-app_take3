@@ -1,0 +1,31 @@
+import { StyleSheet } from 'react-native';
+import colors from "../colors";
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+    borderBottomWidth: 0.5,
+    borderColor: colors.colorDisabled
+  },
+
+  textTitle: {
+    fontSize: 18,
+  },
+
+  marginTop_10: {
+    marginTop: 10,
+  },
+
+  textTime: {
+    marginLeft: 10,
+    fontSize: 14,
+  },
+
+  fontWeight_bold: {
+   fontWeight: 'bold',
+  },
+});
+
+export default styles;
