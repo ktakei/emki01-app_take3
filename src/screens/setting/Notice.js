@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StatusBar, FlatList, RefreshControl } from 'react-native';
 import styles from '../../styles/setting/notice';
 
 const fakeData = [
@@ -42,29 +42,43 @@ const fakeData = [
 ]
 
 export default function Notice({ navigation}) {
+  const [refreshing] = useState(false);
+
+  const ItemNotice = ( notice ) => (
+    <TouchableOpacity
+      style={styles.container}
+      onPress={() => navigation.navigate('NoticeDetail')}
+      activeOpacity={0.6}
+    >
+      <View>
+        <Text style={[styles.textTitle, { fontWeight: notice.notice.active === 0 ? 'bold' : '' }]}>
+          {notice.notice.title}
+        </Text>
+      </View>
+      <View style={styles.marginTop_10}>
+        <Text style={styles.textTime}>
+          {notice.notice.time}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  )
+
   return (
     <>
       <StatusBar barStyle="dark-content" />
-      <ScrollView>
-        {fakeData.map((item) => (
-          <TouchableOpacity
-            style={styles.container}
-            onPress={() => navigation.navigate('NoticeDetail')}
-            activeOpacity={0.6}
-          >
-            <View>
-              <Text style={[styles.textTitle, { fontWeight: item.active === 0 ? 'bold' : '' }]}>
-                {item.title}
-              </Text>
-            </View>
-            <View style={styles.marginTop_10}>
-              <Text style={styles.textTime}>
-                {item.time}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+      <FlatList
+        data={fakeData}
+        renderItem={({ item }) => (
+          <ItemNotice notice={item} />
+        )}
+        keyExtractor={item => item.id.toString()}
+        onEndReachedThreshold={0.3}
+        refreshControl={(
+          <RefreshControl
+            refreshing={refreshing}
+          />
+        )}
+      />
     </>
   );
 }
