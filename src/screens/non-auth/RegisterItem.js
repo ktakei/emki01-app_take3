@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   StatusBar,
@@ -27,7 +27,7 @@ function RegisterItem(props){
   const [seafoodBusiness, setSeafoodBusiness] = useState(false);
   const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
   const [selectIdentity, setSelectIdentity] = useState(0);
-  const [individual, setIndividual] = useState(props.route.params.selectIndividual);
+  const [individual] = useState(props.route.params.selectIndividual);
   const [productName, setProductName] = useState('');
   const [priceFrom, setPriceFrom] = useState('');
   const [priceTo, setPriceTo] = useState('');
@@ -55,91 +55,91 @@ function RegisterItem(props){
           </View>
           <View style={styles.wrapperItemContainer}>
             <View style={styles.wrapperMessage}>
-              <TextWrapper textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+              <TextWrapper textAlign='left' marginTop="0" fontSize="20" fontWeight="bold">
                 {i18n.t('registerItem.saleItemInformationRegistration')}
               </TextWrapper>
-              <TextWrapper textAlign='left' marginTop="20" fontSize="14" fontWeight="bold">
+              <TextWrapper textAlign='left' marginTop="15" fontSize="17.5" fontWeight="bold">
                 {i18n.t('registerItem.pleaseCheckIndustryList')}
               </TextWrapper>
               <View style={styles.wrapperCheckBox}>
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setRestaurantBusiness(!restaurantBusiness)}
                     isChecked={restaurantBusiness}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setMeatBusiness(!meatBusiness)}
                     isChecked={meatBusiness}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setConfectioneryManufacturing(!confectioneryManufacturing)}
                     isChecked={confectioneryManufacturing}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setDairyBusiness(!dairyBusiness)}
                     isChecked={dairyBusiness}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setCoffeeBusiness(!coffeeBusiness)}
                     isChecked={coffeeBusiness}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setSeafoodBusiness(!seafoodBusiness)}
                     isChecked={seafoodBusiness}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
                   <CheckBox
-                    style={{marginRight: 5}}
+                    style={styles.marginRight_2}
                     checkBoxColor={colors.lightBlue}
                     onClick={() => setFoodstuffsIndustry(!foodstuffsIndustry)}
                     isChecked={foodstuffsIndustry}
                   />
-                  <TextWrapper fontSize="14" marginTop="0">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
+                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
                 </View>
               </View>
-              <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
+              <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
               <InputTextElement
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
                 value={productName}
                 onChangeText={setProductName}
               />
 
-              <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
+              <TextWrapper textAlign='left' marginTop="10" fontSize="18" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
               <View style={styles.wrapperLabelFooter}>
                 <View style={styles.wrapperInputPrice}>
                   <View style={styles.inputPrice}>
