@@ -73,7 +73,7 @@ export default function Map({navigation}) {
         />
       </View>
       <View style={styles.mapContainer}>
-        {latitude && longitude && (
+        {events?.map && latitude && longitude && (
           <MapView
             style={styles.mapStyle}
             region={{

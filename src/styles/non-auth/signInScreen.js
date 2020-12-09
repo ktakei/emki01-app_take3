@@ -44,7 +44,7 @@ const signInScreen = StyleSheet.create({
   },
 
   textForgetYourPassword: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     marginTop: 25,
     textDecorationLine: 'underline',
