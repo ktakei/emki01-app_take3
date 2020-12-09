@@ -52,7 +52,7 @@ export const asyncCheckEmailAction = (payload) => (dispatch) => {
 export const asyncRegisterUserAction = (payload) => (dispatch) => {
   registerUserLoadingAction(true);
   return authService.registerUser(payload).then(res => {
-    if (res.status === 200) {
+    if (res.status === 201) {
       dispatch(
         navigateAction({
           name: 'RegisterInformationFinished',
