@@ -1,7 +1,10 @@
 import axios from 'axios';
+import {Alert} from 'react-native';
 import headerConst from './headers';
 import {getToken} from "../../local/sessionLocal";
-import headers from './headers';
+import store from '../../../store';
+import {asyncLogoutAction} from  '../../../store/actions/authAction';
+import i18n from '../../../translations';
 
 const TIMEOUT = 60000;
 export const networkState = {
@@ -13,13 +16,22 @@ const timeOutResponse = {
   MESSAGE: 'The Connection has time out!',
 };
 
+export const handleUnAuthorize = async () => {
+  Alert.alert('', i18n.t('accountIsDelete'), [
+    {
+      text: 'Ok',
+      onPress: () => {store.dispatch(asyncLogoutAction())},
+    },
+  ]);
+}
+
 async function getDefaultHeader() {
   const accessToken = await getToken();
   return {
     Accept: 'application/json',
     Authorization: `Bearer ${accessToken}`,
     'Content-Type': 'multipart/form-data',
-    'Api-secure-key': headers.API_KEY,
+    'Api-secure-key': headerConst.API_KEY,
   };
 }
 
@@ -58,13 +70,13 @@ export async function get(url, params, headers) {
       timeout: TIMEOUT,
       responseType: 'json',
     });
-    // if (response.status === 401 || response.status === 403) {
-    //   handleUnAuthorize();
-    // }
+    if (response.status === 401) {
+      await handleUnAuthorize();
+    }
   } catch (error) {
-    // if (error.response?.status === 401 || error.response?.status === 403) {
-    //   handleUnAuthorize();
-    // }
+    if (error.response?.status === 401) {
+      await handleUnAuthorize();
+    }
     response = await error.response;
   }
   return handleResponse(response);
@@ -95,14 +107,14 @@ export async function post(url, params, headers) {
       },
     );
     console.log(response);
-    // if (response.status === 401 || response.status === 403) {
-    //   handleUnAuthorize();
-    // }
+    if (response.status === 401) {
+      await handleUnAuthorize();
+    }
   } catch (error) {
     console.log(error);
-    // if (error.response?.status === 401 || error.response?.status === 403) {
-    //   handleUnAuthorize();
-    // }
+    if (error.response?.status === 401) {
+      await handleUnAuthorize();
+    }
     response = await error.response;
   }
 

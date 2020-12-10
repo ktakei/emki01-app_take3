@@ -254,7 +254,7 @@ const isInvalidSelectCompany = (text) => {
 const isInvalidOther = (text) => {
   let error = '';
   if (!required(text)) {
-    error = 'そのほかの記入欄を入力してください。';
+    error = 'その他の記入欄を入力してください。';
   } else if (!maxLength(text)) {
     error = 'その他の記入欄が255文字以下で入力してください。';
   }

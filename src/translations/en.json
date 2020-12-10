@@ -219,6 +219,7 @@
     "remarks": "Remarks"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
+  "accountIsDelete": "I deleted this account and it is no longer available.",
   "setting": {
     "eventFavourite": "Favourite event",
     "termsOfService": "Terms of service",

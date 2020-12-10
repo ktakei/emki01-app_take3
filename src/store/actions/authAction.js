@@ -40,8 +40,8 @@ export const asyncLoginAction = (payload) => (dispatch) => {
       dispatch(loginErrorAction(false));
       const { user } = res;
       if (res.token) {
-        dispatch(isLoggedSuccess(true));
         save(res.token);
+        dispatch(isLoggedSuccess(true));
         dispatch(loginSuccessAction(user));
       }
     } else {

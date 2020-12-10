@@ -219,6 +219,7 @@
     "remarks": "備考"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
+  "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",
   "setting": {
     "eventFavourite": "気になるイベント",
     "termsOfService": "利用規約",
