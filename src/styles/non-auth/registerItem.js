@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   wrapperItemCheckBox: {
     display: 'flex',
     flexDirection: 'row',
-    marginRight: 45,
+    marginRight: 35,
     marginTop: 10,
   },
   wrapperLabelFooter: {
@@ -75,6 +75,9 @@ const styles = StyleSheet.create({
   },
   alignItems_center: {
     alignItems: 'center',
+  },
+  marginRight_2: {
+    marginRight: 2,
   },
 });
 
