@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   StatusBar,
   StyleSheet,
-  ScrollView,
-  Alert,
   Keyboard,
 } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
@@ -19,18 +17,16 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import provinces from '../../constants/provinces';
 import { updateUserData } from '../../store/actions/createUserActions';
-import Validator from '../../utils/validation';
 
 function RegisterActivityField(props){
   const userData = useSelector((state) => state.createUser.userData);
   const { navigation } = props;
-  const [selectIndividual, setSelectIndividual] = useState(props.route.params.individual);
+  const [selectIndividual] = useState(props.route.params.individual);
   const [addresses, setAddresses] = useState([{
     zip_code: '',
     province: null,
     district: '',
   }]);
-  const [canNext, setCanNext] = useState(false);
   const [messageError, setMessageError] = useState('');
   const [district, setDistrict] = useState('');
   const [zipCode, setZipCode] = useState('');
@@ -124,7 +120,7 @@ function RegisterActivityField(props){
           </View>
           <View style={styles.wrapperItemContainer}>
             <View style={styles.wrapperMessage}>
-              <TextWrapper textAlign='left' marginTop="0" fontSize="18" fontWeight="bold">
+              <TextWrapper textAlign='left' marginTop="0" fontSize="20" fontWeight="bold">
                 {i18n.t('registerActivityField.ActivityFieldInformationRegistration')}
               </TextWrapper>
               <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
@@ -150,7 +146,7 @@ function RegisterActivityField(props){
                     flexDirection: 'row',
                   }}
                   >
-                    <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='16' textAlign='left' fontWeight="bold">
+                    <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='18' textAlign='left' fontWeight="bold">
                       {i18n.t('registerActivityField.address')} {index + 1}
                     </TextWrapper>
                     {index > 0 && (
@@ -167,7 +163,7 @@ function RegisterActivityField(props){
                       />
                     )}
                   </View>
-                  <TextWrapper marginTop='20' textAlign='left' fontWeight="bold">
+                  <TextWrapper marginTop='20' fontSize="18" textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.postalCode')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
@@ -183,7 +179,7 @@ function RegisterActivityField(props){
                     }}
                   />
 
-                  <TextWrapper textAlign='left' fontWeight="bold">
+                  <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
                     {i18n.t('registerActivityField.Prefectures')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
@@ -204,7 +200,7 @@ function RegisterActivityField(props){
                     useNativeAndroidPickerStyle={false}
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
                   />
-                  <TextWrapper textAlign='left' fontWeight="bold">
+                  <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
                     {i18n.t('registerActivityField.metropolitanArea')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
