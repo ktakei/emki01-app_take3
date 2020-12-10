@@ -1,9 +1,11 @@
+import messaging from '@react-native-firebase/messaging';
 import actionTypes from './actionTypes';
 import { save, clearAccessToken } from '../../repositories/sessionRepo';
 import {
   login,
 } from '../../repositories/authRepo';
 import LoginRequest from '../../repositories/remote/request/auth/LoginRequest';
+import notify from '../../utils/notify';
 
 const authService = require('../../repositories/remote/service/authService');
 // Login
@@ -28,14 +30,16 @@ export const loginLoadingAction = (bool) => ({
   isLoading: bool,
 });
 
-export const asyncLoginAction = (payload) => (dispatch) => {
+export const asyncLoginAction = (payload) => async (dispatch) => {
   dispatch(loginLoadingAction(true));
   const loginRequest = new LoginRequest();
   loginRequest.addParam(LoginRequest.Keys.EMAIL, payload.email);
   loginRequest.addParam(LoginRequest.Keys.PASSWORD, payload.password);
   loginRequest.addParam(LoginRequest.Keys.LOGIN_TYPE, 'user');
-  return login(loginRequest).then((res) => {
+  loginRequest.addParam(LoginRequest.Keys.FCM_TOKEN, await messaging().getToken());
+  return login(loginRequest).then(async (res) => {
     if (res && res.user) {
+      await notify.registerDeviceForRemoteMessages();
       dispatch(loginLoadingAction(false));
       dispatch(loginErrorAction(false));
       const { user } = res;
@@ -56,7 +60,11 @@ export const logoutAction = (bool) => ({
   isLogged: bool,
 });
 
-export const asyncLogoutAction = (payload) => (dispatch) => authService.logout().then((res) => {
-  clearAccessToken();
-  dispatch(logoutAction());
-});
+export const asyncLogoutAction = (payload) => async (dispatch) => {
+  authService.logout({fcm_token: await messaging().getToken()})
+    .then(async (res) => {
+      await notify.unregisterDeviceForRemoteMessages();
+      clearAccessToken();
+      dispatch(logoutAction());
+  });
+}

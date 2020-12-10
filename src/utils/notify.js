@@ -8,16 +8,31 @@ async function requestUserPermission() {
 
   if (enabled) {
     console.log('Authorization status:', authStatus);
+    console.log(await messaging().getToken());
   }
 }
 
-async function getFcmToken() {
+async function registerDeviceForRemoteMessages() {
   try {
     await messaging().registerDeviceForRemoteMessages();
+    await messaging().subscribeToTopic('all');
+    await messaging().subscribeToTopic('user');
     return await messaging().getToken();
   } catch (e) {
     console.log(e);
     return null;
+  }
+}
+
+async function unregisterDeviceForRemoteMessages() {
+  try {
+    await messaging().unregisterDeviceForRemoteMessages();
+    await messaging().unsubscribeFromTopic('all');
+    await messaging().unsubscribeFromTopic('user');
+    return true;
+  } catch (e) {
+    console.log(e);
+    return false;
   }
 }
 
@@ -43,5 +58,6 @@ async function setup() {
 
 export default {
   setup,
-  getFcmToken,
+  registerDeviceForRemoteMessages,
+  unregisterDeviceForRemoteMessages,
 };

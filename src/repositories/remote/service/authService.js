@@ -21,12 +21,12 @@ function resetPassword(resetPassword: ResetPassword) {
   return post(urls.RESET_PASSWORD, params, requestHeaders);
 }
 
-function logout() {
+function logout(params = {}) {
   const requestHeaders = {
     [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
     [headersConst.API_SECURE_KEY]: headersConst.API_KEY
   };
-  return post(urls.LOGOUT, {}, requestHeaders);
+  return post(urls.LOGOUT, params, requestHeaders);
 }
 
 function uploadImage(uploadImage: UploadImage) {
