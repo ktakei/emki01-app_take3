@@ -52,11 +52,11 @@ const styles = StyleSheet.create({
 });
 
 export const InputTextElement = styled.TextInput({
-  borderRadius: 2,
+  borderRadius: 4,
   padding: 5,
   fontSize: 14,
   backgroundColor: colors.white,
-  borderColor: colors.colorDisabled,
+  borderColor: props => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
   marginTop: 10,

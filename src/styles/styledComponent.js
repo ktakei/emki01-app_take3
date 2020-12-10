@@ -17,7 +17,6 @@ export const ItemContainer = styled.View({
 });
 
 export const TextWrapper = styled.Text({
-  flex: (props) => props.flex || '1',
   marginTop: (props) => props.marginTop || 25,
   textAlign: (props) => props.textAlign || 'center',
   color: (props) => props.color || 'black',

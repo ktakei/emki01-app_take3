@@ -271,6 +271,15 @@ const isInvalidPrProduct = (text) => {
   return error;
 };
 
+const isInvalidPrProductName = (text) => {
+  let error = '';
+  if (!maxLength(text)) {
+    error = '主な販売品目が255文字以下で入力してください。';
+  }
+
+  return error;
+};
+
 const Validator = {
   required,
   password,
@@ -301,7 +310,7 @@ const Validator = {
   isInvalidSelectCompany,
   isInvalidOther,
   isInvalidPrProduct,
-
+  isInvalidPrProductName,
 };
 
 export default Validator;

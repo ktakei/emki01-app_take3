@@ -108,7 +108,9 @@ const SignInScreen = ({ navigation }) => {
               {i18n.t('loginScreen.mailAddress')}
             </Text>
             <InputText
-              style={signInScreen.textInput}
+              style={[signInScreen.textInput, {
+                borderColor: validationErrors.email ? colors.red : colors.colorDisabled
+              }]}
               placeholderTextColor="#ffffff"
               value={email}
               onChangeText={text => setEmail(text.replace(/\s/g, ''))}
@@ -123,7 +125,9 @@ const SignInScreen = ({ navigation }) => {
               {i18n.t('loginScreen.password')}
             </Text>
             <InputText
-              style={signInScreen.textInput}
+              style={[signInScreen.textInput, {
+                borderColor: validationErrors.password ? colors.red : colors.colorDisabled
+              }]}
               placeholderTextColor="#ffffff"
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}

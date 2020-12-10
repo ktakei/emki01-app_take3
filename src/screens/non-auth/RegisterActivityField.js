@@ -37,7 +37,7 @@ function RegisterActivityField(props){
 
   const isInvalid = () => {
     let isError = false;
-    const validationInputErrors = {};
+    const validationInputErrors = [];
 
     for (let i = 0; i < addresses.length; i++) {
       if (addresses[i].zip_code === '') {
@@ -127,18 +127,6 @@ function RegisterActivityField(props){
                 ※ {i18n.t('registerActivityField.requiredItem')}
               </TextWrapper>
 
-              {messageError.zipCode ? (
-                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
-              ) : null}
-
-              {messageError.province ? (
-                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
-              ) : null}
-
-              {messageError.district ? (
-                <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
-              ) : null}
-
               {addresses.length > 0 && addresses.map((item, index) => (
                 <>
                   <View style={{
@@ -177,7 +165,12 @@ function RegisterActivityField(props){
                       editingAddress.zip_code = text;
                       setAddresses(copyAddresses);
                     }}
+                    borderColor={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10 ) ?
+                      colors.red : colors.colorDisabled}
                   />
+                  {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10 ) ? (
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
+                  ) : null}
 
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
                     {i18n.t('registerActivityField.Prefectures')}
@@ -200,6 +193,10 @@ function RegisterActivityField(props){
                     useNativeAndroidPickerStyle={false}
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
                   />
+                  {messageError.zipCode && item.province === null ? (
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
+                  ) : null}
+
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
                     {i18n.t('registerActivityField.metropolitanArea')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
@@ -213,7 +210,13 @@ function RegisterActivityField(props){
                       editingAddress.district = text;
                       setAddresses(copyAddresses);
                     }}
+                    borderColor={messageError.zipCode && (item.district === '' || item.district.length > 255 ) ?
+                      colors.red : colors.colorDisabled}
                   />
+                  {messageError.zipCode && (item.district === '' || item.district.length > 255 ) ? (
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
+                  ) : null}
+
                 </>
               ))}
               <View style={styles.buttonAddAddress}>

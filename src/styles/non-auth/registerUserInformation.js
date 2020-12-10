@@ -156,7 +156,7 @@ export const InputTextElement = styled.TextInput({
   padding: 0,
   fontSize: 13,
   backgroundColor: (props) => props.backgroundColor || colors.white,
-  borderColor: colors.colorDisabled,
+  borderColor: (props) => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
   paddingLeft: (props) => props.paddingLeft || 6,
