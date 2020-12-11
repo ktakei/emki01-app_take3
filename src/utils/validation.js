@@ -172,7 +172,7 @@ const isInvalidAddress = (text) => {
 const isInvalidMainBusiness = (text) => {
   let error = '';
   if (!isValue(text)) {
-    error = 'メインの事業を選択してください。';
+    error = '現在のご職業を選択してください。';
   }
 
   return error;
@@ -245,7 +245,7 @@ const isInvalidCuratorFurigana = (text) => {
 const isInvalidSelectCompany = (text) => {
   let error = '';
   if (!isValue(text)) {
-    error = 'メインの事業を選択してください。';
+    error = 'メイン事業を選択してください。';
   }
 
   return error;
