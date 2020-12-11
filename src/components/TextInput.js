@@ -2,8 +2,6 @@ import React from 'react';
 import { View, Platform, StyleSheet, TextInput, Text } from 'react-native';
 
 import { fonts, colors } from '../styles';
-import { TextWrapper } from '../styles/styledComponent';
-import i18n from '../translations';
 
 const RNSTextInput = ({
   type,
@@ -11,8 +9,6 @@ const RNSTextInput = ({
   style,
   editable,
   error,
-  hasError,
-  messageError,
   placeholderTextColor,
   ...restProps
 }) => {
@@ -38,24 +34,8 @@ const RNSTextInput = ({
         <View style={{ height: 0.5, backgroundColor: 'white' }} />
       )}
       {error ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >※{ error}
-        </TextWrapper>
-      ) : null}
-      {hasError ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{i18n.t('resetPasswords.userNotFound')}
-        </TextWrapper>
-      ) : null}
-      {messageError ? (
         <Text style={styles.errorInput}>
-          {messageError}
+          {error}
         </Text>
       ) : null}
     </View>
@@ -73,8 +53,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingLeft: 6,
     fontSize: 13,
-    // width: '100%',
-    // position: 'relative',
     fontFamily: fonts.primaryRegular,
     ...Platform.select({
       android: {

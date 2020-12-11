@@ -136,8 +136,7 @@ function RegisterUser (props){
               secureTextEntry
               value={confirmPassword}
               onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
-              error={validationErrors.confirmPassword}
-              messageError={messageError}
+              error={validationErrors.confirmPassword ? validationErrors.confirmPassword : messageError}
             />
           </View>
 

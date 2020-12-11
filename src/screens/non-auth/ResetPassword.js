@@ -82,8 +82,7 @@ const ResetPassword = ({ navigation }) => {
             autoCapitalize="none"
             value={mailAddress}
             onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
-            error={validationErrors.mailAddress}
-            hasError={hasError}
+            error={validationErrors.mailAddress ? validationErrors.mailAddress : i18n.t('resetPasswords.userNotFound')}
           />
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
