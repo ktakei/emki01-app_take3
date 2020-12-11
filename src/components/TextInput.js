@@ -25,7 +25,7 @@ const RNSTextInput = ({
     <View style={{ alignSelf: 'stretch', flexDirection: 'column' }}>
       <TextInput
         placeholderTextColor={placeholderTextColor || colors.white}
-        underlineColorAndroid="white"
+        // underlineColorAndroid="white"
         editable={editable}
         {...restProps}
         style={finalStyle}

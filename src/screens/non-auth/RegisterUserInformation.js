@@ -424,7 +424,7 @@ const RegisterUserInformation = ({ navigation }) => {
               marginTop="10"
               color={colors.red}
               textAlign="left"
-            >※ {validationErrorsIndividual.selectBusiness}
+            >{validationErrorsIndividual.selectBusiness}
             </TextWrapper>
           ) : null}
         </>
@@ -561,7 +561,7 @@ const RegisterUserInformation = ({ navigation }) => {
               marginTop="10"
               color={colors.red}
               textAlign="left"
-            >※ {validationErrorsCorporation.selectCompany}
+            >{validationErrorsCorporation.selectCompany}
             </TextWrapper>
           ) : null}
         </>
@@ -602,7 +602,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※ {validationErrorsIndividual.openStoreTime}
+        >{validationErrorsIndividual.openStoreTime}
         </TextWrapper>
       ) : null}
 
@@ -611,7 +611,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※ {validationErrorsCorporation.openStoreTime}
+        >{validationErrorsCorporation.openStoreTime}
         </TextWrapper>
       ) : null}
 
@@ -711,7 +711,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※{ validationErrorsIndividual.messageQuestionError}
+        >{ validationErrorsIndividual.messageQuestionError}
         </TextWrapper>
       ) : null}
 
@@ -720,7 +720,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※ {validationErrorsCorporation.messageQuestionError}
+        >{validationErrorsCorporation.messageQuestionError}
         </TextWrapper>
       ) : null}
 
@@ -729,7 +729,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※{validationErrorsIndividual.other}
+        >{validationErrorsIndividual.other}
         </TextWrapper>
       ) : null}
 
@@ -738,7 +738,7 @@ const RegisterUserInformation = ({ navigation }) => {
           marginTop="10"
           color={colors.red}
           textAlign="left"
-        >※{validationErrorsCorporation.other}
+        >{validationErrorsCorporation.other}
         </TextWrapper>
       ) : null}
 

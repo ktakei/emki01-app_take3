@@ -67,14 +67,10 @@ function RegisterUser (props){
     }
     onSubmitting = true;
     if (!isInvalid()) {
-      if(!isSelected) {
-        setMessageError(i18n.t('registerUser.pleaseCheckTermsUse'))
-      } else {
-        onSubmitting = false;
-        const data ={email: mailAddress, password, password_confirmation: confirmPassword};
-        dispatch(asyncCheckEmailAction(data));
-        setMessageError('');
-      }
+      onSubmitting = false;
+      const data ={email: mailAddress, password, password_confirmation: confirmPassword};
+      dispatch(asyncCheckEmailAction(data));
+      setMessageError('');
     }
   };
 
@@ -170,7 +166,8 @@ function RegisterUser (props){
             isArrowRight
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={colors.lightBlue}
+            backgroundColor={!isSelected ? colors.colorDisabled : colors.lightBlue}
+            disabled={!isSelected}
           />
         </View>
       </View>
