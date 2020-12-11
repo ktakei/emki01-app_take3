@@ -123,32 +123,6 @@ export const styles = StyleSheet.create({
   alignItems_center: {
     alignItems: 'center',
   },
-
-  inputIOS: {
-    fontSize: 14,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    color: colors.black,
-    paddingRight: 30,
-    borderColor: colors.colorDisabled,
-    borderWidth: 1,
-    height: 30,
-  },
-
-  inputAndroid: {
-    fontSize: 14,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    color: colors.black,
-    paddingRight: 30,
-    borderColor: colors.colorDisabled,
-    borderWidth: 1,
-    height: 30,
-  },
 });
 
 export const InputTextElement = styled.TextInput({
@@ -156,7 +130,7 @@ export const InputTextElement = styled.TextInput({
   padding: 0,
   fontSize: 13,
   backgroundColor: (props) => props.backgroundColor || colors.white,
-  borderColor: colors.colorDisabled,
+  borderColor: (props) => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
   paddingLeft: (props) => props.paddingLeft || 6,

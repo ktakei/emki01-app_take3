@@ -15,6 +15,7 @@ import i18n from '../../translations';
 import Validator from '../../utils/validation';
 import { asyncResetPasswordAction } from '../../store/actions/resetPasswordAction';
 import LoadingComponent from '../../components/LoadingComponent';
+import InputText from '../../components/TextInput';
 
 const ResetPassword = ({ navigation }) => {
   const [mailAddress, setMailAddress] = useState('');
@@ -74,18 +75,15 @@ const ResetPassword = ({ navigation }) => {
           <TextWrapper marginTop={50} textAlign="left">{i18n.t('resetPasswords.mailAddress')}
             <Text style={resetPasswordStyle.iconRequire}>{'  '}※</Text>
           </TextWrapper>
-          <InputTextElement
-            borderColor={validationErrors.mailAddress || hasError ? colors.red : colors.colorDisabled}
+          <InputText
             placeholder={i18n.t('resetPasswords.enterYourEmail')}
+            placeholderTextColor={colors.borderColor}
             returnKeyType="done"
             autoCapitalize="none"
             value={mailAddress}
             onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
+            error={validationErrors.mailAddress ? validationErrors.mailAddress : i18n.t('resetPasswords.userNotFound')}
           />
-          {validationErrors.mailAddress ? (
-            <Text style={resetPasswordStyle.errorInput}>{validationErrors.mailAddress}</Text>
-          ) : null}
-          {hasError && <Text style={resetPasswordStyle.errorInput}>{i18n.t('resetPasswords.userNotFound')}</Text>}
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
               title={i18n.t('resetPasswords.passwordReissueEmail')}

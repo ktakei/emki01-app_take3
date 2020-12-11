@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StatusBar, Keyboard } from 'react-native';
+import { View, StatusBar, Keyboard, StyleSheet } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import RadioForm from 'react-native-simple-radio-button';
 import RNPickerSelect from 'react-native-picker-select';
@@ -18,6 +18,7 @@ import common from '../../constants/common';
 import { updateUserData } from '../../store/actions/createUserActions';
 import companyBusiness from '../../constants/companyBusiness';
 import Validator from '../../utils/validation';
+import InputText from '../../components/TextInput';
 
 const currentDate = moment()
   .utcOffset('+08:00')
@@ -56,8 +57,6 @@ const RegisterUserInformation = ({ navigation }) => {
   const [storeDesc, setStoreDesc] = useState('');
   const [typeKnowOther, setTypeKnowOther] = useState('');
   const [prProduct, setPrProduct] = useState('');
-
-  const [canNext, setCanNext] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -298,23 +297,32 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={name} onChangeText={setName} />
+          <InputText
+            value={name}
+            onChangeText={setName}
+            error={validationErrorsIndividual.name}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={furiName} onChangeText={setFuriName} />
+          <InputText
+            value={furiName}
+            onChangeText={setFuriName}
+            error={validationErrorsIndividual.furiName}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement
+          <InputText
             defaultValue={userData.email}
             backgroundColor={colors.colorDisabled}
+            editable={false}
             value={userData.email}
             onFocus={() => Keyboard.dismiss()}
           />
@@ -324,7 +332,12 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+          <InputText
+            value={phone}
+            onChangeText={setPhone}
+            keyboardType="phone-pad"
+            error={validationErrorsIndividual.phone}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
@@ -381,7 +394,11 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={streetAddress} onChangeText={setStreetAddress} />
+          <InputText
+            value={streetAddress}
+            onChangeText={setStreetAddress}
+            error={validationErrorsIndividual.streetAddress}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
@@ -397,11 +414,19 @@ const RegisterUserInformation = ({ navigation }) => {
               items={common.mainBusiness}
               onValueChange={setSelectBusiness}
               value={selectBusiness}
-              style={styles}
+              style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
               useNativeAndroidPickerStyle={false}
               Icon={() => <DownBack style={styles.iconStyle} />}
             />
           </View>
+          {validationErrorsIndividual.selectBusiness ? (
+            <TextWrapper
+              marginTop="10"
+              color={colors.red}
+              textAlign="left"
+            >※ {validationErrorsIndividual.selectBusiness}
+            </TextWrapper>
+          ) : null}
         </>
       ) : (
         <>
@@ -410,28 +435,44 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={companyName} onChangeText={setCompanyName} />
+          <InputText
+            value={companyName}
+            onChangeText={setCompanyName}
+            error={validationErrorsCorporation.companyName}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={representativeName} onChangeText={setRepresentativeName} />
+          <InputText
+            value={representativeName}
+            onChangeText={setRepresentativeName}
+            error={validationErrorsCorporation.representativeName}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={representativeFuriName} onChangeText={setRepresentativeFuriName} />
+          <InputText
+            value={representativeFuriName}
+            onChangeText={setRepresentativeFuriName}
+            error={validationErrorsCorporation.representativeFuriName}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={streetAddress} onChangeText={setStreetAddress} />
+          <InputText
+            value={streetAddress}
+            onChangeText={setStreetAddress}
+            error={validationErrorsCorporation.streetAddress}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
@@ -439,10 +480,11 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement
+          <InputText
             keyboardType="phone-pad"
             value={representativePhone}
             onChangeText={setRepresentativePhone}
+            error={validationErrorsCorporation.representativePhone}
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
@@ -451,7 +493,11 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={curator} onChangeText={setCurator} />
+          <InputText
+            value={curator}
+            onChangeText={setCurator}
+            error={validationErrorsCorporation.curator}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
@@ -459,7 +505,11 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement value={curatorFurigana} onChangeText={setCuratorFurigana} />
+          <InputText
+            value={curatorFurigana}
+            onChangeText={setCuratorFurigana}
+            error={validationErrorsCorporation.curatorFurigana}
+          />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
             <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
@@ -467,10 +517,11 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement
+          <InputText
             keyboardType="phone-pad"
             value={landlineNumber}
             onChangeText={setLandlineNumber}
+            error={validationErrorsCorporation.landlineNumber}
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
@@ -478,10 +529,12 @@ const RegisterUserInformation = ({ navigation }) => {
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
-          <InputTextElement
+          <InputText
             editable={false}
             defaultValue={userData.email}
             backgroundColor={colors.colorDisabled}
+            value={userData.email}
+            onFocus={() => Keyboard.dismiss()}
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
@@ -498,11 +551,19 @@ const RegisterUserInformation = ({ navigation }) => {
               items={companyBusiness}
               onValueChange={(value) => setSelectCompany(value)}
               value={selectCompany}
-              style={styles}
+              style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
               useNativeAndroidPickerStyle={false}
               Icon={() => <DownBack style={styles.iconStyle} />}
             />
           </View>
+          {validationErrorsCorporation.selectCompany ? (
+            <TextWrapper
+              marginTop="10"
+              color={colors.red}
+              textAlign="left"
+            >※ {validationErrorsCorporation.selectCompany}
+            </TextWrapper>
+          ) : null}
         </>
       )}
 
@@ -526,13 +587,33 @@ const RegisterUserInformation = ({ navigation }) => {
               value: null,
             }}
             items={common.annualIncomeInformation}
-            style={styles}
+            style={(
+              validationErrorsIndividual.openStoreTime ||
+              validationErrorsCorporation.openStoreTime) ?
+              stylesSelectError : stylesSelect}
             onValueChange={setOpenStoreTime}
             useNativeAndroidPickerStyle={false}
             Icon={() => <DownBack style={styles.iconStyle} />}
           />
         </View>
       </HorizontalContainer>
+      {validationErrorsIndividual.openStoreTime ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※ {validationErrorsIndividual.openStoreTime}
+        </TextWrapper>
+      ) : null}
+
+      {validationErrorsCorporation.openStoreTime ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※ {validationErrorsCorporation.openStoreTime}
+        </TextWrapper>
+      ) : null}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
         <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
@@ -543,11 +624,12 @@ const RegisterUserInformation = ({ navigation }) => {
       <TextWrapper marginTop="5" fontSize='14'>
         {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
       </TextWrapper>
-
-      <InputTextElement
+      <InputText
         value={storeDesc}
         onChangeText={setStoreDesc}
         placeholder={i18n.t('registerUserInformation.pleaseFillIn')}
+        placeholderTextColor={colors.borderColor}
+        error={validationErrorsIndividual.storeDesc || validationErrorsCorporation.storeDesc}
       />
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
@@ -618,17 +700,57 @@ const RegisterUserInformation = ({ navigation }) => {
           onChangeText={setTypeKnowOther}
           value={typeKnowOther}
           placeholder={i18n.t('registerUserInformation.EntryField')}
+          borderColor={selectIndividual === 0 ?
+            (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
+            (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)
+          }
         />
       </HorizontalContainer>
+      {validationErrorsIndividual.messageQuestionError ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※{ validationErrorsIndividual.messageQuestionError}
+        </TextWrapper>
+      ) : null}
+
+      {validationErrorsCorporation.messageQuestionError ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※ {validationErrorsCorporation.messageQuestionError}
+        </TextWrapper>
+      ) : null}
+
+      {validationErrorsIndividual.other ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※{validationErrorsIndividual.other}
+        </TextWrapper>
+      ) : null}
+
+      {validationErrorsCorporation.other ? (
+        <TextWrapper
+          marginTop="10"
+          color={colors.red}
+          textAlign="left"
+        >※{validationErrorsCorporation.other}
+        </TextWrapper>
+      ) : null}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
         <TextWrapper fontSize="18" fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
       </HorizontalContainer>
-
-      <InputTextElement
+      <InputText
         placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
+        placeholderTextColor={colors.colorDisabled}
         onChangeText={setPrProduct}
         value={prProduct}
+        error={validationErrorsIndividual.prProduct || validationErrorsCorporation.prProduct}
       />
     </>
   )
@@ -655,205 +777,6 @@ const RegisterUserInformation = ({ navigation }) => {
           <TextWrapper color={colors.red} textAlign="left">
             ※ {i18n.t('registerUserInformation.isRequiredItem')}
           </TextWrapper>
-          {selectIndividual === 0 ? (
-            <View>
-              {validationErrorsIndividual.name ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.name}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.furiName ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.furiName}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.phone ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.phone}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.streetAddress ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.streetAddress}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.selectBusiness ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.selectBusiness}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.openStoreTime ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.openStoreTime}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.storeDesc ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsIndividual.storeDesc}
-                </TextWrapper>
-                    ) : null}
-              {validationErrorsIndividual.messageQuestionError ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※{ validationErrorsIndividual.messageQuestionError}
-                </TextWrapper>
-              ) : null}
-              {validationErrorsIndividual.other ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※{validationErrorsIndividual.other}
-                </TextWrapper>
-              ) : null}
-              {validationErrorsIndividual.prProduct ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※{validationErrorsIndividual.prProduct}
-                </TextWrapper>
-              ) : null}
-            </View>
-          ) : (
-            <View>
-              {validationErrorsCorporation.companyName ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.companyName}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.representativeName ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.representativeName}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.representativeFuriName ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.representativeFuriName}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.streetAddress ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.streetAddress}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.representativePhone ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.representativePhone}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.curator ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.curator}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.curatorFurigana ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.curatorFurigana}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.landlineNumber ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.landlineNumber}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.selectCompany ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.selectCompany}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.openStoreTime ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.openStoreTime}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.storeDesc ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.storeDesc}
-                </TextWrapper>
-               ) : null}
-              {validationErrorsCorporation.messageQuestionError ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrorsCorporation.messageQuestionError}
-                </TextWrapper>
-              ) : null}
-              {validationErrorsCorporation.other ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※{validationErrorsCorporation.other}
-                </TextWrapper>
-              ) : null}
-              {validationErrorsCorporation.prProduct ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※{validationErrorsCorporation.prProduct}
-                </TextWrapper>
-              ) : null}
-            </View>
-          )}
           <View>
             <RadioForm
               style={styles.width_100_space_around}
@@ -892,5 +815,61 @@ const RegisterUserInformation = ({ navigation }) => {
     </>
   );
 }
+
+export const stylesSelect = StyleSheet.create({
+  inputIOS: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.colorDisabled,
+    borderWidth: 1,
+    height: 30,
+  },
+
+  inputAndroid: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.colorDisabled,
+    borderWidth: 1,
+    height: 30,
+  },
+})
+
+export const stylesSelectError = StyleSheet.create({
+  inputIOS: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.red,
+    borderWidth: 1,
+    height: 30,
+  },
+
+  inputAndroid: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.red,
+    borderWidth: 1,
+    height: 30,
+  },
+})
 
 export default RegisterUserInformation;

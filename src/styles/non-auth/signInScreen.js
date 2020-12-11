@@ -41,6 +41,7 @@ const signInScreen = StyleSheet.create({
     backgroundColor: colors.white,
     height: 35,
     borderColor: colors.borderColor,
+    borderRadius: 4,
   },
 
   textForgetYourPassword: {
@@ -52,7 +53,7 @@ const signInScreen = StyleSheet.create({
   },
 
   textEmail: {
-    fontSize: 16,
+    fontSize: 18,
     color: colors.black,
     marginBottom: 10,
     fontWeight: 'bold',
@@ -99,6 +100,10 @@ const signInScreen = StyleSheet.create({
     color: colors.red,
     fontSize: 12,
     marginTop: 6,
+  },
+
+  alignSelf_start: {
+    alignSelf: 'flex-start',
   },
 });
 

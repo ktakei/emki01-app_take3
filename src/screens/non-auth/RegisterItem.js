@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   View,
   StatusBar,
+  Keyboard,
 } from 'react-native';
 import CheckBox from 'react-native-check-box';
 import RadioForm from 'react-native-simple-radio-button';
@@ -14,6 +15,8 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import { updateUserData } from '../../store/actions/createUserActions';
+import Validator from '../../utils/validation';
+import InputText from '../../components/TextInput';
 
 function RegisterItem(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -31,8 +34,54 @@ function RegisterItem(props){
   const [productName, setProductName] = useState('');
   const [priceFrom, setPriceFrom] = useState('');
   const [priceTo, setPriceTo] = useState('');
+  const [validationErrors, setValidationErrors] = useState('');
+  let onSubmitting = false;
 
   const dispatch = useDispatch();
+
+  const isInvalid = () => {
+    let isError = false;
+    const validationInputErrors = {};
+    const errorProductName = Validator.isInvalidPrProductName(productName);
+
+    if (productName.length > 255) {
+      if (errorProductName) {
+        validationInputErrors.productName = errorProductName;
+        isError = true;
+      }
+    }
+    setValidationErrors(validationInputErrors);
+    onSubmitting = false;
+
+    return isError;
+  };
+
+  const onSubmit = () => {
+    Keyboard.dismiss();
+    if (onSubmitting) {
+      return;
+    }
+    onSubmitting = true;
+    if (!isInvalid()) {
+      userData.info.registration_information = [
+        restaurantBusiness,
+        confectioneryManufacturing,
+        coffeeBusiness,
+        foodstuffsIndustry,
+        meatBusiness,
+        dairyBusiness,
+        seafoodBusiness,
+      ];
+      userData.info.product_name = productName;
+      userData.info.price_from = priceFrom;
+      userData.info.price_to = priceTo;
+      userData.info.price_type = selectIdentity;
+      dispatch(updateUserData(userData));
+      navigation.navigate('RegisterActivityField', {
+        individual,
+      });
+    }
+  }
 
   return (
     <>
@@ -133,10 +182,12 @@ function RegisterItem(props){
                 </View>
               </View>
               <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
-              <InputTextElement
+              <InputText
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
+                placeholderTextColor={colors.colorDisabled}
                 value={productName}
                 onChangeText={setProductName}
+                error={validationErrors.productName}
               />
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="18" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
@@ -203,25 +254,7 @@ function RegisterItem(props){
             isArrowRight
             backgroundColor={colors.lightBlue}
             title={i18n.t('registerItem.next')}
-            onPress={() => {
-              userData.info.registration_information = [
-                restaurantBusiness,
-                confectioneryManufacturing,
-                coffeeBusiness,
-                foodstuffsIndustry,
-                meatBusiness,
-                dairyBusiness,
-                seafoodBusiness,
-              ];
-              userData.info.product_name = productName;
-              userData.info.price_from = priceFrom;
-              userData.info.price_to = priceTo;
-              userData.info.price_type = selectIdentity;
-              dispatch(updateUserData(userData));
-              navigation.navigate('RegisterActivityField', {
-                individual,
-              });
-            }}
+            onPress={() => onSubmit()}
           />
         </View>
       </View>

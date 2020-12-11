@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Platform, StyleSheet, TextInput } from 'react-native';
+import { View, Platform, StyleSheet, TextInput, Text } from 'react-native';
 
 import { fonts, colors } from '../styles';
 
@@ -7,11 +7,15 @@ const RNSTextInput = ({
   type,
   dark,
   style,
+  editable,
+  error,
   placeholderTextColor,
   ...restProps
 }) => {
   const finalStyle = [
     styles.default,
+    error ? styles.borderRed : styles.borderDisabled,
+    editable === false ? styles.backgroundDisabled : styles.backgroundWhite,
     type === 'bordered' && styles.bordered,
     dark && styles.dark,
     style && style,
@@ -22,22 +26,33 @@ const RNSTextInput = ({
       <TextInput
         placeholderTextColor={placeholderTextColor || colors.white}
         underlineColorAndroid="white"
+        editable={editable}
         {...restProps}
         style={finalStyle}
       />
       {Platform.OS === 'ios' && (
         <View style={{ height: 0.5, backgroundColor: 'white' }} />
       )}
+      {error ? (
+        <Text style={styles.errorInput}>
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 };
 
-const HEIGHT = 40;
+const HEIGHT = 28;
 
 const styles = StyleSheet.create({
   default: {
     height: HEIGHT,
-    color: 'white',
+    padding: 0,
+    color: colors.black,
+    borderRadius: 4,
+    marginTop: 10,
+    paddingLeft: 6,
+    fontSize: 13,
     fontFamily: fonts.primaryRegular,
     ...Platform.select({
       android: {
@@ -55,9 +70,28 @@ const styles = StyleSheet.create({
   dark: {
     color: colors.gray,
   },
+  borderRed: {
+    borderWidth: 1,
+    borderColor: colors.red,
+  },
+  borderDisabled: {
+    borderWidth: 1,
+    borderColor: colors.colorDisabled,
+  },
+  backgroundWhite: {
+    backgroundColor: colors.white,
+  },
+  backgroundDisabled: {
+    backgroundColor: colors.colorDisabled,
+  },
   primary: {
     borderRadius: HEIGHT / 2,
     backgroundColor: 'transparent',
+  },
+  errorInput: {
+    color: colors.red,
+    fontSize: 12,
+    marginTop: 6,
   },
 });
 

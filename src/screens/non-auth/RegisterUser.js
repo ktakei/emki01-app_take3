@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles, { InputTextElement } from '../../styles/non-auth/registerUser';
@@ -18,7 +18,8 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
-import { updateUserData, asyncCheckEmailAction } from '../../store/actions/createUserActions';
+import { asyncCheckEmailAction } from '../../store/actions/createUserActions';
+import InputText from '../../components/TextInput';
 
 function RegisterUser (props){
   const { navigation } = props;
@@ -72,6 +73,7 @@ function RegisterUser (props){
         onSubmitting = false;
         const data ={email: mailAddress, password, password_confirmation: confirmPassword};
         dispatch(asyncCheckEmailAction(data));
+        setMessageError('');
       }
     }
   };
@@ -106,46 +108,36 @@ function RegisterUser (props){
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               autoCapitalize="none"
               value={mailAddress}
               onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
+              error={validationErrors.mailAddress}
             />
-            {validationErrors.mailAddress ? (
-              <Text style={styles.errorInput}>※{validationErrors.mailAddress}</Text>
-                    ) : null}
             <TextWrapper fontSize="18" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               secureTextEntry
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
+              error={validationErrors.password}
             />
-            {validationErrors.password ? (
-              <Text style={styles.errorInput}>※{validationErrors.password}</Text>
-                    ) : null}
             <TextWrapper fontSize="17.5" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               secureTextEntry
               value={confirmPassword}
               onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
+              error={validationErrors.confirmPassword ? validationErrors.confirmPassword : messageError}
             />
-
-            {messageError ? (
-              <Text style={styles.errorInput}>※{messageError}</Text>
-            ) : null}
-            {validationErrors.confirmPassword ? (
-              <Text style={styles.errorInput}>※{validationErrors.confirmPassword}</Text>
-                    ) : null}
           </View>
 
           <View style={styles.checkboxContainer}>
@@ -155,7 +147,7 @@ function RegisterUser (props){
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
             />
-            <TouchableOpacity>
+            <TouchableOpacity style={styles.alignSelf_start}>
               <TextWrapper
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
