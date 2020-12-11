@@ -165,10 +165,11 @@ function RegisterActivityField(props){
                       editingAddress.zip_code = text;
                       setAddresses(copyAddresses);
                     }}
-                    borderColor={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10 ) ?
+                    borderColor={messageError.zipCode &&
+                    (item.zip_code === '' || item.zip_code.length > 10) ?
                       colors.red : colors.colorDisabled}
                   />
-                  {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10 ) ? (
+                  {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? (
                     <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
                   ) : null}
 
@@ -189,11 +190,12 @@ function RegisterActivityField(props){
                       setAddresses(copyAddresses);
                     }}
                     value={addresses.province}
-                    style={pickerSelectStyles}
+                    style={messageError.province && item.province === null ?
+                      pickerSelectStylesError : pickerSelectStyles}
                     useNativeAndroidPickerStyle={false}
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
                   />
-                  {messageError.zipCode && item.province === null ? (
+                  {messageError.province && item.province === null ? (
                     <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
                   ) : null}
 
@@ -210,10 +212,11 @@ function RegisterActivityField(props){
                       editingAddress.district = text;
                       setAddresses(copyAddresses);
                     }}
-                    borderColor={messageError.zipCode && (item.district === '' || item.district.length > 255 ) ?
+                    borderColor={messageError.district &&
+                    (item.district === '' || item.district.length > 255) ?
                       colors.red : colors.colorDisabled}
                   />
-                  {messageError.zipCode && (item.district === '' || item.district.length > 255 ) ? (
+                  {messageError.district && (item.district === '' || item.district.length > 255) ? (
                     <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
                   ) : null}
 
@@ -258,32 +261,61 @@ function RegisterActivityField(props){
 }
 
 const pickerSelectStyles = StyleSheet.create({
-    inputIOS: {
-      fontSize: 14,
-      paddingVertical: 5,
-      paddingHorizontal: 10,
-      backgroundColor: colors.white,
-      borderRadius: 4,
-      color: colors.black,
-      paddingRight: 30,
-      borderColor: colors.colorDisabled,
-      borderWidth: 1,
-      height: 30,
-      marginTop: 10,
-    },
-    inputAndroid: {
-      fontSize: 14,
-      paddingHorizontal: 10,
-      paddingVertical: 5,
-      color: colors.black,
-      paddingRight: 30,
-      backgroundColor: colors.white,
-      borderRadius: 4,
-      height: 30,
-      borderColor: colors.colorDisabled,
-      borderWidth: 1,
-      marginTop: 10,
-    },
-  });
+  inputIOS: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.colorDisabled,
+    borderWidth: 1,
+    height: 30,
+    marginTop: 10,
+  },
+  inputAndroid: {
+    fontSize: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    color: colors.black,
+    paddingRight: 30,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    height: 30,
+    borderColor: colors.colorDisabled,
+    borderWidth: 1,
+    marginTop: 10,
+  },
+});
+
+const pickerSelectStylesError = StyleSheet.create({
+  inputIOS: {
+    fontSize: 14,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    color: colors.black,
+    paddingRight: 30,
+    borderColor: colors.red,
+    borderWidth: 1,
+    height: 30,
+    marginTop: 10,
+  },
+  inputAndroid: {
+    fontSize: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    color: colors.black,
+    paddingRight: 30,
+    backgroundColor: colors.white,
+    borderRadius: 4,
+    height: 30,
+    borderColor: colors.red,
+    borderWidth: 1,
+    marginTop: 10,
+  },
+});
 
 export default RegisterActivityField;

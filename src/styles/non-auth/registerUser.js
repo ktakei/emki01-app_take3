@@ -84,7 +84,11 @@ const styles = StyleSheet.create({
     color: colors.red,
     fontSize: 12,
     marginTop: 6,
-  }
+  },
+
+  alignSelf_start: {
+    alignSelf: 'flex-start',
+  },
 });
 
 export const InputTextElement = styled.TextInput({

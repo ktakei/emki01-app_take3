@@ -16,6 +16,7 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import { updateUserData } from '../../store/actions/createUserActions';
 import Validator from '../../utils/validation';
+import InputText from '../../components/TextInput';
 
 function RegisterItem(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -181,20 +182,13 @@ function RegisterItem(props){
                 </View>
               </View>
               <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
-              <InputTextElement
+              <InputText
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
+                placeholderTextColor={colors.colorDisabled}
                 value={productName}
                 onChangeText={setProductName}
-                borderColor={validationErrors.productName ? colors.red : colors.colorDisabled}
+                error={validationErrors.productName}
               />
-              {validationErrors.productName ? (
-                <TextWrapper
-                  marginTop="10"
-                  color={colors.red}
-                  textAlign="left"
-                >※ {validationErrors.productName}
-                </TextWrapper>
-              ) : null}
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="18" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
               <View style={styles.wrapperLabelFooter}>

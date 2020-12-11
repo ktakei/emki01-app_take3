@@ -108,16 +108,11 @@ const SignInScreen = ({ navigation }) => {
               {i18n.t('loginScreen.mailAddress')}
             </Text>
             <InputText
-              style={[signInScreen.textInput, {
-                borderColor: validationErrors.email ? colors.red : colors.colorDisabled
-              }]}
-              placeholderTextColor="#ffffff"
+              autoCapitalize="none"
               value={email}
               onChangeText={text => setEmail(text.replace(/\s/g, ''))}
+              error={validationErrors.email}
             />
-            {validationErrors.email ? (
-              <Text style={signInScreen.errorInput}>{validationErrors.email}</Text>
-            ) : null}
           </View>
 
           <View style={[signInScreen.inputContainer, signInScreen.marginTop_20]}>
@@ -125,24 +120,12 @@ const SignInScreen = ({ navigation }) => {
               {i18n.t('loginScreen.password')}
             </Text>
             <InputText
-              style={[signInScreen.textInput, {
-                borderColor: validationErrors.password ? colors.red : colors.colorDisabled
-              }]}
-              placeholderTextColor="#ffffff"
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               secureTextEntry
+              error={validationErrors.password}
+              messageError={messageError}
             />
-            {validationErrors.password ? (
-              <Text style={signInScreen.errorInput}>
-                {validationErrors.password}
-              </Text>
-            ) : null}
-            {messageError ? (
-              <Text style={signInScreen.errorInput}>
-                {messageError}
-              </Text>
-            ) : null}
           </View>
 
           <View style={signInScreen.loginButton}>
@@ -159,7 +142,10 @@ const SignInScreen = ({ navigation }) => {
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_5} />
             <View style={signInScreen.width_90}>
-              <TouchableOpacity onPress={() => navigation.navigate('ResetPassword')}>
+              <TouchableOpacity
+                style={signInScreen.alignSelf_start}
+                onPress={() => navigation.navigate('ResetPassword')}
+              >
                 <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.clickHereIfYouForgetYourPassword')}
                 </Text>
@@ -171,7 +157,10 @@ const SignInScreen = ({ navigation }) => {
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_5} />
             <View style={signInScreen.width_90}>
-              <TouchableOpacity onPress={() => navigation.navigate('RegisterUser')}>
+              <TouchableOpacity
+                style={signInScreen.alignSelf_start}
+                onPress={() => navigation.navigate('RegisterUser')}
+              >
                 <Text style={signInScreen.textForgetYourPassword}>
                   {i18n.t('loginScreen.newUserRegistration')}
                 </Text>

@@ -19,6 +19,7 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
 import { asyncCheckEmailAction } from '../../store/actions/createUserActions';
+import InputText from '../../components/TextInput';
 
 function RegisterUser (props){
   const { navigation } = props;
@@ -107,49 +108,37 @@ function RegisterUser (props){
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               autoCapitalize="none"
               value={mailAddress}
               onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
-              borderColor={validationErrors.mailAddress ? colors.red : colors.colorDisabled}
+              error={validationErrors.mailAddress}
             />
-            {validationErrors.mailAddress ? (
-              <Text style={styles.errorInput}>※{validationErrors.mailAddress}</Text>
-            ) : null}
             <TextWrapper fontSize="18" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               secureTextEntry
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
-              borderColor={validationErrors.password ? colors.red : colors.colorDisabled}
+              error={validationErrors.password}
             />
-            {validationErrors.password ? (
-              <Text style={styles.errorInput}>※{validationErrors.password}</Text>
-            ) : null}
             <TextWrapper fontSize="17.5" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
               <Text style={styles.iconRequire}>
                 ※
               </Text>
             </TextWrapper>
-            <InputTextElement
+            <InputText
               secureTextEntry
               value={confirmPassword}
               onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
-              borderColor={validationErrors.confirmPassword ? colors.red : colors.colorDisabled}
+              error={validationErrors.confirmPassword}
+              messageError={messageError}
             />
-
-            {messageError ? (
-              <Text style={styles.errorInput}>※{messageError}</Text>
-            ) : null}
-            {validationErrors.confirmPassword ? (
-              <Text style={styles.errorInput}>※{validationErrors.confirmPassword}</Text>
-            ) : null}
           </View>
 
           <View style={styles.checkboxContainer}>
@@ -159,7 +148,7 @@ function RegisterUser (props){
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
             />
-            <TouchableOpacity>
+            <TouchableOpacity style={styles.alignSelf_start}>
               <TextWrapper
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
