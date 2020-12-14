@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { useDispatch } from 'react-redux';
+import email from 'react-native-email';
 import colors from '../../styles/colors';
 import i18n from '../../translations';
 import ButtonComponent from '../../components/ButtonComponent';
@@ -34,6 +35,7 @@ const settingData = [
 
 export default function Setting({navigation}) {
   const dispatch = useDispatch();
+
   const logout = () => {
     dispatch(asyncLogoutAction())
   };
@@ -46,7 +48,11 @@ export default function Setting({navigation}) {
             key={item.title}
             title={item.title}
             notice={item.notice || 0}
-            onPress={() => {
+            onPress={async () => {
+              if (item.component === 'Inquiries') {
+                await email(['syuttenba@gmail.com']);
+                return;
+              }
               navigation.navigate(item.component);
             }}
           />
