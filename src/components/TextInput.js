@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     marginTop: 10,
     paddingLeft: 6,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fonts.primaryRegular,
     ...Platform.select({
       android: {
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   errorInput: {
     color: colors.red,
-    fontSize: 12,
+    fontSize: 14,
     marginTop: 6,
   },
 });

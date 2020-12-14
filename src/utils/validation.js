@@ -112,7 +112,7 @@ const isInvalidFrigana = (text) => {
   if (!required(text)) {
     error = 'フリガナを入力してください。';
   } else if (!maxLength(text)) {
-    error = '会社名が255文字以下で入力してください。';
+    error = 'フリガナが255文字以下で入力してください。';
   }
 
   return error;
