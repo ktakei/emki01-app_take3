@@ -25,7 +25,7 @@ function CertificateUpload(props){
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const dispatch = useDispatch();
 
-  const [attachmentCertificate, setAttachmentCertificate] = useState('');
+  const [attachmentCertificate, setAttachmentCertificate] = useState([]);
   const [selectRegister, setSelectRegister] = useState([]);
   const [selectVehicleInspection, setSelectVehicleInspection] = useState([]);
   const [selectBusinessPermit, setSelectBusinessPermit] = useState([]);
@@ -46,24 +46,13 @@ function CertificateUpload(props){
   const [individual] = useState(props.route.params.selectIndividual);
 
   useEffect(() => {
-    const lengthImage = selectVehicleInspection.length +
-      selectBusinessPermit.length +
-      chooseFoodHygieneOfficer.length +
-      selectPLInsurance.length +
-      faceOwnerOrSeller.length +
-      carPhoto.length +
-      Others.length;
-    const lengthPersonal = selectAnotherEtc.length + lengthImage + 2;
-    const lengthLegal = selectRegister.length + lengthImage + 1;
-
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
-      || (attachmentCertificate !== '' && selectRegister.length > 0))
+      || (attachmentCertificate.length > 0 && selectRegister.length > 0))
       && selectVehicleInspection.length > 0
       && selectBusinessPermit.length > 0
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
-      && (lengthPersonal >= 9 || lengthLegal >= 8)
     ) {
       setCanNext(true);
     } else {
@@ -132,9 +121,18 @@ function CertificateUpload(props){
 };
 
 const attachmentCertificatePicker =  async (imageId) => {
-    const data = await pickerImage('attachment_seal_certificate', imageId);
-    setAttachmentCertificate(data);
+  const data = await pickerImage('attachment_seal_certificate', imageId);
+
+  if (imageId && data) {
+    const imageData = [...attachmentCertificate];
+    const dataIndex = attachmentCertificate.findIndex(item => item.id === imageId);
+    imageData[dataIndex] = data;
+    setAttachmentCertificate(imageData);
+
+  } else {
+    setAttachmentCertificate(attachmentCertificate.concat(data));
   }
+}
 
 const selectRegisterPicker =  async (imageId) => {
   const data = await pickerImage('attachment_registry', imageId);
@@ -426,6 +424,7 @@ const onSubmit = () => {
                       </View>
                     )
                   }
+
                   {selectAnotherEtc.map((image) => (
                     <View style={styles.wrapperItem}>
                       <TouchableOpacity activeOpacity={0.8} onPress={() => selectAnotherEtcPicker(image.id)}>
@@ -453,9 +452,11 @@ const onSubmit = () => {
                       <View style={styles.wrapperImgFooter}>
                         <Icon onPress={() => selectAnotherEtcPicker()} name="camera-retro" size={20} color={colors.blue} />
                       </View>
-                      <TextWrapper marginTop="0" fontSize="18" textAlign="left">
-                        {i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
-                      </TextWrapper>
+                      <View style={styles.col_1}>
+                        <TextWrapper marginTop="0" fontSize="18" textAlign="left">
+                          {i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
+                        </TextWrapper>
+                      </View>
                     </View>
                   )}
                 </>
@@ -472,39 +473,41 @@ const onSubmit = () => {
                     </TextWrapper>
                   </View>
 
-                  {_.isEmpty(attachmentCertificate) ?
-                    (
-                      <View style={styles.wrapperItem}>
-                        <View style={styles.wrapperImgFooter}>
-                          <Icon onPress={() => attachmentCertificatePicker()} name="camera-retro" size={20} color={colors.blue} />
-                        </View>
-                        <TextWrapper marginTop="0" fontSize="18" textAlign="left">
+                  {attachmentCertificate.map(image => (
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker(image.id)}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: image.uri}}
+                        />
+                      </TouchableOpacity>
+                      <Icon
+                        style={styles.iconDelete}
+                        name="times"
+                        size={20}
+                        color={colors.colorDisabled}
+                        onPress={() => {
+                          setAttachmentCertificate(attachmentCertificate.filter(item => item.id !== image.id));
+                          const data = {...dataImage};
+                          delete data[image.id];
+                          setDataImage(data);
+                        }}
+                      />
+                    </View>
+                  ))}
+                  {attachmentCertificate.length < 5 && (
+                    <View style={styles.wrapperItem}>
+                      <View style={styles.wrapperImgFooter}>
+                        <Icon onPress={() => attachmentCertificatePicker()} name="camera-retro" size={20} color={colors.blue} />
+                      </View>
+                      <View style={styles.col_1}>
+                        <TextWrapper fontSize="18" marginTop="0" textAlign="left">
                           {i18n.t('certificateUpload.selectCertificate')}
                         </TextWrapper>
                       </View>
-                    ) : (
-                      <View style={styles.wrapperItem}>
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => attachmentCertificatePicker(attachmentCertificate.id)}>
-                          <Image
-                            style={styles.imageStyle}
-                            source={{uri: attachmentCertificate.uri}}
-                          />
-                        </TouchableOpacity>
-                        <Icon
-                          style={styles.iconDelete}
-                          name="times"
-                          size={20}
-                          color={colors.colorDisabled}
-                          onPress={() => {
-                            setAttachmentCertificate('');
-                            const data = {...dataImage};
-                            delete data[attachmentCertificate.id];
-                            setDataImage(data);
-                          }}
-                        />
-                      </View>
-                    )
-                  }
+                    </View>
+                  )}
+
                   {/* 2 */}
                   <View style={styles.wrapperTitle}>
                     <View
@@ -543,9 +546,11 @@ const onSubmit = () => {
                       <View style={styles.wrapperImgFooter}>
                         <Icon onPress={() => selectRegisterPicker()} name="camera-retro" size={20} color={colors.blue} />
                       </View>
-                      <TextWrapper fontSize="18" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectRegister')}
-                      </TextWrapper>
+                      <View style={styles.col_1}>
+                        <TextWrapper fontSize="18" marginTop="0" textAlign="left">
+                          {i18n.t('certificateUpload.selectRegister')}
+                        </TextWrapper>
+                      </View>
                     </View>
                   )}
                 </>
@@ -589,9 +594,11 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => selectVehicleInspectionPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 
@@ -633,9 +640,11 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => selectBusinessPermitPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectBusinessPermit')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.selectBusinessPermit')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 
@@ -677,9 +686,11 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => chooseFoodHygieneOfficerPicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 
@@ -720,16 +731,20 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => selectPLInsurancePicker()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.selectPLInsurance')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.selectPLInsurance')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
+
               {/* Footer */}
               <View style={styles.hrStyle} />
               <TextWrapper color={colors.lightBlue} textAlign='left' marginTop="0" fontSize="20" fontWeight="bold">
                 {i18n.t('certificateUpload.photosToUseOnYourAccount')}
               </TextWrapper>
+
               {/* 7 */}
               <View style={styles.wrapperTitle}>
                 <View
@@ -768,12 +783,15 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => faceOwnerOrSellerCamera()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.photography')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.photography')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 
+              {/* 8 */}
               <View style={styles.wrapperTitle}>
                 <View
                   style={styles.verticalLine}
@@ -811,12 +829,15 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => carPhotoCamera()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.photography')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.photography')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 
+              {/* 9 */}
               <View style={styles.wrapperTitle}>
                 <View
                   style={styles.verticalLine}
@@ -853,9 +874,11 @@ const onSubmit = () => {
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => othersCamera()} name="camera-retro" size={20} color={colors.blue} />
                   </View>
-                  <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
-                    {i18n.t('certificateUpload.photography')}
-                  </TextWrapper>
+                  <View style={styles.col_1}>
+                    <TextWrapper color={colors.blue} fontSize="18" marginTop="0" textAlign="left">
+                      {i18n.t('certificateUpload.photography')}
+                    </TextWrapper>
+                  </View>
                 </View>
               )}
 

@@ -6,6 +6,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.yellow,
   },
+  col_1: {
+    flex: 1,
+  },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
     backgroundColor: colors.yellow,
@@ -50,6 +53,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 8,
     alignItems: 'center',
+    flex: 1,
   },
   wrapperImg: {
     marginLeft: 5,
