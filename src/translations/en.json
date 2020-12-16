@@ -8,7 +8,8 @@
   "common": {
     "search": "Search",
     "no": "No",
-    "yes": "Yes"
+    "yes": "Yes",
+    "cancel": "Cancel"
   },
   "loginScreen": {
     "kitchenCarOwner": "Kitchen car owner",
@@ -220,6 +221,13 @@
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "I deleted this account and it is no longer available.",
+  "detailEvent": {
+    "checkIn": "Checkin",
+    "confirmCheckin": "Do you want checkin?",
+    "locationCheckinInvalid": "Check in within a radius of 100m from the event!",
+    "dateCheckinInvalid": "I can't check in because the event hasn't happened yet!",
+    "checkinSuccess": "I checked in!"
+  },
   "setting": {
     "eventFavourite": "Favourite event",
     "termsOfService": "Terms of service",

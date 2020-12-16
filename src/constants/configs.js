@@ -1,9 +1,5 @@
-const development = true;
 const configs = {};
-// if (development) {
 configs.HOST = 'https://emki.ml';
-// } else {
-//   configs.HOST = 'https://emki.ml';
-// }
+configs.MAX_DISTANCE_CHECKIN = 100 // meters;
 
 export default configs;

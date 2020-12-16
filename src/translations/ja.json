@@ -8,7 +8,8 @@
   "common": {
     "search": "検索",
     "no": "いいえ",
-    "yes": "はい"
+    "yes": "はい",
+    "cancel": "キャンセル"
   },
   "loginScreen": {
     "kitchenCarOwner": "キッチンカーオーナー",
@@ -220,6 +221,13 @@
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",
+  "detailEvent": {
+    "checkIn": "チェックイン",
+    "confirmCheckin": "チェックインしますか？",
+    "locationCheckinInvalid": "イベントからの100m以内の半径にチェックインしてください！",
+    "dateCheckinInvalid": "イベントがまだ行わないのでチェックインできません！",
+    "checkinSuccess": "チェックインしました！"
+  },
   "setting": {
     "eventFavourite": "気になるイベント",
     "termsOfService": "利用規約",

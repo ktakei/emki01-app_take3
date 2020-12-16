@@ -13,6 +13,8 @@ const nearest = params => get(urls.NEAREST_EVENTS, params, {"Content-Type": 'app
 
 const getEventDetail = id => get(`${urls.EVENTS}/${id}`);
 
+const checkin = data => post(`${urls.EVENTS}/checkin`, data, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -20,4 +22,5 @@ export {
   getListFavourite,
   getEventDetail,
   nearest,
+  checkin,
 };

@@ -111,6 +111,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
 
+  checkInBtn: {
+    flexDirection: 'column',
+    justifyContent: 'center'
+  },
+
 });
 
 export default styles;

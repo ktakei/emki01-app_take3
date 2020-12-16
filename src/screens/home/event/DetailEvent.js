@@ -7,10 +7,12 @@ import {
   Platform,
   Modal,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
@@ -18,14 +20,17 @@ import ImageViewer from 'react-native-image-zoom-viewer';
 import Moment from 'moment';
 import 'moment/locale/ja';
 import AsyncStorage from '@react-native-community/async-storage';
+import GetLocation from 'react-native-get-location';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
-import { addFavourite, getEventDetail, removeFavourite } from '../../../repositories/remote/service/event';
+import { addFavourite, checkin, getEventDetail, removeFavourite } from '../../../repositories/remote/service/event';
 import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
+import calculateDistance from '../../../utils/map';
+import configs from '../../../constants/configs';
 
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
@@ -79,9 +84,10 @@ export default function DetailEvent({ route, navigation }) {
     await setLoading(true);
     try {
       const id = route.params;
-      const response = await getEventDetail(id)
+      const response = await getEventDetail(id);
 
       if (response.status === 200) {
+        canCheckIn(response.data.start_date, response.data.end_date);
         setDataEvent(response.data)
       }
     } catch (e) {
@@ -110,11 +116,107 @@ export default function DetailEvent({ route, navigation }) {
     }
   };
 
+  const canCheckIn = (startDate, endDate) => {
+    if (startDate && endDate) {
+      return Moment().isBetween(startDate, endDate, "day", "[]");
+    }
+
+    return false;
+  }
+
+  const onCheckIn = async () => {
+    await setLoading(true);
+    try {
+      if (!canCheckIn(dataEvent?.start_date, dataEvent?.end_date)) {
+        Alert.alert(null, i18n.t("detailEvent.dateCheckinInvalid"),
+          [
+            { text: "OK", onPress: () => setLoading(false) }
+          ],
+          { cancelable: false });
+        return;
+      }
+      const currentLocation = await GetLocation.getCurrentPosition({
+        enableHighAccuracy: true,
+        timeout: 60000,
+      });
+      const distance = calculateDistance({
+        latitude: currentLocation.latitude,
+        longitude: currentLocation.longitude
+      }, {
+        latitude: dataEvent.latitude,
+        longitude: dataEvent.longitude
+      });
+      if (distance > configs.MAX_DISTANCE_CHECKIN) {
+        Alert.alert(null, i18n.t("detailEvent.locationCheckinInvalid"),
+          [
+            { text: "OK", onPress: () => setLoading(false) }
+          ],
+          { cancelable: false }
+          );
+        return;
+      }
+      const resCheckin = await checkin({event: dataEvent.id});
+      if (resCheckin.status === 200) {
+        const copyEvent = {...dataEvent};
+        copyEvent.myBooking.pivot.participate = 1;
+        setDataEvent(copyEvent);
+        Alert.alert(null, i18n.t("detailEvent.checkinSuccess"),
+          [
+            { text: "OK", onPress: () => setLoading(false) }
+          ],
+          { cancelable: false }
+        );
+      } else {
+        Alert.alert(null, i18n.t("detailEvent.locationCheckinInvalid"),
+          [
+            { text: "OK", onPress: () => setLoading(false) }
+          ],
+          { cancelable: false }
+        );
+      }
+    } catch (e) {
+      Alert.alert(null, i18n.t("detailEvent.locationCheckinInvalid"),
+        [
+          { text: "OK", onPress: () => setLoading(false) }
+        ],
+        { cancelable: false }
+      );
+      console.warn(e);
+    }
+  };
+
   return (
     <>
       <LoadingComponent loading={loading} />
       <ScrollView>
         <View style={styles.marginBottom_20}>
+          {dataEvent?.myBooking?.pivot?.status === 1
+          && dataEvent?.myBooking?.pivot?.participate === 0
+          && (
+            <View style={{padding: 10}}>
+              <TouchableOpacity
+                style={styles.checkInBtn}
+                onPress={() => {
+                  Alert.alert(null, i18n.t('detailEvent.confirmCheckin'),
+                    [
+                      {
+                        text: i18n.t('common.cancel'),
+                        onPress: () => {},
+                        style: "cancel"
+                      },
+                      { text: "OK", onPress: () => onCheckIn() }
+                    ],
+                    { cancelable: false }
+                  );
+                }}
+              >
+                <View style={{flexDirection: 'row'}}>
+                  <MaterialCommunityIcons name="map-marker-radius-outline" size={30} />
+                  <Text style={{alignSelf: 'center'}}>{i18n.t('detailEvent.checkIn')}</Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+          )}
           <>
             <View style={styles.height_250}>
               <ImageSlider
