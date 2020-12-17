@@ -4,11 +4,12 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import i18n from '../../translations';
 import HomePage from '../../screens/home/HomePage';
 import DetailEvent from '../../screens/home/event/DetailEvent';
+import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["DetailEvent"];
+const tabHiddenRoutes = ["DetailEvent", "SearchEvent"];
 
 function HomeStackScreen({ route, navigation }) {
   useLayoutEffect(() => {
@@ -35,6 +36,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="DetailEvent"
         component={DetailEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('searchEvent.eventSearch'),
+          headerBackTitleVisible: false,
+        }}
+        name="SearchEvent"
+        component={SearchEvent}
       />
     </Stack.Navigator>
   );

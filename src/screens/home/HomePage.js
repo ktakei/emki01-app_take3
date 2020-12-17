@@ -1,8 +1,9 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { FlatList, Keyboard, RefreshControl } from 'react-native';
+import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react';
+import { FlatList, Keyboard, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
 import { Searchbar } from 'react-native-paper';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { VerticalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import Event from './event/Event';
@@ -17,6 +18,27 @@ function HomePage ({navigation}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <View style={stylesItem.row}>
+          <TouchableOpacity
+            style={stylesItem.marginRight_10}
+            onPress={() => navigation.navigate('SearchEvent')}
+          >
+            <FontAwesome5 name="search" size={25} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.marginRight_10}
+            onPress={() => {console.log(1234)}}
+          >
+            <FontAwesome5 name="caret-down" size={25} />
+          </TouchableOpacity>
+        </View>
+      ),
+    })
+  }, [navigation]);
 
   useFocusEffect(
     useCallback(() => {
@@ -109,16 +131,6 @@ function HomePage ({navigation}) {
   return (
     <VerticalContainer>
       <LoadingComponent loading={loading} />
-      <Searchbar
-        style={{margin: 10}}
-        iconColor={colors.darkYellow}
-        onChangeText={onChangeSearch}
-        selectionColor={colors.darkYellow}
-        value={searchQuery}
-        placeholder={i18n.t('common.search')}
-        onSubmitEditing={() => onSearch()}
-        onIconPress={() => onSearch()}
-      />
       <FlatList
         data={events}
         renderItem={({item}) => (
@@ -141,5 +153,14 @@ function HomePage ({navigation}) {
     </VerticalContainer>
   );
 }
+
+const stylesItem = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+  },
+  marginRight_10: {
+    marginRight: 10,
+  },
+});
 
 export default HomePage;

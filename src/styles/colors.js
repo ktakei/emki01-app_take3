@@ -28,6 +28,7 @@ const colors = {
   red: '#FF0000',
   lightRed: '#f40a51',
   borderColor: '#BBBBBB',
+  orange: '#ff9448',
 };
 
 export default colors;

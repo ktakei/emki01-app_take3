@@ -20,7 +20,8 @@ import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
 
 const SignInScreen = ({ navigation }) => {
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
+  // const isLoading = useSelector((state) => state.authReducer.isLoading);
+  const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
@@ -54,15 +55,22 @@ const SignInScreen = ({ navigation }) => {
     //
   }, []);
 
-  const onLogin = () => {
-    Keyboard.dismiss();
-    if (onSubmitting) {
-      return;
-    }
-    onSubmitting = true;
-    if (!isInvalid()) {
-      onSubmitting = false;
-      dispatch(asyncLoginAction({email, password}))
+  const onLogin = async () => {
+    try {
+      await setIsLoading(true);
+      Keyboard.dismiss();
+      if (onSubmitting) {
+        return;
+      }
+      onSubmitting = true;
+      if (!isInvalid()) {
+        onSubmitting = false;
+        dispatch(asyncLoginAction({email, password}))
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setIsLoading(false);
     }
   };
 

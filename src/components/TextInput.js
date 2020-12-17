@@ -8,6 +8,7 @@ const RNSTextInput = ({
   dark,
   style,
   editable,
+  disabled,
   error,
   placeholderTextColor,
   ...restProps
@@ -26,7 +27,7 @@ const RNSTextInput = ({
       <TextInput
         placeholderTextColor={placeholderTextColor || colors.white}
         // underlineColorAndroid="white"
-        editable={editable}
+        editable={editable || disabled}
         {...restProps}
         style={finalStyle}
       />
@@ -42,7 +43,7 @@ const RNSTextInput = ({
   );
 };
 
-const HEIGHT = 28;
+const HEIGHT = 30;
 
 const styles = StyleSheet.create({
   default: {
