@@ -9,7 +9,9 @@
     "search": "Search",
     "no": "No",
     "yes": "Yes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "pickerADate": "Picker a date"
   },
   "loginScreen": {
     "kitchenCarOwner": "Kitchen car owner",
@@ -238,5 +240,25 @@
       "confirmDelete": "Do you want remove favourite event?",
       "deleteSuccess": "Delete success!"
     }
+  },
+  "searchEvent": {
+    "eventSearch": "Event search",
+    "keyword": "Keyword",
+    "enterSearchKeyword": "Enter search keyword",
+    "erase": "Erase",
+    "dateAndTime": "Date and time",
+    "release": "Release",
+    "endDateAndTime": "End date and time",
+    "recruitmentDeadlineDate": "Recruitment deadline date",
+    "venue": "Venue",
+    "storeOpeningFee": "Store opening fee",
+    "status": "Status",
+    "participating": "Participating",
+    "participated": "Participated",
+    "reserved": "Reserved",
+    "underReservation": "Under reservation",
+    "unsettled": "Unsettled",
+    "settled": "Settled",
+    "searchExecution": "Search execution"
   }
 }

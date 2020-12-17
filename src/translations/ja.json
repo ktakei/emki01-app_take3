@@ -9,7 +9,9 @@
     "search": "検索",
     "no": "いいえ",
     "yes": "はい",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "pickerADate": "日付選択"
   },
   "loginScreen": {
     "kitchenCarOwner": "キッチンカーオーナー",
@@ -238,5 +240,25 @@
       "confirmDelete": "「気になるイベント」削除しますか？",
       "deleteSuccess": "イベントが削除しました！"
     }
+  },
+  "searchEvent": {
+    "eventSearch": "イベント検索",
+    "keyword": "キーワード",
+    "enterSearchKeyword": "検索キーワードを入力",
+    "erase": "消去",
+    "dateAndTime": "開催日時",
+    "release": "解除",
+    "endDateAndTime": "終了日時",
+    "recruitmentDeadlineDate": "募集期限日時",
+    "venue": "開催場所",
+    "storeOpeningFee": "出店料金",
+    "status": "ステータス",
+    "participating": "参加中",
+    "participated": "参加済",
+    "reserved": "予約済",
+    "underReservation": "予約中",
+    "unsettled": "未決済",
+    "settled": "決済済",
+    "searchExecution": "検索実行"
   }
 }
