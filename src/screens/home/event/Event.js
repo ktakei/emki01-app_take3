@@ -6,7 +6,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
-export default function Event ({event, navigation, canRemove, onTapHeart, onRemove}) {
+export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove}) {
 
   return (
     <View style={{padding: 10}}>
@@ -24,24 +24,26 @@ export default function Event ({event, navigation, canRemove, onTapHeart, onRemo
                 <Text numberOfLines={1} style={{flex: 1, fontWeight: 'bold'}}>
                   {event.name}
                 </Text>
-                <TouchableOpacity
-                  onPress={canRemove ? onRemove : onTapHeart}
-                  hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
-                >
-                  {canRemove ? (
-                    <Ionicons
-                      name="ios-trash-outline"
-                      size={22}
-                      color={colors.darkYellow}
-                    />
-                  ): (
-                    <Icon
-                      name={event.isFavourite ? 'heart' : 'heart-outline'}
-                      size={25}
-                      color={colors.darkYellow}
-                    />
-                  )}
-                </TouchableOpacity>
+                {!hideIcon && (
+                  <TouchableOpacity
+                    onPress={canRemove ? onRemove : onTapHeart}
+                    hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                  >
+                    {canRemove ? (
+                      <Ionicons
+                        name="ios-trash-outline"
+                        size={22}
+                        color={colors.darkYellow}
+                      />
+                    ): (
+                      <Icon
+                        name={event.isFavourite ? 'heart' : 'heart-outline'}
+                        size={25}
+                        color={colors.darkYellow}
+                      />
+                    )}
+                  </TouchableOpacity>
+                )}
               </View>
               <Text numberOfLines={1} style={{paddingVertical: 10}}>
                 {event.address}

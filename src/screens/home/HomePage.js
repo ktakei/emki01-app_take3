@@ -1,15 +1,15 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react';
-import { FlatList, Keyboard, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
-import { Searchbar } from 'react-native-paper';
+import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import Popover from 'react-native-popover-view';
 import { VerticalContainer } from '../../styles/styledComponent';
-import colors from '../../styles/colors';
 import Event from './event/Event';
-import i18n from '../../translations';
 import { getList, addFavourite, removeFavourite } from '../../repositories/remote/service/event';
 import LoadingComponent from '../../components/LoadingComponent';
+import { colors } from '../../styles';
+import i18n from "../../translations";
 
 function HomePage ({navigation}) {
   const [loading, setLoading] = useState(false);
@@ -18,6 +18,7 @@ function HomePage ({navigation}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
+  const [menuVisible, setMenuVisible] = useState(false);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -29,16 +30,44 @@ function HomePage ({navigation}) {
           >
             <FontAwesome5 name="search" size={25} />
           </TouchableOpacity>
-          <TouchableOpacity
-            style={stylesItem.marginRight_10}
-            onPress={() => {console.log(1234)}}
+          <Popover
+            isVisible={menuVisible}
+            onRequestClose={() => setMenuVisible(false)}
+            from={(
+              <TouchableOpacity
+                style={stylesItem.marginRight_10}
+                onPress={() => setMenuVisible(true)}
+              >
+                <FontAwesome5 name="caret-down" size={25} />
+              </TouchableOpacity>
+            )}
+            placement="bottom"
           >
-            <FontAwesome5 name="caret-down" size={25} />
-          </TouchableOpacity>
+            <View>
+              <TouchableOpacity style={stylesItem.menuItem}>
+                <Text>気になるイベント</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={stylesItem.menuItem}
+                onPress={() => {
+                  setMenuVisible(false);
+                  navigation.navigate("BookingEvents");
+                }}
+              >
+                <Text>{i18n.t("bookingEvents.title")}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={stylesItem.menuItem}>
+                <Text>参加イベント</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={stylesItem.menuItem}>
+                <Text>キャンセルイベント</Text>
+              </TouchableOpacity>
+            </View>
+          </Popover>
         </View>
       ),
     })
-  }, [navigation]);
+  }, [navigation, menuVisible]);
 
   useFocusEffect(
     useCallback(() => {
@@ -77,21 +106,6 @@ function HomePage ({navigation}) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const onChangeSearch = async query => {
-    await setSearchQuery(query);
-    if (query === '') {
-      await onSearch(true);
-    }
-  };
-
-  const onSearch = async (clearQuery = false) => {
-    Keyboard.dismiss();
-    setPage(1);
-    setCanLoadMore(true);
-    const newEvents = await getEvents(1, clearQuery ? '' : searchQuery);
-    setEvents(newEvents);
   };
 
   const onLoadMore = async () => {
@@ -160,6 +174,11 @@ const stylesItem = StyleSheet.create({
   },
   marginRight_10: {
     marginRight: 10,
+  },
+  menuItem: {
+    padding: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey
   },
 });
 

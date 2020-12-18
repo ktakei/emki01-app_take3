@@ -6,10 +6,11 @@ import HomePage from '../../screens/home/HomePage';
 import DetailEvent from '../../screens/home/event/DetailEvent';
 import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
+import BookingEvents from '../../screens/home/BookingEvents';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["DetailEvent", "SearchEvent"];
+const tabHiddenRoutes = ["DetailEvent", "SearchEvent", "BookingEvents"];
 
 function HomeStackScreen({ route, navigation }) {
   useLayoutEffect(() => {
@@ -45,6 +46,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="SearchEvent"
         component={SearchEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t("bookingEvents.title"),
+          headerBackTitleVisible: false,
+        }}
+        name="BookingEvents"
+        component={BookingEvents}
       />
     </Stack.Navigator>
   );

@@ -233,6 +233,9 @@
     "confirmBook": "イベントを予約しますか？",
     "bookingSuccess": "イベントを予約しました！"
   },
+  "bookingEvents": {
+    "title": "予約イベント"
+  },
   "setting": {
     "eventFavourite": "気になるイベント",
     "termsOfService": "利用規約",

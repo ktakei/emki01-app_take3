@@ -233,6 +233,9 @@
     "confirmBook": "Do you want book this event?",
     "bookingSuccess": "Booking success！"
   },
+  "bookingEvents": {
+    "title": "Booking events"
+  },
   "setting": {
     "eventFavourite": "Favourite event",
     "termsOfService": "Terms of service",
