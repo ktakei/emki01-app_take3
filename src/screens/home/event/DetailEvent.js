@@ -13,6 +13,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { Button } from 'react-native-paper';
 import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
@@ -25,7 +26,13 @@ import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
-import { addFavourite, checkin, getEventDetail, removeFavourite } from '../../../repositories/remote/service/event';
+import {
+  addFavourite,
+  booking,
+  checkin,
+  getEventDetail,
+  removeFavourite,
+} from '../../../repositories/remote/service/event';
 import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
@@ -183,6 +190,39 @@ export default function DetailEvent({ route, navigation }) {
       );
       console.warn(e);
     }
+  };
+
+  const onBooking = () => {
+    Alert.alert(null, i18n.t("detailEvent.confirmBook"),
+      [
+        {
+          text: i18n.t('common.no'),
+          onPress: () => {},
+          style: "cancel"
+        },
+        {
+          text: i18n.t('common.yes'),
+          onPress: async () => {
+            await setLoading(true);
+            const bookingRes = await booking({event: dataEvent.id});
+            if (bookingRes.status === 200) {
+              const eventCopy = {...dataEvent, myBooking: bookingRes.data.myBooking};
+              setDataEvent(eventCopy);
+              Alert.alert(null, i18n.t("detailEvent.bookingSuccess"),
+                [
+                  {
+                    onPress: () => {
+                      setLoading(false);
+                    },
+                  },
+                ]
+              );
+            }
+          }
+        }
+      ],
+      { cancelable: false }
+    );
   };
 
   return (
@@ -480,6 +520,25 @@ export default function DetailEvent({ route, navigation }) {
               {dataEvent?.note && dataEvent.note}
             </Text>
           </>
+
+          <View style={styles.bookingContainer}>
+            <Button
+              icon={() => (
+                <MaterialCommunityIcons
+                  name="alarm"
+                  size={25}
+                  color={dataEvent?.myBooking ? colors.colorDisabled : colors.darkYellow}
+                />
+              )}
+              labelStyle={{fontSize: 18}}
+              color={colors.darkYellow}
+              mode="outlined"
+              disabled={dataEvent?.myBooking}
+              onPress={() => onBooking()}
+            >
+              {i18n.t("detailEvent.book")}
+            </Button>
+          </View>
         </View>
       </ScrollView>
 

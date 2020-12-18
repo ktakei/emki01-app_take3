@@ -116,6 +116,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
 
+  bookingContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingVertical: 20,
+    borderTopWidth: 1,
+    borderTopColor: colors.grey
+  },
+
 });
 
 export default styles;

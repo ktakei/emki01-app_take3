@@ -228,7 +228,10 @@
     "confirmCheckin": "チェックインしますか？",
     "locationCheckinInvalid": "イベントからの100m以内の半径にチェックインしてください！",
     "dateCheckinInvalid": "イベントがまだ行わないのでチェックインできません！",
-    "checkinSuccess": "チェックインしました！"
+    "checkinSuccess": "チェックインしました！",
+    "book": "予約する",
+    "confirmBook": "イベントを予約しますか？",
+    "bookingSuccess": "イベントを予約しました！"
   },
   "setting": {
     "eventFavourite": "気になるイベント",

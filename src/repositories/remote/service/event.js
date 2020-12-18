@@ -15,6 +15,8 @@ const getEventDetail = id => get(`${urls.EVENTS}/${id}`);
 
 const checkin = data => post(`${urls.EVENTS}/checkin`, data, {"Content-Type": 'application/json'});
 
+const booking = data => post(`${urls.EVENTS}/booking/add`, data, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -23,4 +25,5 @@ export {
   getEventDetail,
   nearest,
   checkin,
+  booking,
 };

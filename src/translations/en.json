@@ -228,7 +228,10 @@
     "confirmCheckin": "Do you want checkin?",
     "locationCheckinInvalid": "Check in within a radius of 100m from the event!",
     "dateCheckinInvalid": "I can't check in because the event hasn't happened yet!",
-    "checkinSuccess": "I checked in!"
+    "checkinSuccess": "I checked in!",
+    "book": "Book",
+    "confirmBook": "Do you want book this event?",
+    "bookingSuccess": "Booking success！"
   },
   "setting": {
     "eventFavourite": "Favourite event",
