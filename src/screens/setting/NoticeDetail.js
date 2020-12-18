@@ -1,21 +1,37 @@
-import React from 'react';
-import { Text, ScrollView, StatusBar } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Text, ScrollView } from 'react-native';
 import styles from '../../styles/setting/noticeDetail';
+import { detail } from '../../repositories/remote/service/notice';
+import LoadingComponent from '../../components/LoadingComponent';
 
-export default function NoticeDetail() {
+export default function NoticeDetail({route}) {
+  const [loading, setLoading] = useState(true);
+  const [notify, setNotify] = useState(null);
+
+  useEffect(() => {
+    getDetail();
+
+    async function getDetail() {
+      if (route.params.id) {
+        setLoading(true);
+        const res = await detail(route.params.id);
+        if (res.status === 200) {
+          setNotify(res.data);
+        }
+        setLoading(false);
+      }
+    }
+  }, []);
+
   return (
     <>
-      <StatusBar barStyle="dark-content" />
+      <LoadingComponent loading={loading} />
       <ScrollView style={styles.container}>
         <Text style={styles.textTitle}>
-          機種変更の際の注意点 1
+          {notify?.title}
         </Text>
         <Text style={styles.textContent}>
-          今回は、スマホの機種変更時に気をつけるべき注意点などをご紹介しました。
-          スマホは今や私たちの生活に欠かせないアイテムの1つとなっています。さまざまな場面で活躍してくれる分、より高機能な機種を求める方も多いでしょう。
-          スマホの機種変更をする際は、ただお店に行って本体を変更するだけではなく、データのバックアップやID・パスワードを控えておくなど、ある程度の事前準備が必要になります。
-          今回ご紹介した機種変更時の手順やポイント、注意点などをぜひ参考にしてくださいね。
-          ドクター・ホームネットでは、パソコン修理からホームネットワーク、スマートハウスまで生活に役立つさまざまな情報をご紹介しています。他のコラムもぜひご覧ください。
+          {notify?.content}
         </Text>
       </ScrollView>
     </>

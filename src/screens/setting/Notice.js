@@ -56,7 +56,7 @@ export default function Notice({ navigation}) {
   const ItemNotice = ({ notice } ) => (
     <TouchableOpacity
       style={styles.container}
-      onPress={() => navigation.navigate('NoticeDetail')}
+      onPress={() => navigation.navigate('NoticeDetail', {id: notice.id})}
       activeOpacity={0.6}
     >
       <View>

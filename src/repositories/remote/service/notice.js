@@ -3,4 +3,6 @@ import urls from '../urls';
 
 const getList = (params) => get(urls.NOTIFICATIONS, params);
 
-export {getList};
+const detail = (id) => get(`${urls.NOTIFICATIONS}/${id}`);
+
+export {getList, detail};
