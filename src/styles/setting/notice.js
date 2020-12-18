@@ -12,6 +12,7 @@ const styles = StyleSheet.create({
 
   textTitle: {
     fontSize: 18,
+    fontWeight: 'bold',
   },
 
   marginTop_10: {
