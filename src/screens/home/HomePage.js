@@ -6,6 +6,7 @@ import { Badge } from 'react-native-paper';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Popover from 'react-native-popover-view';
+import messaging from '@react-native-firebase/messaging';
 import { VerticalContainer } from '../../styles/styledComponent';
 import Event from './event/Event';
 import { getList, addFavourite, removeFavourite } from '../../repositories/remote/service/event';
@@ -21,7 +22,7 @@ function HomePage ({navigation}) {
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
   const [menuVisible, setMenuVisible] = useState(false);
-  const [notice, setNotice] = useState(3);
+  const [notice, setNotice] = useState(0);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -102,6 +103,13 @@ function HomePage ({navigation}) {
   useEffect(() => {
     getEvents().then(data => {
       setEvents(data);
+    });
+  }, []);
+
+  useEffect(() => {
+    messaging().onMessage(async remoteMessage => {
+      setNotice(notice + 1);
+      console.log('Notify handled in the foreground!', remoteMessage);
     });
   }, []);
 

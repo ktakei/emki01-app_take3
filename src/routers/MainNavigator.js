@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
+import { NotifierWrapper } from 'react-native-notifier';
 import AuthStackScreen from './stacks/AuthStackScreen';
 import { getToken } from '../repositories/local/sessionLocal';
 import { isLoggedSuccess } from '../store/actions/authAction';
@@ -21,7 +22,11 @@ function MainNavigator() {
       <StatusBar barStyle="dark-content" />
       {!isLogged ?
         <AuthStackScreen /> :
-        <MainTabNavigator />
+        (
+          <NotifierWrapper>
+            <MainTabNavigator />
+          </NotifierWrapper>
+        )
       }
     </NavigationContainer>
   );

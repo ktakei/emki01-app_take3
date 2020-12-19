@@ -1,4 +1,5 @@
 import messaging from '@react-native-firebase/messaging';
+import { Notifier } from 'react-native-notifier';
 import {navigate} from '../store/actions/navigationActions';
 
 async function requestUserPermission() {
@@ -37,27 +38,38 @@ async function unregisterDeviceForRemoteMessages() {
   }
 }
 
+function navigateToNotify(remoteMessage) {
+  if (remoteMessage?.data?.id) {
+    navigate("HomeTab", {
+      screen: "NoticeDetail",
+      params: {id: remoteMessage.data.id},
+      initial: false,
+    });
+  } else {
+    navigate("HomeTab", {
+      screen: "Notice",
+      initial: false,
+    });
+  }
+}
+
 async function setup() {
   await requestUserPermission();
   messaging().getInitialNotification().then(remoteMessage => {
-      if (remoteMessage) {
-        if (remoteMessage?.data?.id) {
-          navigate("HomeTab", {
-            screen: "NoticeDetail",
-            params: {id: remoteMessage.data.id},
-            initial: false,
-          });
-        } else {
-          navigate("HomeTab", {
-            screen: "Notice",
-            initial: false,
-          });
-        }
-      }
-    });
+    if (remoteMessage) {
+      navigateToNotify(remoteMessage);
+    }
+  });
 
   messaging().onMessage(async remoteMessage => {
-    console.log('Notify handled in the foreground!', remoteMessage);
+    Notifier.showNotification({
+      title: remoteMessage.notification.title,
+      description: remoteMessage.notification.body,
+      duration: 5000,
+      onPress: () => {
+        navigateToNotify(remoteMessage);
+      },
+    });
   });
 
   messaging().setBackgroundMessageHandler(async notification => {
