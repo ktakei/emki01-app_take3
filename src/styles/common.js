@@ -1,4 +1,5 @@
 import { StyleSheet, StatusBar, Platform } from 'react-native';
+import {TransitionPresets} from '@react-navigation/stack';
 import colors from './colors';
 
 const headerOptions = {
@@ -12,6 +13,7 @@ const headerOptions = {
   headerStyle: {
     backgroundColor: '#eacf64',
   },
+  ...TransitionPresets.SlideFromRightIOS,
 };
 
 export {

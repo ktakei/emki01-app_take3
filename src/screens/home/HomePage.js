@@ -2,6 +2,7 @@ import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react'
 import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
+import { Badge } from 'react-native-paper';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Popover from 'react-native-popover-view';
@@ -20,6 +21,7 @@ function HomePage ({navigation}) {
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
   const [menuVisible, setMenuVisible] = useState(false);
+  const [notice, setNotice] = useState(3);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -68,15 +70,18 @@ function HomePage ({navigation}) {
         </View>
       ),
       headerLeft: () => (
-        <TouchableOpacity
-          style={{marginLeft: 15}}
-          onPress={() => navigation.navigate('Notice')}
-        >
-          <Ionicons name="ios-notifications-outline" size={27} />
-        </TouchableOpacity>
+        <View>
+          <TouchableOpacity
+            style={{marginLeft: 15}}
+            onPress={() => navigation.navigate('Notice')}
+          >
+            <Ionicons name="ios-notifications-outline" size={27} />
+          </TouchableOpacity>
+          {notice > 0 && <Badge size={20} style={stylesItem.badge}>{notice}</Badge>}
+        </View>
       ),
     })
-  }, [navigation, menuVisible]);
+  }, [navigation, menuVisible, notice]);
 
   useFocusEffect(
     useCallback(() => {
@@ -189,6 +194,13 @@ const stylesItem = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.grey
   },
+  badge: {
+    color: colors.white,
+    fontWeight: 'bold',
+    position: 'absolute',
+    right: -8,
+    top: -5,
+  }
 });
 
 export default HomePage;
