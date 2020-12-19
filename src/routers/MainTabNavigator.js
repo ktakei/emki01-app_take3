@@ -17,11 +17,17 @@ export default function BottomTabs() {
           name={item.name}
           component={item.component}
           options={{
-          tabBarIcon: ({ focused }) => (
-            <Icon name={item.icon} size={30} color={focused ? colors.darkYellow : colors.gray} />
-          ),
-          tabBarLabel: ({ focused }) => <Text style={{ fontSize: 12, color: focused ? colors.darkYellow : colors.gray }}>{item.name}</Text>,
-        }}
+            tabBarIcon: ({ focused }) => (
+              <Icon name={item.icon} size={30} color={focused ? colors.darkYellow : colors.gray} />
+            ),
+            tabBarLabel: ({ focused }) => (
+              <Text
+                style={{ fontSize: 12, color: focused ? colors.darkYellow : colors.gray }}
+              >
+                {item.title}
+              </Text>
+            ),
+          }}
         />
       ))}
     </Tab.Navigator>

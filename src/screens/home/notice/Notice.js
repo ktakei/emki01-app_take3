@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, RefreshControl } from 'react-native';
 import moment from 'moment';
-import styles from '../../styles/setting/notice';
-import { getList } from '../../repositories/remote/service/notice';
-import LoadingComponent from '../../components/LoadingComponent';
+import styles from '../../../styles/setting/notice';
+import { getList } from '../../../repositories/remote/service/notice';
+import LoadingComponent from '../../../components/LoadingComponent';
 
 export default function Notice({ navigation}) {
   const [notifications, setNotifications] = useState([]);

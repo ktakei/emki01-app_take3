@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Text, ScrollView } from 'react-native';
-import styles from '../../styles/setting/noticeDetail';
-import { detail } from '../../repositories/remote/service/notice';
-import LoadingComponent from '../../components/LoadingComponent';
+import styles from '../../../styles/setting/noticeDetail';
+import { detail } from '../../../repositories/remote/service/notice';
+import LoadingComponent from '../../../components/LoadingComponent';
 
 export default function NoticeDetail({route}) {
   const [loading, setLoading] = useState(true);

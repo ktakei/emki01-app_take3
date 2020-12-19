@@ -26,11 +26,6 @@ const settingData = [
     title: i18n.t('setting.inquiries'),
     component: 'Inquiries',
   },
-  {
-    title: i18n.t('setting.notice'),
-    notice: 3,
-    component: 'Notice',
-  },
 ];
 
 export default function Setting({navigation}) {

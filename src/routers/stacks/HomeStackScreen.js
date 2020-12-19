@@ -7,10 +7,12 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
+import Notice from '../../screens/home/notice/Notice';
+import NoticeDetail from '../../screens/home/notice/NoticeDetail';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["DetailEvent", "SearchEvent", "BookingEvents"];
+const tabHiddenRoutes = ["DetailEvent", "SearchEvent", "BookingEvents", "Notice", "NoticeDetail"];
 
 function HomeStackScreen({ route, navigation }) {
   useLayoutEffect(() => {
@@ -55,6 +57,24 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="BookingEvents"
         component={BookingEvents}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.notice'),
+          headerBackTitleVisible: false,
+        }}
+        name="Notice"
+        component={Notice}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.notice'),
+          headerBackTitleVisible: false,
+        }}
+        name="NoticeDetail"
+        component={NoticeDetail}
       />
     </Stack.Navigator>
   );

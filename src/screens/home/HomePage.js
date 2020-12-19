@@ -2,7 +2,8 @@ import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react'
 import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Popover from 'react-native-popover-view';
 import { VerticalContainer } from '../../styles/styledComponent';
 import Event from './event/Event';
@@ -28,7 +29,7 @@ function HomePage ({navigation}) {
             style={stylesItem.marginRight_10}
             onPress={() => navigation.navigate('SearchEvent')}
           >
-            <FontAwesome5 name="search" size={25} />
+            <MaterialIcons name="search" size={30} />
           </TouchableOpacity>
           <Popover
             isVisible={menuVisible}
@@ -38,7 +39,7 @@ function HomePage ({navigation}) {
                 style={stylesItem.marginRight_10}
                 onPress={() => setMenuVisible(true)}
               >
-                <FontAwesome5 name="caret-down" size={25} />
+                <MaterialIcons name="keyboard-arrow-down" size={30} />
               </TouchableOpacity>
             )}
             placement="bottom"
@@ -65,6 +66,14 @@ function HomePage ({navigation}) {
             </View>
           </Popover>
         </View>
+      ),
+      headerLeft: () => (
+        <TouchableOpacity
+          style={{marginLeft: 15}}
+          onPress={() => navigation.navigate('Notice')}
+        >
+          <Ionicons name="ios-notifications-outline" size={27} />
+        </TouchableOpacity>
       ),
     })
   }, [navigation, menuVisible]);

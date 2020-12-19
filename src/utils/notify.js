@@ -1,4 +1,5 @@
 import messaging from '@react-native-firebase/messaging';
+import {navigate} from '../store/actions/navigationActions';
 
 async function requestUserPermission() {
   const authStatus = await messaging().requestPermission();
@@ -40,19 +41,27 @@ async function setup() {
   await requestUserPermission();
   messaging().getInitialNotification().then(remoteMessage => {
       if (remoteMessage) {
-        console.log(
-          'Notification caused app to open from quit state:',
-          remoteMessage.notification,
-        );
+        if (remoteMessage?.data?.id) {
+          navigate("HomeTab", {
+            screen: "NoticeDetail",
+            params: {id: remoteMessage.data.id},
+            initial: false,
+          });
+        } else {
+          navigate("HomeTab", {
+            screen: "Notice",
+            initial: false,
+          });
+        }
       }
     });
 
   messaging().onMessage(async remoteMessage => {
-    console.log(JSON.stringify(remoteMessage));
+    console.log('Notify handled in the foreground!', remoteMessage);
   });
 
   messaging().setBackgroundMessageHandler(async notification => {
-    console.log('Message handled in the background!', notification);
+    console.log('Notify handled in the background!', notification);
   });
 }
 

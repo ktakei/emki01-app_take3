@@ -6,22 +6,26 @@ import SettingStackScreen from './stacks/SettingStackScreen';
 
 const tabNavigationData = [
   {
-    name: i18n.t('tab.home'),
+    name: "HomeTab",
+    title: i18n.t('tab.home'),
     component: HomeStackScreen,
     icon: 'home-variant-outline',
   },
   {
-    name: i18n.t('tab.map'),
+    name: "MapTab",
+    title: i18n.t('tab.map'),
     component: MapStackScreen,
     icon: 'map-marker-radius-outline',
   },
   {
-    name: i18n.t('tab.chat'),
+    name: "ChatTab",
+    title: i18n.t('tab.chat'),
     component: ChatStackScreen,
     icon: 'message-outline',
   },
   {
-    name: i18n.t('tab.setting'),
+    name: "SettingTab",
+    title: i18n.t('tab.setting'),
     component: SettingStackScreen,
     icon: 'cog-outline',
   },
