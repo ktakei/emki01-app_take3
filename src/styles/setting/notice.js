@@ -7,7 +7,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 5,
     borderBottomWidth: 0.5,
-    borderColor: colors.colorDisabled
+    borderColor: colors.colorDisabled,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
 
   textTitle: {
@@ -26,6 +28,11 @@ const styles = StyleSheet.create({
 
   fontWeight_bold: {
    fontWeight: 'bold',
+  },
+
+  unreadBadge: {
+    alignSelf: 'center',
+    paddingRight: 20,
   },
 });
 

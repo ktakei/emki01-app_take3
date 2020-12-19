@@ -13,6 +13,7 @@ import { getList, addFavourite, removeFavourite } from '../../repositories/remot
 import LoadingComponent from '../../components/LoadingComponent';
 import { colors } from '../../styles';
 import i18n from "../../translations";
+import { unreadCount } from '../../repositories/remote/service/notice';
 
 function HomePage ({navigation}) {
   const [loading, setLoading] = useState(false);
@@ -112,6 +113,32 @@ function HomePage ({navigation}) {
       console.log('Notify handled in the foreground!', remoteMessage);
     });
   }, []);
+
+  useEffect(() => {
+    unreadCount().then(res => {
+      if (res.status === 200) {
+        setNotice(res.data.count);
+      }
+    });
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      checkReCount();
+
+      async function checkReCount() {
+        const shouldRecount = JSON.parse(await AsyncStorage.getItem('shouldReCountNotify'));
+        if (shouldRecount) {
+          unreadCount().then(res => {
+            if (res.status === 200) {
+              setNotice(res.data.count);
+            }
+          });
+          await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(false));
+        }
+      }
+    }, [])
+  );
 
   const getEvents = async (currentPage = 1, searchText = '') => {
     await setLoading(true);

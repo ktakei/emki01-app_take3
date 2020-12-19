@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, RefreshControl } from 'react-native';
 import moment from 'moment';
+import { useFocusEffect } from '@react-navigation/native';
+import {Badge} from 'react-native-paper';
+import AsyncStorage from '@react-native-community/async-storage';
 import styles from '../../../styles/setting/notice';
 import { getList } from '../../../repositories/remote/service/notice';
 import LoadingComponent from '../../../components/LoadingComponent';
+import { colors } from '../../../styles';
 
 export default function Notice({ navigation}) {
   const [notifications, setNotifications] = useState([]);
@@ -11,6 +15,30 @@ export default function Notice({ navigation}) {
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
   const [refreshing] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      checkReload();
+
+      async function checkReload() {
+        const notifyToReload = await AsyncStorage.getItem('readNotify');
+        if (notifyToReload && notifications.length > 0) {
+          const updateNotifyIndex = notifications.findIndex(item => item.id.toString() === notifyToReload);
+          if (updateNotifyIndex >= 0) {
+            setNotifications([
+              ...notifications.slice(0, updateNotifyIndex),
+              {
+                ...notifications[updateNotifyIndex],
+                isRead: true,
+              },
+              ...notifications.slice(updateNotifyIndex + 1)
+            ]);
+          }
+          await AsyncStorage.removeItem('readNotify');
+        }
+      }
+    }, [notifications])
+  );
 
   useEffect(() => {
     getNotifications().then(data => setNotifications(data));
@@ -60,15 +88,22 @@ export default function Notice({ navigation}) {
       activeOpacity={0.6}
     >
       <View>
-        <Text style={[styles.textTitle]}>
-          {notice.title}
-        </Text>
+        <View>
+          <Text style={[styles.textTitle]}>
+            {notice.title}
+          </Text>
+        </View>
+        <View style={styles.marginTop_10}>
+          <Text style={styles.textTime}>
+            {formatDate(notice.push_at)}
+          </Text>
+        </View>
       </View>
-      <View style={styles.marginTop_10}>
-        <Text style={styles.textTime}>
-          {formatDate(notice.push_at)}
-        </Text>
-      </View>
+      {!notice.isRead && (
+        <View style={styles.unreadBadge}>
+          <Badge size={10} style={{backgroundColor: colors.darkYellow}} />
+        </View>
+      )}
     </TouchableOpacity>
   )
 

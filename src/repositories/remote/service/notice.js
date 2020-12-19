@@ -5,4 +5,6 @@ const getList = (params) => get(urls.NOTIFICATIONS, params);
 
 const detail = (id) => get(`${urls.NOTIFICATIONS}/${id}`);
 
-export {getList, detail};
+const unreadCount = () => get(`${urls.NOTIFICATIONS}/amount-unread`);
+
+export {getList, detail, unreadCount};

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Text, ScrollView } from 'react-native';
+import AsyncStorage from "@react-native-community/async-storage";
 import styles from '../../../styles/setting/noticeDetail';
 import { detail } from '../../../repositories/remote/service/notice';
 import LoadingComponent from '../../../components/LoadingComponent';
@@ -19,6 +20,8 @@ export default function NoticeDetail({route}) {
           setNotify(res.data);
         }
         setLoading(false);
+        await AsyncStorage.setItem('readNotify', route.params.id.toString());
+        await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(true));
       }
     }
   }, []);
