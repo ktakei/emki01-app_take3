@@ -42,6 +42,7 @@ import configs from '../../../constants/configs';
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
   const [openVisible, setOpenVisible] = useState(false);
+  const [canShowCheckIn, setCanShowCheckIn] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -94,8 +95,9 @@ export default function DetailEvent({ route, navigation }) {
       const response = await getEventDetail(id);
 
       if (response.status === 200) {
-        canCheckIn(response.data.start_date, response.data.end_date);
-        setDataEvent(response.data)
+        const event = response.data;
+        setCanShowCheckIn(event?.myBooking?.pivot?.status === 1 && event?.myBooking?.pivot?.participate === 0);
+        setDataEvent(event);
       }
     } catch (e) {
       console.log('Error', e)
@@ -164,9 +166,7 @@ export default function DetailEvent({ route, navigation }) {
       }
       const resCheckin = await checkin({event: dataEvent.id});
       if (resCheckin.status === 200) {
-        const copyEvent = {...dataEvent};
-        copyEvent.myBooking.pivot.participate = 1;
-        setDataEvent(copyEvent);
+        setCanShowCheckIn(false);
         Alert.alert(null, i18n.t("detailEvent.checkinSuccess"),
           [
             { text: "OK", onPress: () => setLoading(false) }
@@ -230,9 +230,7 @@ export default function DetailEvent({ route, navigation }) {
       <LoadingComponent loading={loading} />
       <ScrollView>
         <View style={styles.marginBottom_20}>
-          {dataEvent?.myBooking?.pivot?.status === 1
-          && dataEvent?.myBooking?.pivot?.participate === 0
-          && (
+          {canShowCheckIn && (
             <View style={{padding: 10}}>
               <TouchableOpacity
                 style={styles.checkInBtn}
