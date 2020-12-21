@@ -170,7 +170,7 @@ function RegisterActivityField(props){
                       colors.red : colors.colorDisabled}
                   />
                   {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{zipCode}</TextWrapper>
                   ) : null}
 
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
@@ -196,7 +196,7 @@ function RegisterActivityField(props){
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
                   />
                   {messageError.province && item.province === null ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{province}</TextWrapper>
                   ) : null}
 
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
@@ -217,7 +217,7 @@ function RegisterActivityField(props){
                       colors.red : colors.colorDisabled}
                   />
                   {messageError.district && (item.district === '' || item.district.length > 255) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{district}</TextWrapper>
                   ) : null}
 
                 </>

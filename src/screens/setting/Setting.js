@@ -11,10 +11,6 @@ import styles from '../../styles/setting/setting';
 
 const settingData = [
   {
-    title: i18n.t('setting.eventFavourite'),
-    component: 'FavouriteEvents',
-  },
-  {
     title: i18n.t('setting.termsOfService'),
     component: 'TermsOfService',
   },
