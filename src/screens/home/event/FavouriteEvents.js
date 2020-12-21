@@ -2,11 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, RefreshControl, Alert } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
-import { VerticalContainer } from '../../styles/styledComponent';
-import LoadingComponent from '../../components/LoadingComponent';
-import Event from '../home/event/Event';
-import i18n from '../../translations';
-import { getListFavourite, removeFavourite } from '../../repositories/remote/service/event';
+import { VerticalContainer } from '../../../styles/styledComponent';
+import LoadingComponent from '../../../components/LoadingComponent';
+import Event from './Event';
+import i18n from '../../../translations';
+import { getListFavourite, removeFavourite } from '../../../repositories/remote/service/event';
 
 export default function FavouriteEvents({ navigation }) {
   const [loading, setLoading] = useState(false);

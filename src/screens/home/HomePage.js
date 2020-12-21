@@ -49,8 +49,14 @@ function HomePage ({navigation}) {
             placement="bottom"
           >
             <View>
-              <TouchableOpacity style={stylesItem.menuItem}>
-                <Text>気になるイベント</Text>
+              <TouchableOpacity
+                style={stylesItem.menuItem}
+                onPress={() => {
+                  setMenuVisible(false);
+                  navigation.navigate("FavouriteEvents");
+                }}
+              >
+                <Text>{i18n.t('setting.eventFavourite')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={stylesItem.menuItem}

@@ -9,10 +9,18 @@ import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
 import Notice from '../../screens/home/notice/Notice';
 import NoticeDetail from '../../screens/home/notice/NoticeDetail';
+import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["DetailEvent", "SearchEvent", "BookingEvents", "Notice", "NoticeDetail"];
+const tabHiddenRoutes = [
+  "DetailEvent",
+  "SearchEvent",
+  "BookingEvents",
+  "Notice",
+  "NoticeDetail",
+  "FavouriteEvents",
+];
 
 function HomeStackScreen({ route, navigation }) {
   useLayoutEffect(() => {
@@ -75,6 +83,16 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="NoticeDetail"
         component={NoticeDetail}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.eventFavourite'),
+          headerBackTitleVisible: false,
+          tabBarVisible: false,
+        }}
+        name="FavouriteEvents"
+        component={FavouriteEvents}
       />
     </Stack.Navigator>
   );

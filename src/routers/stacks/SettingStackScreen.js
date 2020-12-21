@@ -4,7 +4,6 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import i18n from '../../translations';
 import Setting from '../../screens/setting/Setting';
 import { headerOptions } from '../../styles/common';
-import FavouriteEvents from '../../screens/setting/FavouriteEvents';
 import TermsOfService from '../../screens/setting/TermsOfService';
 import PrivacyPolicy from '../../screens/setting/PrivacyPolicy';
 import Inquiries from '../../screens/setting/Inquiries';
@@ -12,7 +11,7 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 
 const Stack = createStackNavigator();
 
-const tabHiddenRoutes = ["FavouriteEvents", "TermsOfService", "PrivacyPolicy", "Inquiries", "DetailEvent"];
+const tabHiddenRoutes = ["TermsOfService", "PrivacyPolicy", "Inquiries", "DetailEvent"];
 
 function SettingStackScreen({navigation, route}) {
   useLayoutEffect(() => {
@@ -30,16 +29,6 @@ function SettingStackScreen({navigation, route}) {
         }}
         name="Setting"
         component={Setting}
-      />
-      <Stack.Screen
-        options={{
-          ...headerOptions,
-          title: i18n.t('setting.eventFavourite'),
-          headerBackTitleVisible: false,
-          tabBarVisible: false,
-        }}
-        name="FavouriteEvents"
-        component={FavouriteEvents}
       />
       <Stack.Screen
         options={{
