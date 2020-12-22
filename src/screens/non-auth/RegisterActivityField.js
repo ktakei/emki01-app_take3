@@ -182,6 +182,7 @@ function RegisterActivityField(props){
                       label: i18n.t('registerUserInformation.none'),
                       value: null
                     }}
+                    doneText={i18n.t('common.confirm')}
                     items={provinces}
                     onValueChange={(value) => {
                       const copyAddresses = [...addresses];

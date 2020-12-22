@@ -234,9 +234,9 @@ const isInvalidCurator = (text) => {
 const isInvalidCuratorFurigana = (text) => {
   let error = '';
   if (!required(text)) {
-    error = '担当者名(フリガナ)を入力してください。';
+    error = '担当者名（フリガナ）を入力してください。';
   } else if (!maxLength(text)) {
-    error = '担当者名(フリガナ)が255文字以下で入力してください。';
+    error = '担当者名（フリガナ）が255文字以下で入力してください。';
   }
 
   return error;
