@@ -90,13 +90,11 @@ const SignInScreen = ({ navigation }) => {
           // source={require('../../../assets/images/background.png')}
         />
         <View style={signInScreen.col_1}>
-          <View style={signInScreen.headerLogo}>
-            <Image
-              style={signInScreen.logoImage}
-              source={require('../../../assets/images/logo.jpg')}
-              resizeMode="contain"
-            />
-          </View>
+          <Image
+            style={signInScreen.logoImage}
+            source={require('../../../assets/images/logo.jpg')}
+            resizeMode="contain"
+          />
 
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_5} />
