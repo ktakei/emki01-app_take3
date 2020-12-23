@@ -159,8 +159,6 @@ function RegisterActivityField(props){
                     placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
                     value={item.zip_code}
                     keyboardType="phone-pad"
-                    fontSize="16"
-                    height="32"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];
@@ -209,8 +207,6 @@ function RegisterActivityField(props){
                   <InputTextElement
                     placeholder=""
                     value={item.district}
-                    fontSize="16"
-                    height="32"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];

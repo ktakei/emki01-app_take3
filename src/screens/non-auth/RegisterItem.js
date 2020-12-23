@@ -198,8 +198,6 @@ function RegisterItem(props){
                     <InputTextElement
                       marginLeft="15"
                       width="50"
-                      fontSize="16"
-                      height="32"
                       value={priceFrom}
                       onChangeText={setPriceFrom}
                       keyboardType="phone-pad"
@@ -211,8 +209,6 @@ function RegisterItem(props){
                     <InputTextElement
                       marginLeft="15"
                       width="50"
-                      fontSize="16"
-                      height="32"
                       value={priceTo}
                       onChangeText={setPriceTo}
                       keyboardType="phone-pad"
