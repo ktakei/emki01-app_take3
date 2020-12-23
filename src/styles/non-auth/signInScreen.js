@@ -19,15 +19,13 @@ const signInScreen = StyleSheet.create({
     flexDirection: 'column',
   },
 
-  headerLogo: {
-    alignItems: 'center',
-  },
-
   logoImage: {
-    width: '100%',
-    height: 370,
-    marginVertical: 20,
-    borderRadius: 5
+    width: 200,
+    height: 200,
+    marginVertical: 10,
+    borderRadius: 5,
+    marginTop: 10,
+    alignSelf: 'center',
   },
 
   inputContainer: {
@@ -62,7 +60,7 @@ const signInScreen = StyleSheet.create({
   kitchenCarOwnerLogin: {
     fontSize: 28,
     textAlign: 'center',
-    color:  colors.white,
+    color:  colors.black,
     fontWeight: 'bold',
   },
 
@@ -92,7 +90,6 @@ const signInScreen = StyleSheet.create({
 
   width_90_padding_10: {
     width: '90%',
-    backgroundColor: colors.lightRed,
     padding: 10,
   },
 
