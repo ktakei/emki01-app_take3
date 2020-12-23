@@ -411,6 +411,7 @@ const RegisterUserInformation = ({ navigation }) => {
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
+              doneText={i18n.t('common.confirm')}
               items={common.mainBusiness}
               onValueChange={setSelectBusiness}
               value={selectBusiness}
@@ -548,6 +549,7 @@ const RegisterUserInformation = ({ navigation }) => {
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
+              doneText={i18n.t('common.confirm')}
               items={companyBusiness}
               onValueChange={(value) => setSelectCompany(value)}
               value={selectCompany}
@@ -586,6 +588,7 @@ const RegisterUserInformation = ({ navigation }) => {
               label: i18n.t('registerUserInformation.none'),
               value: null,
             }}
+            doneText={i18n.t('common.confirm')}
             items={common.annualIncomeInformation}
             style={(
               validationErrorsIndividual.openStoreTime ||
