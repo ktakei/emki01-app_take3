@@ -194,7 +194,7 @@ function RegisterItem(props){
               <View style={styles.wrapperLabelFooter}>
                 <View style={styles.wrapperInputPrice}>
                   <View style={styles.inputPrice}>
-                    <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
+                    <TextWrapper marginTop="10" fontWeight="bold">¥</TextWrapper>
                     <InputTextElement
                       marginLeft="15"
                       width="50"
@@ -203,9 +203,9 @@ function RegisterItem(props){
                       keyboardType="phone-pad"
                     />
                   </View>
-                  <TextWrapper marginTop="5" fontWeight="bold">〜</TextWrapper>
+                  <TextWrapper marginTop="10" fontWeight="bold">〜</TextWrapper>
                   <View style={styles.inputPrice}>
-                    <TextWrapper marginTop="5" fontWeight="bold">¥</TextWrapper>
+                    <TextWrapper marginTop="10" fontWeight="bold">¥</TextWrapper>
                     <InputTextElement
                       marginLeft="15"
                       width="50"

@@ -830,7 +830,7 @@ export const stylesSelect = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 
   inputAndroid: {
@@ -843,7 +843,7 @@ export const stylesSelect = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 })
 
@@ -858,7 +858,7 @@ export const stylesSelectError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 
   inputAndroid: {
@@ -871,7 +871,7 @@ export const stylesSelectError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 })
 
