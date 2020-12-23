@@ -159,6 +159,8 @@ function RegisterActivityField(props){
                     placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
                     value={item.zip_code}
                     keyboardType="phone-pad"
+                    fontSize="16"
+                    height="32"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];
@@ -207,6 +209,8 @@ function RegisterActivityField(props){
                   <InputTextElement
                     placeholder=""
                     value={item.district}
+                    fontSize="16"
+                    height="32"
                     onChangeText={text => {
                       const copyAddresses = [...addresses];
                       const editingAddress = copyAddresses[index];
@@ -272,7 +276,7 @@ const pickerSelectStyles = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
     marginTop: 10,
   },
   inputAndroid: {
@@ -283,7 +287,7 @@ const pickerSelectStyles = StyleSheet.create({
     paddingRight: 30,
     backgroundColor: colors.white,
     borderRadius: 4,
-    height: 30,
+    height: 32,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
     marginTop: 10,
@@ -301,7 +305,7 @@ const pickerSelectStylesError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
     marginTop: 10,
   },
   inputAndroid: {
@@ -312,7 +316,7 @@ const pickerSelectStylesError = StyleSheet.create({
     paddingRight: 30,
     backgroundColor: colors.white,
     borderRadius: 4,
-    height: 30,
+    height: 32,
     borderColor: colors.red,
     borderWidth: 1,
     marginTop: 10,

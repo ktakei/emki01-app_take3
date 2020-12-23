@@ -698,6 +698,8 @@ const RegisterUserInformation = ({ navigation }) => {
         <InputTextElement
           width="65%"
           marginTop="0"
+          fontSize="16"
+          height="32"
           editable={!!other}
           backgroundColor={other ? colors.white : colors.colorDisabled}
           onChangeText={setTypeKnowOther}
@@ -830,7 +832,7 @@ export const stylesSelect = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 
   inputAndroid: {
@@ -843,7 +845,7 @@ export const stylesSelect = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 })
 
@@ -858,7 +860,7 @@ export const stylesSelectError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 
   inputAndroid: {
@@ -871,7 +873,7 @@ export const stylesSelectError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
   },
 })
 

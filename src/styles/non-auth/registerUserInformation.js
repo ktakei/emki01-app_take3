@@ -128,14 +128,14 @@ export const styles = StyleSheet.create({
 export const InputTextElement = styled.TextInput({
   borderRadius: 4,
   padding: 0,
-  fontSize: 13,
+  fontSize: (props) => props.fontSize || 13,
   backgroundColor: (props) => props.backgroundColor || colors.white,
   borderColor: (props) => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
   paddingLeft: (props) => props.paddingLeft || 6,
   marginTop: (props) => props.marginTop || 10,
-  height: 28,
+  height: (props) => props.height || 28,
   width: (props) => props.width || '100%',
   color: colors.black
 });

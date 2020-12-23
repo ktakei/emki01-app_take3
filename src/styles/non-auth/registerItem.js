@@ -84,14 +84,14 @@ const styles = StyleSheet.create({
 export const InputTextElement = styled.TextInput({
   borderRadius: 4,
   padding: 5,
-  fontSize: 14,
+  fontSize: props => props.fontSize || 14,
   backgroundColor: colors.white,
   borderColor: props => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
   position: 'relative',
   marginTop: 10,
   width: props => props.width || "60%",
-  height: 30,
+  height: props => props.height || 30,
   marginLeft: props => props.marginLeft || 0,
 });
 
