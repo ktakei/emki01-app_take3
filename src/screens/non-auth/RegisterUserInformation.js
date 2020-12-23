@@ -698,8 +698,6 @@ const RegisterUserInformation = ({ navigation }) => {
         <InputTextElement
           width="65%"
           marginTop="0"
-          fontSize="16"
-          height="32"
           editable={!!other}
           backgroundColor={other ? colors.white : colors.colorDisabled}
           onChangeText={setTypeKnowOther}
