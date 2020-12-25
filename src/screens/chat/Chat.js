@@ -1,24 +1,66 @@
-import React, { useEffect } from 'react';
-import { View, Text } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { FlatList, View, LayoutAnimation } from 'react-native';
+import AsyncStorage from '@react-native-community/async-storage';
 import database from '@react-native-firebase/database';
+import LoadingComponent from '../../components/LoadingComponent';
+import ChatItem from './ChatItem';
+import { colors } from '../../styles';
 
 export default function Chat() {
-  useEffect(() => {
-    const onValueChange = database()
-      .ref(`/userChats`)
-      .on('value', snapshot => {
-        console.log('User data: ', snapshot.val());
-      });
+  const [channels, setChannels] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-    return () =>
-      database()
-        .ref(`/userChats`)
-        .off('value', onValueChange);
+  useEffect(() => {
+    init();
+    let user = null;
+    let onValueChange = null;
+
+    async function init() {
+      await setLoading(true);
+      user = JSON.parse(await AsyncStorage.getItem('user'));
+      onValueChange = database()
+        .ref(`users/${user.id}`)
+        .orderByChild('lastMessageAt')
+        .limitToFirst(1000)
+        .on('value', snapshot => {
+          LayoutAnimation.configureNext({
+            duration: 300,
+            create: {
+              type: LayoutAnimation.Types.easeInEaseOut,
+              property: LayoutAnimation.Properties.opacity,
+            },
+            update: { type: LayoutAnimation.Types.easeInEaseOut },
+          });
+          const channelsData = [];
+          snapshot.forEach(item => {
+            channelsData.push(item.val());
+          });
+          setChannels(channelsData);
+          setLoading(false);
+        });
+    }
+
+    return () => {
+      if (user && onValueChange) {
+        database()
+          .ref(`users/${user.id}`)
+          .off('value', onValueChange)
+      }
+    }
   }, []);
 
   return (
-    <View>
-      <Text></Text>
+    <View style={{backgroundColor: colors.white, flex: 1}}>
+      <LoadingComponent loading={loading} />
+      <FlatList
+        contentContainerStyle={{paddingBottom: 30}}
+        data={channels}
+        renderItem={({ item }) => (
+          <ChatItem data={item} />
+        )}
+        keyExtractor={item => item._id}
+        onEndReachedThreshold={0.3}
+      />
     </View>
   );
 }
