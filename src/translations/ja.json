@@ -38,8 +38,8 @@
   },
   "registerUser": {
     "newUserRegistration": "新規ユーザー登録",
-    "passwordRequired": "パスワード(8文字以上15文字以下)",
-    "passwordRequiredConfirm": "パスワード(8文字以上15文字以下)(確認用)",
+    "passwordRequired": "パスワード（8文字以上15文字以下）",
+    "passwordRequiredConfirm": "パスワード（8文字以上15文字以下）（確認用）",
     "acceptTheTermsOfUse": "利用規約に同意します。",
     "registration": "登録",
     "accountRegistration": "アカウント登録",
@@ -170,8 +170,8 @@
   },
   "certificateUpload": {
     "attachmentOfID": " 身分証明書の添付",
-    "pleaseSelectADriverIsLicenseTable": "運転免許(表)を選択してください",
-    "pleaseSelectADriverIsLicenseBack": "運転免許(裏)を選択してください",
+    "pleaseSelectADriverIsLicenseTable": "運転免許（表）を選択してください",
+    "pleaseSelectADriverIsLicenseBack": "運転免許（裏）を選択してください",
     "pleaseSelectAnotherDocument": "他の書類（パスポートなど）を選択してくだい",
     "certificateUpload": "証明書のアップロード",
     "attachmentCertificate": "印鑑証明書の添付",
@@ -188,7 +188,7 @@
     "selectPLInsurance": "PL保険を選択してください",
     "faceOwnerOrSeller": "オーナー様・販売者様の顔写真",
     "photography": "写真撮影",
-    "carPhoto": "車の写真(キッチンカー写真)",
+    "carPhoto": "車の写真（キッチンカー写真）",
     "pleaseSelectCarVerification": "車検証を選択してください",
     "photosToUseOnYourAccount": "プロフィール用　画像アップロード",
     "othersUpTo3PhotosCanBeUploaded": "その他（3枚までアップロードできる）"

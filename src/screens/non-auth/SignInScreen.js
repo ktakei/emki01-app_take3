@@ -90,13 +90,11 @@ const SignInScreen = ({ navigation }) => {
           // source={require('../../../assets/images/background.png')}
         />
         <View style={signInScreen.col_1}>
-          <View style={signInScreen.headerLogo}>
-            <Image
-              style={signInScreen.logoImage}
-              source={require('../../../assets/images/logo.jpg')}
-              resizeMode="contain"
-            />
-          </View>
+          <Image
+            style={signInScreen.logoImage}
+            source={require('../../../assets/images/logo.jpg')}
+            resizeMode="contain"
+          />
 
           <View style={signInScreen.width_100_row}>
             <View style={signInScreen.width_5} />
@@ -135,15 +133,19 @@ const SignInScreen = ({ navigation }) => {
             />
           </View>
 
-          <View style={signInScreen.loginButton}>
-            <ButtonComponent
-              fontSize="30"
-              height="55"
-              width="180"
-              backgroundColor={colors.lightBlue}
-              title={i18n.t('loginScreen.login')}
-              onPress={() => onLogin()}
-            />
+          <View style={signInScreen.width_100_row}>
+            <View style={signInScreen.width_5} />
+            <View style={signInScreen.width_90}>
+              <TouchableOpacity
+                style={signInScreen.alignSelf_start}
+                onPress={() => navigation.navigate('RegisterUser')}
+              >
+                <Text style={signInScreen.textForgetYourPassword}>
+                  {i18n.t('loginScreen.newUserRegistration')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={signInScreen.width_5} />
           </View>
 
           <View style={signInScreen.width_100_row}>
@@ -161,19 +163,15 @@ const SignInScreen = ({ navigation }) => {
             <View style={signInScreen.width_5} />
           </View>
 
-          <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_5} />
-            <View style={signInScreen.width_90}>
-              <TouchableOpacity
-                style={signInScreen.alignSelf_start}
-                onPress={() => navigation.navigate('RegisterUser')}
-              >
-                <Text style={signInScreen.textForgetYourPassword}>
-                  {i18n.t('loginScreen.newUserRegistration')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-            <View style={signInScreen.width_5} />
+          <View style={signInScreen.loginButton}>
+            <ButtonComponent
+              fontSize="30"
+              height="55"
+              width="180"
+              backgroundColor={colors.lightBlue}
+              title={i18n.t('loginScreen.login')}
+              onPress={() => onLogin()}
+            />
           </View>
 
         </View>

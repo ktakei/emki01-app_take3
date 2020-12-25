@@ -170,7 +170,7 @@ function RegisterActivityField(props){
                       colors.red : colors.colorDisabled}
                   />
                   {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {zipCode}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{zipCode}</TextWrapper>
                   ) : null}
 
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
@@ -182,6 +182,7 @@ function RegisterActivityField(props){
                       label: i18n.t('registerUserInformation.none'),
                       value: null
                     }}
+                    doneText={i18n.t('common.confirm')}
                     items={provinces}
                     onValueChange={(value) => {
                       const copyAddresses = [...addresses];
@@ -196,7 +197,7 @@ function RegisterActivityField(props){
                     Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
                   />
                   {messageError.province && item.province === null ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {province}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{province}</TextWrapper>
                   ) : null}
 
                   <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
@@ -217,7 +218,7 @@ function RegisterActivityField(props){
                       colors.red : colors.colorDisabled}
                   />
                   {messageError.district && (item.district === '' || item.district.length > 255) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>※ {district}</TextWrapper>
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{district}</TextWrapper>
                   ) : null}
 
                 </>
@@ -271,7 +272,7 @@ const pickerSelectStyles = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
-    height: 30,
+    height: 32,
     marginTop: 10,
   },
   inputAndroid: {
@@ -282,7 +283,7 @@ const pickerSelectStyles = StyleSheet.create({
     paddingRight: 30,
     backgroundColor: colors.white,
     borderRadius: 4,
-    height: 30,
+    height: 32,
     borderColor: colors.colorDisabled,
     borderWidth: 1,
     marginTop: 10,
@@ -300,7 +301,7 @@ const pickerSelectStylesError = StyleSheet.create({
     paddingRight: 30,
     borderColor: colors.red,
     borderWidth: 1,
-    height: 30,
+    height: 32,
     marginTop: 10,
   },
   inputAndroid: {
@@ -311,7 +312,7 @@ const pickerSelectStylesError = StyleSheet.create({
     paddingRight: 30,
     backgroundColor: colors.white,
     borderRadius: 4,
-    height: 30,
+    height: 32,
     borderColor: colors.red,
     borderWidth: 1,
     marginTop: 10,

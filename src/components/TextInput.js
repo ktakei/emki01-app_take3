@@ -43,7 +43,7 @@ const RNSTextInput = ({
   );
 };
 
-const HEIGHT = 30;
+const HEIGHT = 32;
 
 const styles = StyleSheet.create({
   default: {
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     marginTop: 10,
     paddingLeft: 6,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.primaryRegular,
     ...Platform.select({
       android: {
