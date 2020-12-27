@@ -3,13 +3,15 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { GiftedChat, Send, Bubble, Time } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
-import AsyncStorage from '@react-native-community/async-storage';
 import database from '@react-native-firebase/database';
+import "dayjs/locale/ja";
+import { useSelector } from 'react-redux';
 import { colors } from '../../styles';
 
 export default function ChatMessage({ route, navigation }) {
-  const [initDataLoaded, setInitDataLoaded] = useState(false);
   const [messages, setMessages] = useState([]);
+  const channelData = route.params.data;
+  const user = useSelector((state) => state.authReducer.user);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -18,56 +20,48 @@ export default function ChatMessage({ route, navigation }) {
   }, []);
 
   useEffect(() => {
-    let user = null;
-    let onMessagesChange = null;
-    let channel = null;
-
-    if (route?.params?.data?.channelKey) {
-      channel = route.params.data
-      loadMessages();
-    }
-
-    async function loadMessages() {
-      user = JSON.parse(await AsyncStorage.getItem('user'));
-      await database()
-        .ref(`messages/${channel.channelKey}`)
-        .orderByChild('createdAt')
-        .limitToFirst(100)
-        .once('value', snapshot => {
-          const messagesData = [];
-          snapshot.forEach(item => {
-            messagesData.push(item.val());
-          });
-          setMessages(messagesData);
-          setInitDataLoaded(true);
+    const onValueChange = database()
+      .ref(`messages/${channelData.channelKey}`)
+      .limitToFirst(1000)
+      .on('value', snapshot => {
+        const messagesData = [];
+        snapshot.forEach(item => {
+          messagesData.push(item.val());
         });
-
-      onMessagesChange = await database()
-        .ref(`messages/${channel.channelKey}`)
-        .on('child_added', snapshot => {
-          if (initDataLoaded) {
-            console.log(snapshot);
-          }
-        });
-    }
+        setMessages(messagesData);
+      })
 
     return () => {
-      if (user && onMessagesChange && channel) {
-        database()
-          .ref(`messages/${channel.channelKey}`)
-          .off('child_added', onMessagesChange)
-      }
+      database()
+        .ref(`messages/${channelData.channelKey}`)
+        .off('value', onValueChange);
     }
-  }, [route]);
+  }, []);
 
-  const onSend = useCallback((newMessages = []) => {
-    setMessages(previousMessages => GiftedChat.append(previousMessages, newMessages));
+  const onSend = useCallback(async (newMessages) => {
+    const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
+    const newMessageRef = database()
+      .ref(`messages/${channelData.channelKey}`)
+      .push();
+    await newMessageRef.set(newMessage);
+    const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
+
+    database()
+      .ref(`users/${user.id}/${channelData.targetUser}`)
+      .update({lastMessage: newMessage.text, lastMessageAt: -createdAt})
+      .then(() => {});
+    database()
+      .ref(`users/${channelData.targetUser}/${user.id}`)
+      .update({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true})
+      .then(() => {});
   }, []);
 
   return (
     <View style={styles.container}>
       <GiftedChat
         placeholder="Aa"
+        locale="ja"
+        inverted={false}
         messages={messages}
         renderAvatar={null}
         onSend={newMessages => onSend(newMessages)}

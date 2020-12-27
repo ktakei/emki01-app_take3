@@ -5,6 +5,7 @@ const initialState = {
   hasError: false,
   isLoading: false,
   messageError: "",
+  user: null,
 };
 
 const authReducer = (state = initialState, action) => {
@@ -20,7 +21,7 @@ const authReducer = (state = initialState, action) => {
     case actionTypes.LOGIN_SUCCESS:
       return {
         ...state,
-        ...action.payload,
+        user: payload,
         isLoading: false,
       };
     case actionTypes.LOGIN_ERROR:

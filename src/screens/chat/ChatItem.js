@@ -18,7 +18,9 @@ export default function ChatItem({data}) {
                 {data.title}
               </Text>
               <View>
-                <Text style={styles.time}>{moment(-1 * data.lastMessageAt).fromNow()}</Text>
+                <Text style={styles.time} numberOfLines={1}>
+                  {moment(-1 * data.lastMessageAt).fromNow()}
+                </Text>
               </View>
             </View>
             <View style={styles.row}>
@@ -26,7 +28,7 @@ export default function ChatItem({data}) {
                 {data.lastMessage}
               </Text>
               <View>
-                {data.unread > 0 && <Badge size={10} style={{backgroundColor: colors.darkYellow}} />}
+                {data.unread && <Badge size={10} style={{backgroundColor: colors.darkYellow}} />}
               </View>
             </View>
           </View>
