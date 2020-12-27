@@ -56,7 +56,7 @@ export default function Chat() {
             data={item}
           />
         )}
-        keyExtractor={item => item._id}
+        keyExtractor={item => item.channelKey}
         onEndReachedThreshold={0.3}
       />
     </View>

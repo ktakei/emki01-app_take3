@@ -10,6 +10,7 @@ import BookingEvents from '../../screens/home/BookingEvents';
 import Notice from '../../screens/home/notice/Notice';
 import NoticeDetail from '../../screens/home/notice/NoticeDetail';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
+import ChatMessage from '../../screens/chat/ChatMessage';
 
 const Stack = createStackNavigator();
 
@@ -20,6 +21,7 @@ const tabHiddenRoutes = [
   "Notice",
   "NoticeDetail",
   "FavouriteEvents",
+  "ChatMessage",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -93,6 +95,14 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="FavouriteEvents"
         component={FavouriteEvents}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          headerBackTitleVisible: false,
+        }}
+        name="ChatMessage"
+        component={ChatMessage}
       />
     </Stack.Navigator>
   );

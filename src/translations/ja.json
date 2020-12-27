@@ -266,5 +266,8 @@
     "unsettled": "未決済",
     "settled": "決済済",
     "searchExecution": "検索実行"
+  },
+  "chat": {
+    "channelCreated": "Channel created!"
   }
 }
