@@ -33,7 +33,10 @@ export default function Chat() {
           });
           const channelsData = [];
           snapshot.forEach(item => {
-            channelsData.push(item.val());
+            const channelKey = item.key < user.id.toString() ?
+              `${item.key}_${user.id.toString()}` :
+              `${user.id.toString()}_${item.key}`
+            channelsData.push({...item.val(), channelKey});
           });
           setChannels(channelsData);
           setLoading(false);
@@ -56,7 +59,10 @@ export default function Chat() {
         contentContainerStyle={{paddingBottom: 30}}
         data={channels}
         renderItem={({ item }) => (
-          <ChatItem data={item} />
+          <ChatItem
+            key={item.channelKey}
+            data={item}
+          />
         )}
         keyExtractor={item => item._id}
         onEndReachedThreshold={0.3}

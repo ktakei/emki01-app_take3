@@ -2,11 +2,14 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card, Badge } from 'react-native-paper';
 import moment from 'moment';
+import { useNavigation } from '@react-navigation/native';
 import { colors } from '../../styles';
 
 export default function ChatItem({data}) {
+  const navigation = useNavigation();
+
   return (
-    <Card onPress={() => {}}>
+    <Card onPress={() => navigation.navigate('ChatMessage', {data})}>
       <Card.Content style={styles.cardContainer}>
         <View style={styles.contentContainer}>
           <View>
