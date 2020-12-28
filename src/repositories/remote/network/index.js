@@ -3,7 +3,7 @@ import {Alert} from 'react-native';
 import headerConst from './headers';
 import {getToken} from "../../local/sessionLocal";
 import store from '../../../store';
-import {asyncLogoutAction} from  '../../../store/actions/authAction';
+import { clearSession } from  '../../../store/actions/authAction';
 import i18n from '../../../translations';
 
 const TIMEOUT = 60000;
@@ -17,12 +17,14 @@ const timeOutResponse = {
 };
 
 export const handleUnAuthorize = async () => {
-  Alert.alert('', i18n.t('accountIsDelete'), [
-    {
-      text: 'Ok',
-      onPress: () => {store.dispatch(asyncLogoutAction())},
-    },
-  ]);
+  setTimeout(() => {
+    Alert.alert('', i18n.t('accountIsDelete'), [
+      {
+        text: 'Ok',
+        onPress: () => {store.dispatch(clearSession())},
+      },
+    ])
+  }, 100);
 }
 
 async function getDefaultHeader() {
