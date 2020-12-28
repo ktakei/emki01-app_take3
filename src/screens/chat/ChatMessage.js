@@ -1,15 +1,20 @@
 import React, { useLayoutEffect, useState, useCallback, useEffect } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { GiftedChat, Send, Bubble, Time } from 'react-native-gifted-chat';
+import { GiftedChat, Send, Bubble, Time, LoadEarlier } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
-import database from '@react-native-firebase/database';
-import "dayjs/locale/ja";
 import { useSelector } from 'react-redux';
+import database from '@react-native-firebase/database';
+import i18n from '../../translations';
+import "dayjs/locale/ja";
 import { colors } from '../../styles';
+
+const PAGINATE = 1000;
 
 export default function ChatMessage({ route, navigation }) {
   const [messages, setMessages] = useState([]);
+  const [loadEarlier, setLoadEarlier] = useState(false);
+  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const channelData = route.params.data;
   const user = useSelector((state) => state.authReducer.user);
 
@@ -20,23 +25,40 @@ export default function ChatMessage({ route, navigation }) {
   }, []);
 
   useEffect(() => {
-    const onValueChange = database()
+    database()
       .ref(`messages/${channelData.channelKey}`)
-      .limitToFirst(1000)
-      .on('value', snapshot => {
+      .orderByKey()
+      .limitToLast(PAGINATE)
+      .once('value')
+      .then(snapshot => {
+        if (snapshot.numChildren() === PAGINATE) {
+          setLoadEarlier(true);
+        }
         const messagesData = [];
         snapshot.forEach(item => {
-          messagesData.push(item.val());
+          messagesData.push({ ...item.val(), key: item.key });
         });
         setMessages(messagesData);
-      })
+      });
+  }, []);
 
-    return () => {
+  useEffect(() => {
+    const onChildAdd = database()
+      .ref(`messages/${channelData.channelKey}`)
+      .orderByChild('createdAt')
+      .startAt(database().getServerTime().getTime())
+      .on('child_added', snapshot => {
+        const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
+        if (findMessageIndex === -1) {
+          setMessages([...messages, snapshot.val()]);
+        }
+      });
+
+    return () =>
       database()
         .ref(`messages/${channelData.channelKey}`)
-        .off('value', onValueChange);
-    }
-  }, []);
+        .off('child_added', onChildAdd);
+  }, [messages]);
 
   const onSend = useCallback(async (newMessages) => {
     const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
@@ -133,6 +155,43 @@ export default function ChatMessage({ route, navigation }) {
             }}
           />
         )}
+        renderLoadEarlier={props => (
+          <LoadEarlier
+            {...props}
+            label={i18n.t('chat.loadMore')}
+            wrapperStyle={{
+              backgroundColor: colors.white
+            }}
+            textStyle={{
+              color: colors.darkYellow,
+              fontSize: 14,
+            }}
+            activityIndicatorColor={colors.darkYellow}
+          />
+        )}
+        loadEarlier={loadEarlier}
+        isLoadingEarlier={isLoadingEarlier}
+        onLoadEarlier={() => {
+          setIsLoadingEarlier(true);
+          database()
+            .ref(`messages/${channelData.channelKey}`)
+            .orderByKey()
+            .endAt(messages[0].key)
+            .limitToLast(PAGINATE + 1)
+            .once('value')
+            .then(snapshot => {
+              if (snapshot.numChildren() < PAGINATE) {
+                setLoadEarlier(false);
+              }
+              const messagesData = [];
+              snapshot.forEach(item => {
+                messagesData.push({ ...item.val(), key: item.key });
+              });
+              messagesData.pop();
+              setMessages([...messagesData, ...messages]);
+              setIsLoadingEarlier(false);
+            });
+        }}
       />
     </View>
   );

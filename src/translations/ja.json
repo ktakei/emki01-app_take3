@@ -268,6 +268,7 @@
     "searchExecution": "検索実行"
   },
   "chat": {
-    "channelCreated": "Channel created!"
+    "channelCreated": "Channel created!",
+    "loadMore": "Load more"
   }
 }
