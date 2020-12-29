@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList, View, LayoutAnimation } from 'react-native';
+import { FlatList, View, LayoutAnimation, Text, StyleSheet } from 'react-native';
 import database from '@react-native-firebase/database';
 import { useSelector } from 'react-redux';
 import LoadingComponent from '../../components/LoadingComponent';
 import ChatItem from './ChatItem';
+import i18n from '../../translations';
 import { colors } from '../../styles';
 
 export default function Chat() {
@@ -61,9 +62,25 @@ export default function Chat() {
             data={item}
           />
         )}
+        ListEmptyComponent={(
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>{i18n.t('chat.noChannel')}</Text>
+          </View>
+        )}
         keyExtractor={item => item.channelKey}
         onEndReachedThreshold={0.3}
       />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  emptyContainer: {
+    justifyContent: 'center',
+    flexDirection: 'row'
+  },
+  emptyText: {
+    paddingVertical: 20,
+    fontSize: 15
+  },
+});

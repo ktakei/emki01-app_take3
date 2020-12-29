@@ -13,6 +13,7 @@ import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
 import { uploadImageAction } from '../../store/actions/createUserActions';
+import { pushNotify } from '../../repositories/remote/service/chat';
 
 const PAGINATE = 1000;
 
@@ -100,6 +101,13 @@ export default function ChatMessage({ route, navigation }) {
       .ref(`users/${channelData.targetUser}/${user.id}`)
       .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true})
       .then(() => {});
+
+    pushNotify({
+      target_id: channelData.targetUser,
+      title: user.name,
+      body: i18n.t('chat.messageNotify'),
+      type: "chat"
+    }).then();
   }, []);
 
   const onSendText = useCallback(async (newMessages) => {

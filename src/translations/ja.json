@@ -269,6 +269,8 @@
   },
   "chat": {
     "channelCreated": "会話が始まる",
-    "loadMore": "さらに表示"
+    "loadMore": "さらに表示",
+    "noChannel": "該当データがありません",
+    "messageNotify": "You have new message"
   }
 }

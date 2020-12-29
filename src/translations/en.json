@@ -269,6 +269,8 @@
   },
   "chat": {
     "channelCreated": "Channel created!",
-    "loadMore": "Load more"
+    "loadMore": "Load more",
+    "noChannel": "No channel",
+    "messageNotify": "You have new message"
   }
 }
