@@ -7,9 +7,11 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
-import Notice from '../../screens/home/notice/Notice';
-import NoticeDetail from '../../screens/home/notice/NoticeDetail';
+import NoticeEvent from '../../screens/home/notice-event/NoticeEvent';
+import NoticeEventDetail from '../../screens/home/notice-event/NoticeEventDetail';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
+import Notice from '../../screens/setting/notice/Notice';
+import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 
 const Stack = createStackNavigator();
 
@@ -19,6 +21,8 @@ const tabHiddenRoutes = [
   "BookingEvents",
   "Notice",
   "NoticeDetail",
+  "NoticeEvent",
+  "NoticeEventDetail",
   "FavouriteEvents",
 ];
 
@@ -93,6 +97,24 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="FavouriteEvents"
         component={FavouriteEvents}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.information'),
+          headerBackTitleVisible: false,
+        }}
+        name="NoticeEvent"
+        component={NoticeEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: `${i18n.t('home.information')  }event-detail`,
+          headerBackTitleVisible: false,
+        }}
+        name="NoticeEventDetail"
+        component={NoticeEventDetail}
       />
     </Stack.Navigator>
   );

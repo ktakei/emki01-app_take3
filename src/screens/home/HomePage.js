@@ -81,7 +81,7 @@ function HomePage ({navigation}) {
         <View>
           <TouchableOpacity
             style={{marginLeft: 15}}
-            onPress={() => navigation.navigate('Notice')}
+            onPress={() => navigation.navigate('NoticeEvent')}
           >
             <Ionicons name="ios-notifications-outline" size={27} />
           </TouchableOpacity>

@@ -9,7 +9,7 @@ import { getList } from '../../../repositories/remote/service/notice';
 import LoadingComponent from '../../../components/LoadingComponent';
 import { colors } from '../../../styles';
 
-export default function Notice({ navigation}) {
+export default function NoticeEvent ({ navigation}) {
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -48,6 +48,7 @@ export default function Notice({ navigation}) {
     await setLoading(true);
     try {
       const response = await getList({page: currentPage});
+      console.log(1111, 'response', response)
 
       if (response.data.current_page === response.data.last_page) {
         setCanLoadMore(false);
@@ -84,12 +85,16 @@ export default function Notice({ navigation}) {
   const ItemNotice = ({ notice } ) => (
     <TouchableOpacity
       style={styles.container}
-      onPress={() => navigation.navigate('NoticeDetail', {id: notice.id})}
+      // onPress={() => navigation.navigate('NoticeEventDetail', {id: notice.id})}
+      onPress={() => navigation.navigate(notice.receiver === 0 ? 'Notice' : '', {id: notice.id})}
       activeOpacity={0.6}
     >
-      <View>
+      <View style={styles.col_5}>
+        {/*<Text style={[styles.fontSize_18]} numberOfLines={1}>*/}
+        {/*  {notice.receiver === 0 ? "Admin" : "Seller"}*/}
+        {/*</Text>*/}
         <View>
-          <Text style={[styles.textTitle]}>
+          <Text style={[styles.textTitle]} numberOfLines={1}>
             {notice.title}
           </Text>
         </View>
