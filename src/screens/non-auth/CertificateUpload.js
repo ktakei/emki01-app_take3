@@ -19,6 +19,7 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import { uploadImageAction, updateImageData, asyncRegisterUserAction } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
+import configs from '../../constants/configs';
 
 function CertificateUpload(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -73,52 +74,37 @@ function CertificateUpload(props){
     Others
   ]);
 
-  const pickerImage = (position, imageId) => {
-    const options = {
-      title: i18n.t('pickerImageOptions.title'),
-      cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
-      takePhotoButtonTitle: i18n.t('pickerImageOptions.takePhotoButtonTitle'),
-      chooseFromLibraryButtonTitle: i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
-      storageOptions: {
-        skipBackup: true,
-        path: 'images',
-        privateDirectory: true,
-      },
-      maxWidth: 1000,
-      maxHeight: 1000,
-    };
-    return new Promise(((resolve, reject) => {
-      ImagePicker.showImagePicker(options, async (response) => {
-          if (response.didCancel) {
-              reject('User cancelled image picker');
-          } else if (response.error) {
-              reject('ImagePicker Error: ', response.error);
-          } else if (response.camera) {
-              reject('User tapped custom button: ', response.camera);
-          } else {
-            const uploadImageRes = await dispatch(uploadImageAction({uri: response.uri}));
-            if(uploadImageRes.status === 200) {
-            if (uploadImageRes) {
-              const dataIdImage = dataImage;
-              dataIdImage[uploadImageRes.data.id] = position;
-              if (imageId) {
-                delete dataIdImage[imageId];
-              }
-              setDataImage(dataIdImage);
+  const pickerImage = (position, imageId) => new Promise(((resolve, reject) => {
+    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
+      if (response.didCancel) {
+        reject('User cancelled image picker');
+      } else if (response.error) {
+        reject('ImagePicker Error: ', response.error);
+      } else if (response.camera) {
+        reject('User tapped custom button: ', response.camera);
+      } else {
+        const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
+        if (uploadImageRes.status === 200) {
+          if (uploadImageRes) {
+            const dataIdImage = dataImage;
+            dataIdImage[uploadImageRes.data.id] = position;
+            if (imageId) {
+              delete dataIdImage[imageId];
+            }
+            setDataImage(dataIdImage);
 
-              const source = {
-                uri: response.uri,
-                id: uploadImageRes.data.id
-              };
-              resolve(source);
-            }
-            } else {
-              Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'))
-            }
+            const source = {
+              uri: response.uri,
+              id: uploadImageRes.data.id,
+            };
+            resolve(source);
           }
-      })
-  }))
-};
+        } else {
+          Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
+        }
+      }
+    });
+  }));
 
 const attachmentCertificatePicker =  async (imageId) => {
   const data = await pickerImage('attachment_seal_certificate', imageId);

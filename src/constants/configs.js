@@ -1,5 +1,21 @@
+import i18n from '../translations';
+
 const configs = {};
 configs.HOST = 'https://emki.ml';
 configs.MAX_DISTANCE_CHECKIN = 200 // meters;
+
+configs.IMAGE_PICKER_OPTIONS = {
+  title: i18n.t('pickerImageOptions.title'),
+  cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
+  takePhotoButtonTitle: i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+  chooseFromLibraryButtonTitle: i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
+  storageOptions: {
+    skipBackup: true,
+    path: 'images',
+    privateDirectory: true,
+  },
+  maxWidth: 1000,
+  maxHeight: 1000,
+};
 
 export default configs;

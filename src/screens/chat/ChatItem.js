@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Card, Badge } from 'react-native-paper';
 import moment from 'moment';
 import { useNavigation } from '@react-navigation/native';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import { colors } from '../../styles';
 
 export default function ChatItem({data}) {
@@ -24,9 +25,16 @@ export default function ChatItem({data}) {
               </View>
             </View>
             <View style={styles.row}>
-              <Text numberOfLines={1} style={{paddingVertical: 10}}>
-                {data.lastMessage}
-              </Text>
+              {data.lastMessage ? (
+                <Text numberOfLines={1} style={{paddingVertical: 10}}>
+                  {data.lastMessage}
+                </Text>
+              ): (
+                <EvilIcons
+                  name="image"
+                  size={35}
+                />
+              )}
               <View>
                 {data.unread && <Badge size={10} style={{backgroundColor: colors.darkYellow}} />}
               </View>

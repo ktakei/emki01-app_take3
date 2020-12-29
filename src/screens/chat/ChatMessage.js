@@ -3,20 +3,27 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { GiftedChat, Send, Bubble, Time, LoadEarlier } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import database from '@react-native-firebase/database';
+import ImagePicker from 'react-native-image-picker';
+import {v4 as uuidV4} from 'uuid';
 import i18n from '../../translations';
 import "dayjs/locale/ja";
 import { colors } from '../../styles';
+import LoadingComponent from '../../components/LoadingComponent';
+import configs from '../../constants/configs';
+import { uploadImageAction } from '../../store/actions/createUserActions';
 
 const PAGINATE = 1000;
 
 export default function ChatMessage({ route, navigation }) {
   const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [loadEarlier, setLoadEarlier] = useState(false);
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const channelData = route.params.data;
   const user = useSelector((state) => state.authReducer.user);
+  const dispatch = useDispatch();
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -25,6 +32,7 @@ export default function ChatMessage({ route, navigation }) {
   }, []);
 
   useEffect(() => {
+    setLoading(true);
     database()
       .ref(`messages/${channelData.channelKey}`)
       .orderByKey()
@@ -39,6 +47,9 @@ export default function ChatMessage({ route, navigation }) {
           messagesData.push({ ...item.val(), key: item.key });
         });
         setMessages(messagesData);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
@@ -60,8 +71,7 @@ export default function ChatMessage({ route, navigation }) {
         .off('child_added', onChildAdd);
   }, [messages]);
 
-  const onSend = useCallback(async (newMessages) => {
-    const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
+  const send = useCallback(async (newMessage) => {
     const newMessageRef = database()
       .ref(`messages/${channelData.channelKey}`)
       .push();
@@ -70,16 +80,41 @@ export default function ChatMessage({ route, navigation }) {
 
     database()
       .ref(`users/${user.id}/${channelData.targetUser}`)
-      .update({lastMessage: newMessage.text, lastMessageAt: -createdAt})
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt})
       .then(() => {});
     database()
       .ref(`users/${channelData.targetUser}/${user.id}`)
-      .update({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true})
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true})
       .then(() => {});
+  }, []);
+
+  const onSend = useCallback(async (newMessages) => {
+    const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
+    await send(newMessage);
+  }, []);
+
+  const onPressAction = useCallback(() => {
+    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
+      setLoading(true);
+      if (response.uri) {
+        const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
+        if (uploadImageRes.status === 200 && uploadImageRes.url) {
+          const newMessage = {
+            _id: uuidV4(),
+            image: uploadImageRes.url,
+            createdAt: database.ServerValue.TIMESTAMP,
+            user: {_id: user.id},
+          };
+          await send(newMessage);
+          setLoading(false);
+        }
+      }
+    });
   }, []);
 
   return (
     <View style={styles.container}>
+      <LoadingComponent loading={loading} />
       <GiftedChat
         placeholder="Aa"
         locale="ja"
@@ -88,7 +123,7 @@ export default function ChatMessage({ route, navigation }) {
         renderAvatar={null}
         onSend={newMessages => onSend(newMessages)}
         user={{
-          _id: 38,
+          _id: user.id,
         }}
         minInputToolbarHeight={55}
         minComposerHeight={40}
@@ -97,8 +132,7 @@ export default function ChatMessage({ route, navigation }) {
         renderActions={() => (
           <View style={styles.selectMedia}>
             <TouchableOpacity
-              onPress={() => {
-              }}
+              onPress={() => onPressAction()}
               hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
             >
               <EvilIcons
