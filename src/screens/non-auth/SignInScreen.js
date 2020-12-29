@@ -129,7 +129,7 @@ const SignInScreen = ({ navigation }) => {
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               secureTextEntry
-              error={validationErrors.password ? validationErrors.password : messageError}
+              error={validationErrors.password ? validationErrors.password : messageError || ''}
             />
           </View>
 

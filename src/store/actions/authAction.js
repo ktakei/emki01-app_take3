@@ -51,7 +51,7 @@ export const asyncLoginAction = (payload) => async (dispatch) => {
         dispatch(loginSuccessAction(user));
       }
     } else {
-      dispatch(loginErrorAction(true, res));
+      dispatch(loginErrorAction(true, res.message));
       dispatch(loginLoadingAction(false));
     }
   });
@@ -70,3 +70,8 @@ export const asyncLogoutAction = (payload) => async (dispatch) => {
       dispatch(logoutAction());
   });
 }
+
+export const clearSession = () => async (dispatch) => {
+  await clearAccessToken();
+  await dispatch(logoutAction(false));
+};
