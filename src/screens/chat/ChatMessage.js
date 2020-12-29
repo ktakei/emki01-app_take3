@@ -1,0 +1,272 @@
+import React, { useLayoutEffect, useState, useCallback, useEffect } from 'react';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { GiftedChat, Send, Bubble, Time, LoadEarlier } from 'react-native-gifted-chat';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
+import Feather from 'react-native-vector-icons/Feather';
+import { useDispatch, useSelector } from 'react-redux';
+import database from '@react-native-firebase/database';
+import ImagePicker from 'react-native-image-picker';
+import {v4 as uuidV4} from 'uuid';
+import i18n from '../../translations';
+import "dayjs/locale/ja";
+import { colors } from '../../styles';
+import LoadingComponent from '../../components/LoadingComponent';
+import configs from '../../constants/configs';
+import { uploadImageAction } from '../../store/actions/createUserActions';
+
+const PAGINATE = 1000;
+
+export default function ChatMessage({ route, navigation }) {
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [loadEarlier, setLoadEarlier] = useState(false);
+  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+  const channelData = route.params.data;
+  const user = useSelector((state) => state.authReducer.user);
+  const dispatch = useDispatch();
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: route?.params?.data?.title || '',
+    });
+  }, []);
+
+  useEffect(() => {
+    setLoading(true);
+    database()
+      .ref(`messages/${channelData.channelKey}`)
+      .orderByKey()
+      .limitToLast(PAGINATE)
+      .once('value')
+      .then(snapshot => {
+        if (snapshot.numChildren() === PAGINATE) {
+          setLoadEarlier(true);
+        }
+        const messagesData = [];
+        snapshot.forEach(item => {
+          messagesData.push({ ...item.val(), key: item.key });
+        });
+        setMessages(messagesData);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    const onChildAdd = database()
+      .ref(`messages/${channelData.channelKey}`)
+      .orderByChild('createdAt')
+      .startAt(database().getServerTime().getTime())
+      .on('child_added', snapshot => {
+        const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
+        if (findMessageIndex === -1) {
+          setMessages([...messages, snapshot.val()]);
+
+          if (snapshot.val()?.user?.id !== user.id) {
+            database()
+              .ref(`users/${user.id}/${channelData.targetUser}`)
+              .update({unread: false})
+              .then(() => {});
+          }
+        }
+      });
+
+    return () =>
+      database()
+        .ref(`messages/${channelData.channelKey}`)
+        .off('child_added', onChildAdd);
+  }, [messages]);
+
+  useEffect(() => {
+    database()
+      .ref(`users/${user.id}/${channelData.targetUser}`)
+      .update({unread: false})
+      .then(() => {});
+  }, []);
+
+  const send = useCallback(async (newMessage) => {
+    const newMessageRef = database()
+      .ref(`messages/${channelData.channelKey}`)
+      .push();
+    await newMessageRef.set(newMessage);
+    const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
+
+    database()
+      .ref(`users/${user.id}/${channelData.targetUser}`)
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt})
+      .then(() => {});
+    database()
+      .ref(`users/${channelData.targetUser}/${user.id}`)
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true})
+      .then(() => {});
+  }, []);
+
+  const onSendText = useCallback(async (newMessages) => {
+    const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
+    await send(newMessage);
+  }, []);
+
+  const onPressAction = useCallback(() => {
+    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
+      if (response.uri) {
+        setLoading(true);
+        const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
+        if (uploadImageRes.status === 200 && uploadImageRes.url) {
+          const newMessage = {
+            _id: uuidV4(),
+            image: uploadImageRes.url,
+            createdAt: database.ServerValue.TIMESTAMP,
+            user: {_id: user.id},
+          };
+          await send(newMessage);
+        }
+        setLoading(false);
+      }
+    });
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      <LoadingComponent loading={loading} />
+      <GiftedChat
+        placeholder="Aa"
+        locale="ja"
+        inverted={false}
+        messages={messages}
+        renderAvatar={null}
+        onSend={newMessages => onSendText(newMessages)}
+        user={{
+          _id: user?.id,
+        }}
+        minInputToolbarHeight={55}
+        minComposerHeight={40}
+        maxInputLength={1000}
+        textInputStyle={styles.input}
+        renderActions={() => (
+          <View style={styles.selectMedia}>
+            <TouchableOpacity
+              onPress={() => onPressAction()}
+              hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
+            >
+              <EvilIcons
+                name="image"
+                size={35}
+                color={colors.darkYellow}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
+        renderSend={props => (
+          <Send
+            {...props}
+            containerStyle={styles.sendBtn}
+          >
+            <Feather
+              name="send"
+              size={25}
+              color={colors.darkYellow}
+            />
+          </Send>
+        )}
+        renderBubble={props => (
+          <Bubble
+            {...props}
+            textStyle={{
+              right: {
+                color: colors.black,
+              },
+              left: {
+                color: colors.black,
+              },
+            }}
+            wrapperStyle={{
+              left: {
+                backgroundColor: colors.aquamarineBlue,
+              },
+              right: {
+                backgroundColor: colors.yellow,
+              },
+            }}
+          />
+        )}
+        renderTime={props => (
+          <Time
+            {...props}
+            timeTextStyle={{
+              left: {
+                color: colors.black
+              },
+              right: {
+                color: colors.black
+              }
+            }}
+          />
+        )}
+        renderLoadEarlier={props => (
+          <LoadEarlier
+            {...props}
+            label={i18n.t('chat.loadMore')}
+            wrapperStyle={{
+              backgroundColor: colors.white
+            }}
+            textStyle={{
+              color: colors.darkYellow,
+              fontSize: 14,
+            }}
+            activityIndicatorColor={colors.darkYellow}
+          />
+        )}
+        loadEarlier={loadEarlier}
+        isLoadingEarlier={isLoadingEarlier}
+        onLoadEarlier={() => {
+          setIsLoadingEarlier(true);
+          database()
+            .ref(`messages/${channelData.channelKey}`)
+            .orderByKey()
+            .endAt(messages[0].key)
+            .limitToLast(PAGINATE + 1)
+            .once('value')
+            .then(snapshot => {
+              if (snapshot.numChildren() < PAGINATE) {
+                setLoadEarlier(false);
+              }
+              const messagesData = [];
+              snapshot.forEach(item => {
+                messagesData.push({ ...item.val(), key: item.key });
+              });
+              messagesData.pop();
+              setMessages([...messagesData, ...messages]);
+              setIsLoadingEarlier(false);
+            });
+        }}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.white,
+  },
+  input: {
+    borderWidth: 0.5,
+    borderRadius: 30,
+    borderColor: colors.grey,
+    paddingLeft: 15,
+    paddingRight: 15,
+    paddingTop: 8,
+    marginRight: 10,
+    lineHeight: 20,
+  },
+  selectMedia: {
+    alignSelf: 'center',
+    paddingLeft: 10,
+  },
+  sendBtn: {
+    justifyContent: 'center',
+    paddingRight: 10,
+    alignSelf: 'center',
+  },
+});

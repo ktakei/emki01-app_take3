@@ -266,5 +266,9 @@
     "unsettled": "Unsettled",
     "settled": "Settled",
     "searchExecution": "Search execution"
+  },
+  "chat": {
+    "channelCreated": "Channel created!",
+    "loadMore": "Load more"
   }
 }

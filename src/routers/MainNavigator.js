@@ -4,8 +4,8 @@ import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { NotifierWrapper } from 'react-native-notifier';
 import AuthStackScreen from './stacks/AuthStackScreen';
-import { getToken } from '../repositories/local/sessionLocal';
-import { isLoggedSuccess } from '../store/actions/authAction';
+import { getToken, getUser } from '../repositories/local/sessionLocal';
+import { isLoggedSuccess, loginSuccessAction } from '../store/actions/authAction';
 import { navigationRef } from '../store/actions/navigationActions';
 import MainTabNavigator from './MainTabNavigator';
 
@@ -14,7 +14,12 @@ function MainNavigator() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    getToken().then(token => dispatch(isLoggedSuccess(!!token)));
+    getToken().then(async token => {
+      dispatch(isLoggedSuccess(!!token));
+      if (token) {
+        dispatch(loginSuccessAction(await getUser()));
+      }
+    });
   }, []);
 
   return (

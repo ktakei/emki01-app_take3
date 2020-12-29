@@ -22,6 +22,9 @@ import Moment from 'moment';
 import 'moment/locale/ja';
 import AsyncStorage from '@react-native-community/async-storage';
 import GetLocation from 'react-native-get-location';
+import { v4 as uuidV4 } from 'uuid';
+import { useSelector } from 'react-redux';
+import database from '@react-native-firebase/database';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
@@ -45,6 +48,7 @@ export default function DetailEvent({ route, navigation }) {
   const [canShowCheckIn, setCanShowCheckIn] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const user = useSelector((state) => state.authReducer.user);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -63,7 +67,42 @@ export default function DetailEvent({ route, navigation }) {
 
           <TouchableOpacity
             style={styles.paddingRight_8}
-            onPress={() => {console.log(2)}}
+            onPress={async () => {
+              setLoading(true);
+              const channelKey = user.id < dataEvent.organizers.id ? `${user.id}_${dataEvent.organizers.id}` : `${dataEvent.organizers.id}_${user.id}`;
+              const channelData = await database().ref(`users/${user.id}/${dataEvent.organizers.id}`).once('value');
+              if (!channelData.exists()) {
+                const newMessage = {
+                  _id: uuidV4(),
+                  text: i18n.t('chat.channelCreated'),
+                  system: true,
+                  createdAt: database.ServerValue.TIMESTAMP,
+                  user: {_id: user.id},
+                };
+                const newMessageRef = database()
+                  .ref(`messages/${channelKey}`)
+                  .push();
+                await newMessageRef.set(newMessage);
+                const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
+
+                database()
+                  .ref(`users/${user.id}/${dataEvent.organizers.id}`)
+                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.info.representative_name})
+                  .then(() => {});
+                database()
+                  .ref(`users/${dataEvent.organizers.id}/${user.id}`)
+                  .update({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true, title: user.name})
+                  .then(() => {});
+              }
+              await setLoading(false);
+              navigation.navigate('ChatMessage', {
+                data: {
+                  targetUser: dataEvent.organizers.id.toString(),
+                  channelKey,
+                  title: dataEvent.organizers.info.representative_name
+                }
+              });
+            }}
           >
             <FontAwesome5 name="comment-alt" size={25} />
           </TouchableOpacity>

@@ -6,6 +6,7 @@ import {
 } from '../../repositories/authRepo';
 import LoginRequest from '../../repositories/remote/request/auth/LoginRequest';
 import notify from '../../utils/notify';
+import { saveUser } from '../../repositories/local/sessionLocal';
 
 const authService = require('../../repositories/remote/service/authService');
 // Login
@@ -45,6 +46,7 @@ export const asyncLoginAction = (payload) => async (dispatch) => {
       const { user } = res;
       if (res.token) {
         save(res.token);
+        saveUser(user);
         dispatch(isLoggedSuccess(true));
         dispatch(loginSuccessAction(user));
       }
