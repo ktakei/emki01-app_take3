@@ -62,6 +62,13 @@ export default function ChatMessage({ route, navigation }) {
         const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
         if (findMessageIndex === -1) {
           setMessages([...messages, snapshot.val()]);
+
+          if (snapshot.val()?.user?.id !== user.id) {
+            database()
+              .ref(`users/${user.id}/${channelData.targetUser}`)
+              .update({unread: false})
+              .then(() => {});
+          }
         }
       });
 
@@ -70,6 +77,13 @@ export default function ChatMessage({ route, navigation }) {
         .ref(`messages/${channelData.channelKey}`)
         .off('child_added', onChildAdd);
   }, [messages]);
+
+  useEffect(() => {
+    database()
+      .ref(`users/${user.id}/${channelData.targetUser}`)
+      .update({unread: false})
+      .then(() => {});
+  }, []);
 
   const send = useCallback(async (newMessage) => {
     const newMessageRef = database()
@@ -88,15 +102,15 @@ export default function ChatMessage({ route, navigation }) {
       .then(() => {});
   }, []);
 
-  const onSend = useCallback(async (newMessages) => {
+  const onSendText = useCallback(async (newMessages) => {
     const newMessage = {...newMessages[0], createdAt: database.ServerValue.TIMESTAMP};
     await send(newMessage);
   }, []);
 
   const onPressAction = useCallback(() => {
     ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
-      setLoading(true);
       if (response.uri) {
+        setLoading(true);
         const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
         if (uploadImageRes.status === 200 && uploadImageRes.url) {
           const newMessage = {
@@ -106,8 +120,8 @@ export default function ChatMessage({ route, navigation }) {
             user: {_id: user.id},
           };
           await send(newMessage);
-          setLoading(false);
         }
+        setLoading(false);
       }
     });
   }, []);
@@ -121,9 +135,9 @@ export default function ChatMessage({ route, navigation }) {
         inverted={false}
         messages={messages}
         renderAvatar={null}
-        onSend={newMessages => onSend(newMessages)}
+        onSend={newMessages => onSendText(newMessages)}
         user={{
-          _id: user.id,
+          _id: user?.id,
         }}
         minInputToolbarHeight={55}
         minComposerHeight={40}

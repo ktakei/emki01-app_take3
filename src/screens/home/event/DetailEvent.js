@@ -69,8 +69,8 @@ export default function DetailEvent({ route, navigation }) {
             style={styles.paddingRight_8}
             onPress={async () => {
               setLoading(true);
-              const channelKey = user.id < dataEvent.creator.id ? `${user.id}_${dataEvent.creator.id}` : `${dataEvent.creator.id}_${user.id}`;
-              const channelData = await database().ref(`users/${user.id}/${dataEvent.creator.id}`).once('value');
+              const channelKey = user.id < dataEvent.organizers.id ? `${user.id}_${dataEvent.organizers.id}` : `${dataEvent.organizers.id}_${user.id}`;
+              const channelData = await database().ref(`users/${user.id}/${dataEvent.organizers.id}`).once('value');
               if (!channelData.exists()) {
                 const newMessage = {
                   _id: uuidV4(),
@@ -86,20 +86,20 @@ export default function DetailEvent({ route, navigation }) {
                 const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
 
                 database()
-                  .ref(`users/${user.id}/${dataEvent.creator.id}`)
-                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.creator.name})
+                  .ref(`users/${user.id}/${dataEvent.organizers.id}`)
+                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.name})
                   .then(() => {});
                 database()
-                  .ref(`users/${dataEvent.creator.id}/${user.id}`)
+                  .ref(`users/${dataEvent.organizers.id}/${user.id}`)
                   .update({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true, title: user.name})
                   .then(() => {});
               }
               await setLoading(false);
               navigation.navigate('ChatMessage', {
                 data: {
-                  targetUser: dataEvent.creator.id.toString(),
+                  targetUser: dataEvent.organizers.id.toString(),
                   channelKey,
-                  title: dataEvent.creator.name
+                  title: dataEvent.organizers.name
                 }
               });
             }}
