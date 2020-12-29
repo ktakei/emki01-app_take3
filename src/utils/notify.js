@@ -39,6 +39,11 @@ async function unregisterDeviceForRemoteMessages() {
 }
 
 function navigateToNotify(remoteMessage) {
+  if (remoteMessage?.data?.type === "chat") {
+    navigate("ChatTab");
+    return;
+  }
+
   if (remoteMessage?.data?.id) {
     navigate("HomeTab", {
       screen: "NoticeDetail",

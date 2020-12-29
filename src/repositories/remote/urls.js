@@ -17,6 +17,7 @@ const urls = {
   REMOVE_FAVOURITE_EVENT: `${API_URL}/events/favourite/remove`,
   NEAREST_EVENTS: `${API_URL}/events-nearest`,
   NOTIFICATIONS: `${API_URL}/notifications`,
+  FCM_PUSH: `${API_URL}/fcm-push`,
 };
 
 export default urls;
