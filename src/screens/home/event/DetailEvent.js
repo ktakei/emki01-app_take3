@@ -87,7 +87,7 @@ export default function DetailEvent({ route, navigation }) {
 
                 database()
                   .ref(`users/${user.id}/${dataEvent.organizers.id}`)
-                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.name})
+                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.info.representative_name})
                   .then(() => {});
                 database()
                   .ref(`users/${dataEvent.organizers.id}/${user.id}`)
@@ -99,7 +99,7 @@ export default function DetailEvent({ route, navigation }) {
                 data: {
                   targetUser: dataEvent.organizers.id.toString(),
                   channelKey,
-                  title: dataEvent.organizers.name
+                  title: dataEvent.organizers.info.representative_name
                 }
               });
             }}

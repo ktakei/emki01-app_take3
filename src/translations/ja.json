@@ -268,7 +268,7 @@
     "searchExecution": "検索実行"
   },
   "chat": {
-    "channelCreated": "Channel created!",
-    "loadMore": "Load more"
+    "channelCreated": "会話が始まる",
+    "loadMore": "さらに表示"
   }
 }
