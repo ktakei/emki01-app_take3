@@ -5,8 +5,9 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
+import i18n from '../../../translations';
 
-export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove}) {
+export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove, showStatus}) {
 
   return (
     <View style={{padding: 10}}>
@@ -54,6 +55,14 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
                 {event.start_date} ~ {event.end_date}
               </Text>
             </View>
+            {showStatus && event.pivot?.pay === 0 && (
+              <View style={[styles.bottomContent, styles.marginTop_5]}>
+                <Text numberOfLines={1} style={styles.date}>
+                  ・{i18n.t("searchEvent.status")}： {event.pivot?.status === 0 ? i18n.t("searchEvent.underReservation") : (
+                    event.pivot?.status === 1 ? i18n.t("searchEvent.reserved") : i18n.t("searchEvent.admitSuspension"))}
+                </Text>
+              </View>
+            )}
           </View>
         </Card.Content>
       </Card>
@@ -94,5 +103,8 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 11,
     alignSelf: 'flex-end',
+  },
+  marginTop_5: {
+    marginTop: 5,
   },
 });

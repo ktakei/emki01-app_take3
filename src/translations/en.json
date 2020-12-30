@@ -219,7 +219,8 @@
     "nonSmokingPlace": "non-smoking Place",
     "other": "Other",
     "contact": "Contact",
-    "remarks": "Remarks"
+    "remarks": "Remarks",
+    "newArrival": "New arrival"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "I deleted this account and it is no longer available.",
@@ -263,6 +264,7 @@
     "participated": "Participated",
     "reserved": "Reserved",
     "underReservation": "Under reservation",
+    "admitSuspension": "Admit suspension",
     "unsettled": "Unsettled",
     "settled": "Settled",
     "searchExecution": "Search execution"

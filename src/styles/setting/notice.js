@@ -17,8 +17,16 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
+  fontSize_18: {
+    fontSize: 18,
+  },
+
   marginTop_10: {
     marginTop: 10,
+  },
+
+  marginTop_5: {
+    marginTop: 5,
   },
 
   textTime: {
@@ -31,8 +39,13 @@ const styles = StyleSheet.create({
   },
 
   unreadBadge: {
+    flex: 1,
     alignSelf: 'center',
     paddingRight: 20,
+  },
+
+  col_5: {
+    flex: 5,
   },
 });
 
