@@ -9,7 +9,6 @@ import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
 import NoticeEvent from '../../screens/home/notice-event/NoticeEvent';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
-import Notice from '../../screens/setting/notice/Notice';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 import ChatMessage from '../../screens/chat/ChatMessage';
 
@@ -19,7 +18,6 @@ const tabHiddenRoutes = [
   "DetailEvent",
   "SearchEvent",
   "BookingEvents",
-  "Notice",
   "NoticeDetail",
   "NoticeEvent",
   "FavouriteEvents",
@@ -69,15 +67,6 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="BookingEvents"
         component={BookingEvents}
-      />
-      <Stack.Screen
-        options={{
-          ...headerOptions,
-          title: i18n.t('setting.notice'),
-          headerBackTitleVisible: false,
-        }}
-        name="Notice"
-        component={Notice}
       />
       <Stack.Screen
         options={{
