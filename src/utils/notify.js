@@ -39,18 +39,11 @@ async function unregisterDeviceForRemoteMessages() {
 }
 
 function navigateToNotify(remoteMessage) {
-  if (remoteMessage?.data?.id) {
+  console.log(remoteMessage);
     navigate("HomeTab", {
-      screen: "NoticeDetail",
-      params: {id: remoteMessage.data.id},
+      screen: "NoticeEvent",
       initial: false,
     });
-  } else {
-    navigate("HomeTab", {
-      screen: "Notice",
-      initial: false,
-    });
-  }
 }
 
 async function setup() {

@@ -25,6 +25,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 
+  marginTop_5: {
+    marginTop: 5,
+  },
+
   textTime: {
     marginLeft: 10,
     fontSize: 14,
@@ -39,6 +43,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingRight: 20,
   },
+
   col_5: {
     flex: 5,
   },

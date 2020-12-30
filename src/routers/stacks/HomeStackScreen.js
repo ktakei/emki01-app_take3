@@ -8,7 +8,6 @@ import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
 import NoticeEvent from '../../screens/home/notice-event/NoticeEvent';
-import NoticeEventDetail from '../../screens/home/notice-event/NoticeEventDetail';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
 import Notice from '../../screens/setting/notice/Notice';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
@@ -22,7 +21,6 @@ const tabHiddenRoutes = [
   "Notice",
   "NoticeDetail",
   "NoticeEvent",
-  "NoticeEventDetail",
   "FavouriteEvents",
 ];
 
@@ -101,20 +99,11 @@ function HomeStackScreen({ route, navigation }) {
       <Stack.Screen
         options={{
           ...headerOptions,
-          title: i18n.t('home.information'),
+          title: i18n.t('home.newArrival'),
           headerBackTitleVisible: false,
         }}
         name="NoticeEvent"
         component={NoticeEvent}
-      />
-      <Stack.Screen
-        options={{
-          ...headerOptions,
-          title: `${i18n.t('home.information')  }event-detail`,
-          headerBackTitleVisible: false,
-        }}
-        name="NoticeEventDetail"
-        component={NoticeEventDetail}
       />
     </Stack.Navigator>
   );

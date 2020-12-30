@@ -13,26 +13,6 @@ import SettingItem from './SettingItem';
 import styles from '../../styles/setting/setting';
 import { countNoticeAdmin } from '../../repositories/remote/service/notice';
 
-const settingDatas = [
-  {
-    title: i18n.t('setting.termsOfService'),
-    component: 'TermsOfService',
-  },
-  {
-    title: i18n.t('setting.privacyPolicy'),
-    component: 'PrivacyPolicy',
-  },
-  {
-    title: i18n.t('setting.inquiries'),
-    component: 'Inquiries',
-  },
-  {
-    title: i18n.t('setting.notice'),
-    notice: 3,
-    component: 'Notice',
-  },
-];
-
 export default function Setting({navigation}) {
   const dispatch = useDispatch();
 
@@ -43,7 +23,7 @@ export default function Setting({navigation}) {
       setNotice(notice + 1);
       console.log('Notify handled in the foreground!', remoteMessage);
     });
-  }, []);
+  }, [notice]);
 
   useEffect(() => {
     countNoticeAdmin().then(res => {
@@ -51,6 +31,13 @@ export default function Setting({navigation}) {
         setNotice(res.data.count);
       }
     });
+    navigation.addListener('focus', () => {
+      countNoticeAdmin().then(res => {
+        if (res.status === 200) {
+          setNotice(res.data.count);
+        }
+      });
+    })
   }, []);
 
   useFocusEffect(
@@ -59,7 +46,6 @@ export default function Setting({navigation}) {
 
       async function checkReCount() {
         const shouldRecount = JSON.parse(await AsyncStorage.getItem('shouldReCountNotify'));
-        console.log(6789, 'shouldRecount', shouldRecount)
         if (shouldRecount) {
           countNoticeAdmin().then(res => {
             if (res.status === 200) {

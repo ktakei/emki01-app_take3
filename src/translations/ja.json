@@ -220,7 +220,7 @@
     "other": "その他",
     "contact": "お問合せ先",
     "remarks": "備考",
-    "information": "インフォメーション"
+    "newArrival": "新着"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",
@@ -264,6 +264,7 @@
     "participated": "参加済",
     "reserved": "予約済",
     "underReservation": "予約中",
+    "admitSuspension": "承認中止",
     "unsettled": "未決済",
     "settled": "決済済",
     "searchExecution": "検索実行"

@@ -5,11 +5,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import {Badge} from 'react-native-paper';
 import AsyncStorage from '@react-native-community/async-storage';
 import styles from '../../../styles/setting/notice';
-import { getListNoticeAdmin } from '../../../repositories/remote/service/notice';
+import { detail, getListNoticeAdmin } from '../../../repositories/remote/service/notice';
 import LoadingComponent from '../../../components/LoadingComponent';
 import { colors } from '../../../styles';
 
-export default function Notice({ navigation}) {
+export default function Notice({ route, navigation}) {
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -41,6 +41,20 @@ export default function Notice({ navigation}) {
   );
 
   useEffect(() => {
+    getDetail();
+
+    async function getDetail() {
+      if (route.params.id) {
+        setLoading(true);
+        await detail(route.params.id);
+        setLoading(false);
+        await AsyncStorage.setItem('readNotify', route.params.id.toString());
+        await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(true));
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     getNotifications().then(data => setNotifications(data));
   }, []);
 
@@ -48,7 +62,6 @@ export default function Notice({ navigation}) {
     await setLoading(true);
     try {
       const response = await getListNoticeAdmin({page: currentPage});
-      console.log(2222, 'response', response)
 
       if (response.data.current_page === response.data.last_page) {
         setCanLoadMore(false);

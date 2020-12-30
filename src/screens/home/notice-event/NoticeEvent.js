@@ -48,7 +48,6 @@ export default function NoticeEvent ({ navigation}) {
     await setLoading(true);
     try {
       const response = await getList({page: currentPage});
-      console.log(1111, 'response', response)
 
       if (response.data.current_page === response.data.last_page) {
         setCanLoadMore(false);
@@ -82,23 +81,32 @@ export default function NoticeEvent ({ navigation}) {
     return moment(time, 'YYYY年MM月DD日 HH:mm').format('YYYY年MM月DD日 HH:mm');
   }
 
+  const handleNavigate = (notice) => {
+    if (notice.type === 0) {
+      navigation.navigate('NoticeDetail', {id: notice.id})
+    } else if (notice.type === 1) {
+      navigation.navigate('DetailEvent', notice.extra_data.event_id, {id: notice.id})
+    } else if (notice.type === 2 || notice.type === 3) {
+      navigation.navigate('BookingEvents', {id: notice.id})
+    }
+  }
+
   const ItemNotice = ({ notice } ) => (
     <TouchableOpacity
       style={styles.container}
-      // onPress={() => navigation.navigate('NoticeEventDetail', {id: notice.id})}
-      onPress={() => navigation.navigate(notice.receiver === 0 ? 'Notice' : '', {id: notice.id})}
+      onPress={() => handleNavigate(notice)}
       activeOpacity={0.6}
     >
       <View style={styles.col_5}>
-        {/*<Text style={[styles.fontSize_18]} numberOfLines={1}>*/}
-        {/*  {notice.receiver === 0 ? "Admin" : "Seller"}*/}
-        {/*</Text>*/}
         <View>
-          <Text style={[styles.textTitle]} numberOfLines={1}>
-            {notice.title}
+          <Text style={[styles.fontSize_18]} numberOfLines={1}>
+            {notice.titleNotification}
+          </Text>
+          <Text style={[styles.textTitle, styles.marginTop_5]} numberOfLines={1}>
+            {notice.content}
           </Text>
         </View>
-        <View style={styles.marginTop_10}>
+        <View style={styles.marginTop_5}>
           <Text style={styles.textTime}>
             {formatDate(notice.push_at)}
           </Text>
