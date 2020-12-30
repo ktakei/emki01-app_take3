@@ -104,7 +104,7 @@ export default function ChatMessage({ route, navigation }) {
 
     pushNotify({
       target_id: channelData.targetUser,
-      title: user.name,
+      title: user.name || user.info.representative_name,
       body: i18n.t('chat.messageNotify'),
       type: "chat"
     }).then();

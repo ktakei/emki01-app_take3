@@ -88,11 +88,11 @@ export default function DetailEvent({ route, navigation }) {
 
                 database()
                   .ref(`users/${user.id}/${dataEvent.organizers.id}`)
-                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.info.representative_name || dataEvent.organizers.name})
+                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.name || dataEvent.organizers.info.representative_name})
                   .then(() => {});
                 database()
                   .ref(`users/${dataEvent.organizers.id}/${user.id}`)
-                  .update({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true, title: user.name})
+                  .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true, title: user.name})
                   .then(() => {});
               }
               await setLoading(false);
@@ -100,7 +100,7 @@ export default function DetailEvent({ route, navigation }) {
                 data: {
                   targetUser: dataEvent.organizers.id.toString(),
                   channelKey,
-                  title: dataEvent.organizers.info.representative_name || dataEvent.organizers.name
+                  title: dataEvent.organizers.name || dataEvent.organizers.info.representative_name
                 }
               });
             }}
@@ -116,7 +116,7 @@ export default function DetailEvent({ route, navigation }) {
           </TouchableOpacity>
         </View>
       ),
-    })
+    });
   }, [navigation, route, dataEvent?.isFavourite]);
 
   useEffect(() => {
