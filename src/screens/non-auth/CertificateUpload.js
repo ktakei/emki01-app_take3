@@ -21,6 +21,8 @@ import { uploadImageAction, updateImageData, asyncRegisterUserAction } from '../
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
 
+const authService = require('../../repositories/remote/service/authService');
+
 function CertificateUpload(props){
   const userData = useSelector((state) => state.createUser.userData);
   const isLoading = useSelector((state) => state.createUser.isLoading);
@@ -83,7 +85,13 @@ function CertificateUpload(props){
       } else if (response.camera) {
         reject('User tapped custom button: ', response.camera);
       } else {
-        const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
+        const file = {
+          name: response.fileName || Math.random().toString(36).substring(7),
+          type: response.type,
+          uri: response.uri
+        }
+
+        const uploadImageRes = await authService.uploadImage({ file });
         if (uploadImageRes.status === 200) {
           if (uploadImageRes) {
             const dataIdImage = dataImage;
@@ -104,7 +112,7 @@ function CertificateUpload(props){
         }
       }
     });
-  }));
+  }))
 
 const attachmentCertificatePicker =  async (imageId) => {
   const data = await pickerImage('attachment_seal_certificate', imageId);
@@ -349,9 +357,11 @@ const onSubmit = () => {
                         <View style={styles.wrapperImgFooter}>
                           <Icon onPress={() => selectADriverTablePicker()} name="camera-retro" size={20} color={colors.blue} />
                         </View>
-                        <TextWrapper marginTop="0" fontSize="18" textAlign="left">
-                          {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
-                        </TextWrapper>
+                        <View style={styles.col_1}>
+                          <TextWrapper marginTop="0" fontSize="18" textAlign="left">
+                            {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
+                          </TextWrapper>
+                        </View>
                       </View>
                     ) : (
                       <View style={styles.wrapperItem}>
@@ -383,9 +393,11 @@ const onSubmit = () => {
                         <View style={styles.wrapperImgFooter}>
                           <Icon onPress={() => selectADriverBackPicker()} name="camera-retro" size={20} color={colors.blue} />
                         </View>
-                        <TextWrapper marginTop="0" fontSize="18" textAlign="left">
-                          {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
-                        </TextWrapper>
+                        <View style={styles.col_1}>
+                          <TextWrapper marginTop="0" fontSize="18" textAlign="left">
+                            {i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
+                          </TextWrapper>
+                        </View>
                       </View>
                     ) : (
                       <View style={styles.wrapperItem}>
