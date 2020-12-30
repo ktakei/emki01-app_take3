@@ -17,6 +17,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.gray,
   },
+  wrapperButton: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey,
+    paddingLeft: 20,
+    paddingBottom: 15,
+  }
 });
 
 export default styles;

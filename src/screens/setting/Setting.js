@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useDispatch } from 'react-redux';
 import email from 'react-native-email';
 import messaging from '@react-native-firebase/messaging';
@@ -12,6 +12,7 @@ import { asyncLogoutAction } from '../../store/actions/authAction';
 import SettingItem from './SettingItem';
 import styles from '../../styles/setting/setting';
 import { countNoticeAdmin } from '../../repositories/remote/service/notice';
+import { TextWrapper } from '../../styles/styledComponent';
 
 export default function Setting({navigation}) {
   const dispatch = useDispatch();
@@ -99,17 +100,14 @@ export default function Setting({navigation}) {
             }}
           />
         ))}
-        <View style={{ paddingVertical: 20 }}>
-          <ButtonComponent
-            labelColor={colors.red}
-            backgroundColor={colors.white}
-            flexDirection="row"
-            fontSize="20"
-            fontWeight="bold"
-            title={i18n.t('home.logout')}
-            onPress={() => logout()}
-          />
-        </View>
+        <TouchableOpacity
+          onPress={() => logout()}
+          style={styles.wrapperButton}
+        >
+          <TextWrapper color={colors.red} fontWeight="bold" fontSize={18} textAlign="left">
+            {i18n.t('home.logout')}
+          </TextWrapper>
+        </TouchableOpacity>
       </ScrollView>
       <View style={styles.copyRightContainer}>
         <Text style={styles.copyRightText}>{i18n.t('copyRight')}</Text>
