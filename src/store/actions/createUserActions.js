@@ -28,7 +28,7 @@ export const registerUserLoadingAction = (bool) => ({
 export const uploadImageAction = (payload) => (dispatch) => {
   const uploadImageRequest = new UploadImage();
   uploadImageRequest.addParam(UploadImage.Keys.URI, payload.uri);
-  return uploadImage(uploadImageRequest);
+  return uploadImage(payload);
 };
 
 export const asyncCheckEmailAction = (payload) => (dispatch) => {

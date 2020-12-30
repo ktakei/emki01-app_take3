@@ -29,19 +29,13 @@ function logout(params = {}) {
   return post(urls.LOGOUT, params, requestHeaders);
 }
 
-function uploadImage(uploadImage: UploadImage) {
+function uploadImage(data) {
   const requestHeaders = {
     [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
     [headersConst.API_SECURE_KEY]: headersConst.API_KEY,
     [headersConst.CONTENT_TYPE]: headersConst.MULTIPART_FORM_DATA
   };
-  const params = uploadImage.getParams();
-  return post(urls.UPLOAD_IMAGE, {file: {
-      uri: params.uri,
-      // type: data.type,
-      name: 'image.jpg',
-    }}, requestHeaders);
-
+  return post(urls.UPLOAD_IMAGE, data, requestHeaders);
 }
 
 function registerUser(data) {
