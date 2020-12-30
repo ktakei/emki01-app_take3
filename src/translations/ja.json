@@ -268,5 +268,11 @@
     "unsettled": "未決済",
     "settled": "決済済",
     "searchExecution": "検索実行"
+  },
+  "chat": {
+    "channelCreated": "会話が始まる",
+    "loadMore": "さらに表示",
+    "noChannel": "該当データがありません",
+    "messageNotify": "1件のメッセージ"
   }
 }

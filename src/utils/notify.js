@@ -9,8 +9,8 @@ async function requestUserPermission() {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
   if (enabled) {
-    console.log('Authorization status:', authStatus);
-    console.log(await messaging().getToken());
+    // console.log('Authorization status:', authStatus);
+    // console.log(await messaging().getToken());
   }
 }
 
@@ -39,11 +39,14 @@ async function unregisterDeviceForRemoteMessages() {
 }
 
 function navigateToNotify(remoteMessage) {
-  console.log(remoteMessage);
+  if (remoteMessage?.data?.type === "chat") {
+    navigate("ChatTab");
+  } else {
     navigate("HomeTab", {
       screen: "NoticeEvent",
       initial: false,
     });
+  }
 }
 
 async function setup() {
