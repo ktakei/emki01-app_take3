@@ -41,6 +41,7 @@ import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
 import calculateDistance from '../../../utils/map';
 import configs from '../../../constants/configs';
+import { detail } from '../../../repositories/remote/service/notice';
 
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
@@ -120,6 +121,20 @@ export default function DetailEvent({ route, navigation }) {
 
   useEffect(() => {
     eventDetail();
+  }, []);
+
+  useEffect(() => {
+    getDetail();
+
+    async function getDetail() {
+      if (route.params.id) {
+        setLoading(true);
+        await detail(route.params.id);
+        setLoading(false);
+        await AsyncStorage.setItem('readNotify', route.params.id.toString());
+        await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(true));
+      }
+    }
   }, []);
 
   const formatDate = (time) => {

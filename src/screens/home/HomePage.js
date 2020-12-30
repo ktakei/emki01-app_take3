@@ -81,7 +81,7 @@ function HomePage ({navigation}) {
         <View>
           <TouchableOpacity
             style={{marginLeft: 15}}
-            onPress={() => navigation.navigate('Notice')}
+            onPress={() => navigation.navigate('NoticeEvent')}
           >
             <Ionicons name="ios-notifications-outline" size={27} />
           </TouchableOpacity>
@@ -101,6 +101,11 @@ function HomePage ({navigation}) {
           getEvents().then(data => {
             setEvents(data);
           });
+          unreadCount().then(res => {
+            if (res.status === 200) {
+              setNotice(res.data.count);
+            }
+          });
           await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
         }
       }
@@ -118,14 +123,20 @@ function HomePage ({navigation}) {
       setNotice(notice + 1);
       console.log('Notify handled in the foreground!', remoteMessage);
     });
-  }, []);
-
+  }, [notice]);
   useEffect(() => {
     unreadCount().then(res => {
       if (res.status === 200) {
         setNotice(res.data.count);
       }
     });
+    navigation.addListener('focus', () => {
+      unreadCount().then(res => {
+        if (res.status === 200) {
+          setNotice(res.data.count);
+        }
+      });
+    })
   }, []);
 
   useFocusEffect(

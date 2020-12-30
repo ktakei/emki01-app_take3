@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import AsyncStorage from '@react-native-community/async-storage';
 import { VerticalContainer } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import { colors } from '../../styles';
 import Event from './event/Event';
 import { bookingList } from '../../repositories/remote/service/event';
+import { detail } from '../../repositories/remote/service/notice';
 
-export default function BookingEvents({navigation}) {
+export default function BookingEvents({ route, navigation }) {
   const [loading, setLoading] = useState(false);
   const [events, setEvents] = useState([]);
   const [index, setIndex] = useState(0);
@@ -27,6 +29,20 @@ export default function BookingEvents({navigation}) {
     }
   }, []);
 
+  useEffect(() => {
+    getDetail();
+
+    async function getDetail() {
+      if (route.params.id) {
+        setLoading(true);
+        await detail(route.params.id);
+        setLoading(false);
+        await AsyncStorage.setItem('readNotify', route.params.id.toString());
+        await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(true));
+      }
+    }
+  }, []);
+
   const FirstRoute = () => (
     <View style={{ flex: 1 }}>
       <FlatList
@@ -36,6 +52,7 @@ export default function BookingEvents({navigation}) {
             hideIcon
             event={item}
             navigation={navigation}
+            showStatus
           />
         )}
         keyExtractor={item => item.id.toString()}
