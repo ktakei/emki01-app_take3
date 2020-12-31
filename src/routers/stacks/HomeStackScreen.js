@@ -11,6 +11,7 @@ import NoticeEvent from '../../screens/home/notice-event/NoticeEvent';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 import ChatMessage from '../../screens/chat/ChatMessage';
+import RatingEvent from '../../screens/home/event/RatingEvent';
 
 const Stack = createStackNavigator();
 
@@ -22,6 +23,7 @@ const tabHiddenRoutes = [
   "NoticeEvent",
   "FavouriteEvents",
   "ChatMessage",
+  "RatingEvent",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -103,6 +105,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="ChatMessage"
         component={ChatMessage}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('rateEvent.listOfComments'),
+          headerBackTitleVisible: false,
+        }}
+        name="RatingEvent"
+        component={RatingEvent}
       />
     </Stack.Navigator>
   );

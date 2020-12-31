@@ -234,6 +234,16 @@
     "confirmBook": "イベントを予約しますか？",
     "bookingSuccess": "イベントを予約しました！"
   },
+  "rateEvent": {
+    "averageRate": "平均レート",
+    "listOfComments": "コメント一覧",
+    "comment": "コメント",
+    "evaluation": "評価",
+    "toComment": "コメントする",
+    "dataNotFound": "データがありません",
+    "viewLess": "折りたたむ",
+    "viewMore": "さらに表示"
+  },
   "bookingEvents": {
     "title": "予約イベント"
   },

@@ -234,6 +234,16 @@
     "confirmBook": "Do you want book this event?",
     "bookingSuccess": "Booking success！"
   },
+  "rateEvent": {
+    "averageRate": "AverageRate",
+    "listOfComments": "List of comments",
+    "comment": "Comment",
+    "evaluation": "Evaluation",
+    "toComment": "ToComment",
+    "dataNotFound": "Data not found",
+    "viewLess": "View less",
+    "viewMore": "View more"
+  },
   "bookingEvents": {
     "title": "Booking events"
   },
