@@ -25,6 +25,7 @@ import GetLocation from 'react-native-get-location';
 import { v4 as uuidV4 } from 'uuid';
 import { useSelector } from 'react-redux';
 import database from '@react-native-firebase/database';
+import StarRating from 'react-native-star-rating';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
@@ -68,6 +69,13 @@ export default function DetailEvent({ route, navigation }) {
 
           <TouchableOpacity
             style={styles.paddingRight_8}
+            onPress={() => navigation.navigate("RatingEvent", {idEvent: dataEvent?.id})}
+          >
+            <MaterialCommunityIcons name="message-reply-text" size={25} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.paddingRight_8}
             onPress={async () => {
               setLoading(true);
               const channelKey = user.id < dataEvent.organizers.id ? `${user.id}_${dataEvent.organizers.id}` : `${dataEvent.organizers.id}_${user.id}`;
@@ -105,13 +113,6 @@ export default function DetailEvent({ route, navigation }) {
               });
             }}
           >
-            <FontAwesome5 name="comment-alt" size={25} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.paddingRight_8}
-            onPress={() => {console.log(3)}}
-          >
             <FontAwesome5 name="comment-dots" size={25} />
           </TouchableOpacity>
         </View>
@@ -122,6 +123,12 @@ export default function DetailEvent({ route, navigation }) {
   useEffect(() => {
     eventDetail();
   }, []);
+
+  useEffect(() => {
+    navigation.addListener('focus', () => {
+      eventDetail();
+    })
+  }, [dataEvent?.star]);
 
   useEffect(() => {
     getDetail();
@@ -283,6 +290,18 @@ export default function DetailEvent({ route, navigation }) {
     <>
       <LoadingComponent loading={loading} />
       <ScrollView>
+        <View style={styles.wrapperRate}>
+          <Text>{i18n.t('rateEvent.averageRate')}: </Text>
+          <StarRating
+            disabled
+            rating={dataEvent?.star}
+            maxStars={5}
+            fullStarColor={colors.darkYellow}
+            halfStarColor={colors.darkYellow}
+            starSize={25}
+            emptyStarColor={colors.darkYellow}
+          />
+        </View>
         <View style={styles.marginBottom_20}>
           {canShowCheckIn && (
             <View style={{padding: 10}}>

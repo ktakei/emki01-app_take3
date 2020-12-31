@@ -18,6 +18,7 @@ const urls = {
   NEAREST_EVENTS: `${API_URL}/events-nearest`,
   NOTIFICATIONS: `${API_URL}/notifications`,
   FCM_PUSH: `${API_URL}/fcm-push`,
+  COMMENTS_EVENT: `${API_URL}/comments/event`,
 };
 
 export default urls;

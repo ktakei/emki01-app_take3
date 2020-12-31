@@ -124,6 +124,13 @@ const styles = StyleSheet.create({
     borderTopColor: colors.grey
   },
 
+  wrapperRate: {
+    paddingVertical: 10,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingRight: 5
+  },
 });
 
 export default styles;

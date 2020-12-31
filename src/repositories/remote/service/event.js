@@ -19,6 +19,10 @@ const booking = data => post(`${urls.EVENTS}/booking/add`, data, {"Content-Type"
 
 const bookingList = params => get(`${urls.EVENTS}/booking/list`, params, {"Content-Type": 'application/json'});
 
+const listCommentEvent = id => get(`${urls.COMMENTS_EVENT}/list-comment/${id}`, {"Content-Type": 'application/json'});
+
+const addCommentEvent = params => post(`${urls.COMMENTS_EVENT}/add-comment`, params, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -29,4 +33,6 @@ export {
   checkin,
   booking,
   bookingList,
+  listCommentEvent,
+  addCommentEvent,
 };
