@@ -8,6 +8,7 @@ import {
   FlatList,
   StatusBar,
   Keyboard,
+  RefreshControl,
 } from 'react-native';
 import ViewMoreText from 'react-native-view-more-text';
 import moment from 'moment';
@@ -30,6 +31,9 @@ function RatingEvent ({ route }) {
   const [nameEvent, setNameEvent] = useState("");
   const [averageRate, setAverageRate] = useState(0);
   const [canSubmit, setCanSubmit] = useState(false);
+  const [page, setPage] = useState(1);
+  const [canLoadMore, setCanLoadMore] = useState(true);
+  const [refreshing] = useState(false);
 
   const renderViewMore = (onPress) => (
     <>
@@ -52,7 +56,11 @@ function RatingEvent ({ route }) {
   }
 
   useEffect(() => {
-    getCommentsEvent();
+    getCommentsEvent().then(data => {
+      setDataCommentsEvent(data.comments.data);
+      setNameEvent(data.event.name);
+      setAverageRate(data.event.star);
+    });
   }, [route.params.idEvent]);
 
   useEffect(() => {
@@ -63,14 +71,19 @@ function RatingEvent ({ route }) {
     }
   }, [starCount, comment]);
 
-  async function getCommentsEvent () {
+  async function getCommentsEvent (currentPage = 1) {
     await setLoading(true);
-    const res = await listEventService.listCommentEvent(route.params.idEvent);
 
-    if (res.status === 200) {
-      setDataCommentsEvent(res.data.comments);
-      setNameEvent(res.data.event.name);
-      setAverageRate(res.data.event.star);
+    try {
+      const res = await listEventService.listCommentEvent(route.params.idEvent, {page: currentPage});
+
+      if (res.data.comments.current_page === res.data.comments.last_page) {
+        setCanLoadMore(false);
+      }
+      return res.data;
+    } catch (e) {
+      return [];
+    } finally {
       setLoading(false);
     }
   }
@@ -79,6 +92,21 @@ function RatingEvent ({ route }) {
     setStarCount(0);
     setComment("");
   }, [modalVisible]);
+
+  const onLoadMore = async () => {
+    if (canLoadMore) {
+      const newEvents = await getCommentsEvent(page + 1);
+      setDataCommentsEvent([...dataCommentsEvent, ...newEvents.comments.data]);
+      setPage(oldPage => oldPage + 1);
+    }
+  };
+
+  const onRefresh = async () => {
+    setPage(1);
+    setCanLoadMore(true);
+    const newEvents = await getCommentsEvent(1);
+    setDataCommentsEvent(newEvents.comments.data);
+  };
 
   const submitComment = async () => {
     const data = {
@@ -90,7 +118,11 @@ function RatingEvent ({ route }) {
     const res = await listEventService.addCommentEvent(data);
 
     if (res.status === 200){
-      getCommentsEvent();
+      getCommentsEvent().then(item => {
+        setDataCommentsEvent(item.comments.data);
+        setNameEvent(item.event.name);
+        setAverageRate(item.event.star);
+      });
       setModalVisible(false);
       setLoading(false);
     } else {
@@ -164,6 +196,14 @@ function RatingEvent ({ route }) {
           renderItem={renderComments}
           keyExtractor={(item, index) => item.id.toString()}
           ListEmptyComponent={renderEmptyData}
+          onEndReachedThreshold={0.3}
+          onEndReached={() => onLoadMore()}
+          refreshControl={(
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => onRefresh()}
+            />
+          )}
         />
       </View>
 

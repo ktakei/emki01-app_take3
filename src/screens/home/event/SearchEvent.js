@@ -18,9 +18,9 @@ const currentDate = moment()
   .format('YYYY-MM-DD h:mm a')
 
 export default function SearchEvent ({ route, navigation }) {
-  const [dateTime, setDateTime] = useState(currentDate);
-  const [endDateTime, setEndDateTime] = useState(currentDate);
-  const [recruitmentPeriod, setRecruitmentPeriod] = useState(currentDate);
+  const [dateTime, setDateTime] = useState(null);
+  const [endDateTime, setEndDateTime] = useState(null);
+  const [recruitmentPeriod, setRecruitmentPeriod] = useState(null);
 
   const [keyword, setKeyword] = useState('');
   const [venue, setVenue] = useState('');
@@ -38,24 +38,39 @@ export default function SearchEvent ({ route, navigation }) {
   const [endDateTimeVisibility, setEndDateTimeVisibility] = useState(false);
   const [recruitmentPeriodVisibility, setRecruitmentPeriodVisibility] = useState(false);
 
-  useEffect(() => {
-    //
-  }, []);
-
   const handleConfirmDateTime = (date) => {
-    setDateTime(moment(date).format('YYYY-MM-DD h:mm a'))
+    setDateTime(moment(date).format('YYYY-MM-DD'))
     setDateTimeVisibility(false);
   };
 
   const handleConfirmEndDateTime = (date) => {
-    setEndDateTime(moment(date).format('YYYY-MM-DD h:mm a'))
+    setEndDateTime(moment(date).format('YYYY-MM-DD'))
     setEndDateTimeVisibility(false);
   };
 
   const handleConfirmRecruitmentPeriod = (date) => {
-    setRecruitmentPeriod(moment(date).format('YYYY-MM-DD h:mm a'))
+    setRecruitmentPeriod(moment(date).format('YYYY-MM-DD'))
     setRecruitmentPeriodVisibility(false);
   };
+
+  const handleSearch = () => {
+    const data = {
+      keyword: keyword,
+      start_date: dateTime,
+      end_date: endDateTime,
+      expired_date: recruitmentPeriod,
+      address: venue,
+      price_from: parseInt(priceFrom),
+      price_to: parseInt(priceTo),
+      reserved: reserved,
+      under_reservation: underReservation,
+      settled: Settled,
+      unsettled: unsettled,
+      participating: participating,
+      participated: participated
+    }
+    navigation.navigate("DataSearchEvent", { data });
+  }
 
   return (
     <>
@@ -124,7 +139,7 @@ export default function SearchEvent ({ route, navigation }) {
                 </TouchableOpacity>
                 <DateTimePickerModal
                   isVisible={dateTimeVisibility}
-                  mode="datetime"
+                  mode="date"
                   format="YYYY/MM/DD"
                   onConfirm={handleConfirmDateTime}
                   onCancel={() => setDateTimeVisibility(false)}
@@ -173,7 +188,7 @@ export default function SearchEvent ({ route, navigation }) {
 
                 <DateTimePickerModal
                   isVisible={endDateTimeVisibility}
-                  mode="datetime"
+                  mode="date"
                   format="YYYY/MM/DD"
                   onConfirm={handleConfirmEndDateTime}
                   onCancel={() => setEndDateTimeVisibility(false)}
@@ -222,7 +237,7 @@ export default function SearchEvent ({ route, navigation }) {
 
                 <DateTimePickerModal
                   isVisible={recruitmentPeriodVisibility}
-                  mode="datetime"
+                  mode="date"
                   format="YYYY/MM/DD"
                   onConfirm={handleConfirmRecruitmentPeriod}
                   onCancel={() => setRecruitmentPeriodVisibility(false)}
@@ -436,7 +451,7 @@ export default function SearchEvent ({ route, navigation }) {
           fontWeight="bold"
           backgroundColor={colors.orange}
           title={i18n.t("searchEvent.searchExecution")}
-          onPress={() => {console.log(8)}}
+          onPress={() => {handleSearch()}}
         />
       </View>
     </>
