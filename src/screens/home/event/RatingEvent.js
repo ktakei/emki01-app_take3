@@ -33,7 +33,7 @@ function RatingEvent ({ route }) {
 
   const renderViewMore = (onPress) => (
     <>
-      <Text onPress={onPress} style={{color: colors.lightBlue, marginTop: 5,}}>
+      <Text onPress={onPress} style={styles.texViewMoreLess}>
         {i18n.t('rateEvent.viewMore')}
       </Text>
     </>
@@ -41,7 +41,7 @@ function RatingEvent ({ route }) {
 
   const renderViewLess = (onPress) => (
     <>
-      <Text onPress={onPress} style={{color: colors.lightBlue, marginTop: 5,}}>
+      <Text onPress={onPress} style={styles.texViewMoreLess}>
         {i18n.t('rateEvent.viewLess')}
       </Text>
     </>
@@ -102,7 +102,7 @@ function RatingEvent ({ route }) {
   const renderComments = (value) => (
     <>
       <View style={styles.container}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'space-between'}}>
+        <View style={styles.viewNameEvent}>
           <Text style={styles.textTitle}>
             {nameEvent}
           </Text>
@@ -110,22 +110,25 @@ function RatingEvent ({ route }) {
             {moment(value.item.created_at).format('YYYY-MM-DD')}
           </Text>
         </View>
-        <View style={{width: '30%',}}>
-          <StarRating
-            disabled
-            maxStars={5}
-            rating={value.item.star}
-            fullStarColor={colors.darkYellow}
-            halfStarColor={colors.darkYellow}
-            starSize={20}
-            emptyStarColor={colors.darkYellow}
-          />
+        <View style={styles.col_1_row}>
+          <View style={styles.col_3}>
+            <StarRating
+              disabled
+              maxStars={5}
+              rating={value.item.star}
+              fullStarColor={colors.darkYellow}
+              halfStarColor={colors.darkYellow}
+              starSize={20}
+              emptyStarColor={colors.darkYellow}
+            />
+          </View>
+          <View style={styles.col_7} />
         </View>
         <ViewMoreText
           numberOfLines={3}
           renderViewMore={renderViewMore}
           renderViewLess={renderViewLess}
-          textStyle={{textAlign: 'left', marginTop: 10,}}
+          textStyle={styles.viewComment}
         >
           <Text>
             {value.item.comment}
@@ -142,7 +145,7 @@ function RatingEvent ({ route }) {
       <StatusBar barStyle="dark-content" />
       <LoadingComponent loading={loading} />
 
-      <View style={styles.col_1_row}>
+      <View style={styles.col_1_column}>
         <View style={styles.wrapperRate}>
           <Text>{i18n.t('rateEvent.averageRate')}: </Text>
           <StarRating

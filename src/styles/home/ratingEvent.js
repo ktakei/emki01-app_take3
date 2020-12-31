@@ -13,10 +13,35 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  col_1_row: {
+  col_3: {
+    flex: 3,
+  },
+
+  col_7: {
+    flex: 7,
+  },
+
+  col_1_column: {
     flex: 1,
     flexDirection: 'column',
     backgroundColor: colors.white,
+  },
+
+  col_1_row: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: colors.white,
+  },
+
+  viewNameEvent: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
+  texViewMoreLess: {
+    color: colors.lightBlue,
+    marginTop: 5,
   },
 
   textTitle: {
@@ -27,6 +52,11 @@ const styles = StyleSheet.create({
   textTime: {
     marginLeft: 10,
     fontSize: 14,
+  },
+
+  viewComment: {
+    textAlign: 'left',
+    marginTop: 10,
   },
 
   wrapperRate: {
