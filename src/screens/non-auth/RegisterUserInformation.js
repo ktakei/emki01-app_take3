@@ -293,7 +293,7 @@ const RegisterUserInformation = ({ navigation }) => {
       {selectIndividual === 0 ? (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -304,7 +304,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -315,7 +315,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -328,7 +328,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -340,7 +340,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
             <View>
@@ -362,7 +362,7 @@ const RegisterUserInformation = ({ navigation }) => {
           </HorizontalContainer>
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -390,7 +390,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -401,7 +401,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -432,7 +432,7 @@ const RegisterUserInformation = ({ navigation }) => {
       ) : (
         <>
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -443,7 +443,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -454,7 +454,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -465,7 +465,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -476,7 +476,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.representative_phone')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
@@ -489,7 +489,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.person_in_charge_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
@@ -501,7 +501,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.person_in_charge_furi_name')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
@@ -513,7 +513,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0" textAlign="left">
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
               {i18n.t('registerUserInformation.contact_phone')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
@@ -526,7 +526,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -539,7 +539,7 @@ const RegisterUserInformation = ({ navigation }) => {
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
+            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
               <TextWrapper color={colors.red}> ※</TextWrapper>
             </TextWrapper>
           </HorizontalContainer>
@@ -570,13 +570,13 @@ const RegisterUserInformation = ({ navigation }) => {
       )}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
@@ -619,7 +619,7 @@ const RegisterUserInformation = ({ navigation }) => {
       ) : null}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
@@ -636,7 +636,7 @@ const RegisterUserInformation = ({ navigation }) => {
       />
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
           <TextWrapper color={colors.red}> ※</TextWrapper>
         </TextWrapper>
       </HorizontalContainer>
@@ -647,7 +647,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={worksHomepage}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -656,7 +656,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={sns}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -665,7 +665,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={signboard}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -674,7 +674,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={acquaintances}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
@@ -683,7 +683,7 @@ const RegisterUserInformation = ({ navigation }) => {
           isChecked={relationship}
           checkBoxColor={colors.lightBlue}
         />
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
       </HorizontalContainer>
 
       <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.yellow}>
@@ -693,7 +693,7 @@ const RegisterUserInformation = ({ navigation }) => {
             isChecked={other}
             checkBoxColor={colors.lightBlue}
           />
-          <TextWrapper fontSize="18" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
+          <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
         </View>
         <InputTextElement
           width="65%"
@@ -746,7 +746,7 @@ const RegisterUserInformation = ({ navigation }) => {
       ) : null}
 
       <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="18" fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
       </HorizontalContainer>
       <InputText
         placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}

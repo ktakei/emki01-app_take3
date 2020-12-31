@@ -41,6 +41,7 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         isLogged: action.isLogged,
+        isLoading: false,
       };
     default:
       return state;

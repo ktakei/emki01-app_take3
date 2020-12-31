@@ -151,7 +151,7 @@ function RegisterActivityField(props){
                       />
                     )}
                   </View>
-                  <TextWrapper marginTop='20' fontSize="18" textAlign='left' fontWeight="bold">
+                  <TextWrapper marginTop='20' fontSize="16" textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.postalCode')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
@@ -173,7 +173,7 @@ function RegisterActivityField(props){
                     <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{zipCode}</TextWrapper>
                   ) : null}
 
-                  <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
+                  <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">
                     {i18n.t('registerActivityField.Prefectures')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>
@@ -200,7 +200,7 @@ function RegisterActivityField(props){
                     <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{province}</TextWrapper>
                   ) : null}
 
-                  <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">
+                  <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">
                     {i18n.t('registerActivityField.metropolitanArea')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
                   </TextWrapper>

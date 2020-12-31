@@ -3,7 +3,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { GiftedChat, Send, Bubble, Time, LoadEarlier } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import database from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
 import {v4 as uuidV4} from 'uuid';
@@ -12,8 +12,9 @@ import "dayjs/locale/ja";
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
-import { uploadImageAction } from '../../store/actions/createUserActions';
 import { pushNotify } from '../../repositories/remote/service/chat';
+
+const authService = require('../../repositories/remote/service/authService');
 
 const PAGINATE = 1000;
 
@@ -24,7 +25,6 @@ export default function ChatMessage({ route, navigation }) {
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const channelData = route.params.data;
   const user = useSelector((state) => state.authReducer.user);
-  const dispatch = useDispatch();
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -119,7 +119,12 @@ export default function ChatMessage({ route, navigation }) {
     ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
       if (response.uri) {
         setLoading(true);
-        const uploadImageRes = await dispatch(uploadImageAction({ uri: response.uri }));
+        const file = {
+          name: response.fileName || Math.random().toString(36).substring(7),
+          type: response.type,
+          uri: response.uri
+        }
+        const uploadImageRes = await authService.uploadImage({ file });
         if (uploadImageRes.status === 200 && uploadImageRes.url) {
           const newMessage = {
             _id: uuidV4(),

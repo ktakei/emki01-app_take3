@@ -107,7 +107,7 @@ function RegisterItem(props){
               <TextWrapper textAlign='left' marginTop="0" fontSize="20" fontWeight="bold">
                 {i18n.t('registerItem.saleItemInformationRegistration')}
               </TextWrapper>
-              <TextWrapper textAlign='left' marginTop="15" fontSize="17.5" fontWeight="bold">
+              <TextWrapper textAlign='left' marginTop="15" fontSize="16" fontWeight="bold">
                 {i18n.t('registerItem.pleaseCheckIndustryList')}
               </TextWrapper>
               <View style={styles.wrapperCheckBox}>
@@ -118,7 +118,7 @@ function RegisterItem(props){
                     onClick={() => setRestaurantBusiness(!restaurantBusiness)}
                     isChecked={restaurantBusiness}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -128,7 +128,7 @@ function RegisterItem(props){
                     onClick={() => setMeatBusiness(!meatBusiness)}
                     isChecked={meatBusiness}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -138,7 +138,7 @@ function RegisterItem(props){
                     onClick={() => setConfectioneryManufacturing(!confectioneryManufacturing)}
                     isChecked={confectioneryManufacturing}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -148,7 +148,7 @@ function RegisterItem(props){
                     onClick={() => setDairyBusiness(!dairyBusiness)}
                     isChecked={dairyBusiness}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -158,7 +158,7 @@ function RegisterItem(props){
                     onClick={() => setCoffeeBusiness(!coffeeBusiness)}
                     isChecked={coffeeBusiness}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -168,7 +168,7 @@ function RegisterItem(props){
                     onClick={() => setSeafoodBusiness(!seafoodBusiness)}
                     isChecked={seafoodBusiness}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
                 </View>
 
                 <View style={styles.wrapperItemCheckBox}>
@@ -178,10 +178,10 @@ function RegisterItem(props){
                     onClick={() => setFoodstuffsIndustry(!foodstuffsIndustry)}
                     isChecked={foodstuffsIndustry}
                   />
-                  <TextWrapper fontSize="18" marginTop="3">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
+                  <TextWrapper fontSize="16" marginTop="3">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
                 </View>
               </View>
-              <TextWrapper textAlign='left' fontSize="18" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
+              <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">{i18n.t('registerItem.mainItemsForSale')}</TextWrapper>
               <InputText
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
                 placeholderTextColor={colors.colorDisabled}
@@ -190,7 +190,7 @@ function RegisterItem(props){
                 error={validationErrors.productName}
               />
 
-              <TextWrapper textAlign='left' marginTop="10" fontSize="18" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
+              <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
               <View style={styles.wrapperLabelFooter}>
                 <View style={styles.wrapperInputPrice}>
                   <View style={styles.inputPrice}>

@@ -1,23 +1,24 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import email from 'react-native-email';
 import messaging from '@react-native-firebase/messaging';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-community/async-storage';
 import colors from '../../styles/colors';
 import i18n from '../../translations';
-import ButtonComponent from '../../components/ButtonComponent';
-import { asyncLogoutAction } from '../../store/actions/authAction';
+import { asyncLogoutAction, loginLoadingAction } from '../../store/actions/authAction';
 import SettingItem from './SettingItem';
 import styles from '../../styles/setting/setting';
 import { countNoticeAdmin } from '../../repositories/remote/service/notice';
 import { TextWrapper } from '../../styles/styledComponent';
+import LoadingComponent from '../../components/LoadingComponent';
 
 export default function Setting({navigation}) {
-  const dispatch = useDispatch();
-
   const [notice, setNotice] = useState(0);
+
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   useEffect(() => {
     messaging().onMessage(async remoteMessage => {
@@ -60,7 +61,8 @@ export default function Setting({navigation}) {
   );
 
   const logout = () => {
-    dispatch(asyncLogoutAction())
+    dispatch(loginLoadingAction(true));
+    dispatch(asyncLogoutAction());
   };
 
   const settingData = [
@@ -85,6 +87,7 @@ export default function Setting({navigation}) {
 
   return (
     <View style={styles.container}>
+      <LoadingComponent loading={isLoading} />
       <ScrollView>
         {settingData.map(item => (
           <SettingItem

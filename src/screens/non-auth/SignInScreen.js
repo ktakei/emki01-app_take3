@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -20,7 +20,6 @@ import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
 
 const SignInScreen = ({ navigation }) => {
-  // const isLoading = useSelector((state) => state.authReducer.isLoading);
   const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -51,10 +50,6 @@ const SignInScreen = ({ navigation }) => {
     return isError;
   };
 
-  useEffect(() => {
-    //
-  }, []);
-
   const onLogin = async () => {
     try {
       await setIsLoading(true);
@@ -65,7 +60,7 @@ const SignInScreen = ({ navigation }) => {
       onSubmitting = true;
       if (!isInvalid()) {
         onSubmitting = false;
-        dispatch(asyncLoginAction({email, password}))
+        await dispatch(asyncLoginAction({email, password}))
       }
     } catch (e) {
       console.log(e);
@@ -87,7 +82,6 @@ const SignInScreen = ({ navigation }) => {
         <StatusBar barStyle="dark-content" />
         <Image
           style={signInScreen.backgroundImage}
-          // source={require('../../../assets/images/background.png')}
         />
         <View style={signInScreen.col_1}>
           <Image
