@@ -98,7 +98,7 @@ function RegisterUser (props){
             <TextWrapper marginTop="20" color={colors.red} textAlign="left">
               ※ {i18n.t('registerUserInformation.isRequiredItem')}
             </TextWrapper>
-            <TextWrapper fontSize="18" textAlign="left" fontWeight="bold">
+            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
               {i18n.t('resetPasswords.mailAddress')} {' '}
               <Text style={styles.iconRequire}>
                 ※
@@ -110,7 +110,7 @@ function RegisterUser (props){
               onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
               error={validationErrors.mailAddress}
             />
-            <TextWrapper fontSize="18" textAlign="left" fontWeight="bold">
+            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequired')} {' '}
               <Text style={styles.iconRequire}>
                 ※
@@ -122,7 +122,7 @@ function RegisterUser (props){
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               error={validationErrors.password}
             />
-            <TextWrapper fontSize="17.5" textAlign="left" fontWeight="bold">
+            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
               {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
               <Text style={styles.iconRequire}>
                 ※
