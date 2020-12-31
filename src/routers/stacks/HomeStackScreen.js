@@ -12,6 +12,7 @@ import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 import ChatMessage from '../../screens/chat/ChatMessage';
 import RatingEvent from '../../screens/home/event/RatingEvent';
+import DataSearchEvent from '../../screens/home/event/DataSearchEvent';
 
 const Stack = createStackNavigator();
 
@@ -114,6 +115,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="RatingEvent"
         component={RatingEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.eventSearchResults'),
+          headerBackTitleVisible: false,
+        }}
+        name="DataSearchEvent"
+        component={DataSearchEvent}
       />
     </Stack.Navigator>
   );

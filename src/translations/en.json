@@ -220,7 +220,8 @@
     "other": "Other",
     "contact": "Contact",
     "remarks": "Remarks",
-    "newArrival": "New arrival"
+    "newArrival": "New arrival",
+    "eventSearchResults": "Event search results"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "I deleted this account and it is no longer available.",
