@@ -31,7 +31,7 @@ export default function Chat() {
           });
           const channelsData = [];
           snapshot.forEach(item => {
-            const channelKey = item.key < user.id.toString() ?
+            const channelKey = parseInt(item.key, 10) <  parseInt(user.id.toString(), 10) ?
               `${item.key}_${user.id.toString()}` :
               `${user.id.toString()}_${item.key}`;
             channelsData.push({ ...item.val(), targetUser: item.key, channelKey });
