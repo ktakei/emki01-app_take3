@@ -68,8 +68,10 @@ async function setup() {
     });
   });
 
-  messaging().setBackgroundMessageHandler(async notification => {
-    console.log('Notify handled in the background!', notification);
+  messaging().onNotificationOpenedApp(async remoteMessage => {
+    if (remoteMessage) {
+      navigateToNotify(remoteMessage);
+    }
   });
 }
 
