@@ -78,7 +78,9 @@ export default function DetailEvent({ route, navigation }) {
             style={styles.paddingRight_8}
             onPress={async () => {
               setLoading(true);
-              const channelKey = user.id < dataEvent.organizers.id ? `${user.id}_${dataEvent.organizers.id}` : `${dataEvent.organizers.id}_${user.id}`;
+              const channelKey = parseInt(user.id, 10) < parseInt(dataEvent.organizers.id, 10) ?
+                `${user.id}_${dataEvent.organizers.id}` :
+                `${dataEvent.organizers.id}_${user.id}`;
               const channelData = await database().ref(`users/${user.id}/${dataEvent.organizers.id}`).once('value');
               if (!channelData.exists()) {
                 const newMessage = {
