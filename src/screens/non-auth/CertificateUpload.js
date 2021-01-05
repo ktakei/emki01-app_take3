@@ -17,10 +17,10 @@ import styles from '../../styles/non-auth/certificateUpload';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { uploadImageAction, updateImageData, asyncRegisterUserAction } from '../../store/actions/createUserActions';
+import { updateImageData, asyncRegisterUserAction } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
-import { navigateAction } from '../../store/actions/navigationActions';
+import { loginLoadingAction } from '../../store/actions/authAction';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -251,6 +251,7 @@ const selectAnotherEtcPicker =  async (imageId) => {
 }
 
 const onSubmit = () => {
+  dispatch(loginLoadingAction(true));
   dispatch(updateImageData(dataImage));
   userData.images = dataImage;
   dispatch(asyncRegisterUserAction(userData))
@@ -279,6 +280,7 @@ const onSubmit = () => {
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <LoadingComponent loading={isLoading} />
         <VerticalContainer style={styles.paddingHorizontal_15}>

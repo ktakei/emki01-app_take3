@@ -17,6 +17,9 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import provinces from '../../constants/provinces';
 import { updateUserData } from '../../store/actions/createUserActions';
+import LoadingComponent from '../../components/LoadingComponent';
+import delay from '../../utils/delay';
+import { loginLoadingAction } from '../../store/actions/authAction';
 
 function RegisterActivityField(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -32,6 +35,7 @@ function RegisterActivityField(props){
   const [zipCode, setZipCode] = useState('');
   const [province, setProvince] = useState('');
   const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   let onSubmitting = false;
 
@@ -76,27 +80,31 @@ function RegisterActivityField(props){
     return isError;
   };
 
-  const onSubmit = () => {
-    Keyboard.dismiss();
-    if (onSubmitting) {
-      return;
-    }
-    onSubmitting = true;
-    if (!isInvalid()) {
-      onSubmitting = false;
-      const copyAddress = [...addresses];
-      copyAddress.map((item, index) => {
-        const thisProvince = provinces.find(province => province.value === item.province);
-        if (thisProvince) {
-          copyAddress[index].province = thisProvince.label;
-        }
-      });
-      userData.address = copyAddress;
-      dispatch(updateUserData(userData));
-      navigation.navigate('CertificateUpload', {
-        selectIndividual,
-      });
-    }
+  const onSubmit = async () => {
+    await dispatch(loginLoadingAction(true));
+    delay(1000).then(async () => {
+      Keyboard.dismiss();
+      if (onSubmitting) {
+        return;
+      }
+      onSubmitting = true;
+      if (!isInvalid()) {
+        onSubmitting = false;
+        const copyAddress = [...addresses];
+        copyAddress.map((item, index) => {
+          const thisProvince = provinces.find(province => province.value === item.province);
+          if (thisProvince) {
+            copyAddress[index].province = thisProvince.label;
+          }
+        });
+        userData.address = copyAddress;
+        dispatch(updateUserData(userData));
+        navigation.navigate('CertificateUpload', {
+          selectIndividual,
+        });
+      }
+      await dispatch(loginLoadingAction(false));
+    });
   }
 
   return (
@@ -108,6 +116,7 @@ function RegisterActivityField(props){
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>

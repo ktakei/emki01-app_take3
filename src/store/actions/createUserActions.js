@@ -1,5 +1,4 @@
 import { Alert } from 'react-native';
-import { useSelector } from 'react-redux';
 import {
   uploadImage,
 } from '../../repositories/authRepo';
@@ -7,6 +6,7 @@ import UploadImage from '../../repositories/remote/request/auth/UploadImage';
 import actionTypes from './actionTypes';
 import { navigateAction } from './navigationActions';
 import i18n from '../../translations';
+import { loginLoadingAction } from './authAction';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -38,14 +38,14 @@ export const asyncCheckEmailAction = (payload) => (dispatch) => {
       Alert.alert('', "このメールアドレスは既に登録済みです");
       registerUserLoadingAction(false);
     } else {
-          dispatch(updateUserData(payload));
-          dispatch(
-            navigateAction({
-              name: 'RegisterUserInformation',
-              params: {},
-            }),
-          )
-      }
+      dispatch(updateUserData(payload));
+      dispatch(
+        navigateAction({
+          name: 'RegisterUserInformation',
+          params: {},
+        }),
+      )}
+    dispatch(loginLoadingAction(false));
   });
 };
 
@@ -62,7 +62,7 @@ export const asyncRegisterUserAction = (payload) => (dispatch) => {
     } else {
       Alert.alert(i18n.t('registerUser.anErrorHasOccurred'))
     }
-    registerUserLoadingAction(false);
+    dispatch(loginLoadingAction(false));
   }).catch(error => {
     console.log(error, 'Error');
     Alert.alert('', error.message)

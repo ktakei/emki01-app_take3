@@ -10,20 +10,20 @@ import {
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import styles, { InputTextElement } from '../../styles/non-auth/registerUser';
+import styles  from '../../styles/non-auth/registerUser';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
 import { asyncCheckEmailAction } from '../../store/actions/createUserActions';
 import InputText from '../../components/TextInput';
+import LoadingComponent from '../../components/LoadingComponent';
+import { loginLoadingAction } from '../../store/actions/authAction';
 
-function RegisterUser (props){
-  const { navigation } = props;
-
+function RegisterUser () {
   const [isSelected, setIsSelected] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [mailAddress, setMailAddress] = useState('');
@@ -31,6 +31,7 @@ function RegisterUser (props){
   const [confirmPassword, setConfirmPassword] = useState('');
   let onSubmitting = false;
   const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   const [validationErrors, setValidationErrors] = useState('');
 
@@ -67,6 +68,7 @@ function RegisterUser (props){
     }
     onSubmitting = true;
     if (!isInvalid()) {
+      dispatch(loginLoadingAction(true));
       onSubmitting = false;
       const data ={email: mailAddress, password, password_confirmation: confirmPassword};
       dispatch(asyncCheckEmailAction(data));
@@ -83,6 +85,7 @@ function RegisterUser (props){
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
 
         <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>

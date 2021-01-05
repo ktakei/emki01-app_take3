@@ -17,6 +17,9 @@ import i18n from '../../translations';
 import { updateUserData } from '../../store/actions/createUserActions';
 import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
+import delay from '../../utils/delay';
+import LoadingComponent from '../../components/LoadingComponent';
+import { loginLoadingAction } from '../../store/actions/authAction';
 
 function RegisterItem(props){
   const userData = useSelector((state) => state.createUser.userData);
@@ -38,6 +41,7 @@ function RegisterItem(props){
   let onSubmitting = false;
 
   const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   const isInvalid = () => {
     let isError = false;
@@ -56,31 +60,35 @@ function RegisterItem(props){
     return isError;
   };
 
-  const onSubmit = () => {
-    Keyboard.dismiss();
-    if (onSubmitting) {
-      return;
-    }
-    onSubmitting = true;
-    if (!isInvalid()) {
-      userData.info.registration_information = [
-        restaurantBusiness,
-        confectioneryManufacturing,
-        coffeeBusiness,
-        foodstuffsIndustry,
-        meatBusiness,
-        dairyBusiness,
-        seafoodBusiness,
-      ];
-      userData.info.product_name = productName;
-      userData.info.price_from = priceFrom;
-      userData.info.price_to = priceTo;
-      userData.info.price_type = selectIdentity;
-      dispatch(updateUserData(userData));
-      navigation.navigate('RegisterActivityField', {
-        individual,
-      });
-    }
+  const onSubmit = async () => {
+    await dispatch(loginLoadingAction(true));
+    delay(1000).then( async () => {
+      Keyboard.dismiss();
+      if (onSubmitting) {
+        return;
+      }
+      onSubmitting = true;
+      if (!isInvalid()) {
+        userData.info.registration_information = [
+          restaurantBusiness,
+          confectioneryManufacturing,
+          coffeeBusiness,
+          foodstuffsIndustry,
+          meatBusiness,
+          dairyBusiness,
+          seafoodBusiness,
+        ];
+        userData.info.product_name = productName;
+        userData.info.price_from = priceFrom;
+        userData.info.price_to = priceTo;
+        userData.info.price_type = selectIdentity;
+        dispatch(updateUserData(userData));
+        navigation.navigate('RegisterActivityField', {
+          individual,
+        });
+      }
+      await dispatch(loginLoadingAction(false));
+    });
   }
 
   return (
@@ -92,6 +100,7 @@ function RegisterItem(props){
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
