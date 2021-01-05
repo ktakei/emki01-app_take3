@@ -1,6 +1,6 @@
 import messaging from '@react-native-firebase/messaging';
 import { Notifier } from 'react-native-notifier';
-import {navigate} from '../store/actions/navigationActions';
+import {navigate, navigationRef} from '../store/actions/navigationActions';
 
 async function requestUserPermission() {
   const authStatus = await messaging().requestPermission();
@@ -58,6 +58,9 @@ async function setup() {
   });
 
   messaging().onMessage(async remoteMessage => {
+    if (navigationRef?.current?.getCurrentRoute().params?.data.channelKey === remoteMessage?.data?.channelKey) {
+      return;
+    }
     Notifier.showNotification({
       title: remoteMessage.notification.title,
       description: remoteMessage.notification.body,
