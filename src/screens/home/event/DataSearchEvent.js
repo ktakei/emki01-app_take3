@@ -1,7 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, StyleSheet, FlatList, RefreshControl } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import AsyncStorage from '@react-native-community/async-storage';
 import i18n from '../../../translations';
 import { getList } from '../../../repositories/remote/service/event';
 import LoadingComponent from '../../../components/LoadingComponent';
@@ -11,44 +9,19 @@ export default function DataSearchEvent ({ route, navigation }) {
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
-  const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
 
-  useFocusEffect(
-    useCallback(() => {
-      checkReload();
-
-      async function checkReload() {
-        const shouldReload = JSON.parse(await AsyncStorage.getItem('shouldReloadListEvent'));
-        if (shouldReload) {
-          getEvents().then(data => {
-            setEvents(data);
-          });
-          await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
-        }
-      }
-    }, [])
-  );
-
-  useEffect(() => {
-    if (route.params.data) {
-      getEvents().then(data => {
-        setEvents(data);
-      });
-    }
-  }, [route.params.data]);
-
   useEffect(() => {
     getEvents().then(data => {
-      setEvents(data);
+      setEvents(data.data);
     });
-  }, []);
+  }, [route.params.data]);
 
-  const getEvents = async (currentPage = 1, searchText = '') => {
+  const getEvents = async (currentPage = 1) => {
     await setLoading(true);
     try {
-      const response = await getList({page: currentPage, search_text: searchText});
+      const response = await getList({...route.params.data, page: currentPage});
         if (response.data.current_page === response.data.last_page) {
           setCanLoadMore(false);
         }
@@ -62,8 +35,8 @@ export default function DataSearchEvent ({ route, navigation }) {
 
   const onLoadMore = async () => {
     if (canLoadMore) {
-      const newEvents = await getEvents(page + 1, searchQuery);
-      setEvents([...events, ...newEvents]);
+      const newEvents = await getEvents(page + 1);
+      setEvents([...events, ...newEvents.data]);
       setPage(oldPage => oldPage + 1);
     }
   };
@@ -71,9 +44,8 @@ export default function DataSearchEvent ({ route, navigation }) {
   const onRefresh = async () => {
     setPage(1);
     setCanLoadMore(true);
-    setSearchQuery('');
-    const newEvents = await getEvents(1, '');
-    setEvents(newEvents);
+    const newEvents = await getEvents(1);
+    setEvents(newEvents.data);
   };
 
   const renderEmptyData = () => (
@@ -86,7 +58,7 @@ export default function DataSearchEvent ({ route, navigation }) {
     <>
       <LoadingComponent loading={loading} />
       <FlatList
-        data={events.data}
+        data={events}
         renderItem={({item}) => (
           <Event
             event={item}
