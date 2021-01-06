@@ -15,16 +15,16 @@ import i18n from '../../translations';
 import signInScreen from '../../styles/non-auth/signInScreen';
 import colors from '../../styles/colors';
 import ButtonComponent from '../../components/ButtonComponent';
-import { asyncLoginAction, loginLoadingAction } from '../../store/actions/authAction';
+import { asyncLoginAction } from '../../store/actions/authAction';
 import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
 
 const SignInScreen = ({ navigation }) => {
   const dispatch = useDispatch();
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
   const messageError = useSelector((state) => state.authReducer.messageError);
 
+  const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
@@ -53,7 +53,7 @@ const SignInScreen = ({ navigation }) => {
   };
 
   const onLogin = async () => {
-    await dispatch(loginLoadingAction(true));
+    await setIsLoading(true)
     delay(1500).then( async () => {
       Keyboard.dismiss();
       if (onSubmitting) {
@@ -64,7 +64,7 @@ const SignInScreen = ({ navigation }) => {
         onSubmitting = false;
         await dispatch(asyncLoginAction({email, password}))
       }
-      await dispatch(loginLoadingAction(false));
+      await setIsLoading(false)
     });
   };
 

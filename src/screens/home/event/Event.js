@@ -11,7 +11,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
 
   return (
     <View style={{padding: 10}}>
-      <Card onPress={() => navigation.navigate('DetailEvent', event.id)}>
+      <Card onPress={() => navigation.navigate('DetailEvent', {id: event.id})}>
         <Card.Content style={styles.cardContainer}>
           <View style={{flex: 1}}>
             <Image
