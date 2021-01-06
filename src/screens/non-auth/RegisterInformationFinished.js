@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  View,
-  StatusBar,
-} from 'react-native';
+import { View, StatusBar } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
@@ -11,8 +8,7 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 
-function RegisterInformationFinished(props) {
-  const { navigation } = props;
+function RegisterInformationFinished({ navigation }) {
 
   return (
     <>

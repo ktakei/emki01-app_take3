@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StatusBar,
-  Keyboard,
-} from 'react-native';
+import { View, StatusBar, Keyboard } from 'react-native';
 import CheckBox from 'react-native-check-box';
 import RadioForm from 'react-native-simple-radio-button';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
@@ -14,17 +10,17 @@ import styles, {InputTextElement} from '../../styles/non-auth/registerItem';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { updateUserData } from '../../store/actions/createUserActions';
+import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
 import delay from '../../utils/delay';
 import LoadingComponent from '../../components/LoadingComponent';
-import { loginLoadingAction } from '../../store/actions/authAction';
 
-function RegisterItem(props){
+function RegisterItem({ route, navigation }){
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
-  const { navigation } = props;
   const [restaurantBusiness, setRestaurantBusiness] = useState(false);
   const [meatBusiness, setMeatBusiness] = useState(false);
   const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(false);
@@ -32,16 +28,15 @@ function RegisterItem(props){
   const [coffeeBusiness, setCoffeeBusiness] = useState(false);
   const [seafoodBusiness, setSeafoodBusiness] = useState(false);
   const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
+
   const [selectIdentity, setSelectIdentity] = useState(0);
-  const [individual] = useState(props.route.params.selectIndividual);
+  const [individual] = useState(route.params.selectIndividual);
   const [productName, setProductName] = useState('');
   const [priceFrom, setPriceFrom] = useState('');
   const [priceTo, setPriceTo] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
-  let onSubmitting = false;
 
-  const dispatch = useDispatch();
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
+  let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
@@ -61,7 +56,7 @@ function RegisterItem(props){
   };
 
   const onSubmit = async () => {
-    await dispatch(loginLoadingAction(true));
+    await dispatch(registerUserLoadingAction(true));
     delay(1000).then( async () => {
       Keyboard.dismiss();
       if (onSubmitting) {
@@ -87,7 +82,7 @@ function RegisterItem(props){
           individual,
         });
       }
-      await dispatch(loginLoadingAction(false));
+      await dispatch(registerUserLoadingAction(false));
     });
   }
 
@@ -261,14 +256,15 @@ function RegisterItem(props){
             height="55"
             width="130"
             isArrowRight
-            backgroundColor={colors.lightBlue}
+            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
             title={i18n.t('registerItem.next')}
             onPress={() => onSubmit()}
+            disabled={isLoading}
           />
         </View>
       </View>
     </>
-    );
+  );
 }
 
 export default RegisterItem;

@@ -15,19 +15,20 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/common';
-import { updateUserData } from '../../store/actions/createUserActions';
+import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import companyBusiness from '../../constants/companyBusiness';
 import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
-import { loginLoadingAction } from '../../store/actions/authAction';
 
 const currentDate = moment()
   .utcOffset('+08:00')
   .format('YYYY-MM-DD');
 
 const RegisterUserInformation = ({ navigation }) => {
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
   const [name, setName] = useState('');
@@ -60,9 +61,6 @@ const RegisterUserInformation = ({ navigation }) => {
   const [storeDesc, setStoreDesc] = useState('');
   const [typeKnowOther, setTypeKnowOther] = useState('');
   const [prProduct, setPrProduct] = useState('');
-
-  const dispatch = useDispatch();
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   const [validationErrorsIndividual, setValidationErrorsIndividual] = useState('');
   let onSubmittingIndividual = false;
@@ -224,7 +222,7 @@ const RegisterUserInformation = ({ navigation }) => {
   };
 
   const onSubmit = async () => {
-    await dispatch(loginLoadingAction(true));
+    await dispatch(registerUserLoadingAction(true));
     delay(1000).then( async () => {
       if (selectIndividual === 0) {
         Keyboard.dismiss();
@@ -293,7 +291,7 @@ const RegisterUserInformation = ({ navigation }) => {
           });
         }
       }
-      await dispatch(loginLoadingAction(false));
+      await dispatch(registerUserLoadingAction(false));
     })
   }
 
@@ -819,9 +817,10 @@ const RegisterUserInformation = ({ navigation }) => {
             height="55"
             width="130"
             isArrowRight
-            backgroundColor={colors.lightBlue}
+            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
             title={i18n.t('registerUserInformation.next')}
             onPress={() => onSubmit()}
+            disabled={isLoading}
           />
         </View>
       </View>

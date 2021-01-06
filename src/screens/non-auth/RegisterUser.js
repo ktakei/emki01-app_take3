@@ -18,24 +18,25 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
-import { asyncCheckEmailAction } from '../../store/actions/createUserActions';
+import { asyncCheckEmailAction, registerUserLoadingAction } from '../../store/actions/createUserActions';
 import InputText from '../../components/TextInput';
 import LoadingComponent from '../../components/LoadingComponent';
-import { loginLoadingAction } from '../../store/actions/authAction';
+import delay from '../../utils/delay';
 
 function RegisterUser () {
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
+
   const [isSelected, setIsSelected] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+
   const [mailAddress, setMailAddress] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  let onSubmitting = false;
-  const dispatch = useDispatch();
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
-
   const [validationErrors, setValidationErrors] = useState('');
-
   const [messageError, setMessageError] = useState('');
+
+  let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
@@ -62,18 +63,20 @@ function RegisterUser () {
   };
 
   const onNextPress = async () => {
+    await dispatch(registerUserLoadingAction(true));
+    await delay(1500);
     Keyboard.dismiss();
     if (onSubmitting) {
       return;
     }
     onSubmitting = true;
     if (!isInvalid()) {
-      dispatch(loginLoadingAction(true));
       onSubmitting = false;
       const data ={email: mailAddress, password, password_confirmation: confirmPassword};
       dispatch(asyncCheckEmailAction(data));
       setMessageError('');
     }
+    await dispatch(registerUserLoadingAction(false));
   };
 
   return (
@@ -169,8 +172,8 @@ function RegisterUser () {
             isArrowRight
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={!isSelected ? colors.colorDisabled : colors.lightBlue}
-            disabled={!isSelected}
+            backgroundColor={!isSelected || isLoading ? colors.colorDisabled : colors.lightBlue}
+            disabled={!isSelected || isLoading}
           />
         </View>
       </View>

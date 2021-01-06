@@ -16,15 +16,16 @@ import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import provinces from '../../constants/provinces';
-import { updateUserData } from '../../store/actions/createUserActions';
+import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
-import { loginLoadingAction } from '../../store/actions/authAction';
 
-function RegisterActivityField(props){
+function RegisterActivityField({ route, navigation }){
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
-  const { navigation } = props;
-  const [selectIndividual] = useState(props.route.params.individual);
+
+  const [selectIndividual] = useState(route.params.individual);
   const [addresses, setAddresses] = useState([{
     zip_code: '',
     province: null,
@@ -34,8 +35,6 @@ function RegisterActivityField(props){
   const [district, setDistrict] = useState('');
   const [zipCode, setZipCode] = useState('');
   const [province, setProvince] = useState('');
-  const dispatch = useDispatch();
-  const isLoading = useSelector((state) => state.authReducer.isLoading);
 
   let onSubmitting = false;
 
@@ -81,7 +80,7 @@ function RegisterActivityField(props){
   };
 
   const onSubmit = async () => {
-    await dispatch(loginLoadingAction(true));
+    await dispatch(registerUserLoadingAction(true));
     delay(1000).then(async () => {
       Keyboard.dismiss();
       if (onSubmitting) {
@@ -103,7 +102,7 @@ function RegisterActivityField(props){
           selectIndividual,
         });
       }
-      await dispatch(loginLoadingAction(false));
+      await dispatch(registerUserLoadingAction(false));
     });
   }
 
@@ -262,7 +261,8 @@ function RegisterActivityField(props){
             isArrowRight
             title={i18n.t('registerItem.next')}
             onPress={() => onSubmit()}
-            backgroundColor={colors.lightBlue}
+            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
+            disabled={isLoading}
           />
         </View>
       </View>
