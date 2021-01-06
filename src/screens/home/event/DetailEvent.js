@@ -136,11 +136,11 @@ export default function DetailEvent({ route, navigation }) {
     getDetail();
 
     async function getDetail() {
-      if (route.params.id) {
+      if (route.params.notice_id) {
         setLoading(true);
-        await detail(route.params.id);
+        await detail(route.params.notice_id);
         setLoading(false);
-        await AsyncStorage.setItem('readNotify', route.params.id.toString());
+        await AsyncStorage.setItem('readNotify', JSON.stringify(route.params.notice_id));
         await AsyncStorage.setItem('shouldReCountNotify', JSON.stringify(true));
       }
     }

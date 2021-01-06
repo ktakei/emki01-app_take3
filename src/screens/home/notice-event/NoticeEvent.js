@@ -21,9 +21,9 @@ export default function NoticeEvent ({ navigation}) {
       checkReload();
 
       async function checkReload() {
-        const notifyToReload = await AsyncStorage.getItem('readNotify');
+        const notifyToReload = JSON.parse(await AsyncStorage.getItem('readNotify'));
         if (notifyToReload && notifications.length > 0) {
-          const updateNotifyIndex = notifications.findIndex(item => item.id.toString() === notifyToReload);
+          const updateNotifyIndex = notifications.findIndex(item => item.id === notifyToReload);
           if (updateNotifyIndex >= 0) {
             setNotifications([
               ...notifications.slice(0, updateNotifyIndex),
@@ -85,7 +85,7 @@ export default function NoticeEvent ({ navigation}) {
     if (notice.type === 0) {
       navigation.navigate('NoticeDetail', {id: notice.id})
     } else if (notice.type === 1) {
-      navigation.navigate('DetailEvent', notice.extra_data.event_id, {id: notice.id})
+      navigation.navigate('DetailEvent', {id: notice.extra_data.event_id, notice_id: notice.id})
     } else if (notice.type === 2 || notice.type === 3) {
       navigation.navigate('BookingEvents', {id: notice.id})
     }
