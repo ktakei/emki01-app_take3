@@ -17,17 +17,21 @@ import styles from '../../styles/non-auth/certificateUpload';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { uploadImageAction, updateImageData, asyncRegisterUserAction } from '../../store/actions/createUserActions';
+import {
+  updateImageData,
+  asyncRegisterUserAction,
+  registerUserLoadingAction,
+} from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
-import { navigateAction } from '../../store/actions/navigationActions';
+import delay from '../../utils/delay';
 
 const authService = require('../../repositories/remote/service/authService');
 
-function CertificateUpload(props){
+function CertificateUpload({ route }){
+  const dispatch = useDispatch();
   const userData = useSelector((state) => state.createUser.userData);
   const isLoading = useSelector((state) => state.createUser.isLoading);
-  const dispatch = useDispatch();
 
   const [attachmentCertificate, setAttachmentCertificate] = useState([]);
   const [selectRegister, setSelectRegister] = useState([]);
@@ -47,7 +51,7 @@ function CertificateUpload(props){
 
   const [canNext, setCanNext] = useState(false);
 
-  const [individual] = useState(props.route.params.selectIndividual);
+  const [individual] = useState(route.params.selectIndividual);
 
   useEffect(() => {
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
@@ -250,10 +254,13 @@ const selectAnotherEtcPicker =  async (imageId) => {
   }
 }
 
-const onSubmit = () => {
+const onSubmit = async () => {
+  await dispatch(registerUserLoadingAction(true));
+  await delay(1000);
   dispatch(updateImageData(dataImage));
   userData.images = dataImage;
   dispatch(asyncRegisterUserAction(userData))
+  await dispatch(registerUserLoadingAction(false));
 }
 
   const othersCamera =  async (imageId) => {
@@ -279,6 +286,7 @@ const onSubmit = () => {
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <LoadingComponent loading={isLoading} />
         <VerticalContainer style={styles.paddingHorizontal_15}>

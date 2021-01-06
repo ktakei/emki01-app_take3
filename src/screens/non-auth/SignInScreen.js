@@ -15,19 +15,21 @@ import i18n from '../../translations';
 import signInScreen from '../../styles/non-auth/signInScreen';
 import colors from '../../styles/colors';
 import ButtonComponent from '../../components/ButtonComponent';
-import {asyncLoginAction} from "../../store/actions/authAction";
+import { asyncLoginAction, loginLoadingAction } from '../../store/actions/authAction';
 import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
+import delay from '../../utils/delay';
 
 const SignInScreen = ({ navigation }) => {
-  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.authReducer.isLoading);
+  const messageError = useSelector((state) => state.authReducer.messageError);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
-  const dispatch = useDispatch();
-  let onSubmitting = false;
 
-  const messageError = useSelector((state) => state.authReducer.messageError);
+  let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
@@ -51,8 +53,8 @@ const SignInScreen = ({ navigation }) => {
   };
 
   const onLogin = async () => {
-    try {
-      await setIsLoading(true);
+    await dispatch(loginLoadingAction(true));
+    delay(1500).then( async () => {
       Keyboard.dismiss();
       if (onSubmitting) {
         return;
@@ -62,11 +64,8 @@ const SignInScreen = ({ navigation }) => {
         onSubmitting = false;
         await dispatch(asyncLoginAction({email, password}))
       }
-    } catch (e) {
-      console.log(e);
-    } finally {
-      setIsLoading(false);
-    }
+      await dispatch(loginLoadingAction(false));
+    });
   };
 
   return (
@@ -162,9 +161,10 @@ const SignInScreen = ({ navigation }) => {
               fontSize="30"
               height="55"
               width="180"
-              backgroundColor={colors.lightBlue}
+              backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
               title={i18n.t('loginScreen.login')}
               onPress={() => onLogin()}
+              disabled={isLoading}
             />
           </View>
 

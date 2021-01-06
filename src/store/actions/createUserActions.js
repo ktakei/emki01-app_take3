@@ -1,8 +1,5 @@
 import { Alert } from 'react-native';
-import { useSelector } from 'react-redux';
-import {
-  uploadImage,
-} from '../../repositories/authRepo';
+import { uploadImage } from '../../repositories/authRepo';
 import UploadImage from '../../repositories/remote/request/auth/UploadImage';
 import actionTypes from './actionTypes';
 import { navigateAction } from './navigationActions';
@@ -33,25 +30,24 @@ export const uploadImageAction = (payload) => (dispatch) => {
 
 export const asyncCheckEmailAction = (payload) => (dispatch) => {
   registerUserLoadingAction(true);
-  return authService.registerUser(payload).then((res) => {
+  return authService.registerUser(payload).then( async (res) => {
     if(res.errors.email) {
       Alert.alert('', "このメールアドレスは既に登録済みです");
-      registerUserLoadingAction(false);
     } else {
-          dispatch(updateUserData(payload));
-          dispatch(
-            navigateAction({
-              name: 'RegisterUserInformation',
-              params: {},
-            }),
-          )
-      }
+      dispatch(updateUserData(payload));
+      dispatch(
+        navigateAction({
+          name: 'RegisterUserInformation',
+          params: {},
+        }),
+      )}
+    await dispatch(registerUserLoadingAction(false));
   });
 };
 
 export const asyncRegisterUserAction = (payload) => (dispatch) => {
   registerUserLoadingAction(true);
-  return authService.registerUser(payload).then(res => {
+  return authService.registerUser(payload).then( async res => {
     if (res.status === 201) {
       dispatch(
         navigateAction({
@@ -62,7 +58,7 @@ export const asyncRegisterUserAction = (payload) => (dispatch) => {
     } else {
       Alert.alert(i18n.t('registerUser.anErrorHasOccurred'))
     }
-    registerUserLoadingAction(false);
+    await dispatch(registerUserLoadingAction(false));
   }).catch(error => {
     console.log(error, 'Error');
     Alert.alert('', error.message)

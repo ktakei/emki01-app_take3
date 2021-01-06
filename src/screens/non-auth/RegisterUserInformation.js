@@ -15,16 +15,20 @@ import StepIndicatorComponent from '../../styles/component/StepIndicatorComponen
 import i18n from '../../translations';
 import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/common';
-import { updateUserData } from '../../store/actions/createUserActions';
+import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import companyBusiness from '../../constants/companyBusiness';
 import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
+import LoadingComponent from '../../components/LoadingComponent';
+import delay from '../../utils/delay';
 
 const currentDate = moment()
   .utcOffset('+08:00')
   .format('YYYY-MM-DD');
 
 const RegisterUserInformation = ({ navigation }) => {
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
   const [name, setName] = useState('');
@@ -58,8 +62,6 @@ const RegisterUserInformation = ({ navigation }) => {
   const [typeKnowOther, setTypeKnowOther] = useState('');
   const [prProduct, setPrProduct] = useState('');
 
-  const dispatch = useDispatch();
-
   const [validationErrorsIndividual, setValidationErrorsIndividual] = useState('');
   let onSubmittingIndividual = false;
 
@@ -71,7 +73,7 @@ const RegisterUserInformation = ({ navigation }) => {
     setValidationErrorsCorporation('')
   }, [selectIndividual]);
 
-    const isInvalidCorporation = () => {
+  const isInvalidCorporation = () => {
     let isError = false;
     const validationInputErrors = {};
     const errorCompanyName = Validator.isInvalidCompanyNameName(companyName);
@@ -219,75 +221,80 @@ const RegisterUserInformation = ({ navigation }) => {
     return isError;
   };
 
-  const onSubmit = () => {
-    if (selectIndividual === 0) {
-      Keyboard.dismiss();
-      if (onSubmittingIndividual) {
-        return;
-      }
-      onSubmittingIndividual = true;
-      if (!isInvalidIndividual()) {
-        let info = {
-          open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
-          store_description: storeDesc,
-          type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
-          type_know_other: typeKnowOther,
-          pro_product: prProduct,
-          user_type: selectIndividual,
-        };
-        if (selectIndividual === 0) {
-          userData.name = name;
-          userData.phone = phone;
+  const onSubmit = async () => {
+    await dispatch(registerUserLoadingAction(true));
+    delay(1000).then( async () => {
+      if (selectIndividual === 0) {
+        Keyboard.dismiss();
+        if (onSubmittingIndividual) {
+          return;
+        }
+        onSubmittingIndividual = true;
+        if (!isInvalidIndividual()) {
+          let info = {
+            open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+            store_description: storeDesc,
+            type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+            type_know_other: typeKnowOther,
+            pro_product: prProduct,
+            user_type: selectIndividual,
+          };
+          if (selectIndividual === 0) {
+            userData.name = name;
+            userData.phone = phone;
+            info = {
+              furigana: furiName,
+              gender: selectGender,
+              birthday,
+              address: streetAddress,
+              occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
+              ...info
+            };
+          }
+          userData.info = info;
+          dispatch(updateUserData(userData));
+          navigation.navigate('RegisterItem', {
+            selectIndividual,
+          });
+        }
+      } else {
+        Keyboard.dismiss();
+        if (onSubmittingCorporation) {
+          return;
+        }
+        onSubmittingCorporation = true;
+        if (!isInvalidCorporation()) {
+          let info = {
+            open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+            store_description: storeDesc,
+            type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+            type_know_other: typeKnowOther,
+            pro_product: prProduct,
+            user_type: selectIndividual,
+          };
           info = {
-            furigana: furiName,
-            gender: selectGender,
-            birthday,
+            company_name: companyName,
+            representative_name: representativeName,
+            representative_name_furigana: representativeFuriName,
             address: streetAddress,
-            occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
+            representative_phone_number: representativePhone,
+            curator,
+            curator_furigana: curatorFurigana,
+            landline_number: landlineNumber,
+            occupation: companyBusiness.find(item => item.value === selectCompany).label,
             ...info
           };
+          userData.info = info;
+          dispatch(updateUserData(userData));
+          navigation.navigate('RegisterItem', {
+            selectIndividual,
+          });
         }
-        userData.info = info;
-        dispatch(updateUserData(userData));
-        navigation.navigate('RegisterItem', {
-          selectIndividual,
-        });
       }
-    } else {
-      Keyboard.dismiss();
-      if (onSubmittingCorporation) {
-        return;
-      }
-      onSubmittingCorporation = true;
-      if (!isInvalidCorporation()) {
-        let info = {
-          open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
-          store_description: storeDesc,
-          type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
-          type_know_other: typeKnowOther,
-          pro_product: prProduct,
-          user_type: selectIndividual,
-        };
-        info = {
-          company_name: companyName,
-          representative_name: representativeName,
-          representative_name_furigana: representativeFuriName,
-          address: streetAddress,
-          representative_phone_number: representativePhone,
-          curator,
-          curator_furigana: curatorFurigana,
-          landline_number: landlineNumber,
-          occupation: companyBusiness.find(item => item.value === selectCompany).label,
-          ...info
-        };
-        userData.info = info;
-        dispatch(updateUserData(userData));
-        navigation.navigate('RegisterItem', {
-          selectIndividual,
-        });
-    }
+      await dispatch(registerUserLoadingAction(false));
+    })
   }
-}
+
   const renderInformationRegister = () => (
     <>
       {selectIndividual === 0 ? (
@@ -767,6 +774,7 @@ const RegisterUserInformation = ({ navigation }) => {
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.wrapperSteps}>
@@ -809,9 +817,10 @@ const RegisterUserInformation = ({ navigation }) => {
             height="55"
             width="130"
             isArrowRight
-            backgroundColor={colors.lightBlue}
+            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
             title={i18n.t('registerUserInformation.next')}
             onPress={() => onSubmit()}
+            disabled={isLoading}
           />
         </View>
       </View>

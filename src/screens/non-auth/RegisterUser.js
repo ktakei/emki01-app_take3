@@ -10,31 +10,33 @@ import {
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import styles, { InputTextElement } from '../../styles/non-auth/registerUser';
+import styles  from '../../styles/non-auth/registerUser';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
-import { asyncCheckEmailAction } from '../../store/actions/createUserActions';
+import { asyncCheckEmailAction, registerUserLoadingAction } from '../../store/actions/createUserActions';
 import InputText from '../../components/TextInput';
+import LoadingComponent from '../../components/LoadingComponent';
+import delay from '../../utils/delay';
 
-function RegisterUser (props){
-  const { navigation } = props;
+function RegisterUser () {
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
 
   const [isSelected, setIsSelected] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+
   const [mailAddress, setMailAddress] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  let onSubmitting = false;
-  const dispatch = useDispatch();
-
   const [validationErrors, setValidationErrors] = useState('');
-
   const [messageError, setMessageError] = useState('');
+
+  let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
@@ -61,6 +63,8 @@ function RegisterUser (props){
   };
 
   const onNextPress = async () => {
+    await dispatch(registerUserLoadingAction(true));
+    await delay(1500);
     Keyboard.dismiss();
     if (onSubmitting) {
       return;
@@ -72,6 +76,7 @@ function RegisterUser (props){
       dispatch(asyncCheckEmailAction(data));
       setMessageError('');
     }
+    await dispatch(registerUserLoadingAction(false));
   };
 
   return (
@@ -83,6 +88,7 @@ function RegisterUser (props){
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
 
         <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
@@ -166,8 +172,8 @@ function RegisterUser (props){
             isArrowRight
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={!isSelected ? colors.colorDisabled : colors.lightBlue}
-            disabled={!isSelected}
+            backgroundColor={!isSelected || isLoading ? colors.colorDisabled : colors.lightBlue}
+            disabled={!isSelected || isLoading}
           />
         </View>
       </View>

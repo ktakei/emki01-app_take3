@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  StatusBar,
-  Keyboard,
-} from 'react-native';
+import { View, StatusBar, Keyboard } from 'react-native';
 import CheckBox from 'react-native-check-box';
 import RadioForm from 'react-native-simple-radio-button';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
@@ -14,14 +10,17 @@ import styles, {InputTextElement} from '../../styles/non-auth/registerItem';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import { updateUserData } from '../../store/actions/createUserActions';
+import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
+import delay from '../../utils/delay';
+import LoadingComponent from '../../components/LoadingComponent';
 
-function RegisterItem(props){
+function RegisterItem({ route, navigation }){
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
-  const { navigation } = props;
   const [restaurantBusiness, setRestaurantBusiness] = useState(false);
   const [meatBusiness, setMeatBusiness] = useState(false);
   const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(false);
@@ -29,15 +28,15 @@ function RegisterItem(props){
   const [coffeeBusiness, setCoffeeBusiness] = useState(false);
   const [seafoodBusiness, setSeafoodBusiness] = useState(false);
   const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
+
   const [selectIdentity, setSelectIdentity] = useState(0);
-  const [individual] = useState(props.route.params.selectIndividual);
+  const [individual] = useState(route.params.selectIndividual);
   const [productName, setProductName] = useState('');
   const [priceFrom, setPriceFrom] = useState('');
   const [priceTo, setPriceTo] = useState('');
   const [validationErrors, setValidationErrors] = useState('');
-  let onSubmitting = false;
 
-  const dispatch = useDispatch();
+  let onSubmitting = false;
 
   const isInvalid = () => {
     let isError = false;
@@ -56,31 +55,35 @@ function RegisterItem(props){
     return isError;
   };
 
-  const onSubmit = () => {
-    Keyboard.dismiss();
-    if (onSubmitting) {
-      return;
-    }
-    onSubmitting = true;
-    if (!isInvalid()) {
-      userData.info.registration_information = [
-        restaurantBusiness,
-        confectioneryManufacturing,
-        coffeeBusiness,
-        foodstuffsIndustry,
-        meatBusiness,
-        dairyBusiness,
-        seafoodBusiness,
-      ];
-      userData.info.product_name = productName;
-      userData.info.price_from = priceFrom;
-      userData.info.price_to = priceTo;
-      userData.info.price_type = selectIdentity;
-      dispatch(updateUserData(userData));
-      navigation.navigate('RegisterActivityField', {
-        individual,
-      });
-    }
+  const onSubmit = async () => {
+    await dispatch(registerUserLoadingAction(true));
+    delay(1000).then( async () => {
+      Keyboard.dismiss();
+      if (onSubmitting) {
+        return;
+      }
+      onSubmitting = true;
+      if (!isInvalid()) {
+        userData.info.registration_information = [
+          restaurantBusiness,
+          confectioneryManufacturing,
+          coffeeBusiness,
+          foodstuffsIndustry,
+          meatBusiness,
+          dairyBusiness,
+          seafoodBusiness,
+        ];
+        userData.info.product_name = productName;
+        userData.info.price_from = priceFrom;
+        userData.info.price_to = priceTo;
+        userData.info.price_type = selectIdentity;
+        dispatch(updateUserData(userData));
+        navigation.navigate('RegisterActivityField', {
+          individual,
+        });
+      }
+      await dispatch(registerUserLoadingAction(false));
+    });
   }
 
   return (
@@ -92,6 +95,7 @@ function RegisterItem(props){
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
+        <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
         <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
@@ -252,14 +256,15 @@ function RegisterItem(props){
             height="55"
             width="130"
             isArrowRight
-            backgroundColor={colors.lightBlue}
+            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
             title={i18n.t('registerItem.next')}
             onPress={() => onSubmit()}
+            disabled={isLoading}
           />
         </View>
       </View>
     </>
-    );
+  );
 }
 
 export default RegisterItem;
