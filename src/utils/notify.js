@@ -16,7 +16,9 @@ async function requestUserPermission() {
 
 async function registerDeviceForRemoteMessages() {
   try {
-    await messaging().registerDeviceForRemoteMessages();
+    if (!messaging().isDeviceRegisteredForRemoteMessages) {
+      await messaging().registerDeviceForRemoteMessages();
+    }
     await messaging().subscribeToTopic('all');
     await messaging().subscribeToTopic('user');
     return await messaging().getToken();

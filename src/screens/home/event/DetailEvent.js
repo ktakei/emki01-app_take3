@@ -154,7 +154,7 @@ export default function DetailEvent({ route, navigation }) {
   const eventDetail = async () => {
     await setLoading(true);
     try {
-      const id = route.params;
+      const {id} = route.params;
       const response = await getEventDetail(id);
 
       if (response.status === 200) {

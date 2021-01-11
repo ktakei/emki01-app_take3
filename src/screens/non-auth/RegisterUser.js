@@ -22,6 +22,7 @@ import { asyncCheckEmailAction, registerUserLoadingAction } from '../../store/ac
 import InputText from '../../components/TextInput';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
+import ModalTermsOfService from './ModalTermsOfService';
 
 function RegisterUser () {
   const dispatch = useDispatch();
@@ -149,7 +150,10 @@ function RegisterUser () {
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
             />
-            <TouchableOpacity style={styles.alignSelf_start}>
+            <TouchableOpacity
+              style={styles.alignSelf_start}
+              onPress={() => setModalVisible(true)}
+            >
               <TextWrapper
                 textDecorationLine="underline"
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
@@ -178,32 +182,11 @@ function RegisterUser () {
         </View>
       </View>
 
-      <Modal
-        animationType="slide"
-        transparent
-        visible={modalVisible}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <Text style={styles.modalText}>
-              Lorem Ipsumは、印刷および植字業界の単なるダミーテキストです。
-              Lorem Ipsumは、1500秒以来、業界標準のダミーテキストです。
-              未知の印刷業者がタイプのギャレーを取り、それをスクランブルしてタイプの見本帳を作成したとき。
-              それは5世紀を生き延びただけでなく、電子植字への飛躍も本質的に変わらずに残っています。
-              1960年代に、Lorem Ipsumのパッセージを含むLetrasetシートがリリースされ、最近では、LoremIpsumのバージョンを含むAldusPageMakerなどのデスクトップパブリッシングソフトウェアで普及しました 。
-            </Text>
+      <ModalTermsOfService
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+      />
 
-            <TouchableOpacity
-              style={{ ...styles.openButton }}
-              onPress={() => { setModalVisible(false) }}
-            >
-              <Text style={styles.textStyle}>
-                OK
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
     </>
   );
 }

@@ -95,11 +95,11 @@ export default function ChatMessage({ route, navigation }) {
 
     database()
       .ref(`users/${user.id}/${channelData.targetUser}`)
-      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt})
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, title: channelData.title})
       .then(() => {});
     database()
       .ref(`users/${channelData.targetUser}/${user.id}`)
-      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true})
+      .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true, title: user.name || user.info.representative_name})
       .then(() => {});
 
     pushNotify({
