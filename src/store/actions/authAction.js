@@ -33,29 +33,40 @@ export const loginLoadingAction = (bool) => ({
 
 export const asyncLoginAction = (payload) => async (dispatch) => {
   dispatch(loginLoadingAction(true));
-  const loginRequest = new LoginRequest();
-  loginRequest.addParam(LoginRequest.Keys.EMAIL, payload.email);
-  loginRequest.addParam(LoginRequest.Keys.PASSWORD, payload.password);
-  loginRequest.addParam(LoginRequest.Keys.LOGIN_TYPE, 'user');
-  loginRequest.addParam(LoginRequest.Keys.FCM_TOKEN, await messaging().getToken());
-  return login(loginRequest).then(async (res) => {
-    if (res && res.user) {
-      await notify.registerDeviceForRemoteMessages();
-      dispatch(loginLoadingAction(false));
-      dispatch(loginErrorAction(false));
-      const { user } = res;
-      if (res.token) {
-        save(res.token);
-        saveUser(user);
-        dispatch(isLoggedSuccess(true));
-        dispatch(loginSuccessAction(user));
-      }
-    } else {
-      dispatch(loginErrorAction(true, res.message));
-      dispatch(loginLoadingAction(false));
+  try {
+    const loginRequest = new LoginRequest();
+    loginRequest.addParam(LoginRequest.Keys.EMAIL, payload.email);
+    loginRequest.addParam(LoginRequest.Keys.PASSWORD, payload.password);
+    loginRequest.addParam(LoginRequest.Keys.LOGIN_TYPE, 'user');
+    if (!messaging().isDeviceRegisteredForRemoteMessages) {
+      await messaging().registerDeviceForRemoteMessages();
     }
-  });
+    const fcmToken = await messaging().getToken();
+    loginRequest.addParam(LoginRequest.Keys.FCM_TOKEN, fcmToken);
+
+    return login(loginRequest).then(async (res) => {
+      if (res && res.user) {
+        await notify.registerDeviceForRemoteMessages();
+        dispatch(loginErrorAction(false));
+        const { user } = res;
+        if (res.token) {
+          save(res.token);
+          saveUser(user);
+          dispatch(isLoggedSuccess(true));
+          dispatch(loginSuccessAction(user));
+        }
+      } else {
+        dispatch(loginErrorAction(true, res.message));
+      }
+      dispatch(loginLoadingAction(false));
+    }).catch(e => {
+      console.log(e);
+    });
+  } catch (e) {
+    console.log(e);
+  }
 };
+
 // Logout
 export const logoutAction = (bool) => ({
   type: actionTypes.LOGOUT,

@@ -46,6 +46,7 @@ const styles = StyleSheet.create({
   },
 
   modalView: {
+    height: '70%',
     margin: 20,
     backgroundColor: colors.white,
     borderRadius: 20,
@@ -77,6 +78,7 @@ const styles = StyleSheet.create({
 
   modalText: {
     marginBottom: 15,
+    marginTop: 10,
     textAlign: "left"
   },
 
@@ -89,6 +91,13 @@ const styles = StyleSheet.create({
   alignSelf_start: {
     alignSelf: 'flex-start',
   },
+
+  textTermsOfService: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    padding: 10
+  }
 });
 
 export const InputTextElement = styled.TextInput({
