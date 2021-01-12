@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   },
 
   modalText: {
-    marginBottom: 15,
+    marginBottom: 30,
     marginTop: 10,
     textAlign: "left"
   },
