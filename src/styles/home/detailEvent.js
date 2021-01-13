@@ -131,6 +131,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingRight: 5
   },
+
+  marginRight_10: {
+    marginRight: 10,
+  },
+  menuItem: {
+    padding: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey
+  },
 });
 
 export default styles;
