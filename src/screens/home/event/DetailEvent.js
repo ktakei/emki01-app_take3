@@ -11,7 +11,9 @@ import {
 } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import Popover from 'react-native-popover-view';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Button } from 'react-native-paper';
 import CheckBox from 'react-native-check-box';
@@ -49,6 +51,7 @@ export default function DetailEvent({ route, navigation }) {
   const [openVisible, setOpenVisible] = useState(false);
   const [canShowCheckIn, setCanShowCheckIn] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const user = useSelector((state) => state.authReducer.user);
 
@@ -66,18 +69,35 @@ export default function DetailEvent({ route, navigation }) {
               color={colors.black}
             />
           </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.paddingRight_8}
-            onPress={() => navigation.navigate("RatingEvent", {idEvent: dataEvent?.id})}
+          <Popover
+            isVisible={menuVisible}
+            onRequestClose={() => setMenuVisible(false)}
+            from={(
+              <TouchableOpacity
+                style={styles.marginRight_10}
+                onPress={() => setMenuVisible(true)}
+              >
+                <MaterialIcons name="keyboard-arrow-down" size={30} />
+              </TouchableOpacity>
+            )}
+            placement="bottom"
           >
-            <MaterialCommunityIcons name="message-reply-text" size={25} />
-          </TouchableOpacity>
+            <View>
+              <TouchableOpacity
+                style={styles.menuItem}
+                onPress={() => {
+                  setMenuVisible(false);
+                  navigation.navigate("RatingEvent", {idEvent: dataEvent?.id});
+                }}
+              >
+                <Text>{i18n.t('rateEvent.listOfComments')}</Text>
+              </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.paddingRight_8}
-            onPress={async () => {
+              <TouchableOpacity
+                style={styles.menuItem}
+                onPress={async () => {
               setLoading(true);
+              setMenuVisible(false);
               const channelKey = parseInt(user.id, 10) < parseInt(dataEvent.organizers.id, 10) ?
                 `${user.id}_${dataEvent.organizers.id}` :
                 `${dataEvent.organizers.id}_${user.id}`;
@@ -114,13 +134,26 @@ export default function DetailEvent({ route, navigation }) {
                 }
               });
             }}
-          >
-            <FontAwesome5 name="comment-dots" size={25} />
-          </TouchableOpacity>
+              >
+                <Text>{i18n.t('tab.chat')}</Text>
+              </TouchableOpacity>
+              {dataEvent?.myBooking?.pivot?.status === 1 && (
+              <TouchableOpacity
+                style={styles.menuItem}
+                onPress={() => {
+                setMenuVisible(false);
+                navigation.navigate("RegisterSales", {idEvent: dataEvent?.id});
+              }}
+              >
+                <Text>{i18n.t('SalesRegistration')}</Text>
+              </TouchableOpacity>
+              )}
+            </View>
+          </Popover>
         </View>
       ),
     });
-  }, [navigation, route, dataEvent?.isFavourite]);
+  }, [navigation, route, dataEvent?.isFavourite, menuVisible]);
 
   useEffect(() => {
     eventDetail();

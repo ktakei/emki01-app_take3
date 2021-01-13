@@ -280,6 +280,15 @@ const isInvalidPrProductName = (text) => {
   return error;
 };
 
+const isInvalidTotalSales = (text) => {
+  let error = '';
+  if (!required(text)) {
+    error = '総売上を入力してください。';
+  }
+
+  return error;
+};
+
 const Validator = {
   required,
   password,
@@ -311,6 +320,7 @@ const Validator = {
   isInvalidOther,
   isInvalidPrProduct,
   isInvalidPrProductName,
+  isInvalidTotalSales,
 };
 
 export default Validator;

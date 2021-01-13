@@ -23,6 +23,8 @@ const listCommentEvent = (id, params) => get(`${urls.COMMENTS_EVENT}/list-commen
 
 const addCommentEvent = params => post(`${urls.COMMENTS_EVENT}/add-comment`, params, {"Content-Type": 'application/json'});
 
+const registerSales = params => post(`${urls.EVENTS}/register-sales`, params, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -35,4 +37,5 @@ export {
   bookingList,
   listCommentEvent,
   addCommentEvent,
+  registerSales,
 };

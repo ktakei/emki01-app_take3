@@ -13,6 +13,7 @@ import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 import ChatMessage from '../../screens/chat/ChatMessage';
 import RatingEvent from '../../screens/home/event/RatingEvent';
 import DataSearchEvent from '../../screens/home/event/DataSearchEvent';
+import RegisterSales from '../../screens/home/RegisterSales';
 
 const Stack = createStackNavigator();
 
@@ -25,6 +26,7 @@ const tabHiddenRoutes = [
   "FavouriteEvents",
   "ChatMessage",
   "RatingEvent",
+  "RegisterSales",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -124,6 +126,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="DataSearchEvent"
         component={DataSearchEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('SalesRegistration'),
+          headerBackTitleVisible: false,
+        }}
+        name="RegisterSales"
+        component={RegisterSales}
       />
     </Stack.Navigator>
   );
