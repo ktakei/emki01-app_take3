@@ -233,7 +233,16 @@
     "checkinSuccess": "チェックインしました！",
     "book": "予約する",
     "confirmBook": "イベントを予約しますか？",
-    "bookingSuccess": "イベントを予約しました！"
+    "bookingSuccess": "イベントを予約しました！",
+    "cancelReservation": "予約をキャンセル",
+    "Reservation refused": "予約が拒否",
+    "doYouWantToCancelTheEventReservation": "イベント予約をキャンセルしますか？",
+    "iCanceledTheEventReservation": "イベント予約をキャンセルしました！",
+    "checkOut": "チェックアウト",
+    "doYouWantToCheckout": "チェックアウトしますか？",
+    "checkedOut": "チェックアウトしました",
+    "eventRating": "売上の登録",
+    "revenueRegistration": "イベントの評価"
   },
   "rateEvent": {
     "averageRate": "平均レート",
