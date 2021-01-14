@@ -221,7 +221,9 @@
     "contact": "お問合せ先",
     "remarks": "備考",
     "newArrival": "新着",
-    "eventSearchResults": "イベント検索結果"
+    "eventSearchResults": "イベント検索結果",
+    "listCheckinCheckout": "参加イベント",
+    "cancelEvent": "キャンセルイベント"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",

@@ -14,6 +14,8 @@ import ChatMessage from '../../screens/chat/ChatMessage';
 import RatingEvent from '../../screens/home/event/RatingEvent';
 import DataSearchEvent from '../../screens/home/event/DataSearchEvent';
 import RegisterSales from '../../screens/home/RegisterSales';
+import ListCheckinCheckout from '../../screens/home/event/ListCheckinCheckout';
+import CancelEvent from '../../screens/home/event/CancelEvent';
 
 const Stack = createStackNavigator();
 
@@ -27,6 +29,8 @@ const tabHiddenRoutes = [
   "ChatMessage",
   "RatingEvent",
   "RegisterSales",
+  "ListCheckinCheckout",
+  "CancelEvent",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -135,6 +139,24 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="RegisterSales"
         component={RegisterSales}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.listCheckinCheckout'),
+          headerBackTitleVisible: false,
+        }}
+        name="ListCheckinCheckout"
+        component={ListCheckinCheckout}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.cancelEvent'),
+          headerBackTitleVisible: false,
+        }}
+        name="CancelEvent"
+        component={CancelEvent}
       />
     </Stack.Navigator>
   );
