@@ -36,6 +36,8 @@ import {
   checkin,
   getEventDetail,
   removeFavourite,
+  unBooking,
+  checkout,
 } from '../../../repositories/remote/service/event';
 import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
@@ -47,6 +49,7 @@ import { detail } from '../../../repositories/remote/service/notice';
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
   const [openVisible, setOpenVisible] = useState(false);
+  const [openChecked, setOpenChecked] = useState(false);
   const [canShowCheckIn, setCanShowCheckIn] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -255,7 +258,24 @@ export default function DetailEvent({ route, navigation }) {
     }
   };
 
-  const onBooking = () => {
+  const onCheckOut = async () => {
+    await setLoading(true);
+    const checkOut = await checkout({event: dataEvent.id});
+    if (checkOut.status === 200) {
+      setLoading(false);
+      setOpenChecked(true);
+    }
+  }
+
+  const onSubmit = () => {
+    if(!dataEvent?.myBooking) {
+      handleBooking()
+    } else if (dataEvent?.myBooking?.pivot?.status === 0) {
+      handleUnBooking()
+    }
+  }
+
+  const handleBooking = () => {
     Alert.alert(null, i18n.t("detailEvent.confirmBook"),
       [
         {
@@ -288,23 +308,47 @@ export default function DetailEvent({ route, navigation }) {
     );
   };
 
+  const handleUnBooking = () => {
+    Alert.alert(null, i18n.t("detailEvent.doYouWantToCancelTheEventReservation"),
+      [
+        {
+          text: i18n.t('common.no'),
+          onPress: () => {},
+          style: "cancel"
+        },
+        {
+          text: i18n.t('common.yes'),
+          onPress: async () => {
+            await setLoading(true);
+            const unBookingRes = await unBooking({event: dataEvent.id});
+            if (unBookingRes.status === 200) {
+              const eventCopy = {...dataEvent, myBooking: unBookingRes.data.myBooking};
+              setDataEvent(eventCopy);
+              Alert.alert(null, i18n.t("detailEvent.iCanceledTheEventReservation"),
+                [
+                  {
+                    onPress: () => {
+                      setLoading(false);
+                    },
+                  },
+                ]
+              );
+            }
+          }
+        }
+      ],
+      { cancelable: false }
+    );
+  };
+
   return (
     <>
       <LoadingComponent loading={loading} />
       <ScrollView>
-        <View style={styles.wrapperRate}>
-          <Text>{i18n.t('rateEvent.averageRate')}: </Text>
-          <StarRating
-            disabled
-            rating={dataEvent?.star}
-            maxStars={5}
-            fullStarColor={colors.darkYellow}
-            halfStarColor={colors.darkYellow}
-            starSize={25}
-            emptyStarColor={colors.darkYellow}
-          />
-        </View>
-        <View style={styles.marginBottom_20}>
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: canShowCheckIn || dataEvent?.myBooking?.pivot?.participate === 1 ? 'space-between' : 'flex-end'}}
+        >
           {canShowCheckIn && (
             <View style={{padding: 10}}>
               <TouchableOpacity
@@ -330,6 +374,45 @@ export default function DetailEvent({ route, navigation }) {
               </TouchableOpacity>
             </View>
           )}
+          {dataEvent?.myBooking?.pivot?.participate === 1 && (
+            <View style={{padding: 10}}>
+              <TouchableOpacity
+                style={styles.checkInBtn}
+                onPress={() => {
+                  Alert.alert(null, i18n.t('detailEvent.doYouWantToCheckout'),
+                    [
+                      {
+                        text: i18n.t('common.cancel'),
+                        onPress: () => {},
+                        style: "cancel"
+                      },
+                      { text: "OK", onPress: () => onCheckOut() }
+                    ],
+                    { cancelable: false }
+                  );
+                }}
+              >
+                <View style={{flexDirection: 'row'}}>
+                  <MaterialCommunityIcons name="map-marker-radius-outline" size={30} />
+                  <Text style={{alignSelf: 'center'}}>{i18n.t('detailEvent.checkOut')}</Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+          )}
+          <View style={styles.wrapperRate}>
+            <Text>{i18n.t('rateEvent.averageRate')}: </Text>
+            <StarRating
+              disabled
+              rating={dataEvent?.star}
+              maxStars={5}
+              fullStarColor={colors.darkYellow}
+              halfStarColor={colors.darkYellow}
+              starSize={25}
+              emptyStarColor={colors.darkYellow}
+            />
+          </View>
+        </View>
+        <View style={styles.marginBottom_20}>
           <>
             <View style={styles.height_250}>
               <ImageSlider
@@ -600,16 +683,27 @@ export default function DetailEvent({ route, navigation }) {
                 <MaterialCommunityIcons
                   name="alarm"
                   size={25}
-                  color={dataEvent?.myBooking ? colors.colorDisabled : colors.darkYellow}
+                  color={dataEvent?.myBooking?.pivot?.status === 1 || dataEvent?.myBooking?.pivot?.status === -1
+                    ? colors.colorDisabled : colors.darkYellow
+                  }
                 />
               )}
               labelStyle={{fontSize: 18}}
-              color={colors.darkYellow}
+              color={dataEvent?.myBooking?.pivot?.status === 1 || dataEvent?.myBooking?.pivot?.status === -1
+                ? colors.colorDisabled : colors.darkYellow
+              }
               mode="outlined"
-              disabled={dataEvent?.myBooking}
-              onPress={() => onBooking()}
+              disabled={dataEvent?.myBooking?.pivot?.status === 1
+              || dataEvent?.myBooking?.pivot?.status === -1}
+              onPress={() => onSubmit()}
             >
-              {i18n.t("detailEvent.book")}
+              {dataEvent?.myBooking?.pivot?.status === 0 ? i18n.t("detailEvent.cancelReservation")
+                : (dataEvent?.myBooking?.pivot?.status === 1 ? i18n.t("searchEvent.reserved")
+                  : (dataEvent?.myBooking?.pivot?.status === -1 ? i18n.t("detailEvent.reservationRefused")
+                    : i18n.t("detailEvent.book")
+                  )
+                )
+              }
             </Button>
           </View>
         </View>
@@ -644,6 +738,38 @@ export default function DetailEvent({ route, navigation }) {
           />
         </Modal>
       )}
+
+      <Modal
+        animationType="none"
+        visible={openChecked}
+        transparent
+      >
+        <View style={styles.col_1_center}>
+          <View style={styles.viewModal}>
+            <Text style={styles.textCheckout}>
+              {i18n.t("detailEvent.checkedOut")}
+            </Text>
+            <TouchableOpacity
+              style={styles.viewTextRegistration}
+              onPress={() => {
+                setOpenChecked(false);
+              }}
+            >
+              <Text style={styles.fontSize_16}>{i18n.t("detailEvent.eventRating")}</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.viewTextRating}
+              onPress={() => {
+                setOpenChecked(false);
+                navigation.navigate("RatingEvent", {idEvent: dataEvent?.id})
+              }}
+            >
+              <Text style={styles.fontSize_16}>{i18n.t("detailEvent.revenueRegistration")}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
     </>
   );

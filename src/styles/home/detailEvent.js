@@ -131,6 +131,56 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingRight: 5
   },
+
+  col_1_center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: '#00000040',
+  },
+
+  viewModal: {
+    height: 'auto',
+    borderWidth: 0.5,
+    borderColor: colors.borderColor,
+    backgroundColor: colors.white,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+
+  textCheckout: {
+    textAlign: 'center',
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingLeft: 8,
+    paddingRight: 8,
+    fontSize: 20,
+  },
+
+  fontSize_16: {
+    fontSize: 16
+  },
+
+  viewTextRegistration: {
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 8,
+    borderTopWidth: 0.5,
+    borderBottomWidth: 0.5,
+    borderColor: colors.borderColor,
+  },
+
+  viewTextRating: {
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 8,
+  }
 });
 
 export default styles;

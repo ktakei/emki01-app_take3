@@ -233,7 +233,16 @@
     "checkinSuccess": "I checked in!",
     "book": "Book",
     "confirmBook": "Do you want book this event?",
-    "bookingSuccess": "Booking success！"
+    "bookingSuccess": "Booking success！",
+    "cancelReservation": "Cancel reservation",
+    "reservationRefused": "Reservation refused",
+    "doYouWantToCancelTheEventReservation": "Do you want to cancel the event reservation?",
+    "iCanceledTheEventReservation": "I canceled the event reservation！",
+    "checkOut": "Check out",
+    "doYouWantToCheckout": "Do you want to check out?",
+    "checkedOut": "Checked out",
+    "eventRating": "Event rating",
+    "revenueRegistration": "Revenue registration"
   },
   "rateEvent": {
     "averageRate": "AverageRate",

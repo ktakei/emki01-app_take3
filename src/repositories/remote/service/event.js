@@ -23,6 +23,10 @@ const listCommentEvent = (id, params) => get(`${urls.COMMENTS_EVENT}/list-commen
 
 const addCommentEvent = params => post(`${urls.COMMENTS_EVENT}/add-comment`, params, {"Content-Type": 'application/json'});
 
+const unBooking = data => post(`${urls.EVENTS}/booking/remove`, data, {"Content-Type": 'application/json'});
+
+const checkout = data => post(`${urls.EVENTS}/checkout`, data, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -35,4 +39,6 @@ export {
   bookingList,
   listCommentEvent,
   addCommentEvent,
+  unBooking,
+  checkout
 };
