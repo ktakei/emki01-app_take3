@@ -46,7 +46,7 @@ export default function BookingEvents({ route, navigation }) {
   const FirstRoute = () => (
     <View style={{ flex: 1 }}>
       <FlatList
-        data={events.filter(item => item?.pivot?.pay === 0)}
+        data={events?.data?.filter(item => item?.pivot?.pay === 0)}
         renderItem={({item}) => (
           <Event
             hideIcon
@@ -63,7 +63,7 @@ export default function BookingEvents({ route, navigation }) {
   const SecondRoute = () => (
     <View style={{ flex: 1 }}>
       <FlatList
-        data={events.filter(item => item?.pivot?.pay === 1)}
+        data={events?.data?.filter(item => item?.pivot?.pay === 1)}
         renderItem={({item}) => (
           <Event
             hideIcon

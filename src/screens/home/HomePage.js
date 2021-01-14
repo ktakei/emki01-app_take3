@@ -67,11 +67,23 @@ function HomePage ({navigation}) {
               >
                 <Text>{i18n.t("bookingEvents.title")}</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={stylesItem.menuItem}>
-                <Text>参加イベント</Text>
+              <TouchableOpacity
+                style={stylesItem.menuItem}
+                onPress={() => {
+                  setMenuVisible(false);
+                  navigation.navigate("ListCheckinCheckout");
+                }}
+              >
+                <Text>{i18n.t('home.listCheckinCheckout')}</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={stylesItem.menuItem}>
-                <Text>キャンセルイベント</Text>
+              <TouchableOpacity
+                style={stylesItem.menuItem}
+                onPress={() => {
+                  setMenuVisible(false);
+                  navigation.navigate("CancelEvent");
+                }}
+              >
+                <Text>{i18n.t('home.cancelEvent')}</Text>
               </TouchableOpacity>
             </View>
           </Popover>
