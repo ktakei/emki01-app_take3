@@ -27,6 +27,8 @@ const unBooking = data => post(`${urls.EVENTS}/booking/remove`, data, {"Content-
 
 const checkout = data => post(`${urls.EVENTS}/checkout`, data, {"Content-Type": 'application/json'});
 
+const registerSales = params => post(`${urls.EVENTS}/register-sales`, params, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -40,5 +42,6 @@ export {
   listCommentEvent,
   addCommentEvent,
   unBooking,
-  checkout
+  checkout,
+  registerSales,
 };

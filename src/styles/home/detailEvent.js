@@ -180,7 +180,17 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 8,
     paddingLeft: 8,
-  }
+  },
+
+  marginRight_10: {
+    marginRight: 10,
+  },
+
+  menuItem: {
+    padding: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.grey
+  },
 });
 
 export default styles;

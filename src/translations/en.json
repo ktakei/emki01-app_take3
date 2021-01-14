@@ -294,5 +294,10 @@
     "loadMore": "Load more",
     "noChannel": "No channel",
     "messageNotify": "You have new message"
-  }
+  },
+  "SalesRegistration": "Sales registration",
+  "eventName": "event name",
+  "TotalSales": "Total sales",
+  "messSalesRegistrationComplete" : "Sales registration is complete.",
+  "PleaseEnterTotalSales" : "Please enter the total sales."
 }
