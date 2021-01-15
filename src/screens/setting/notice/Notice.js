@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, RefreshControl } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, RefreshControl, ActivityIndicator } from 'react-native';
 import moment from 'moment';
 import { useFocusEffect } from '@react-navigation/native';
 import {Badge} from 'react-native-paper';
@@ -8,8 +8,10 @@ import styles from '../../../styles/setting/notice';
 import { detail, getListNoticeAdmin } from '../../../repositories/remote/service/notice';
 import LoadingComponent from '../../../components/LoadingComponent';
 import { colors } from '../../../styles';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function Notice({ route, navigation}) {
+  let onEndReachedCalledDuringMomentum = true;
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -132,7 +134,19 @@ export default function Notice({ route, navigation}) {
         )}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
-        onEndReached={() => onLoadMore()}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        ListEmptyComponent={renderEmptyComponent}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
         refreshControl={(
           <RefreshControl
             refreshing={refreshing}

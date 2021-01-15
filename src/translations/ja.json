@@ -237,7 +237,7 @@
     "confirmBook": "イベントを予約しますか？",
     "bookingSuccess": "イベントを予約しました！",
     "cancelReservation": "予約をキャンセル",
-    "Reservation refused": "予約が拒否",
+    "reservationRefused": "予約が拒否",
     "doYouWantToCancelTheEventReservation": "イベント予約をキャンセルしますか？",
     "iCanceledTheEventReservation": "イベント予約をキャンセルしました！",
     "checkOut": "チェックアウト",

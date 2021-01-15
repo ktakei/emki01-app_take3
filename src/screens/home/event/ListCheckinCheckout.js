@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, FlatList, Text } from 'react-native';
+import { View, FlatList } from 'react-native';
 import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import colors from '../../../styles/colors';
 import { bookingList } from '../../../repositories/remote/service/event';
 import Event from './Event';
 import LoadingComponent from '../../../components/LoadingComponent';
 import i18n from '../../../translations';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function ListCheckinCheckout ({ navigation}) {
 
@@ -29,12 +30,6 @@ export default function ListCheckinCheckout ({ navigation}) {
       }
     }, []);
 
-  const renderEmptyData = () => (
-    <Text style={styles.dataNotFound}>
-      {i18n.t('dataNotFound')}
-    </Text>
-  );
-
   const FirstRoute = () => (
     <View style={{ flex: 1 }}>
       <FlatList
@@ -48,7 +43,7 @@ export default function ListCheckinCheckout ({ navigation}) {
           />
         )}
         keyExtractor={item => item.id.toString()}
-        ListEmptyComponent={renderEmptyData}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </View>
   );
@@ -66,6 +61,7 @@ export default function ListCheckinCheckout ({ navigation}) {
           />
         )}
         keyExtractor={item => item.id.toString()}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </View>
   );
@@ -97,12 +93,3 @@ export default function ListCheckinCheckout ({ navigation}) {
   );
 }
 
-const styles = StyleSheet.create({
-  dataNotFound: {
-    marginTop: 10,
-    alignItems: 'center',
-    fontSize: 18,
-    justifyContent: 'center',
-    textAlign: 'center',
-  },
-});

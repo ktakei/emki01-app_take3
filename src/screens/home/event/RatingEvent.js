@@ -8,21 +8,22 @@ import {
   FlatList,
   StatusBar,
   Keyboard,
-  RefreshControl,
+  RefreshControl, ActivityIndicator,
 } from 'react-native';
 import ViewMoreText from 'react-native-view-more-text';
 import moment from 'moment';
 import StarRating from 'react-native-star-rating';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import colors from '../../../styles/colors';
-import LoadingComponent from '../../../components/LoadingComponent';
 import i18n from '../../../translations';
 import InputText from '../../../components/TextInput';
 import styles from '../../../styles/home/ratingEvent';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 const listEventService = require('../../../repositories/remote/service/event');
 
 function RatingEvent ({ route }) {
+  let onEndReachedCalledDuringMomentum = true;
   const [loading, setLoading] = useState(false);
   const [starCount, setStarCount] = useState(0);
   const [modalVisible, setModalVisible] = useState(false);
@@ -170,12 +171,9 @@ function RatingEvent ({ route }) {
     </>
   )
 
-  const renderEmptyData = () => <Text style={styles.notData}>{i18n.t('rateEvent.dataNotFound')}</Text>;
-
   return (
     <>
       <StatusBar barStyle="dark-content" />
-      <LoadingComponent loading={loading} />
 
       <View style={styles.col_1_column}>
         <View style={styles.wrapperRate}>
@@ -195,9 +193,20 @@ function RatingEvent ({ route }) {
           data={dataCommentsEvent}
           renderItem={renderComments}
           keyExtractor={(item, index) => item.id.toString()}
-          ListEmptyComponent={renderEmptyData}
+          ListEmptyComponent={renderEmptyComponent}
+          onEndReached={() => {
+            if (!onEndReachedCalledDuringMomentum) {
+              onLoadMore();
+              onEndReachedCalledDuringMomentum = true;
+            }
+          }}
+          onMomentumScrollBegin={() => {
+            onEndReachedCalledDuringMomentum = false;
+          }}
+          ListFooterComponent={() =>
+            loading && <ActivityIndicator style={{paddingVertical: 20}} />
+          }
           onEndReachedThreshold={0.3}
-          onEndReached={() => onLoadMore()}
           refreshControl={(
             <RefreshControl
               refreshing={refreshing}
