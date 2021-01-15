@@ -141,14 +141,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 
-  notData: {
-    marginTop: 10,
-    alignItems: 'center',
-    fontSize: 18,
-    justifyContent: 'center',
-    textAlign: 'center',
-  },
-
   modalRaking: {
     backgroundColor: colors.white,
     padding: 10,

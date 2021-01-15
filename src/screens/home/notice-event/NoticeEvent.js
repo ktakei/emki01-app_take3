@@ -1,15 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, RefreshControl } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, RefreshControl, ActivityIndicator } from 'react-native';
 import moment from 'moment';
 import { useFocusEffect } from '@react-navigation/native';
 import {Badge} from 'react-native-paper';
 import AsyncStorage from '@react-native-community/async-storage';
 import styles from '../../../styles/setting/notice';
 import { getList } from '../../../repositories/remote/service/notice';
-import LoadingComponent from '../../../components/LoadingComponent';
 import { colors } from '../../../styles';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function NoticeEvent ({ navigation}) {
+  let onEndReachedCalledDuringMomentum = true;
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
@@ -122,7 +123,6 @@ export default function NoticeEvent ({ navigation}) {
 
   return (
     <>
-      <LoadingComponent loading={loading} />
       <FlatList
         contentContainerStyle={{paddingBottom: 30}}
         data={notifications}
@@ -131,7 +131,19 @@ export default function NoticeEvent ({ navigation}) {
         )}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
-        onEndReached={() => onLoadMore()}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListEmptyComponent={renderEmptyComponent}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
         refreshControl={(
           <RefreshControl
             refreshing={refreshing}

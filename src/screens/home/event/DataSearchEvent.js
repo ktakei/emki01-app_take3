@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Text, StyleSheet, FlatList, RefreshControl } from 'react-native';
-import i18n from '../../../translations';
+import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { getList } from '../../../repositories/remote/service/event';
-import LoadingComponent from '../../../components/LoadingComponent';
 import Event from './Event';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function DataSearchEvent ({ route, navigation }) {
+  let onEndReachedCalledDuringMomentum = true;
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
@@ -48,15 +48,8 @@ export default function DataSearchEvent ({ route, navigation }) {
     setEvents(newEvents.data);
   };
 
-  const renderEmptyData = () => (
-    <Text style={styles.notData}>
-      {i18n.t('rateEvent.dataNotFound')}
-    </Text>
-  );
-
   return (
     <>
-      <LoadingComponent loading={loading} />
       <FlatList
         data={events}
         renderItem={({item}) => (
@@ -66,10 +59,21 @@ export default function DataSearchEvent ({ route, navigation }) {
             hideIcon
           />
         )}
-        ListEmptyComponent={renderEmptyData}
+        ListEmptyComponent={renderEmptyComponent}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
-        onEndReached={() => onLoadMore()}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
         refreshControl={(
           <RefreshControl
             refreshing={refreshing}
@@ -81,12 +85,3 @@ export default function DataSearchEvent ({ route, navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
-  notData: {
-    marginTop: 10,
-    alignItems: 'center',
-    fontSize: 18,
-    justifyContent: 'center',
-    textAlign: 'center',
-  },
-});

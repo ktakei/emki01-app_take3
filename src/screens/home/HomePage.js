@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react';
-import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { Badge } from 'react-native-paper';
@@ -10,12 +10,13 @@ import messaging from '@react-native-firebase/messaging';
 import { VerticalContainer } from '../../styles/styledComponent';
 import Event from './event/Event';
 import { getList, addFavourite, removeFavourite } from '../../repositories/remote/service/event';
-import LoadingComponent from '../../components/LoadingComponent';
 import { colors } from '../../styles';
 import i18n from "../../translations";
 import { unreadCount } from '../../repositories/remote/service/notice';
+import renderEmptyComponent from '../../components/renderEmptyComponent';
 
 function HomePage ({navigation}) {
+  let onEndReachedCalledDuringMomentum = true;
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
@@ -136,6 +137,7 @@ function HomePage ({navigation}) {
       console.log('Notify handled in the foreground!', remoteMessage);
     });
   }, [notice]);
+
   useEffect(() => {
     unreadCount().then(res => {
       if (res.status === 200) {
@@ -222,7 +224,6 @@ function HomePage ({navigation}) {
 
   return (
     <VerticalContainer>
-      <LoadingComponent loading={loading} />
       <FlatList
         data={events}
         renderItem={({item}) => (
@@ -234,7 +235,19 @@ function HomePage ({navigation}) {
         )}
         keyExtractor={item => item.id.toString()}
         onEndReachedThreshold={0.3}
-        onEndReached={() => onLoadMore()}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListEmptyComponent={renderEmptyComponent}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
         refreshControl={(
           <RefreshControl
             refreshing={refreshing}

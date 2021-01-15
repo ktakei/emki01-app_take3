@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, FlatList } from 'react-native';
+import { FlatList } from 'react-native';
 import { getList } from '../../../repositories/remote/service/event';
 import Event from './Event';
 import LoadingComponent from '../../../components/LoadingComponent';
-import i18n from '../../../translations';
+import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function CancelEvent ({ navigation}) {
 
@@ -28,12 +28,6 @@ export default function CancelEvent ({ navigation}) {
     }
   };
 
-  const renderEmptyData = () => (
-    <Text style={styles.dataNotFound}>
-      {i18n.t('dataNotFound')}
-    </Text>
-  );
-
   return (
     <>
       <LoadingComponent loading={loading} />
@@ -48,18 +42,9 @@ export default function CancelEvent ({ navigation}) {
           />
           )}
         keyExtractor={item => item.id.toString()}
-        ListEmptyComponent={renderEmptyData}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  dataNotFound: {
-    marginTop: 10,
-    alignItems: 'center',
-    fontSize: 18,
-    justifyContent: 'center',
-    textAlign: 'center',
-  },
-});
