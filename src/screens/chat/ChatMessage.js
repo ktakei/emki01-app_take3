@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import database from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import i18n from '../../translations';
 import 'dayjs/locale/ja';
 import { colors } from '../../styles';
@@ -16,19 +17,51 @@ import { pushNotify } from '../../repositories/remote/service/chat';
 
 const authService = require('../../repositories/remote/service/authService');
 
-const PAGINATE = 1000;
+// const PAGINATE = 1000;
 
 export default function ChatMessage({ route, navigation }) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [loadEarlier, setLoadEarlier] = useState(false);
-  const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
+  // const [loadEarlier, setLoadEarlier] = useState(false);
+  // const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const channelData = route.params.data;
   const user = useSelector((state) => state.authReducer.user);
 
   useLayoutEffect(() => {
     navigation.setOptions({
       title: route?.params?.data?.title || '',
+      headerRight: () => (
+        <TouchableOpacity
+          style={{paddingRight: 10}}
+          onPress={() => {
+            Alert.alert(null, i18n.t('chat.confirmReport'),
+              [
+                {
+                  text: i18n.t('common.no'),
+                  onPress: () => {},
+                  style: "cancel"
+                },
+                {
+                  text: i18n.t('common.yes'),
+                  onPress: async () => {
+                    database()
+                      .ref('/reports')
+                      .push({
+                        channel: channelData.channelKey,
+                        user: user.id,
+                        createdAt: database().getServerTime(),
+                      })
+                      .then(() => Alert.alert(null, i18n.t('chat.reportSuccess')));
+                  }
+                }
+              ],
+              { cancelable: false }
+            );
+          }}
+        >
+          <MaterialIcons name="report" size={30} />
+        </TouchableOpacity>
+      ),
     });
   }, []);
 
@@ -40,9 +73,9 @@ export default function ChatMessage({ route, navigation }) {
       // .limitToLast(PAGINATE)
       .once('value')
       .then(snapshot => {
-        if (snapshot.numChildren() === PAGINATE) {
-          setLoadEarlier(true);
-        }
+        // if (snapshot.numChildren() === PAGINATE) {
+        //   setLoadEarlier(true);
+        // }
         const messagesData = [];
         snapshot.forEach(item => {
           messagesData.push({ ...item.val(), key: item.key });
@@ -165,9 +198,9 @@ export default function ChatMessage({ route, navigation }) {
                 // .limitToLast(PAGINATE)
                 .once('value')
                 .then(snapshot => {
-                  if (snapshot.numChildren() === PAGINATE) {
-                    setLoadEarlier(true);
-                  }
+                  // if (snapshot.numChildren() === PAGINATE) {
+                  //   setLoadEarlier(true);
+                  // }
                   const messagesData = [];
                   snapshot.forEach(item => {
                     messagesData.push({ ...item.val(), key: item.key });
@@ -281,32 +314,31 @@ export default function ChatMessage({ route, navigation }) {
             activityIndicatorColor={colors.darkYellow}
           />
         )}
-        loadEarlier={loadEarlier}
-        isLoadingEarlier={isLoadingEarlier}
-        onLoadEarlier={() => {
-          setIsLoadingEarlier(true);
-          database()
-            .ref(`messages/${channelData.channelKey}`)
-            .orderByKey()
-            .endAt(messages[0].key)
-            // .limitToLast(PAGINATE + 1)
-            .once('value')
-            .then(snapshot => {
-              if (snapshot.numChildren() < PAGINATE) {
-                setLoadEarlier(false);
-              }
-              const messagesData = [];
-              snapshot.forEach(item => {
-                messagesData.push({ ...item.val(), key: item.key });
-              });
-              messagesData.pop();
-              setMessages([...messagesData, ...messages]);
-              setIsLoadingEarlier(false);
-            });
-        }}
+        // loadEarlier={loadEarlier}
+        // isLoadingEarlier={isLoadingEarlier}
+        // onLoadEarlier={() => {
+        //   setIsLoadingEarlier(true);
+        //   database()
+        //     .ref(`messages/${channelData.channelKey}`)
+        //     .orderByKey()
+        //     .endAt(messages[0].key)
+        //     // .limitToLast(PAGINATE + 1)
+        //     .once('value')
+        //     .then(snapshot => {
+        //       if (snapshot.numChildren() < PAGINATE) {
+        //         setLoadEarlier(false);
+        //       }
+        //       const messagesData = [];
+        //       snapshot.forEach(item => {
+        //         messagesData.push({ ...item.val(), key: item.key });
+        //       });
+        //       messagesData.pop();
+        //       setMessages([...messagesData, ...messages]);
+        //       setIsLoadingEarlier(false);
+        //     });
+        // }}
         onLongPress={onLongPress}
         renderMessage={renderMessage}
-        extraData={messages}
       />
     </View>
   );

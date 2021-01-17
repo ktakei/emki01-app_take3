@@ -297,7 +297,9 @@
     "loadMore": "さらに表示",
     "noChannel": "該当データがありません",
     "messageNotify": "1件のメッセージ",
-    "messageDeleted": "削除しました。"
+    "messageDeleted": "削除しました。",
+    "confirmReport": "このユーザーを報告しますか？",
+    "reportSuccess": "報告、24時間以内に処理します！"
   },
   "SalesRegistration" : "売上登録",
   "eventName": "イベント名",
