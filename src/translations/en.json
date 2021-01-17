@@ -11,7 +11,8 @@
     "yes": "Yes",
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "pickerADate": "Picker a date"
+    "pickerADate": "Picker a date",
+    "delete": "Delete"
   },
   "loginScreen": {
     "kitchenCarOwner": "Kitchen car owner",
@@ -295,7 +296,8 @@
     "channelCreated": "Channel created!",
     "loadMore": "Load more",
     "noChannel": "No channel",
-    "messageNotify": "You have new message"
+    "messageNotify": "You have new message",
+    "messageDeleted": "Message deleted"
   },
   "SalesRegistration": "Sales registration",
   "eventName": "event name",

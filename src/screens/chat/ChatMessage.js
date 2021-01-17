@@ -1,14 +1,14 @@
-import React, { useLayoutEffect, useState, useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { GiftedChat, Send, Bubble, Time, LoadEarlier } from 'react-native-gifted-chat';
+import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message } from 'react-native-gifted-chat';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import { useSelector } from 'react-redux';
 import database from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
-import {v4 as uuidV4} from 'uuid';
+import { v4 as uuidV4 } from 'uuid';
 import i18n from '../../translations';
-import "dayjs/locale/ja";
+import 'dayjs/locale/ja';
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
@@ -37,7 +37,7 @@ export default function ChatMessage({ route, navigation }) {
     database()
       .ref(`messages/${channelData.channelKey}`)
       .orderByKey()
-      .limitToLast(PAGINATE)
+      // .limitToLast(PAGINATE)
       .once('value')
       .then(snapshot => {
         if (snapshot.numChildren() === PAGINATE) {
@@ -62,7 +62,7 @@ export default function ChatMessage({ route, navigation }) {
       .on('child_added', snapshot => {
         const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
         if (findMessageIndex === -1) {
-          setMessages([...messages, snapshot.val()]);
+          setMessages([...messages, { ...snapshot.val(), key: snapshot.key }]);
 
           if (snapshot.val()?.user?.id !== user.id) {
             database()
@@ -142,6 +142,54 @@ export default function ChatMessage({ route, navigation }) {
     });
   }, []);
 
+  const onLongPress = (context, message) => {
+    if (message.isHidden) return;
+    const options = [
+      i18n.t('common.delete'),
+      i18n.t('common.cancel'),
+    ];
+    const cancelButtonIndex = options.length - 1;
+    context.actionSheet().showActionSheetWithOptions({
+      options,
+      cancelButtonIndex,
+    },
+    (buttonIndex) => {
+      switch (buttonIndex) {
+        case 0:
+          database().ref(`messages/${channelData.channelKey}/${message.key}`)
+            .update({isHidden: true})
+            .then(() => {
+              database()
+                .ref(`messages/${channelData.channelKey}`)
+                .orderByKey()
+                // .limitToLast(PAGINATE)
+                .once('value')
+                .then(snapshot => {
+                  if (snapshot.numChildren() === PAGINATE) {
+                    setLoadEarlier(true);
+                  }
+                  const messagesData = [];
+                  snapshot.forEach(item => {
+                    messagesData.push({ ...item.val(), key: item.key });
+                  });
+                  setMessages(messagesData);
+                });
+            });
+          break;
+        default:
+          break;
+      }
+    });
+  };
+
+  const renderMessage = props => {
+    if (props?.currentMessage?.isHidden) {
+      const currentMessage = {...props.currentMessage, image: null, text: i18n.t('chat.messageDeleted')};
+      return <Message {...props} currentMessage={currentMessage} />;
+    }
+    return <Message {...props} />;
+  };
+
   return (
     <View style={styles.container}>
       <LoadingComponent loading={loading} />
@@ -198,10 +246,10 @@ export default function ChatMessage({ route, navigation }) {
             }}
             wrapperStyle={{
               left: {
-                backgroundColor: colors.aquamarineBlue,
+                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.aquamarineBlue,
               },
               right: {
-                backgroundColor: colors.yellow,
+                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.yellow,
               },
             }}
           />
@@ -241,7 +289,7 @@ export default function ChatMessage({ route, navigation }) {
             .ref(`messages/${channelData.channelKey}`)
             .orderByKey()
             .endAt(messages[0].key)
-            .limitToLast(PAGINATE + 1)
+            // .limitToLast(PAGINATE + 1)
             .once('value')
             .then(snapshot => {
               if (snapshot.numChildren() < PAGINATE) {
@@ -256,6 +304,9 @@ export default function ChatMessage({ route, navigation }) {
               setIsLoadingEarlier(false);
             });
         }}
+        onLongPress={onLongPress}
+        renderMessage={renderMessage}
+        extraData={messages}
       />
     </View>
   );

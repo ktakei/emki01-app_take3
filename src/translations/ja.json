@@ -11,7 +11,8 @@
     "yes": "はい",
     "cancel": "キャンセル",
     "confirm": "確認",
-    "pickerADate": "日付選択"
+    "pickerADate": "日付選択",
+    "delete": "削除"
   },
   "loginScreen": {
     "kitchenCarOwner": "キッチンカーオーナー",
@@ -295,7 +296,8 @@
     "channelCreated": "会話が始まる",
     "loadMore": "さらに表示",
     "noChannel": "該当データがありません",
-    "messageNotify": "1件のメッセージ"
+    "messageNotify": "1件のメッセージ",
+    "messageDeleted": "削除しました。"
   },
   "SalesRegistration" : "売上登録",
   "eventName": "イベント名",
