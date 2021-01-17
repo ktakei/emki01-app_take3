@@ -355,6 +355,8 @@ const styles = StyleSheet.create({
     borderColor: colors.grey,
     paddingLeft: 15,
     paddingRight: 15,
+    marginTop: 3,
+    marginBottom: 8,
     paddingTop: 8,
     marginRight: 10,
     lineHeight: 20,
