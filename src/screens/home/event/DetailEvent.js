@@ -268,7 +268,11 @@ export default function DetailEvent({ route, navigation }) {
         setCanShowCheckIn(false);
         Alert.alert(null, i18n.t("detailEvent.checkinSuccess"),
           [
-            { text: "OK", onPress: () => setLoading(false) }
+            { text: "OK", onPress: () => {
+                setLoading(false);
+                eventDetail();
+              }
+            }
           ],
           { cancelable: false }
         );

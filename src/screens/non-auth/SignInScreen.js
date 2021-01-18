@@ -19,6 +19,7 @@ import { asyncLoginAction } from '../../store/actions/authAction';
 import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
+import { navigate } from '../../store/actions/navigationActions';
 
 const SignInScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -63,6 +64,9 @@ const SignInScreen = ({ navigation }) => {
       if (!isInvalid()) {
         onSubmitting = false;
         await dispatch(asyncLoginAction({email, password}))
+        navigate('HomeTab', {
+          screen: 'HomePage'
+        });
       }
       await setIsLoading(false)
     });

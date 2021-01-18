@@ -45,7 +45,7 @@ export default function BottomTabs() {
   }, [user]);
 
   return (
-    <Tab.Navigator tabBarOptions={{style: {minHeight: 55, marginBottom: 5 }}}>
+    <Tab.Navigator tabBarOptions={{style: {minHeight: 55, marginBottom: 2 }}}>
       {tabNavigationData.map((item, idx) => (
         <Tab.Screen
           key={`tab_item${idx+1}`}
