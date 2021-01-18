@@ -80,7 +80,7 @@ export default function ChatMessage({ route, navigation }) {
         snapshot.forEach(item => {
           messagesData.push({ ...item.val(), key: item.key });
         });
-        setMessages(messagesData);
+        setMessages(messagesData.reverse());
       })
       .finally(() => {
         setLoading(false);
@@ -95,7 +95,7 @@ export default function ChatMessage({ route, navigation }) {
       .on('child_added', snapshot => {
         const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
         if (findMessageIndex === -1) {
-          setMessages([...messages, { ...snapshot.val(), key: snapshot.key }]);
+          setMessages([{ ...snapshot.val(), key: snapshot.key }, ...messages]);
 
           if (snapshot.val()?.user?.id !== user.id) {
             database()
@@ -205,7 +205,7 @@ export default function ChatMessage({ route, navigation }) {
                   snapshot.forEach(item => {
                     messagesData.push({ ...item.val(), key: item.key });
                   });
-                  setMessages(messagesData);
+                  setMessages(messagesData.reverse());
                 });
             });
           break;
@@ -229,7 +229,6 @@ export default function ChatMessage({ route, navigation }) {
       <GiftedChat
         placeholder="Aa"
         locale="ja"
-        inverted={false}
         messages={messages}
         renderAvatar={null}
         onSend={newMessages => onSendText(newMessages)}
