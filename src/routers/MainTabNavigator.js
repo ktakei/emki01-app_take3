@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Text } from 'react-native';
+import { Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useDispatch, useSelector } from 'react-redux';
@@ -45,7 +45,16 @@ export default function BottomTabs() {
   }, [user]);
 
   return (
-    <Tab.Navigator tabBarOptions={{style: {minHeight: 55, marginBottom: 2 }}}>
+    <Tab.Navigator
+      tabBarOptions={{
+        style: { height: 60 },
+        labelStyle: {
+          fontSize: 12,
+          marginBottom: Platform.OS === 'ios' ? 8 : 5,
+        },
+        activeTintColor: colors.yellow,
+      }}
+    >
       {tabNavigationData.map((item, idx) => (
         <Tab.Screen
           key={`tab_item${idx+1}`}
@@ -54,15 +63,9 @@ export default function BottomTabs() {
           options={{
             tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
             tabBarIcon: ({ focused }) => (
-              <Icon name={item.icon} size={30} color={focused ? colors.darkYellow : colors.gray} />
+              <Icon name={item.icon} size={35} color={focused ? colors.darkYellow : colors.gray} />
             ),
-            tabBarLabel: ({ focused }) => (
-              <Text
-                style={{ fontSize: 12, color: focused ? colors.darkYellow : colors.gray }}
-              >
-                {item.title}
-              </Text>
-            ),
+            tabBarLabel: item.title,
           }}
         />
       ))}

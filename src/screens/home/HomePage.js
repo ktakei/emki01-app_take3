@@ -145,6 +145,8 @@ function HomePage ({navigation}) {
       }
     });
     navigation.addListener('focus', () => {
+      setCanLoadMore(true);
+      setPage(1);
       unreadCount().then(res => {
         if (res.status === 200) {
           setNotice(res.data.count);
