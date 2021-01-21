@@ -10,8 +10,13 @@ export default function ChatItem({data}) {
   const navigation = useNavigation();
 
   return (
-    <Card onPress={() => navigation.navigate('ChatMessage', {data})}>
-      <Card.Content style={styles.cardContainer}>
+    <Card
+      onPress={() => {
+        if (data?.disabled) return;
+        navigation.navigate('ChatMessage', { data });
+      }}
+    >
+      <Card.Content style={[styles.cardContainer, { backgroundColor: data?.disabled && colors.grey } ]}>
         <View style={styles.contentContainer}>
           <View>
             <View style={styles.row}>
