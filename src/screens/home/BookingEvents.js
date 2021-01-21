@@ -8,6 +8,7 @@ import { colors } from '../../styles';
 import Event from './event/Event';
 import { bookingList } from '../../repositories/remote/service/event';
 import { detail } from '../../repositories/remote/service/notice';
+import renderEmptyComponent from '../../components/renderEmptyComponent';
 
 export default function BookingEvents({ route, navigation }) {
   const [loading, setLoading] = useState(false);
@@ -56,6 +57,7 @@ export default function BookingEvents({ route, navigation }) {
           />
         )}
         keyExtractor={item => item.id.toString()}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </View>
   );
@@ -72,6 +74,7 @@ export default function BookingEvents({ route, navigation }) {
           />
         )}
         keyExtractor={item => item.id.toString()}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </View>
   );

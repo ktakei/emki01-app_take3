@@ -5,7 +5,8 @@ import RadioForm from 'react-native-simple-radio-button';
 import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
 import moment from 'moment';
-import DatePicker from 'react-native-datepicker';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper, HorizontalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
@@ -31,6 +32,7 @@ const RegisterUserInformation = ({ navigation }) => {
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
+  const [birthdayVisibility, setBirthdayVisibility] = useState(false);
   const [name, setName] = useState('');
   const [furiName, setFuriName] = useState('');
   const [phone, setPhone] = useState('');
@@ -245,7 +247,7 @@ const RegisterUserInformation = ({ navigation }) => {
             info = {
               furigana: furiName,
               gender: selectGender,
-              birthday,
+              birthday: moment(birthday).format('YYYY-MM-DD'),
               address: streetAddress,
               occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
               ...info
@@ -294,6 +296,11 @@ const RegisterUserInformation = ({ navigation }) => {
       await dispatch(registerUserLoadingAction(false));
     })
   }
+
+  const handleConfirmBirthday = (date) => {
+    setBirthdayVisibility(false);
+    setBirthday(new Date(date));
+  };
 
   const renderInformationRegister = () => (
     <>
@@ -374,26 +381,30 @@ const RegisterUserInformation = ({ navigation }) => {
             </TextWrapper>
           </HorizontalContainer>
           <View style={styles.wrapperCheckbox} />
-          <DatePicker
-            style={styles.calendarStyles}
-            date={birthday}
+          <View style={{width: "100%"}}>
+            <InputText
+              disabled={false}
+              defaultValue={moment(birthday).format('YYYY-MM-DD')}
+            />
+            <Icon
+              name="calendar-o"
+              size={15}
+              style={{ position: 'absolute', right: 10, top: 18 }}
+              onPress={() => setBirthdayVisibility(true)}
+            />
+          </View>
+          <DateTimePickerModal
+            date={new Date(birthday)}
+            maximumDate={new Date()}
+            isVisible={birthdayVisibility}
             mode="date"
-            locale="ja"
-            placeholder="yyyy/mm/dd"
-            confirmBtnText="確認"
-            cancelBtnText="キャンセル"
             format="YYYY/MM/DD"
-            minDate="1900-01-01"
-            maxDate={currentDate}
-            customStyles={{
-              dateIcon: {
-                position: 'absolute',
-                right: 0,
-                top: 4,
-                marginLeft: 0
-              },
-            }}
-            onDateChange={setBirthday}
+            onConfirm={handleConfirmBirthday}
+            onCancel={() => setBirthdayVisibility(false)}
+            cancelTextIOS={i18n.t('common.cancel')}
+            confirmTextIOS={i18n.t('common.confirm')}
+            locale="ja"
+            headerTextIOS={i18n.t('common.pickerADate')}
           />
 
           <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
