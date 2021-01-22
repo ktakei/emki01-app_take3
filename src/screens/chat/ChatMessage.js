@@ -45,13 +45,25 @@ export default function ChatMessage({ route, navigation }) {
                   text: i18n.t('common.yes'),
                   onPress: async () => {
                     database()
+                      .ref(`users/${user.id}/${channelData.targetUser}`)
+                      .update({disabled: true})
+                      .then(() => {});
+                    database()
                       .ref('/reports')
                       .push({
                         channel: channelData.channelKey,
                         user: user.id,
                         createdAt: database().getServerTime(),
                       })
-                      .then(() => Alert.alert(null, i18n.t('chat.reportSuccess')));
+                      .then(() => Alert.alert(
+                        null,
+                        i18n.t('chat.reportSuccess'),
+                        [
+                          { text: "OK", onPress: () => navigation.goBack() }
+                        ],
+                        { cancelable: false }
+                        )
+                      );
                   }
                 }
               ],
