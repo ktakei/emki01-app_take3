@@ -32,7 +32,7 @@ export const asyncCheckEmailAction = (payload) => (dispatch) => {
   registerUserLoadingAction(true);
   return authService.registerUser(payload).then( async (res) => {
     if(res.errors.email) {
-      Alert.alert('', "このメールアドレスは既に登録済みです");
+      Alert.alert('', res.errors.email[0]);
     } else {
       dispatch(updateUserData(payload));
       dispatch(
