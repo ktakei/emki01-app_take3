@@ -55,19 +55,19 @@ export default function SearchEvent ({ route, navigation }) {
 
   const handleSearch = () => {
     const data = {
-      keyword: keyword,
+      keyword,
       start_date: dateTime,
       end_date: endDateTime,
       expired_date: recruitmentPeriod,
       address: venue,
       price_from: parseInt(priceFrom),
       price_to: parseInt(priceTo),
-      reserved: reserved,
+      reserved,
       under_reservation: underReservation,
       settled: Settled,
-      unsettled: unsettled,
-      participating: participating,
-      participated: participated
+      unsettled,
+      participating,
+      participated
     }
     navigation.navigate("DataSearchEvent", { data });
   }
@@ -159,7 +159,7 @@ export default function SearchEvent ({ route, navigation }) {
                   borderWidth={1}
                   borderColor={colors.colorDisabled}
                   title={i18n.t("searchEvent.release")}
-                  onPress={() => {console.log(2)}}
+                  onPress={() => setDateTime(null)}
                 />
               </View>
             </View>
@@ -208,7 +208,7 @@ export default function SearchEvent ({ route, navigation }) {
                   borderWidth={1}
                   borderColor={colors.colorDisabled}
                   title={i18n.t("searchEvent.release")}
-                  onPress={() => {console.log(3)}}
+                  onPress={() => setEndDateTime(null)}
                 />
               </View>
             </View>
@@ -257,7 +257,7 @@ export default function SearchEvent ({ route, navigation }) {
                   borderWidth={1}
                   borderColor={colors.colorDisabled}
                   title={i18n.t("searchEvent.release")}
-                  onPress={() => {console.log(4)}}
+                  onPress={() => setRecruitmentPeriod(null)}
                 />
               </View>
             </View>
