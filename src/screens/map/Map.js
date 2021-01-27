@@ -61,7 +61,7 @@ export default function Map({navigation}) {
           }}
           GooglePlacesDetailsQuery={{fields: 'geometry'}}
           query={{
-            key: 'AIzaSyCzgcD-5YDmeAmrBK8G9cX37tEIMVP6cyA',
+            key: 'AIzaSyAC5vctGyB4qetLm5Cjzsd9AWGrrEo1Crc',
             language: 'ja',
           }}
           styles={{

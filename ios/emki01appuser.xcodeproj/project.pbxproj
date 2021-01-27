@@ -613,7 +613,7 @@
 				CODE_SIGN_ENTITLEMENTS = "emki01appuser/出店場.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = 82G2JW4UD7;
 				HEADER_SEARCH_PATHS = (
@@ -626,7 +626,7 @@
 				);
 				INFOPLIST_FILE = emki01appuser/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -647,7 +647,7 @@
 				CODE_SIGN_ENTITLEMENTS = "emki01appuser/出店場.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 82G2JW4UD7;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -659,7 +659,7 @@
 				);
 				INFOPLIST_FILE = emki01appuser/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 1.0.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

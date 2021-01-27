@@ -20,7 +20,7 @@
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
   }
-  [GMSServices provideAPIKey:@"AIzaSyCzgcD-5YDmeAmrBK8G9cX37tEIMVP6cyA"];
+  [GMSServices provideAPIKey:@"AIzaSyAC5vctGyB4qetLm5Cjzsd9AWGrrEo1Crc"];
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
                                                    moduleName:@"emki01appuser"

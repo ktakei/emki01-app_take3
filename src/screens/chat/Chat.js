@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View, LayoutAnimation, Text, StyleSheet } from 'react-native';
-import database from '@react-native-firebase/database';
+import database, { firebase } from '@react-native-firebase/database';
 import { useSelector } from 'react-redux';
 import LoadingComponent from '../../components/LoadingComponent';
 import ChatItem from './ChatItem';
 import i18n from '../../translations';
 import { colors } from '../../styles';
+import configs, { appEnv } from '../../constants/configs';
+
+const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
 
 export default function Chat() {
   const [channels, setChannels] = useState([]);
@@ -16,7 +19,7 @@ export default function Chat() {
     let onValueChange = null;
     if (user) {
       setLoading(true);
-      onValueChange = database()
+      onValueChange = databaseInstance
         .ref(`users/${user.id}`)
         .orderByChild('lastMessageAt')
         .limitToFirst(1000)
@@ -43,7 +46,7 @@ export default function Chat() {
 
     return () => {
       if (user && onValueChange) {
-        database()
+        databaseInstance
           .ref(`users/${user.id}`)
           .off('value', onValueChange);
       }

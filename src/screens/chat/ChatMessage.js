@@ -4,7 +4,7 @@ import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message } from 'react-nati
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import { useSelector } from 'react-redux';
-import database from '@react-native-firebase/database';
+import database, { firebase } from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -12,12 +12,14 @@ import i18n from '../../translations';
 import 'dayjs/locale/ja';
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
-import configs from '../../constants/configs';
+import configs, { appEnv } from '../../constants/configs';
 import { pushNotify } from '../../repositories/remote/service/chat';
 
 const authService = require('../../repositories/remote/service/authService');
 
 // const PAGINATE = 1000;
+
+const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
 
 export default function ChatMessage({ route, navigation }) {
   const [messages, setMessages] = useState([]);
@@ -44,16 +46,16 @@ export default function ChatMessage({ route, navigation }) {
                 {
                   text: i18n.t('common.yes'),
                   onPress: async () => {
-                    database()
+                    databaseInstance
                       .ref(`users/${user.id}/${channelData.targetUser}`)
                       .update({disabled: true})
                       .then(() => {});
-                    database()
+                    databaseInstance
                       .ref('/reports')
                       .push({
                         channel: channelData.channelKey,
                         user: user.id,
-                        createdAt: database().getServerTime(),
+                        createdAt: databaseInstance.getServerTime(),
                       })
                       .then(() => Alert.alert(
                         null,
@@ -79,7 +81,7 @@ export default function ChatMessage({ route, navigation }) {
 
   useEffect(() => {
     setLoading(true);
-    database()
+    databaseInstance
       .ref(`messages/${channelData.channelKey}`)
       .orderByKey()
       // .limitToLast(PAGINATE)
@@ -100,17 +102,17 @@ export default function ChatMessage({ route, navigation }) {
   }, []);
 
   useEffect(() => {
-    const onChildAdd = database()
+    const onChildAdd = databaseInstance
       .ref(`messages/${channelData.channelKey}`)
       .orderByChild('createdAt')
-      .startAt(database().getServerTime().getTime())
+      .startAt(databaseInstance.getServerTime().getTime())
       .on('child_added', snapshot => {
         const findMessageIndex = messages.findIndex(item => item._id === snapshot.val()._id);
         if (findMessageIndex === -1) {
           setMessages([{ ...snapshot.val(), key: snapshot.key }, ...messages]);
 
           if (snapshot.val()?.user?.id !== user.id) {
-            database()
+            databaseInstance
               .ref(`users/${user.id}/${channelData.targetUser}`)
               .update({unread: false})
               .then(() => {});
@@ -119,30 +121,30 @@ export default function ChatMessage({ route, navigation }) {
       });
 
     return () =>
-      database()
+      databaseInstance
         .ref(`messages/${channelData.channelKey}`)
         .off('child_added', onChildAdd);
   }, [messages]);
 
   useEffect(() => {
-    database()
+    databaseInstance
       .ref(`users/${user.id}/${channelData.targetUser}`)
       .update({unread: false})
       .then(() => {});
   }, []);
 
   const send = useCallback(async (newMessage) => {
-    const newMessageRef = database()
+    const newMessageRef = databaseInstance
       .ref(`messages/${channelData.channelKey}`)
       .push();
     await newMessageRef.set(newMessage);
     const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
 
-    database()
+    databaseInstance
       .ref(`users/${user.id}/${channelData.targetUser}`)
       .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, title: channelData.title})
       .then(() => {});
-    database()
+    databaseInstance
       .ref(`users/${channelData.targetUser}/${user.id}`)
       .update({lastMessage: newMessage.text || null, lastMessageAt: -createdAt, unread: true, title: user.name || user.info.representative_name})
       .then(() => {});
@@ -201,10 +203,10 @@ export default function ChatMessage({ route, navigation }) {
     (buttonIndex) => {
       switch (buttonIndex) {
         case 0:
-          database().ref(`messages/${channelData.channelKey}/${message.key}`)
+          databaseInstance.ref(`messages/${channelData.channelKey}/${message.key}`)
             .update({isHidden: true})
             .then(() => {
-              database()
+              databaseInstance
                 .ref(`messages/${channelData.channelKey}`)
                 .orderByKey()
                 // .limitToLast(PAGINATE)
@@ -329,7 +331,7 @@ export default function ChatMessage({ route, navigation }) {
         // isLoadingEarlier={isLoadingEarlier}
         // onLoadEarlier={() => {
         //   setIsLoadingEarlier(true);
-        //   database()
+        //   databaseInstance
         //     .ref(`messages/${channelData.channelKey}`)
         //     .orderByKey()
         //     .endAt(messages[0].key)

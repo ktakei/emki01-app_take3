@@ -1,7 +1,10 @@
 import i18n from '../translations';
 
+const appEnv = 'dev';
+
 const configs = {};
-configs.HOST = 'https://emki.ml';
+configs.HOST = appEnv === 'prod' ? 'https://admin.syuttenba-kitchencar.com' : 'https://emki.ml';
+configs.FIREBASE_PROD_HOST = 'https://prod-kitchencar.firebaseio.com';
 configs.MAX_DISTANCE_CHECKIN = 200 // meters;
 
 configs.IMAGE_PICKER_OPTIONS = {
@@ -18,4 +21,5 @@ configs.IMAGE_PICKER_OPTIONS = {
   maxHeight: 1000,
 };
 
+export {appEnv};
 export default configs;

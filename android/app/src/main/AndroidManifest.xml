@@ -28,7 +28,7 @@
       <!-- You will only need to add this meta-data tag, but make sure it's a child of application -->
       <meta-data
               android:name="com.google.android.geo.API_KEY"
-              android:value="AIzaSyCzgcD-5YDmeAmrBK8G9cX37tEIMVP6cyA"
+              android:value="AIzaSyAC5vctGyB4qetLm5Cjzsd9AWGrrEo1Crc"
       />
 
       <!-- You will also only need to add this uses-library tag -->

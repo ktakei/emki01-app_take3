@@ -26,7 +26,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import GetLocation from 'react-native-get-location';
 import { v4 as uuidV4 } from 'uuid';
 import { useSelector } from 'react-redux';
-import database from '@react-native-firebase/database';
+import database, { firebase } from '@react-native-firebase/database';
 import StarRating from 'react-native-star-rating';
 import colors from '../../../styles/colors';
 import { TextWrapper } from '../../../styles/styledComponent';
@@ -45,8 +45,10 @@ import { InputTextElement } from '../../../styles/non-auth/registerUserInformati
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
 import calculateDistance from '../../../utils/map';
-import configs from '../../../constants/configs';
+import configs, { appEnv } from '../../../constants/configs';
 import { detail } from '../../../repositories/remote/service/notice';
+
+const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
 
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
@@ -104,7 +106,7 @@ export default function DetailEvent({ route, navigation }) {
               const channelKey = parseInt(user.id, 10) < parseInt(dataEvent.organizers.id, 10) ?
                 `${user.id}_${dataEvent.organizers.id}` :
                 `${dataEvent.organizers.id}_${user.id}`;
-              const channelData = await database().ref(`users/${user.id}/${dataEvent.organizers.id}`).once('value');
+              const channelData = await databaseInstance.ref(`users/${user.id}/${dataEvent.organizers.id}`).once('value');
               if (!channelData.exists()) {
                 const newMessage = {
                   _id: uuidV4(),
@@ -113,17 +115,17 @@ export default function DetailEvent({ route, navigation }) {
                   createdAt: database.ServerValue.TIMESTAMP,
                   user: {_id: user.id},
                 };
-                const newMessageRef = database()
+                const newMessageRef = databaseInstance
                   .ref(`messages/${channelKey}`)
                   .push();
                 await newMessageRef.set(newMessage);
                 const createdAt = (await newMessageRef.child('createdAt').once('value')).val();
 
-                database()
+                databaseInstance
                   .ref(`users/${user.id}/${dataEvent.organizers.id}`)
                   .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, title: dataEvent.organizers.name || dataEvent.organizers.info.representative_name})
                   .then(() => {});
-                database()
+                databaseInstance
                   .ref(`users/${dataEvent.organizers.id}/${user.id}`)
                   .set({lastMessage: newMessage.text, lastMessageAt: -createdAt, unread: true, title: user.name})
                   .then(() => {});

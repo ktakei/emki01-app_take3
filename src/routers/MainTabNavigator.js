@@ -4,13 +4,16 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import database from '@react-native-firebase/database';
+import database, { firebase } from '@react-native-firebase/database';
 import { colors } from '../styles';
 
 import tabNavigationData from './tabNavigationData';
 import { updateUnreadMessage } from '../store/actions/messageCountAction';
+import configs, { appEnv } from '../constants/configs';
 
 const Tab = createBottomTabNavigator();
+
+const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
 
 export default function BottomTabs() {
   const user = useSelector((state) => state.authReducer.user);
@@ -20,7 +23,7 @@ export default function BottomTabs() {
   useEffect(() => {
     let onValueChange = null;
     if (user) {
-      onValueChange = database()
+      onValueChange = databaseInstance
         .ref(`users/${user.id}`)
         .orderByChild('lastMessageAt')
         .limitToFirst(1000)
@@ -37,7 +40,7 @@ export default function BottomTabs() {
 
     return () => {
       if (user && onValueChange) {
-        database()
+        databaseInstance
           .ref(`users/${user.id}`)
           .off('value', onValueChange);
       }
