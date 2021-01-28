@@ -307,7 +307,9 @@ export default function DetailEvent({ route, navigation }) {
   }
 
   const onSubmit = () => {
-    if(!dataEvent?.myBooking) {
+    if ((Date.parse(new Date()) >= Date.parse(new Date(dataEvent?.end_date)))) {
+      Alert.alert('', '募集期限日が切れたため、参加できません！');
+    } else if(!dataEvent?.myBooking) {
       handleBooking()
     } else if (dataEvent?.myBooking?.pivot?.status === 0) {
       handleUnBooking()
