@@ -119,6 +119,8 @@ function RatingEvent ({ route }) {
     const res = await listEventService.addCommentEvent(data);
 
     if (res.status === 200){
+      setCanLoadMore(true);
+      setPage(1);
       getCommentsEvent().then(item => {
         setDataCommentsEvent(item.comments.data);
         setNameEvent(item.event.name);

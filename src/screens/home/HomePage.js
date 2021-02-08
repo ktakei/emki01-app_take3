@@ -126,9 +126,11 @@ function HomePage ({navigation}) {
   );
 
   useEffect(() => {
-    getEvents().then(data => {
-      setEvents(data);
-    });
+    navigation.addListener('focus', () => {
+      getEvents().then(data => {
+        setEvents(data);
+      });
+    })
   }, []);
 
   useEffect(() => {
