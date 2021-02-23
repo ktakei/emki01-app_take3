@@ -14,10 +14,11 @@ export default function CancelEvent ({ navigation}) {
     getEvents();
   }, []);
 
+  // eslint-disable-next-line consistent-return
   const getEvents = async () => {
     await setLoading(true);
     try {
-      const response = await getList({reject: true});
+      const response = await getList({cancel_registration: true});
       if (response.status === 200) {
         setEvents(response.data.data);
       }
