@@ -255,12 +255,25 @@ const selectAnotherEtcPicker =  async (imageId) => {
 }
 
 const onSubmit = async () => {
-  await dispatch(registerUserLoadingAction(true));
-  await delay(1000);
-  dispatch(updateImageData(dataImage));
-  userData.images = dataImage;
-  dispatch(asyncRegisterUserAction(userData))
-  await dispatch(registerUserLoadingAction(false));
+  Alert.alert(null, i18n.t('registerUser.confirmInformationRegisterUser'), [
+    {
+      text: i18n.t('common.cancel'),
+      onPress: () => {},
+      style: "cancel"
+    },
+    {
+      text: i18n.t('registerUser.makeNewRegistration'),
+      onPress: async () => {
+        await dispatch(registerUserLoadingAction(true));
+        await delay(1000);
+        dispatch(updateImageData(dataImage));
+        userData.images = dataImage;
+        dispatch(asyncRegisterUserAction(userData))
+        await dispatch(registerUserLoadingAction(false));
+      }
+    }],
+    { cancelable: false }
+  )
 }
 
   const othersCamera =  async (imageId) => {

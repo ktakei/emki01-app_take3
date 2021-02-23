@@ -46,7 +46,9 @@
     "accountRegistration": "account registration",
     "pleaseCheckTermsUse": "Please check the terms of use.",
     "iCanNotUploadAnImage": "I can't upload an image. Please upload again.",
-    "anErrorHasOccurred.": "An error has occurred. Please press the registration button again."
+    "anErrorHasOccurred.": "An error has occurred. Please press the registration button again.",
+    "confirmInformationRegisterUser": "Confirm information register User",
+    "makeNewRegistration": "make a new Registration"
   },
   "registerItem": {
     "next": "next",
