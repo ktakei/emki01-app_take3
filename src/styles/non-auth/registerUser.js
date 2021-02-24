@@ -97,7 +97,15 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     padding: 10
-  }
+  },
+
+  height_40: {
+    height: '40%',
+  },
+
+  marginRight_5: {
+    marginRight: 5
+  },
 });
 
 export const InputTextElement = styled.TextInput({

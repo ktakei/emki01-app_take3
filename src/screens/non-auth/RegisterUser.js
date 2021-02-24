@@ -7,6 +7,7 @@ import {
   StatusBar,
   Platform,
   Keyboard,
+  ScrollView,
 } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import CheckBox from 'react-native-check-box';
@@ -30,6 +31,9 @@ function RegisterUser () {
 
   const [isSelected, setIsSelected] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+
+  const [checkPrecautions, setCheckPrecautions] = useState(false);
+  const [modalPrecautions, setModalPrecautions] = useState(false);
 
   const [mailAddress, setMailAddress] = useState('');
   const [password, setPassword] = useState('');
@@ -145,7 +149,7 @@ function RegisterUser () {
 
           <View style={styles.checkboxContainer}>
             <CheckBox
-              style={{marginRight: 5}}
+              style={styles.marginRight_5}
               checkBoxColor={colors.lightBlue}
               onClick={() => setIsSelected(!isSelected)}
               isChecked={isSelected}
@@ -163,6 +167,27 @@ function RegisterUser () {
             </TouchableOpacity>
           </View>
 
+          <View style={styles.checkboxContainer}>
+            <CheckBox
+              style={styles.marginRight_5}
+              checkBoxColor={colors.lightBlue}
+              onClick={() => setCheckPrecautions(!checkPrecautions)}
+              isChecked={checkPrecautions}
+            />
+            <TouchableOpacity
+              style={styles.alignSelf_start}
+              onPress={() => setModalPrecautions(true)}
+            >
+              <TextWrapper
+                textDecorationLine="underline"
+                marginTop={Platform.OS === 'ios' ? 5 : 2}
+                color={colors.colorButtonBack}
+              >
+                {i18n.t('registerUser.precautions')}
+              </TextWrapper>
+            </TouchableOpacity>
+          </View>
+
         </VerticalContainer>
         <View style={styles.wrapperSteps} />
       </KeyboardAwareScrollView>
@@ -176,8 +201,8 @@ function RegisterUser () {
             isArrowRight
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={!isSelected || isLoading ? colors.colorDisabled : colors.lightBlue}
-            disabled={!isSelected || isLoading}
+            backgroundColor={!isSelected || !checkPrecautions || isLoading ? colors.colorDisabled : colors.lightBlue}
+            disabled={!isSelected || !checkPrecautions || isLoading}
           />
         </View>
       </View>
@@ -186,6 +211,39 @@ function RegisterUser () {
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
       />
+
+      <Modal
+        animationType="none"
+        transparent
+        visible={modalPrecautions}
+      >
+        <View style={styles.centeredView}>
+          <View style={[styles.modalView, styles.height_40]}>
+            <ScrollView>
+              <Text style={styles.textTermsOfService}>
+                {i18n.t('registerUser.precautions')}
+              </Text>
+              <Text>
+                {'   '}①　営業許可書に記載されている営業所所在地と
+                活動場情報が照合できない場合に、新規登録
+                を拒否することがあります
+                {'\n'}{'\n'}
+                {'   '}②　登録頂いた活動場の「都道府県」イベントのみ
+                閲覧できます。
+              </Text>
+            </ScrollView>
+
+            <TouchableOpacity
+              style={{ ...styles.openButton }}
+              onPress={() => { setModalPrecautions(false) }}
+            >
+              <Text style={styles.textStyle}>
+                OK
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
     </>
   );
