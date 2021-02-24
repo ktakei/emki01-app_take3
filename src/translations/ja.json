@@ -48,7 +48,8 @@
     "iCanNotUploadAnImage": "画像をアップロードできません。もう一度アップロードしてください。",
     "anErrorHasOccurred": "エラーが発生しました。もう一度登録ボタンを押してください。",
     "confirmInformationRegisterUser": "次のステップで新規登録完了となります。入力内容にお間違いがないようご確認をお願い致します。",
-    "makeNewRegistration": "新規登録を行う"
+    "makeNewRegistration": "新規登録を行う",
+    "precautions": "注意事項"
   },
   "registerItem": {
     "next": "次へ",
