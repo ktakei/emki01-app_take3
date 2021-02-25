@@ -49,6 +49,60 @@ const styles = StyleSheet.create({
   alignItems_center: {
     alignItems: 'center',
   },
+  wrapperTitle: {
+    display: 'flex', flexDirection: 'row',
+    marginTop: 20
+  },
+  verticalLine:{
+    height: "100%",
+    width: 3,
+    backgroundColor: colors.blue,
+  },
+  wrapperItem: {
+    display: 'flex',
+    flexDirection: 'row',
+    marginTop: 8,
+    alignItems: 'center',
+    flex: 1,
+  },
+  wrapperImg: {
+    marginLeft: 5,
+    marginRight: 8,
+    backgroundColor: '#e7e7e7',
+    width: 40,
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  wrapperImgFooter: {
+    marginLeft: 5,
+    marginRight: 8,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: colors.blue,
+    borderRadius: 20
+  },
+  iconDelete: {
+    padding: 2,
+    paddingBottom:0,
+    position: 'absolute',
+    left: 80,
+    top: 0,
+    borderWidth: 2,
+    borderColor: colors.colorDisabled,
+    textAlign: 'center',
+    borderRadius: 10,
+    backgroundColor: colors.white
+  },
+  imageStyle: {
+    width: 100,
+    height: 80,
+    position: 'relative',
+    marginTop: 10
+  },
 });
 
 export const InputTextElement = styled.TextInput({
