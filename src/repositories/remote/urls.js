@@ -19,6 +19,7 @@ const urls = {
   NOTIFICATIONS: `${API_URL}/notifications`,
   FCM_PUSH: `${API_URL}/fcm-push`,
   COMMENTS_EVENT: `${API_URL}/comments/event`,
+  DOMAIN_IMG: `${configs.HOST}/storage/images`,
 };
 
 export default urls;

@@ -4,10 +4,13 @@ import {
   StatusBar,
   StyleSheet,
   Keyboard,
+  Image,
+  Alert,
 } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import ImagePicker from 'react-native-image-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
@@ -19,17 +22,23 @@ import provinces from '../../constants/provinces';
 import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
+import url from '../../repositories/remote/urls';
+import configs from '../../constants/configs';
+
+const authService = require('../../repositories/remote/service/authService');
 
 function RegisterActivityField({ route, navigation }){
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
-  const [selectIndividual] = useState(route.params.individual);
+  const [selectIndividual] = useState(0);
   const [addresses, setAddresses] = useState([{
     zip_code: '',
     province: null,
     district: '',
+    images: [],
+    url_Img: [],
   }]);
   const [messageError, setMessageError] = useState('');
   const [district, setDistrict] = useState('');
@@ -37,6 +46,43 @@ function RegisterActivityField({ route, navigation }){
   const [province, setProvince] = useState('');
 
   let onSubmitting = false;
+
+  const pickerImage = () => {
+    return new Promise(((resolve, reject) => {
+      ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, (response) => {
+          if (response.didCancel) {
+              reject('User cancelled image picker');
+          } else if (response.error) {
+              reject('ImagePicker Error: ', response.error);
+          } else if (response.camera) {
+              reject('User tapped custom button: ', response.camera);
+          } else {
+              resolve(response);
+          }
+      })
+  }))
+};
+
+const selectImage =  async (index) => {
+  await dispatch(registerUserLoadingAction(true));
+  const data = await pickerImage();
+  const file = {
+      name: data.fileName || Math.random().toString(36).substring(7),
+      type: data.type,
+      uri: data.uri
+  }
+  const response = await authService.uploadImg({file});
+  await dispatch(registerUserLoadingAction(false));
+  if (response.status === 200) {
+    const copyAddresses = [...addresses];
+    const editingAddress = copyAddresses[index];
+    editingAddress.images.push(response.data.id);
+    editingAddress.url_Img.push(response.data);
+    setAddresses(copyAddresses);
+  } else {
+    Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
+  }
+}
 
   const isInvalid = () => {
     let isError = false;
@@ -46,6 +92,11 @@ function RegisterActivityField({ route, navigation }){
       if (addresses[i].zip_code === '') {
         setZipCode('郵便番号を入力してください。')
         validationInputErrors.zipCode = '郵便番号を入力してください。';
+        isError = true;
+      }
+
+      if (addresses[i].url_Img.length <= 0) {
+        validationInputErrors.messageImageError = '営業許可証 を選択してください。';
         isError = true;
       }
 
@@ -159,6 +210,58 @@ function RegisterActivityField({ route, navigation }){
                       />
                     )}
                   </View>
+
+                  <View style={styles.wrapperTitle}>
+                    <View
+                      style={styles.verticalLine}
+                    />
+                    <TextWrapper marginTop="0" fontWeight="bold" fontSize="16" textAlign="left">
+                      {i18n.t('certificateUpload.attachmentBusinessPermit')}
+                      <TextWrapper color={colors.red}>※</TextWrapper>
+                    </TextWrapper>
+                  </View>
+                  {addresses[index].url_Img.map(image => (
+                    <View style={styles.wrapperItem}>
+                      <Image
+                        style={styles.imageStyle}
+                        source={{uri: `${url.DOMAIN_IMG}/${image.filename}.${image.extension}`}}
+                      />
+                      <Icon
+                        style={styles.iconDelete}
+                        name="times"
+                        size={20}
+                        color={colors.colorDisabled}
+                        onPress={() => {
+                          const copyAddresses = [...addresses];
+                          const editingAddress = copyAddresses[index];
+                          const indexImg = editingAddress.url_Img.indexOf(image);
+                          const indexIdImg = editingAddress.images.indexOf(image.id);
+                          if (indexImg !== -1 && indexIdImg !== -1) {
+                            editingAddress.url_Img.splice(indexImg, 1);
+                            editingAddress.images.splice(indexIdImg, 1);
+                          } 
+                          setAddresses(copyAddresses);
+                        }}
+                      />
+                    </View>
+                  ))}
+                  {addresses[index].url_Img.length < 5 && (
+                  <View style={styles.wrapperItem}>
+                    <View style={styles.wrapperImgFooter}>
+                      <Icon onPress={() => selectImage(index)} name="camera-retro" size={20} color={colors.blue} />
+                    </View>
+                    <View style={styles.col_1}>
+                      <TextWrapper fontSize="16" marginTop="0" textAlign="left">
+                        {i18n.t('certificateUpload.selectBusinessPermit')}
+                      </TextWrapper>
+                    </View>
+                  </View>
+                  )}
+
+                  {messageError.messageImageError && item.url_Img.length <= 0 ? (
+                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{messageError.messageImageError}</TextWrapper>
+                  ) : null}
+
                   <TextWrapper marginTop='20' fontSize="16" textAlign='left' fontWeight="bold">
                     {i18n.t('registerActivityField.postalCode')}
                     <TextWrapper color={colors.red}> ※</TextWrapper>
@@ -243,6 +346,8 @@ function RegisterActivityField({ route, navigation }){
                       zip_code: '',
                       province: null,
                       district: '',
+                      images: [],
+                      url_Img: [],
                     });
                     setAddresses(copyAddresses);
                   }}
