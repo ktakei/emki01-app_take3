@@ -47,10 +47,20 @@ function registerUser(data) {
   return post(urls.REGISTER_USER, data, requestHeaders);
 }
 
+const uploadImg = (params) => {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.MULTIPART_FORMDATA,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY,
+    [headersConst.ACCEPT]: headersConst.APPLICATION_JSON
+  };
+  return post(urls.UPLOAD_IMAGE, params, requestHeaders);
+}
+
 module.exports = {
   login,
   resetPassword,
   logout,
   uploadImage,
   registerUser,
+  uploadImg,
 };

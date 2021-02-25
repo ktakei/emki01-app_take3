@@ -39,7 +39,6 @@ function CertificateUpload({ route }){
   const [attachmentCertificate, setAttachmentCertificate] = useState([]);
   const [selectRegister, setSelectRegister] = useState([]);
   const [selectVehicleInspection, setSelectVehicleInspection] = useState([]);
-  const [selectBusinessPermit, setSelectBusinessPermit] = useState([]);
   const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState([]);
   const [selectPLInsurance, setSelectPLInsurance] = useState([]);
 
@@ -63,7 +62,6 @@ function CertificateUpload({ route }){
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
       || (attachmentCertificate.length > 0 && selectRegister.length > 0))
       && selectVehicleInspection.length > 0
-      && selectBusinessPermit.length > 0
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
@@ -81,7 +79,6 @@ function CertificateUpload({ route }){
     attachmentCertificate,
     selectRegister,
     selectVehicleInspection,
-    selectBusinessPermit,
     chooseFoodHygieneOfficer,
     faceOwnerOrSeller,
     carPhoto,
@@ -167,20 +164,6 @@ const selectVehicleInspectionPicker =  async (imageId) => {
 
   } else {
     setSelectVehicleInspection(selectVehicleInspection.concat(data));
-  }
-}
-
-const selectBusinessPermitPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_business', imageId);
-
-  if (imageId && data) {
-    const imageData = [...selectBusinessPermit];
-    const dataIndex = selectBusinessPermit.findIndex(item => item.id === imageId);
-    imageData[dataIndex] = data;
-    setSelectBusinessPermit(imageData);
-
-  } else {
-    setSelectBusinessPermit(selectBusinessPermit.concat(data));
   }
 }
 
@@ -626,50 +609,6 @@ const onSubmit = async () => {
               )}
 
               {/* 4 */}
-              <View style={styles.wrapperTitle}>
-                <View
-                  style={styles.verticalLine}
-                />
-                <TextWrapper marginTop="0" fontSize="16" textAlign="left">
-                  {i18n.t('certificateUpload.attachmentBusinessPermit')}
-                  <TextWrapper color={colors.red}>※</TextWrapper>
-                </TextWrapper>
-              </View>
-
-              {selectBusinessPermit.map(image => (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectBusinessPermitPicker(image.id)}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: image.uri}}
-                    />
-                  </TouchableOpacity>
-                  <Icon
-                    style={styles.iconDelete}
-                    name="times"
-                    size={20}
-                    color={colors.colorDisabled}
-                    onPress={() => {
-                      setSelectBusinessPermit(selectBusinessPermit.filter(item => item.id !== image.id));
-                      const data = {...dataImage};
-                      delete data[image.id];
-                      setDataImage(data);
-                    }}
-                  />
-                </View>
-              ))}
-              {selectBusinessPermit.length < 3 && (
-                <View style={styles.wrapperItem}>
-                  <View style={styles.wrapperImgFooter}>
-                    <Icon onPress={() => selectBusinessPermitPicker()} name="camera-retro" size={20} color={colors.blue} />
-                  </View>
-                  <View style={styles.col_1}>
-                    <TextWrapper fontSize="16" marginTop="0" textAlign="left">
-                      {i18n.t('certificateUpload.selectBusinessPermit')}
-                    </TextWrapper>
-                  </View>
-                </View>
-              )}
 
               {/* 5 */}
               <View style={styles.wrapperTitle}>
