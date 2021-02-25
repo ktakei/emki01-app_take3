@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import ImagePicker from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { useDispatch, useSelector } from 'react-redux';
+import RadioForm from 'react-native-simple-radio-button';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/non-auth/certificateUpload';
@@ -25,6 +26,8 @@ import {
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
 import delay from '../../utils/delay';
+import common from '../../constants/common';
+import InputText from '../../components/TextInput';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -51,6 +54,9 @@ function CertificateUpload({ route }){
 
   const [canNext, setCanNext] = useState(false);
 
+  const [vehicle, SetVehicle] = useState(0);
+  const [bodyNumber, setBodyNumber] = useState('');
+
   const [individual] = useState(route.params.selectIndividual);
 
   useEffect(() => {
@@ -61,6 +67,8 @@ function CertificateUpload({ route }){
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
+      && bodyNumber !== ''
+      && bodyNumber.length < 256
     ) {
       setCanNext(true);
     } else {
@@ -78,7 +86,8 @@ function CertificateUpload({ route }){
     faceOwnerOrSeller,
     carPhoto,
     selectPLInsurance,
-    Others
+    Others,
+    bodyNumber
   ]);
 
   const pickerImage = (position, imageId) => new Promise(((resolve, reject) => {
@@ -549,26 +558,59 @@ const onSubmit = async () => {
               </View>
 
               {selectVehicleInspection.map(image => (
-                <View style={styles.wrapperItem}>
-                  <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker(image.id)}>
-                    <Image
-                      style={styles.imageStyle}
-                      source={{uri: image.uri}}
+                <>
+                  <View style={styles.wrapperItem}>
+                    <View style={styles.wrapperItem}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => selectVehicleInspectionPicker(image.id)}>
+                        <Image
+                          style={styles.imageStyle}
+                          source={{uri: image.uri}}
+                        />
+                      </TouchableOpacity>
+                      <Icon
+                        style={styles.iconDelete}
+                        name="times"
+                        size={20}
+                        color={colors.colorDisabled}
+                        onPress={() => {
+                          setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
+                          const data = {...dataImage};
+                          delete data[image.id];
+                          setDataImage(data);
+                        }}
+                      />
+                    </View>
+
+                    <View style={styles.col_2}>
+                      <RadioForm
+                        style={[styles.alignItems_center, styles.marginTop_10]}
+                        buttonSize={16}
+                        selectedButtonColor={colors.lightBlue}
+                        selectedLabelColor={colors.lightBlue}
+                        labelStyle={styles.fontSize_16}
+                        buttonColor={colors.colorDisabled}
+                        labelColor={colors.colorDisabled}
+                        radio_props={common.vehicleInspectionCertificate}
+                        initial={0}
+                        labelHorizontal
+                        onPress={(item) => SetVehicle(item)}
+                      />
+                    </View>
+                  </View>
+
+                  <View style={[styles.col_1, styles.marginTop_10]}>
+                    <TextWrapper marginTop="0" fontSize="15" textAlign="left">
+                      {i18n.t('certificateUpload.bodyNumber')}
+                      <TextWrapper color={colors.red}>※</TextWrapper>
+                    </TextWrapper>
+                    <InputText
+                      autoCapitalize="none"
+                      value={bodyNumber}
+                      onChangeText={text => setBodyNumber(text.replace(/\s/g, ''))}
+                      // error={bodyNumber.email}
                     />
-                  </TouchableOpacity>
-                  <Icon
-                    style={styles.iconDelete}
-                    name="times"
-                    size={20}
-                    color={colors.colorDisabled}
-                    onPress={() => {
-                      setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
-                      const data = {...dataImage};
-                      delete data[image.id];
-                      setDataImage(data);
-                    }}
-                  />
-                </View>
+                  </View>
+                </>
               ))}
               {selectVehicleInspection.length < 3 && (
                 <View style={styles.wrapperItem}>

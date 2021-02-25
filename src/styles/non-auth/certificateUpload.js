@@ -9,6 +9,9 @@ const styles = StyleSheet.create({
   col_1: {
     flex: 1,
   },
+  col_2: {
+    flex: 2,
+  },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
     backgroundColor: colors.yellow,
@@ -101,6 +104,12 @@ const styles = StyleSheet.create({
   },
   alignItems_center: {
     alignItems: 'center',
+  },
+  fontSize_16: {
+    fontSize: 16,
+  },
+  marginTop_10: {
+    marginTop: 10,
   },
 });
 

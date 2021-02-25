@@ -170,7 +170,9 @@
     "Other": "Other",
     "keyword": "keyword",
     "EntryField": "Entry field",
-    "next": "next"
+    "next": "next",
+    "bodyVehicle": "Body vehicle",
+    "towingVehicle": "Towing vehicle"
   },
   "certificateUpload": {
     "attachmentOfID": "Attachment of ID",
@@ -195,7 +197,8 @@
     "carPhoto": "Car photo (kitchen car photo)",
     "pleaseSelectCarVerification": "Please select car verification",
     "photosToUseOnYourAccount": "Photos to use on your account",
-    "othersUpTo3PhotosCanBeUploaded": "Others (up to 3 photos can be uploaded)"
+    "othersUpTo3PhotosCanBeUploaded": "Others (up to 3 photos can be uploaded)",
+    "bodyNumber": "body number"
   },
   "pickerImageOptions": {
     "title": "Select a Photo",
@@ -234,7 +237,7 @@
   "detailEvent": {
     "checkIn": "Checkin",
     "confirmCheckin": "Do you want checkin?",
-    "locationCheckinInvalid": "Check in within a radius of 100m from the event!",
+    "locationCheckinInvalid": "Check in within a radius of 200m from the event!",
     "dateCheckinInvalid": "I can't check in because the event hasn't happened yet!",
     "checkinSuccess": "I checked in!",
     "book": "Book",
