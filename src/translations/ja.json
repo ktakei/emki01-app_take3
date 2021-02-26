@@ -49,7 +49,8 @@
     "anErrorHasOccurred": "エラーが発生しました。もう一度登録ボタンを押してください。",
     "confirmInformationRegisterUser": "次のステップで新規登録完了となります。入力内容にお間違いがないようご確認をお願い致します。",
     "makeNewRegistration": "新規登録を行う",
-    "precautions": "注意事項"
+    "precautions": "注意事項",
+    "iAgreeWithTheNotes": "注意事項に同意します。"
   },
   "registerItem": {
     "next": "次へ",
@@ -170,7 +171,9 @@
     "Other": "その他",
     "keyword": "キーワード",
     "EntryField": "記入欄",
-    "next": "次へ"
+    "next": "次へ",
+    "bodyVehicle": "本体車両",
+    "towingVehicle": "牽引車両 "
   },
   "certificateUpload": {
     "attachmentOfID": " 身分証明書の添付",
@@ -195,7 +198,8 @@
     "carPhoto": "車の写真（キッチンカー写真）",
     "pleaseSelectCarVerification": "車検証を選択してください",
     "photosToUseOnYourAccount": "プロフィール用　画像アップロード",
-    "othersUpTo3PhotosCanBeUploaded": "その他（3枚までアップロードできる）"
+    "othersUpTo3PhotosCanBeUploaded": "その他（3枚までアップロードできる）",
+    "bodyNumber": "車体のナンバー（ナンバープレート番号）"
   },
   "pickerImageOptions": {
     "title": "写真を選択",
