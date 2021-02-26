@@ -62,7 +62,6 @@ function CertificateUpload({ route }){
     if (bodyNumber.length > 0) {
       // eslint-disable-next-line array-callback-return
       bodyNumber.map((value) => {
-        console.log(value, 'value')
         if (value !== '') {
           setAValueInput(true);
         } else {
