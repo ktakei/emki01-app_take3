@@ -183,7 +183,7 @@ function RegisterUser () {
                 marginTop={Platform.OS === 'ios' ? 5 : 2}
                 color={colors.colorButtonBack}
               >
-                {i18n.t('registerUser.precautions')}
+                {i18n.t('registerUser.iAgreeWithTheNotes')}
               </TextWrapper>
             </TouchableOpacity>
           </View>
@@ -224,12 +224,9 @@ function RegisterUser () {
                 {i18n.t('registerUser.precautions')}
               </Text>
               <Text>
-                {'   '}①　営業許可書に記載されている営業所所在地と
-                活動場情報が照合できない場合に、新規登録
-                を拒否することがあります
+                {'   '}①　営業許可書に記載されている営業所所在地と活動場情報が照合できない場合に、新規登録を拒否することがあります。
                 {'\n'}{'\n'}
-                {'   '}②　登録頂いた活動場の「都道府県」イベントのみ
-                閲覧できます。
+                {'   '}②　登録頂いた活動場の「都道府県」イベントのみ閲覧できます。
               </Text>
             </ScrollView>
 

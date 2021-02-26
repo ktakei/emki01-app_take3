@@ -60,18 +60,7 @@ const numberOfHouseholds = [
   { label: i18n.t('registerUserInformation.threePersons'), value: 3 },
   { label: i18n.t('registerUserInformation.fourPeople'), value: 4 },
   { label: i18n.t('registerUserInformation.fiveOrMore'), value: 5 },
-];
-
-const vehicleInspectionCertificate = [
-  {
-    label: i18n.t('registerUserInformation.bodyVehicle'),
-    value: 0
-  },
-  {
-    label: i18n.t('registerUserInformation.towingVehicle'),
-    value: 1
-  }
-];
+]
 
 const common = {
   individualOrCorporation,
@@ -79,8 +68,7 @@ const common = {
   annualIncomeInformation,
   genderData,
   yourIdentityData,
-  numberOfHouseholds,
-  vehicleInspectionCertificate,
+  numberOfHouseholds
 };
 
 export default common;

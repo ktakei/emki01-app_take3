@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
   },
   col_2: {
     flex: 2,
+    marginLeft: 40,
   },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
@@ -110,6 +111,26 @@ const styles = StyleSheet.create({
   },
   marginTop_10: {
     marginTop: 10,
+  },
+  viewRadio: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+  },
+  radioForm: {
+    height: 24,
+    width: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 5,
+  },
+  checked: {
+    height: 12,
+    width: 12,
+    borderRadius: 6,
+    backgroundColor: colors.lightBlue,
   },
 });
 

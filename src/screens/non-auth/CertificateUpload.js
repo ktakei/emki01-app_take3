@@ -5,13 +5,13 @@ import {
   TouchableOpacity,
   Image,
   Alert,
+  Text,
 } from 'react-native';
 import _ from 'lodash';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import ImagePicker from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { useDispatch, useSelector } from 'react-redux';
-import RadioForm from 'react-native-simple-radio-button';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/non-auth/certificateUpload';
@@ -26,7 +26,6 @@ import {
 import LoadingComponent from '../../components/LoadingComponent';
 import configs from '../../constants/configs';
 import delay from '../../utils/delay';
-import common from '../../constants/common';
 import InputText from '../../components/TextInput';
 
 const authService = require('../../repositories/remote/service/authService');
@@ -53,10 +52,25 @@ function CertificateUpload({ route }){
 
   const [canNext, setCanNext] = useState(false);
 
-  const [vehicle, SetVehicle] = useState(0);
-  const [bodyNumber, setBodyNumber] = useState('');
+  const [valueInput, setAValueInput] = useState(false);
+  const [vehicle, setVehicle] = useState([]);
+  const [bodyNumber, setBodyNumber] = useState([]);
 
   const [individual] = useState(route.params.selectIndividual);
+
+  useEffect(() => {
+    if (bodyNumber.length > 0) {
+      // eslint-disable-next-line array-callback-return
+      bodyNumber.map((value) => {
+        console.log(value, 'value')
+        if (value !== '') {
+          setAValueInput(true);
+        } else {
+          setAValueInput(false);
+        }
+      })
+    }
+  }, [bodyNumber, valueInput]);
 
   useEffect(() => {
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
@@ -65,8 +79,7 @@ function CertificateUpload({ route }){
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
-      && bodyNumber !== ''
-      && bodyNumber.length < 256
+      && valueInput
     ) {
       setCanNext(true);
     } else {
@@ -84,7 +97,8 @@ function CertificateUpload({ route }){
     carPhoto,
     selectPLInsurance,
     Others,
-    bodyNumber
+    bodyNumber,
+    valueInput,
   ]);
 
   const pickerImage = (position, imageId) => new Promise(((resolve, reject) => {
@@ -164,6 +178,13 @@ const selectVehicleInspectionPicker =  async (imageId) => {
 
   } else {
     setSelectVehicleInspection(selectVehicleInspection.concat(data));
+    const newBodyNumber = [...bodyNumber];
+    newBodyNumber.push('')
+    setBodyNumber(newBodyNumber)
+    const newVehicle = [...vehicle];
+    newVehicle.push("0")
+    setVehicle(newVehicle)
+
   }
 }
 
@@ -260,6 +281,8 @@ const onSubmit = async () => {
         await delay(1000);
         dispatch(updateImageData(dataImage));
         userData.images = dataImage;
+        userData.info.license_plates = bodyNumber;
+        userData.info.type_car = vehicle;
         dispatch(asyncRegisterUserAction(userData))
         await dispatch(registerUserLoadingAction(false));
       }
@@ -540,7 +563,7 @@ const onSubmit = async () => {
                 </TextWrapper>
               </View>
 
-              {selectVehicleInspection.map(image => (
+              {selectVehicleInspection.map((image, index) => (
                 <>
                   <View style={styles.wrapperItem}>
                     <View style={styles.wrapperItem}>
@@ -559,25 +582,56 @@ const onSubmit = async () => {
                           setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
                           const data = {...dataImage};
                           delete data[image.id];
+                          bodyNumber.splice(index, 1);
+                          vehicle.splice(index, 1);
+                          setVehicle([...vehicle]);
+                          setBodyNumber([...bodyNumber]);
                           setDataImage(data);
                         }}
                       />
                     </View>
-
                     <View style={styles.col_2}>
-                      <RadioForm
-                        style={[styles.alignItems_center, styles.marginTop_10]}
-                        buttonSize={16}
-                        selectedButtonColor={colors.lightBlue}
-                        selectedLabelColor={colors.lightBlue}
-                        labelStyle={styles.fontSize_16}
-                        buttonColor={colors.colorDisabled}
-                        labelColor={colors.colorDisabled}
-                        radio_props={common.vehicleInspectionCertificate}
-                        initial={0}
-                        labelHorizontal
-                        onPress={(item) => SetVehicle(item)}
-                      />
+                      <TouchableOpacity
+                        style={[styles.viewRadio]}
+                        onPress={() => {
+                          const newVehicle = [...vehicle];
+                          newVehicle[index] = '0'
+                          setVehicle(newVehicle);
+                        }}
+                        activeOpacity={0.8}
+                      >
+                        <View
+                          style={[styles.radioForm, {
+                            borderColor: vehicle[index] === '0' ? colors.lightBlue : colors.colorDisabled
+                          }]}
+                        >
+                          {vehicle[index] === '0' ? ( <View style={styles.checked} /> ) : null}
+                        </View>
+                        <Text style={{color: vehicle[index] === '0' ? colors.lightBlue : colors.colorDisabled}}>
+                          {i18n.t('registerUserInformation.bodyVehicle')}
+                        </Text>
+                      </TouchableOpacity>
+
+                      <TouchableOpacity
+                        style={[styles.viewRadio, styles.marginTop_10]}
+                        onPress={() => {
+                          const newVehicle = [...vehicle];
+                          newVehicle[index] = '1'
+                          setVehicle(newVehicle);
+                        }}
+                        activeOpacity={0.8}
+                      >
+                        <View
+                          style={[styles.radioForm, {
+                            borderColor: vehicle[index] === '1' ? colors.lightBlue : colors.colorDisabled
+                          }]}
+                        >
+                          {vehicle[index] === '1' ? ( <View style={styles.checked} /> ) : null}
+                        </View>
+                        <Text style={{color: vehicle[index] === '1' ? colors.lightBlue : colors.colorDisabled}}>
+                          {i18n.t('registerUserInformation.towingVehicle')}
+                        </Text>
+                      </TouchableOpacity>
                     </View>
                   </View>
 
@@ -588,14 +642,17 @@ const onSubmit = async () => {
                     </TextWrapper>
                     <InputText
                       autoCapitalize="none"
-                      value={bodyNumber}
-                      onChangeText={text => setBodyNumber(text.replace(/\s/g, ''))}
-                      // error={bodyNumber.email}
+                      value={bodyNumber[index]}
+                      onChangeText={text => {
+                        const newBodyNumber = [...bodyNumber];
+                        newBodyNumber[index] = text
+                        setBodyNumber(newBodyNumber)
+                      }}
                     />
                   </View>
                 </>
               ))}
-              {selectVehicleInspection.length < 3 && (
+              {selectVehicleInspection.length < 5 && (
                 <View style={styles.wrapperItem}>
                   <View style={styles.wrapperImgFooter}>
                     <Icon onPress={() => selectVehicleInspectionPicker()} name="camera-retro" size={20} color={colors.blue} />
