@@ -6,7 +6,6 @@ import {Badge} from 'react-native-paper';
 import AsyncStorage from '@react-native-community/async-storage';
 import styles from '../../../styles/setting/notice';
 import { detail, getListNoticeAdmin } from '../../../repositories/remote/service/notice';
-import LoadingComponent from '../../../components/LoadingComponent';
 import { colors } from '../../../styles';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
@@ -125,7 +124,6 @@ export default function Notice({ route, navigation}) {
 
   return (
     <>
-      <LoadingComponent loading={loading} />
       <FlatList
         contentContainerStyle={{paddingBottom: 30}}
         data={notifications}
