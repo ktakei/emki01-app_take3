@@ -32,7 +32,7 @@ function RegisterActivityField({ route, navigation }){
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
-  const [selectIndividual] = useState(0);
+  const [selectIndividual] = useState(route.params.individual);
   const [addresses, setAddresses] = useState([{
     zip_code: '',
     province: null,
@@ -47,30 +47,29 @@ function RegisterActivityField({ route, navigation }){
 
   let onSubmitting = false;
 
-  const pickerImage = () => {
-    return new Promise(((resolve, reject) => {
-      ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, (response) => {
-          if (response.didCancel) {
-              reject('User cancelled image picker');
-          } else if (response.error) {
-              reject('ImagePicker Error: ', response.error);
-          } else if (response.camera) {
-              reject('User tapped custom button: ', response.camera);
-          } else {
-              resolve(response);
-          }
-      })
-  }))
-};
+  const pickerImage = () => new Promise(((resolve, reject) => {
+    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
+        if (response.didCancel) {
+          reject('User cancelled image picker');
+        } else if (response.error) {
+          reject('ImagePicker Error: ', response.error);
+        } else if (response.camera) {
+          reject('User tapped custom button: ', response.camera);
+        } else {
+          resolve(response);
+        }
+      await dispatch(registerUserLoadingAction(false));
+    })
+  }));
 
 const selectImage =  async (index) => {
-  await dispatch(registerUserLoadingAction(true));
   const data = await pickerImage();
   const file = {
       name: data.fileName || Math.random().toString(36).substring(7),
       type: data.type,
       uri: data.uri
   }
+  await dispatch(registerUserLoadingAction(true));
   const response = await authService.uploadImg({file});
   await dispatch(registerUserLoadingAction(false));
   if (response.status === 200) {
@@ -239,7 +238,7 @@ const selectImage =  async (index) => {
                           if (indexImg !== -1 && indexIdImg !== -1) {
                             editingAddress.url_Img.splice(indexImg, 1);
                             editingAddress.images.splice(indexIdImg, 1);
-                          } 
+                          }
                           setAddresses(copyAddresses);
                         }}
                       />
