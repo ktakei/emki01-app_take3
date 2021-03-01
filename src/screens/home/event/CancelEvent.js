@@ -1,27 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList } from 'react-native';
+import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { getList } from '../../../repositories/remote/service/event';
 import Event from './Event';
-import LoadingComponent from '../../../components/LoadingComponent';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 
 export default function CancelEvent ({ navigation}) {
+
+  let onEndReachedCalledDuringMomentum = true;
+  const [refreshing] = useState(false);
+  const [canLoadMore, setCanLoadMore] = useState(true);
+  const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(false);
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    getEvents();
+    getEvents().then(data => {
+      setEvents(data);
+    });
   }, []);
 
   // eslint-disable-next-line consistent-return
-  const getEvents = async () => {
+  const getEvents = async (currentPage = 1) => {
     await setLoading(true);
     try {
-      const response = await getList({cancel_registration: true});
-      if (response.status === 200) {
-        setEvents(response.data.data);
+      const response = await getList({page: currentPage, cancel_registration: true});
+      if (response.data.current_page === response.data.last_page) {
+        setCanLoadMore(false);
       }
+      return response.data.data;
     } catch (e) {
       return [];
     } finally {
@@ -29,9 +36,23 @@ export default function CancelEvent ({ navigation}) {
     }
   };
 
+  const onLoadMore = async () => {
+    if (canLoadMore) {
+      const newEvents = await getEvents(page + 1);
+      setEvents([...events, ...newEvents]);
+      setPage(oldPage => oldPage + 1);
+    }
+  };
+
+  const onRefresh = async () => {
+    setPage(1);
+    setCanLoadMore(true);
+    const newEvents = await getEvents(1);
+    setEvents(newEvents);
+  };
+
   return (
     <>
-      <LoadingComponent loading={loading} />
       <FlatList
         data={events}
         renderItem={({item}) => (
@@ -44,6 +65,26 @@ export default function CancelEvent ({ navigation}) {
           )}
         keyExtractor={item => item.id.toString()}
         ListEmptyComponent={renderEmptyComponent}
+        onEndReachedThreshold={0.3}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
+        refreshControl={(
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => onRefresh()}
+          />
+        )}
+
       />
     </>
   );
