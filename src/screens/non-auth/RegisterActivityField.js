@@ -244,7 +244,7 @@ const selectImage =  async (index) => {
                       />
                     </View>
                   ))}
-                  {addresses[index].url_Img.length < 5 && (
+                  {addresses[index].url_Img.length < 1 && (
                   <View style={styles.wrapperItem}>
                     <View style={styles.wrapperImgFooter}>
                       <Icon onPress={() => selectImage(index)} name="camera-retro" size={20} color={colors.blue} />
