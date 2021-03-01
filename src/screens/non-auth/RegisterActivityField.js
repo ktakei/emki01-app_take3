@@ -49,7 +49,6 @@ function RegisterActivityField({ route, navigation }){
 
   const pickerImage = () => new Promise(((resolve, reject) => {
     ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
-      console.log(3333, 'response', response)
         if (response.didCancel) {
           reject('User cancelled image picker');
         } else if (response.error) {
