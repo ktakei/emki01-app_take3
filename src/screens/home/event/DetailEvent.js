@@ -8,6 +8,7 @@ import {
   Modal,
   ActivityIndicator,
   Alert,
+  Linking,
 } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -525,9 +526,26 @@ export default function DetailEvent({ route, navigation }) {
             </View>
 
             <View>
-              <Text style={styles.textDate}>
-                {dataEvent?.address && dataEvent.address}
-              </Text>
+              <View style={styles.viewButtonRouteGuidance}>
+                <View style={styles.col_3}>
+                  <Text style={styles.textDate}>
+                    {dataEvent?.address && dataEvent.address}
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.linking}
+                  onPress={() => {
+                    Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${dataEvent?.latitude && dataEvent.latitude},${dataEvent?.longitude && dataEvent.longitude}`)
+                  }}
+                >
+                  <Text style={[styles.textDate, styles.marginRight_5]}>
+                    {i18n.t('detailEvent.routeGuidance')}
+                  </Text>
+                  <View style={styles.styleIcon}>
+                    <FontAwesome5 name="directions" size={16} color={colors.black} />
+                  </View>
+                </TouchableOpacity>
+              </View>
               {dataEvent?.latitude && dataEvent?.longitude && (
                 <View style={styles.height_250}>
                   <View style={styles.col_1}>

@@ -7,7 +7,7 @@ import {
   Alert,
   Text,
 } from 'react-native';
-import _ from 'lodash';
+import isEmpty from 'lodash/isEmpty';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import ImagePicker from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
@@ -348,7 +348,7 @@ const onSubmit = async () => {
                     </TextWrapper>
                   </View>
 
-                  {_.isEmpty(selectADriverTable) ?
+                  {isEmpty(selectADriverTable) ?
                     (
                       <View style={styles.wrapperItem}>
                         <View style={styles.wrapperImgFooter}>
@@ -384,7 +384,7 @@ const onSubmit = async () => {
                     )
                   }
 
-                  {_.isEmpty(selectADriverBack) ?
+                  {isEmpty(selectADriverBack) ?
                     (
                       <View style={styles.wrapperItem}>
                         <View style={styles.wrapperImgFooter}>

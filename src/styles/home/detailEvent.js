@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 import colors from "../colors";
 
 const styles = StyleSheet.create({
@@ -191,6 +191,29 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.grey
   },
+
+  viewButtonRouteGuidance: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  styleIcon: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  col_3: {
+    flex: 3,
+  },
+
+  linking: {
+    flex: 1,
+    flexDirection: 'row',
+    marginRight: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  }
 });
 
 export default styles;

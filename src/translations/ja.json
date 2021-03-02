@@ -252,7 +252,8 @@
     "doYouWantToCheckout": "チェックアウトしますか？",
     "checkedOut": "チェックアウトしました",
     "eventRating": "売上の登録",
-    "revenueRegistration": "イベントの評価"
+    "revenueRegistration": "イベントの評価",
+    "routeGuidance": "経路案内"
   },
   "rateEvent": {
     "averageRate": "平均レート",
