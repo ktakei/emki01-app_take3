@@ -15,8 +15,8 @@
     "delete": "削除"
   },
   "loginScreen": {
-    "kitchenCarOwner": "キッチンカーオーナー",
-    "mailAddress": "メールアドレス",
+    "kitchenCarOwner": "キッチンカーオーナー様",
+    "mailAddress": "メールアドレスまたはID",
     "password": "パスワード",
     "login": "ログイン",
     "clickHereIfYouForgetYourPassword": "パスワードを忘れた場合はこちら",

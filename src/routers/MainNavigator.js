@@ -27,7 +27,7 @@ function MainNavigator() {
     <NavigationContainer ref={navigationRef}>
       <StatusBar barStyle="dark-content" />
       {!isLogged ? (
-        <SafeAreaView style={{ flex: 1, backgroundColor: colors.yellow }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.lightYellow }}>
           <AuthStackScreen />
         </SafeAreaView>
       ) : (
