@@ -18,17 +18,23 @@ const colors = {
   black: '#000000',
   green: '#6DD0A3',
   lightBlue: 'rgba(63, 81, 181, 1)',
-  yellow: '#fdefb6',
+  // yellow: '#fdefb6',
   darkYellow: '#deb304',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
   colorButtonBack: 'rgba(26, 50, 183, 1)',
   darkGrey: 'rgba(32, 31, 31, 1)',
-  colorDisabled: 'rgba(187, 187, 187, 1)',
+  // colorDisabled: 'rgba(187, 187, 187, 1)',
   red: '#FF0000',
   lightRed: '#f40a51',
   borderColor: '#BBBBBB',
   orange: '#ff9448',
+
+  yellowColor: '#FDD03A',
+  lightYellow: '#F0EDE2',
+  lightPrimary: '#1c8fd8',
+  colorDisabled: '#DDDDDD',
+  placeholderColor: '#C9C8C8',
 };
 
 export default colors;

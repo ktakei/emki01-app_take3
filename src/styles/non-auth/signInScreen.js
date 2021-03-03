@@ -4,7 +4,7 @@ import colors from '../colors';
 const signInScreen = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
 
   col_1: {
@@ -20,8 +20,8 @@ const signInScreen = StyleSheet.create({
   },
 
   logoImage: {
-    width: 200,
-    height: 200,
+    width: 180,
+    height: 180,
     marginVertical: 10,
     borderRadius: 5,
     marginTop: 10,
@@ -43,30 +43,30 @@ const signInScreen = StyleSheet.create({
   },
 
   textForgetYourPassword: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: 'bold',
-    marginTop: 25,
     textDecorationLine: 'underline',
-    color: colors.lightBlue,
+    color: colors.lightPrimary,
   },
 
   textEmail: {
-    fontSize: 18,
+    fontSize: 14,
     color: colors.black,
-    marginBottom: 10,
     fontWeight: 'bold',
   },
 
-  kitchenCarOwnerLogin: {
-    fontSize: 28,
+  kitchenCarOwner: {
+    fontSize: 20,
     textAlign: 'center',
     color:  colors.black,
     fontWeight: 'bold',
+    marginTop: 5,
+    marginLeft: 10,
   },
 
   loginButton: {
+    flex: 1,
     flexDirection: 'row',
-    width: '100%',
     paddingTop: 20,
     justifyContent: 'center',
   },
@@ -79,17 +79,21 @@ const signInScreen = StyleSheet.create({
     width: '5%',
   },
 
-  width_90: {
-    width: '90%',
+  col_1_justify_center: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
 
-  width_100_row: {
-    width: '100%',
+  col_1_row: {
+    flex: 1,
     flexDirection: 'row',
   },
 
-  width_90_padding_10: {
-    width: '90%',
+  col_1_align_center: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: 10,
   },
 
@@ -102,6 +106,20 @@ const signInScreen = StyleSheet.create({
   alignSelf_start: {
     alignSelf: 'flex-start',
   },
+
+  fontSize_25: {
+    fontSize: 25,
+    color:  colors.yellowColor,
+    fontWeight: 'bold',
+  },
+
+  marginTop_30: {
+    marginTop: 30,
+  },
+
+  marginTop_10: {
+    marginTop: 10,
+  }
 });
 
 export default signInScreen;
