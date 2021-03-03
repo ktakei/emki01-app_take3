@@ -270,6 +270,7 @@
   },
   "setting": {
     "eventFavourite": "Favourite event",
+    "seenEvents": "Seen events",
     "termsOfService": "Terms of service",
     "privacyPolicy": "Privacy policy",
     "inquiries": "Inquiries",
