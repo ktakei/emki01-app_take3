@@ -16,6 +16,7 @@ import DataSearchEvent from '../../screens/home/event/DataSearchEvent';
 import RegisterSales from '../../screens/home/RegisterSales';
 import ListCheckinCheckout from '../../screens/home/event/ListCheckinCheckout';
 import CancelEvent from '../../screens/home/event/CancelEvent';
+import ListSeenEvents from '../../screens/home/event/ListSeenEvents';
 
 const Stack = createStackNavigator();
 
@@ -31,6 +32,7 @@ const tabHiddenRoutes = [
   "RegisterSales",
   "ListCheckinCheckout",
   "CancelEvent",
+  "ListSeenEvents",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -95,6 +97,16 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="FavouriteEvents"
         component={FavouriteEvents}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.seenEvents'),
+          headerBackTitleVisible: false,
+          tabBarVisible: false,
+        }}
+        name="ListSeenEvents"
+        component={ListSeenEvents}
       />
       <Stack.Screen
         options={{

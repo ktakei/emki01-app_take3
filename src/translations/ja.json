@@ -270,6 +270,7 @@
   },
   "setting": {
     "eventFavourite": "気になるイベント",
+    "seenEvents": "見たイベント",
     "termsOfService": "利用規約",
     "privacyPolicy": "プライバシーポリシー",
     "inquiries": "お問合せ",
