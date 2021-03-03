@@ -52,12 +52,14 @@ const styles = StyleSheet.create({
     color: colors.black,
     borderRadius: 8,
     marginTop: 10,
-    paddingLeft: 6,
+    paddingLeft: 10,
+    paddingRight: 10,
     fontSize: 14,
     fontFamily: fonts.primaryRegular,
     ...Platform.select({
       android: {
-        paddingLeft: 5,
+        paddingLeft: 10,
+        paddingRight: 10,
         opacity: 0.9,
       },
     }),
