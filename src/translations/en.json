@@ -252,7 +252,8 @@
     "doYouWantToCheckout": "Do you want to check out?",
     "checkedOut": "Checked out",
     "eventRating": "Event rating",
-    "revenueRegistration": "Revenue registration"
+    "revenueRegistration": "Revenue registration",
+    "routeGuidance": "Route guidance"
   },
   "rateEvent": {
     "averageRate": "AverageRate",
