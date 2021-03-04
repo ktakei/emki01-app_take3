@@ -1,11 +1,12 @@
 import * as React from 'react';
-import { Platform } from 'react-native';
+import { Platform, StatusBar } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import database, { firebase } from '@react-native-firebase/database';
 import { colors } from '../styles';
+import { SvgUri } from 'react-native-svg';
 
 import tabNavigationData from './tabNavigationData';
 import { updateUnreadMessage } from '../store/actions/messageCountAction';
@@ -48,30 +49,47 @@ export default function BottomTabs() {
   }, [user]);
 
   return (
-    <Tab.Navigator
-      tabBarOptions={{
-        style: { height: 60 },
-        labelStyle: {
-          fontSize: 12,
-          marginBottom: Platform.OS === 'ios' ? 8 : 5,
-        },
-        activeTintColor: colors.yellow,
-      }}
-    >
-      {tabNavigationData.map((item, idx) => (
-        <Tab.Screen
-          key={`tab_item${idx+1}`}
-          name={item.name}
-          component={item.component}
-          options={{
-            tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
-            tabBarIcon: ({ focused }) => (
-              <Icon name={item.icon} size={35} color={focused ? colors.darkYellow : colors.gray} />
-            ),
-            tabBarLabel: item.title,
-          }}
-        />
-      ))}
-    </Tab.Navigator>
+    <>
+      <StatusBar
+        barStyle="light-content"
+      />
+      <Tab.Navigator
+        tabBarOptions={{
+          style: { height: 60 },
+          labelStyle: {
+            fontSize: 12,
+            marginBottom: Platform.OS === 'ios' ? 8 : 5,
+          },
+          activeTintColor: colors.yellow,
+        }}
+      >
+        {tabNavigationData.map((item, idx) => (
+          <Tab.Screen
+            key={`tab_item${idx+1}`}
+            name={item.name}
+            component={item.component}
+            options={{
+              tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
+              tabBarIcon: ({ focused }) => (
+                focused
+                  ?
+                <SvgUri
+                  width="70%"
+                  height="70%"
+                  uri={item.highLightIcon}
+                />
+                  :
+                <SvgUri
+                  width="70%"
+                  height="70%"
+                  uri={item.icon}
+                />
+              ),
+              tabBarLabel: item.title,
+            }}
+          />
+        ))}
+      </Tab.Navigator>
+    </>
   );
 };
