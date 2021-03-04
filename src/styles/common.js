@@ -3,15 +3,15 @@ import {TransitionPresets} from '@react-navigation/stack';
 import colors from './colors';
 
 const headerOptions = {
-  headerTintColor: '#000',
+  headerTintColor: '#fff',
   headerTitleAlign: 'center',
   headerTitleStyle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#000',
+    color: '#fff',
   },
   headerStyle: {
-    backgroundColor: '#eacf64',
+    backgroundColor: '#FDD03A',
   },
   ...TransitionPresets.SlideFromRightIOS,
 };

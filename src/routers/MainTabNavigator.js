@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import database, { firebase } from '@react-native-firebase/database';
 import { colors } from '../styles';
+import { SvgUri } from 'react-native-svg';
 
 import tabNavigationData from './tabNavigationData';
 import { updateUnreadMessage } from '../store/actions/messageCountAction';
@@ -66,7 +67,19 @@ export default function BottomTabs() {
           options={{
             tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
             tabBarIcon: ({ focused }) => (
-              <Icon name={item.icon} size={35} color={focused ? colors.darkYellow : colors.gray} />
+              focused
+                ?
+              <SvgUri
+                width="70%"
+                height="70%"
+                uri={item.highLightIcon}
+              />
+                :
+              <SvgUri
+                width="70%"
+                height="70%"
+                uri={item.icon}
+              />
             ),
             tabBarLabel: item.title,
           }}
