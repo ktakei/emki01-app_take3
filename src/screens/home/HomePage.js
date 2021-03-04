@@ -1,11 +1,10 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect } from 'react';
-import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet, ActivityIndicator } from 'react-native';
+import { FlatList, Text, RefreshControl, TouchableOpacity, View, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { Badge } from 'react-native-paper';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import Popover from 'react-native-popover-view';
+import Feather from 'react-native-vector-icons/Feather';
 import messaging from '@react-native-firebase/messaging';
 import { VerticalContainer } from '../../styles/styledComponent';
 import Event from './event/Event';
@@ -23,95 +22,35 @@ function HomePage ({navigation}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
-  const [menuVisible, setMenuVisible] = useState(false);
   const [notice, setNotice] = useState(0);
 
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
         <View style={stylesItem.row}>
+          <View style={stylesItem.marginRight_10}>
+            <TouchableOpacity
+              style={{marginLeft: 15}}
+              onPress={() => navigation.navigate('NoticeEvent')}
+            >
+              <Ionicons name="ios-notifications-outline" size={27} color={colors.white} />
+            </TouchableOpacity>
+            {notice > 0 && <Badge size={20} style={stylesItem.badge}>{notice}</Badge>}
+          </View>
           <TouchableOpacity
             style={stylesItem.marginRight_10}
             onPress={() => navigation.navigate('SearchEvent')}
           >
-            <MaterialIcons name="search" size={30} />
+            <Feather name="search" size={27} color={colors.white} />
           </TouchableOpacity>
-          <Popover
-            isVisible={menuVisible}
-            onRequestClose={() => setMenuVisible(false)}
-            from={(
-              <TouchableOpacity
-                style={stylesItem.marginRight_10}
-                onPress={() => setMenuVisible(true)}
-              >
-                <MaterialIcons name="keyboard-arrow-down" size={30} />
-              </TouchableOpacity>
-            )}
-            placement="bottom"
-          >
-            <View>
-              <TouchableOpacity
-                style={stylesItem.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("FavouriteEvents");
-                }}
-              >
-                <Text>{i18n.t('setting.eventFavourite')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={stylesItem.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("ListSeenEvents");
-                }}
-              >
-                <Text>{i18n.t('setting.seenEvents')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={stylesItem.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("BookingEvents");
-                }}
-              >
-                <Text>{i18n.t("bookingEvents.title")}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={stylesItem.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("ListCheckinCheckout");
-                }}
-              >
-                <Text>{i18n.t('home.listCheckinCheckout')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={stylesItem.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("CancelEvent");
-                }}
-              >
-                <Text>{i18n.t('home.cancelEvent')}</Text>
-              </TouchableOpacity>
-            </View>
-          </Popover>
         </View>
       ),
       headerLeft: () => (
-        <View>
-          <TouchableOpacity
-            style={{marginLeft: 15}}
-            onPress={() => navigation.navigate('NoticeEvent')}
-          >
-            <Ionicons name="ios-notifications-outline" size={27} />
-          </TouchableOpacity>
-          {notice > 0 && <Badge size={20} style={stylesItem.badge}>{notice}</Badge>}
-        </View>
+        <Text style={stylesItem.leftHeader}>{i18n.t('tab.home')}</Text>
       ),
+      headerTitle: () => {}
     })
-  }, [navigation, menuVisible, notice]);
+  }, [navigation, notice]);
 
   useFocusEffect(
     useCallback(() => {
@@ -236,39 +175,91 @@ function HomePage ({navigation}) {
   };
 
   return (
-    <VerticalContainer>
-      <FlatList
-        data={events}
-        renderItem={({item}) => (
-          <Event
-            event={item}
-            navigation={navigation}
-            onTapHeart={() => onTapHeart(item)}
-          />
-        )}
-        keyExtractor={item => item.id.toString()}
-        onEndReachedThreshold={0.3}
-        onEndReached={() => {
-          if (!onEndReachedCalledDuringMomentum) {
-            onLoadMore();
-            onEndReachedCalledDuringMomentum = true;
+    <>
+      <TouchableOpacity
+        style={stylesItem.searchIcon}
+        onPress={() => navigation.navigate('SearchEvent')}
+      >
+        <Feather name="search" size={30} color={colors.white} />
+      </TouchableOpacity>
+      <View style={{backgroundColor: colors.yellow}}>
+        <ScrollView horizontal>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              navigation.navigate("FavouriteEvents");
+            }}
+          >
+            <Text>{i18n.t('setting.eventFavourite')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              navigation.navigate("ListSeenEvents");
+            }}
+          >
+            <Text>{i18n.t('setting.seenEvents')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              navigation.navigate("BookingEvents");
+            }}
+          >
+            <Text>{i18n.t("bookingEvents.title")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              navigation.navigate("ListCheckinCheckout");
+            }}
+          >
+            <Text>{i18n.t('home.listCheckinCheckout')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              navigation.navigate("CancelEvent");
+            }}
+          >
+            <Text>{i18n.t('home.cancelEvent')}</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </View>
+      <VerticalContainer>
+        <FlatList
+          data={events}
+          renderItem={({item}) => (
+            <Event
+              event={item}
+              navigation={navigation}
+              onTapHeart={() => onTapHeart(item)}
+            />
+          )}
+          keyExtractor={item => item.id.toString()}
+          onEndReachedThreshold={0.3}
+          onEndReached={() => {
+            if (!onEndReachedCalledDuringMomentum) {
+              onLoadMore();
+              onEndReachedCalledDuringMomentum = true;
+            }
+          }}
+          onMomentumScrollBegin={() => {
+            onEndReachedCalledDuringMomentum = false;
+          }}
+          ListEmptyComponent={renderEmptyComponent}
+          ListFooterComponent={() =>
+            loading && <ActivityIndicator style={{paddingVertical: 20}} />
           }
-        }}
-        onMomentumScrollBegin={() => {
-          onEndReachedCalledDuringMomentum = false;
-        }}
-        ListEmptyComponent={renderEmptyComponent}
-        ListFooterComponent={() =>
-          loading && <ActivityIndicator style={{paddingVertical: 20}} />
-        }
-        refreshControl={(
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => onRefresh()}
-          />
-        )}
-      />
-    </VerticalContainer>
+          refreshControl={(
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => onRefresh()}
+            />
+          )}
+        />
+      </VerticalContainer>
+    </>
   );
 }
 
@@ -280,9 +271,12 @@ const stylesItem = StyleSheet.create({
     marginRight: 10,
   },
   menuItem: {
-    padding: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.grey
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    backgroundColor: colors.white,
+    margin: 5,
+    borderRadius: 15,
+    marginBottom: 20,
   },
   badge: {
     color: colors.white,
@@ -290,6 +284,24 @@ const stylesItem = StyleSheet.create({
     position: 'absolute',
     right: -8,
     top: -5,
+  },
+  leftHeader: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginLeft: 15,
+    color: colors.white,
+  },
+  searchIcon: {
+    height: 60,
+    width: 60,
+    position: 'absolute',
+    zIndex: 2,
+    right: 10,
+    bottom: 10,
+    backgroundColor: colors.yellow,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 60,
   }
 });
 
