@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 import { VerticalContainer } from '../../../styles/styledComponent';
-import LoadingComponent from '../../../components/LoadingComponent';
 import Event from './Event';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 import { seenEvents } from '../../../repositories/remote/service/event';
@@ -47,12 +46,11 @@ export default function ListSeenEvents({ navigation }) {
     setPage(1);
     setCanLoadMore(true);
     const newEvents = await getSeenEvents(1);
-    setEvents(newEvents.data.data);
+    setEvents(newEvents.data);
   };
 
   return (
     <VerticalContainer>
-      <LoadingComponent loading={loading} />
       <View style={{ flex: 1 }}>
         <FlatList
           data={events}
