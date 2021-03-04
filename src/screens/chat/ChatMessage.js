@@ -1,19 +1,21 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message } from 'react-native-gifted-chat';
-import EvilIcons from 'react-native-vector-icons/EvilIcons';
-import Feather from 'react-native-vector-icons/Feather';
+import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message, SystemMessage, Day } from 'react-native-gifted-chat';
 import { useSelector } from 'react-redux';
 import database, { firebase } from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { SvgUri } from 'react-native-svg';
 import i18n from '../../translations';
 import 'dayjs/locale/ja';
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs, { appEnv } from '../../constants/configs';
 import { pushNotify } from '../../repositories/remote/service/chat';
+import SendIcon from '../../../assets/images/icons/send_icon.svg';
+import MediaIcon from '../../../assets/images/icons/media_icon.svg';
+import TakePhotoIcon from '../../../assets/images/icons/take_photo_icon.svg';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -73,7 +75,7 @@ export default function ChatMessage({ route, navigation }) {
             );
           }}
         >
-          <MaterialIcons name="report" size={30} />
+          <MaterialIcons style={{color: colors.white}} name="report" size={30} />
         </TouchableOpacity>
       ),
     });
@@ -165,29 +167,27 @@ export default function ChatMessage({ route, navigation }) {
     await send(newMessage);
   }, []);
 
-  const onPressAction = useCallback(() => {
-    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
-      if (response.uri) {
-        setLoading(true);
-        const file = {
-          name: response.fileName || Math.random().toString(36).substring(7),
-          type: response.type,
-          uri: response.uri
-        }
-        const uploadImageRes = await authService.uploadImage({ file });
-        if (uploadImageRes.status === 200 && uploadImageRes.url) {
-          const newMessage = {
-            _id: uuidV4(),
-            image: uploadImageRes.url,
-            createdAt: database.ServerValue.TIMESTAMP,
-            user: {_id: user.id},
-          };
-          await send(newMessage);
-        }
-        setLoading(false);
+  const onSendImage = async response => {
+    if (response.uri) {
+      setLoading(true);
+      const file = {
+        name: response.fileName || Math.random().toString(36).substring(7),
+        type: response.type,
+        uri: response.uri
       }
-    });
-  }, []);
+      const uploadImageRes = await authService.uploadImage({ file });
+      if (uploadImageRes.status === 200 && uploadImageRes.url) {
+        const newMessage = {
+          _id: uuidV4(),
+          image: uploadImageRes.url,
+          createdAt: database.ServerValue.TIMESTAMP,
+          user: {_id: user.id},
+        };
+        await send(newMessage);
+      }
+      setLoading(false);
+    }
+  };
 
   const onLongPress = (context, message) => {
     if (message.isHidden) return;
@@ -241,6 +241,7 @@ export default function ChatMessage({ route, navigation }) {
     <View style={styles.container}>
       <LoadingComponent loading={loading} />
       <GiftedChat
+        messagesContainerStyle={styles.messageContainer}
         placeholder="Aa"
         locale="ja"
         messages={messages}
@@ -253,29 +254,62 @@ export default function ChatMessage({ route, navigation }) {
         minComposerHeight={40}
         maxInputLength={1000}
         textInputStyle={styles.input}
+        renderDay={props => (
+          <Day
+            {...props}
+            textStyle={{
+              color: colors.black,
+              fontSize: 14,
+              fontWeight: 'normal'
+            }}
+          />
+        )}
+        renderSystemMessage={props => (
+          <SystemMessage
+            {...props}
+            textStyle={{
+              color: colors.black,
+              fontSize: 14,
+            }}
+          />
+        )}
         renderActions={() => (
-          <View style={styles.selectMedia}>
-            <TouchableOpacity
-              onPress={() => onPressAction()}
-              hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
-            >
-              <EvilIcons
-                name="image"
-                size={35}
-                color={colors.darkYellow}
-              />
-            </TouchableOpacity>
-          </View>
+          <>
+            <View style={styles.selectMedia}>
+              <TouchableOpacity
+                onPress={() => ImagePicker.launchCamera(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
+                hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
+              >
+                <SvgUri
+                  width="25"
+                  height="25"
+                  uri={Image.resolveAssetSource(TakePhotoIcon).uri}
+                />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.selectMedia}>
+              <TouchableOpacity
+                onPress={() => ImagePicker.launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
+                hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
+              >
+                <SvgUri
+                  width="25"
+                  height="25"
+                  uri={Image.resolveAssetSource(MediaIcon).uri}
+                />
+              </TouchableOpacity>
+            </View>
+          </>
         )}
         renderSend={props => (
           <Send
             {...props}
             containerStyle={styles.sendBtn}
           >
-            <Feather
-              name="send"
-              size={25}
-              color={colors.darkYellow}
+            <SvgUri
+              width="35"
+              height="35"
+              uri={Image.resolveAssetSource(SendIcon).uri}
             />
           </Send>
         )}
@@ -284,18 +318,20 @@ export default function ChatMessage({ route, navigation }) {
             {...props}
             textStyle={{
               right: {
-                color: colors.black,
+                color: colors.white,
+                fontSize: 14,
               },
               left: {
-                color: colors.black,
+                color: colors.gray,
+                fontSize: 14,
               },
             }}
             wrapperStyle={{
               left: {
-                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.aquamarineBlue,
+                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.white,
               },
               right: {
-                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.yellow,
+                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.yellowColor,
               },
             }}
           />
@@ -305,10 +341,10 @@ export default function ChatMessage({ route, navigation }) {
             {...props}
             timeTextStyle={{
               left: {
-                color: colors.black
+                color: colors.gray
               },
               right: {
-                color: colors.black
+                color: colors.white
               }
             }}
           />
@@ -362,13 +398,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.white,
   },
+  messageContainer: {
+    backgroundColor: colors.lightYellow,
+    paddingHorizontal: 10,
+  },
   input: {
     borderWidth: 0.5,
     borderRadius: 30,
     borderColor: colors.grey,
     paddingLeft: 15,
     paddingRight: 15,
-    marginTop: 3,
+    marginTop: 10,
     marginBottom: 8,
     paddingTop: 8,
     marginRight: 10,
@@ -376,7 +416,7 @@ const styles = StyleSheet.create({
   },
   selectMedia: {
     alignSelf: 'center',
-    paddingLeft: 10,
+    paddingLeft: 15,
   },
   sendBtn: {
     justifyContent: 'center',
