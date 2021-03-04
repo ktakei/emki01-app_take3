@@ -22,7 +22,6 @@ function HomePage ({navigation}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
-  const [menuVisible, setMenuVisible] = useState(false);
   const [notice, setNotice] = useState(0);
 
   useLayoutEffect(() => {
@@ -47,11 +46,11 @@ function HomePage ({navigation}) {
         </View>
       ),
       headerLeft: () => (
-        <Text style={stylesItem.leftHeader}>イベントを探す</Text>
+        <Text style={stylesItem.leftHeader}>{i18n.t('tab.home')}</Text>
       ),
       headerTitle: () => {}
     })
-  }, [navigation, menuVisible, notice]);
+  }, [navigation, notice]);
 
   useFocusEffect(
     useCallback(() => {
@@ -188,7 +187,6 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
-              setMenuVisible(false);
               navigation.navigate("FavouriteEvents");
             }}
           >
@@ -197,7 +195,6 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
-              setMenuVisible(false);
               navigation.navigate("ListSeenEvents");
             }}
           >
@@ -206,7 +203,6 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
-              setMenuVisible(false);
               navigation.navigate("BookingEvents");
             }}
           >
@@ -215,7 +211,6 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
-              setMenuVisible(false);
               navigation.navigate("ListCheckinCheckout");
             }}
           >
@@ -224,7 +219,6 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
-              setMenuVisible(false);
               navigation.navigate("CancelEvent");
             }}
           >
