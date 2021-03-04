@@ -47,7 +47,7 @@ function HomePage ({navigation}) {
         </View>
       ),
       headerLeft: () => (
-        <Text style={stylesItem.leftHeader}>イベント一覧</Text>
+        <Text style={stylesItem.leftHeader}>イベントを探す</Text>
       ),
       headerTitle: () => {}
     })

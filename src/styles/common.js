@@ -12,6 +12,9 @@ const headerOptions = {
   },
   headerStyle: {
     backgroundColor: '#FDD03A',
+    elevation: 0,
+    shadowOpacity: 0,
+    borderBottomWidth: 0,
   },
   ...TransitionPresets.SlideFromRightIOS,
 };
