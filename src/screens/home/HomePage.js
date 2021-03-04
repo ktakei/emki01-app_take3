@@ -198,6 +198,15 @@ function HomePage ({navigation}) {
             style={stylesItem.menuItem}
             onPress={() => {
               setMenuVisible(false);
+              navigation.navigate("ListSeenEvents");
+            }}
+          >
+            <Text>{i18n.t('setting.seenEvents')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
+              setMenuVisible(false);
               navigation.navigate("BookingEvents");
             }}
           >

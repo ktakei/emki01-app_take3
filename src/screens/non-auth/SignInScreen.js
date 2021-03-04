@@ -89,18 +89,16 @@ const SignInScreen = ({ navigation }) => {
         <View style={signInScreen.col_1}>
           <Image
             style={signInScreen.logoImage}
-            source={require('../../../assets/images/logo.jpg')}
+            source={require('../../../assets/images/logo.png')}
             resizeMode="contain"
           />
 
-          <View style={signInScreen.width_100_row}>
+          <View style={signInScreen.col_1_row}>
             <View style={signInScreen.width_5} />
-            <View style={signInScreen.width_90_padding_10}>
-              <Text style={signInScreen.kitchenCarOwnerLogin}>
+            <View style={signInScreen.col_1_align_center}>
+              <Text style={signInScreen.fontSize_25}>|</Text>
+              <Text style={signInScreen.kitchenCarOwner}>
                 {i18n.t('loginScreen.kitchenCarOwner')}
-              </Text>
-              <Text style={signInScreen.kitchenCarOwnerLogin}>
-                {i18n.t('loginScreen.login')}
               </Text>
             </View>
             <View style={signInScreen.width_5} />
@@ -112,6 +110,8 @@ const SignInScreen = ({ navigation }) => {
             </Text>
             <InputText
               autoCapitalize="none"
+              placeholder="例：12345667@8900.com"
+              placeholderTextColor={colors.placeholderColor}
               value={email}
               onChangeText={text => setEmail(text.replace(/\s/g, ''))}
               error={validationErrors.email}
@@ -123,6 +123,8 @@ const SignInScreen = ({ navigation }) => {
               {i18n.t('loginScreen.password')}
             </Text>
             <InputText
+              placeholder="例：1234567890"
+              placeholderTextColor={colors.placeholderColor}
               value={password}
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               secureTextEntry
@@ -130,9 +132,8 @@ const SignInScreen = ({ navigation }) => {
             />
           </View>
 
-          <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_5} />
-            <View style={signInScreen.width_90}>
+          <View style={[signInScreen.col_1_row, signInScreen.marginTop_30]}>
+            <View style={signInScreen.col_1_justify_center}>
               <TouchableOpacity
                 style={signInScreen.alignSelf_start}
                 onPress={() => navigation.navigate('RegisterUser')}
@@ -142,12 +143,10 @@ const SignInScreen = ({ navigation }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={signInScreen.width_5} />
           </View>
 
-          <View style={signInScreen.width_100_row}>
-            <View style={signInScreen.width_5} />
-            <View style={signInScreen.width_90}>
+          <View style={[signInScreen.col_1_row, signInScreen.marginTop_10]}>
+            <View style={signInScreen.col_1_justify_center}>
               <TouchableOpacity
                 style={signInScreen.alignSelf_start}
                 onPress={() => navigation.navigate('ResetPassword')}
@@ -157,15 +156,15 @@ const SignInScreen = ({ navigation }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={signInScreen.width_5} />
           </View>
 
           <View style={signInScreen.loginButton}>
             <ButtonComponent
-              fontSize="30"
-              height="55"
-              width="180"
-              backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
+              fontSize="18"
+              height="60"
+              width="295"
+              borderRadius="30"
+              backgroundColor={isLoading ? colors.colorDisabled : colors.yellowColor}
               title={i18n.t('loginScreen.login')}
               onPress={() => onLogin()}
               disabled={isLoading}

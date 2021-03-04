@@ -3,11 +3,12 @@ import { View, Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import moment from 'moment';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import i18n from '../../../translations';
 
-export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove, showStatus}) {
+export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove, showStatus, showSeenDate}) {
 
   return (
     <View style={{padding: 10}}>
@@ -55,6 +56,18 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
                 {event.start_date} ~ {event.end_date}
               </Text>
             </View>
+            {showSeenDate && (
+              <View style={styles.seenDate}>
+                <Icon
+                  name="eye-outline"
+                  size={20}
+                  color={colors.darkYellow}
+                />
+                <Text numberOfLines={1} style={[styles.date, {alignSelf: 'center'}]}>
+                  {moment(event.pivot.updated_at).format('YYYY/MM/DD')}
+                </Text>
+              </View>
+            )}
             {showStatus && event.pivot?.pay === 0 && (
               <View style={[styles.bottomContent, styles.marginTop_5]}>
                 <Text numberOfLines={1} style={styles.date}>
@@ -106,5 +119,9 @@ const styles = StyleSheet.create({
   },
   marginTop_5: {
     marginTop: 5,
+  },
+  seenDate: {
+    flexDirection: 'row',
+    paddingTop: 5,
   },
 });

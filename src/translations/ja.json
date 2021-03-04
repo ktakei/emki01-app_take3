@@ -15,8 +15,8 @@
     "delete": "削除"
   },
   "loginScreen": {
-    "kitchenCarOwner": "キッチンカーオーナー",
-    "mailAddress": "メールアドレス",
+    "kitchenCarOwner": "キッチンカーオーナー様",
+    "mailAddress": "メールアドレスまたはID",
     "password": "パスワード",
     "login": "ログイン",
     "clickHereIfYouForgetYourPassword": "パスワードを忘れた場合はこちら",
@@ -270,6 +270,7 @@
   },
   "setting": {
     "eventFavourite": "気になるイベント",
+    "seenEvents": "見たイベント",
     "termsOfService": "利用規約",
     "privacyPolicy": "プライバシーポリシー",
     "inquiries": "お問合せ",
