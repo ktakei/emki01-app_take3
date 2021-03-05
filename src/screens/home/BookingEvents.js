@@ -54,6 +54,7 @@ export default function BookingEvents({ route, navigation }) {
             event={item}
             navigation={navigation}
             showStatus
+            disableTag
           />
         )}
         keyExtractor={item => item.id.toString()}
