@@ -229,6 +229,7 @@ function HomePage ({navigation}) {
       <VerticalContainer>
         <FlatList
           data={events}
+          style={stylesItem.listEvent}
           renderItem={({item}) => (
             <Event
               event={item}
@@ -302,6 +303,10 @@ const stylesItem = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 60,
+  },
+  listEvent: {
+    paddingTop: 15,
+    backgroundColor: colors.lightYellow,
   }
 });
 
