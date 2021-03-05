@@ -4,16 +4,16 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Badge } from 'react-native-paper';
 import { colors } from '../../styles';
 
-export default function SettingItem({title, icon, notice, onPress}) {
+export default function SettingItem({title, icon, notice, onPress, leftComponent}) {
   return (
     <TouchableOpacity
       style={styles.container}
       onPress={onPress}
     >
-      <Text style={{fontSize: 16}}>{title}</Text>
-      <View style={{flexDirection: 'row'}}>
+      {leftComponent || (<Text style={styles.text}>{title}</Text>)}
+      <View style={styles.rightComponent}>
         {notice > 0 && <Badge size={25} style={styles.badge}>{notice}</Badge>}
-        {icon || <Icon name='chevron-right' size={25} />}
+        {icon || <Icon name='chevron-right' color={colors.yellowColor} size={25} />}
       </View>
     </TouchableOpacity>
   );
@@ -26,11 +26,22 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     paddingHorizontal: 20,
     borderBottomWidth: 1,
-    borderBottomColor: colors.grey,
+    borderBottomColor: colors.borderColorBottom,
+    backgroundColor: colors.white,
+  },
+  text: {
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  rightComponent: {
+    flexDirection: 'row',
+    alignSelf: 'center',
   },
   badge: {
-    backgroundColor: colors.darkYellow,
+    backgroundColor: '#F4493B',
     color: colors.white,
     fontWeight: 'bold',
   }
 });
+
+export {styles}

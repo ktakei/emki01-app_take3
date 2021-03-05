@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: colors.lightYellow,
   },
   copyRightContainer: {
     paddingVertical: 10,
@@ -19,10 +19,21 @@ const styles = StyleSheet.create({
   },
   wrapperButton: {
     borderBottomWidth: 1,
-    borderBottomColor: colors.grey,
+    borderBottomColor: colors.borderColorBottom,
     paddingLeft: 20,
     paddingBottom: 15,
-  }
+    backgroundColor: colors.white,
+  },
+  userInfo: {
+    paddingLeft: 20,
+    alignSelf: 'center',
+  },
+  star: {
+    alignSelf: 'center',
+    paddingLeft: 5,
+    fontSize: 16,
+    color: colors.labelColorGrey,
+  },
 });
 
 export default styles;
