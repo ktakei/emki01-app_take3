@@ -2,21 +2,38 @@ import { StyleSheet } from 'react-native';
 import colors from "../colors";
 
 const styles = StyleSheet.create({
+  col_1: {
+    flex: 1,
+  },
+
+  row: {
+    flexDirection: 'row',
+  },
+
   viewTitle: {
     justifyContent: 'center',
-    backgroundColor: colors.colorDisabled,
+    backgroundColor: colors.lightYellow,
   },
 
   textTitle: {
-    padding: 8,
-    fontSize: 18,
+    padding: 10,
+    fontSize: 14,
     fontWeight: 'bold',
+    color: colors.darkGrey,
+    left: 10,
+  },
+
+  fontSize_16: {
+    fontSize: 16,
   },
 
   viewItem: {
     flexDirection: 'row',
     height: 'auto',
     backgroundColor: colors.white,
+    justifyContent: 'space-between',
+    borderBottomWidth: 0.5,
+    borderColor: colors.borderColorBottom,
   },
 
   viewInput: {
@@ -34,7 +51,7 @@ const styles = StyleSheet.create({
 
   wrapperButton: {
     backgroundColor: colors.white,
-    justifyContent: 'center',
+    justifyContent: 'space-around',
     display: 'flex',
     flexDirection: 'row',
     paddingBottom: 20,
@@ -57,8 +74,10 @@ const styles = StyleSheet.create({
   wrapperItemCheckBox: {
     display: 'flex',
     flexDirection: 'row',
-    marginRight: 35,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
     marginTop: 10,
+    marginLeft: 10,
   },
 
   viewCheckBox: {
@@ -81,6 +100,7 @@ const styles = StyleSheet.create({
 
   marginLeft_15: {
     marginLeft: 15,
+    right: 10,
   },
 
   width_100: {
@@ -91,9 +111,52 @@ const styles = StyleSheet.create({
   positionAbsolute: {
     position: 'absolute',
     right: 10,
-    top: 16,
+    top: 26,
   },
 
+  placeholderDate: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+
+  placeholderDateText: {
+    fontSize: 12,
+    color: colors.placeholderDate,
+  },
+
+  colorDateText: {
+    fontSize: 12,
+    color: colors.textInputColor,
+  },
+
+  col_2_center: {
+    flex: 2,
+    justifyContent: 'center',
+  },
+
+  stylesInput: {
+    borderColor: colors.white,
+    color: colors.textInputColor,
+    height: 40,
+    fontSize: 12,
+  },
+
+  paddingBottom_0: {
+    paddingBottom: 0,
+  },
+
+  paddingVertical_10: {
+    paddingVertical: 10,
+  },
+
+  viewDate: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
 });
 
 export default styles;
