@@ -23,7 +23,7 @@ const colors = {
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
   colorButtonBack: 'rgba(26, 50, 183, 1)',
-  darkGrey: 'rgba(32, 31, 31, 1)',
+  // darkGrey: 'rgba(32, 31, 31, 1)',
   // colorDisabled: 'rgba(187, 187, 187, 1)',
   red: '#FF0000',
   lightRed: '#f40a51',
@@ -35,6 +35,12 @@ const colors = {
   lightPrimary: '#1c8fd8',
   colorDisabled: '#DDDDDD',
   placeholderColor: '#C9C8C8',
+  blurYellow: '#C6C1AF',
+  placeholderDate: '#AFC5C6',
+  borderColorBottom: '#E5E5E5',
+  textInputColor: '#60C0E3',
+  darkGrey: '#202020',
+  labelColorGrey: '#878787'
 };
 
 export default colors;

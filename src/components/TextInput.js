@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Platform, StyleSheet, TextInput, Text } from 'react-native';
+import { View, Platform, StyleSheet, TextInput, Text, TouchableOpacity } from 'react-native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 import { fonts, colors } from '../styles';
 
@@ -11,6 +12,7 @@ const RNSTextInput = ({
   disabled,
   error,
   placeholderTextColor,
+  removeText,
   ...restProps
 }) => {
   const finalStyle = [
@@ -20,6 +22,7 @@ const RNSTextInput = ({
     type === 'bordered' && styles.bordered,
     dark && styles.dark,
     style && style,
+    removeText && removeText,
   ];
 
   return (
@@ -29,8 +32,20 @@ const RNSTextInput = ({
         // underlineColorAndroid="white"
         editable={editable || disabled}
         {...restProps}
-        style={finalStyle}
+        style={[finalStyle, { paddingRight: restProps.value !== '' ? 35 : 10 }]}
       />
+      {removeText && restProps.value !== '' && (
+        <TouchableOpacity
+          style={styles.buttonRemove}
+          onPress={removeText}
+        >
+          <AntDesign
+            name="closecircle"
+            color={colors.blurYellow}
+            size={20}
+          />
+        </TouchableOpacity>
+      )}
       {Platform.OS === 'ios' && (
         <View style={{ height: 0.5, backgroundColor: 'white' }} />
       )}
@@ -95,6 +110,11 @@ const styles = StyleSheet.create({
     color: colors.red,
     fontSize: 14,
     marginTop: 6,
+  },
+  buttonRemove: {
+    position: 'absolute',
+    right: 10,
+    top: 20,
   },
 });
 
