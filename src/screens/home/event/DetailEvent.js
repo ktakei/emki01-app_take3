@@ -93,12 +93,16 @@ export default function DetailEvent({ route, navigation }) {
                 style={styles.menuItem}
                 onPress={() => {
                   setMenuVisible(false);
-                  navigation.navigate("RatingEvent", {idEvent: dataEvent?.id});
+                  navigation.navigate("RatingEvent", {
+                    idEvent: dataEvent?.id,
+                    imageEvent: dataEvent?.images,
+                  });
                 }}
               >
                 <Text>{i18n.t('rateEvent.listOfComments')}</Text>
               </TouchableOpacity>
 
+              {console.log(4444, 'dataEvent', dataEvent)}
               <TouchableOpacity
                 style={styles.menuItem}
                 onPress={async () => {
@@ -447,10 +451,10 @@ export default function DetailEvent({ route, navigation }) {
               disabled
               rating={dataEvent?.star}
               maxStars={5}
-              fullStarColor={colors.darkYellow}
-              halfStarColor={colors.darkYellow}
+              fullStarColor={colors.yellowColor}
+              halfStarColor={colors.yellowColor}
               starSize={25}
-              emptyStarColor={colors.darkYellow}
+              emptyStarColor={colors.yellowColor}
             />
           </View>
         </View>

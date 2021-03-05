@@ -8,17 +8,21 @@ import {
   FlatList,
   StatusBar,
   Keyboard,
-  RefreshControl, ActivityIndicator,
+  RefreshControl,
+  ActivityIndicator,
+  Dimensions,
 } from 'react-native';
 import ViewMoreText from 'react-native-view-more-text';
 import moment from 'moment';
 import StarRating from 'react-native-star-rating';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import Feather from 'react-native-vector-icons/Feather';
+import { Card } from 'react-native-paper';
 import colors from '../../../styles/colors';
 import i18n from '../../../translations';
 import InputText from '../../../components/TextInput';
 import styles from '../../../styles/home/ratingEvent';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
+import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
 const listEventService = require('../../../repositories/remote/service/event');
 
@@ -136,13 +140,14 @@ function RatingEvent ({ route }) {
 
   const renderComments = (value) => (
     <>
-      <View style={styles.container}>
+      {value.index === 0 && <View style={styles.paddingTop} />}
+      <View style={styles.wrapperItems}>
         <View style={styles.viewNameEvent}>
           <Text style={styles.textTitle}>
-            {nameEvent}
+            {value.item.assessor}
           </Text>
           <Text style={styles.textTime}>
-            {moment(value.item.created_at).format('YYYY-MM-DD')}
+            {moment(value.item.created_at).format('YYYY/MM/DD')}
           </Text>
         </View>
         <View style={styles.col_1_row}>
@@ -151,10 +156,10 @@ function RatingEvent ({ route }) {
               disabled
               maxStars={5}
               rating={value.item.star}
-              fullStarColor={colors.darkYellow}
-              halfStarColor={colors.darkYellow}
+              fullStarColor={colors.yellowColor}
+              halfStarColor={colors.yellowColor}
               starSize={20}
-              emptyStarColor={colors.darkYellow}
+              emptyStarColor={colors.yellowColor}
             />
           </View>
           <View style={styles.col_7} />
@@ -165,7 +170,7 @@ function RatingEvent ({ route }) {
           renderViewLess={renderViewLess}
           textStyle={styles.viewComment}
         >
-          <Text>
+          <Text style={styles.textTime}>
             {value.item.comment}
           </Text>
         </ViewMoreText>
@@ -178,23 +183,29 @@ function RatingEvent ({ route }) {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.col_1_column}>
-        <View style={styles.wrapperRate}>
-          <Text>{i18n.t('rateEvent.averageRate')}: </Text>
-          <StarRating
-            disabled
-            rating={averageRate}
-            maxStars={5}
-            fullStarColor={colors.darkYellow}
-            halfStarColor={colors.darkYellow}
-            starSize={25}
-            emptyStarColor={colors.darkYellow}
-          />
+        <Card.Cover
+          source={route.params.imageEvent.length > 0 ? {uri: route.params.imageEvent[0]} : DefaultEvent}
+          style={{height: Dimensions.get('window').width * 0.4}}
+        />
+        <View style={styles.viewItemTop}>
+          <Text style={styles.textTitle}>{nameEvent}</Text>
+          <View style={styles.wrapperRate}>
+            <StarRating
+              disabled
+              rating={averageRate}
+              maxStars={5}
+              fullStarColor={colors.yellowColor}
+              halfStarColor={colors.yellowColor}
+              starSize={20}
+              emptyStarColor={colors.yellowColor}
+            />
+          </View>
         </View>
         <FlatList
           showsVerticalScrollIndicator={false}
           data={dataCommentsEvent}
           renderItem={renderComments}
-          keyExtractor={(item, index) => item.id.toString()}
+          keyExtractor={(item) => item.id.toString()}
           ListEmptyComponent={renderEmptyComponent}
           onEndReached={() => {
             if (!onEndReachedCalledDuringMomentum) {
@@ -220,15 +231,18 @@ function RatingEvent ({ route }) {
 
       <View style={styles.wrapperButton}>
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={0.8}
           style={styles.buttonComment}
           onPress={() => setModalVisible(true)}
         >
-          <Ionicons
-            name='ios-pencil-outline'
+          <Feather
+            name='edit'
             size={15}
+            color={colors.white}
           />
-          <Text>{i18n.t('rateEvent.toComment')}</Text>
+          <Text style={styles.textComment}>
+            {i18n.t('rateEvent.toComment')}
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -255,9 +269,9 @@ function RatingEvent ({ route }) {
                   maxStars={5}
                   rating={starCount}
                   selectedStar={(rating) => onStarRatingPress(rating)}
-                  fullStarColor={colors.darkYellow}
-                  halfStarColor={colors.darkYellow}
-                  starSize={25}
+                  fullStarColor={colors.yellowColor}
+                  halfStarColor={colors.yellowColor}
+                  starSize={20}
                 />
               </View>
 
