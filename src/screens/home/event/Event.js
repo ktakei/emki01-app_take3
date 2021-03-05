@@ -75,9 +75,9 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
                 <Icon
                   name="eye-outline"
                   size={20}
-                  color={colors.darkYellow}
+                  color={colors.orange}
                 />
-                <Text numberOfLines={1} style={[styles.date, {alignSelf: 'center'}]}>
+                <Text numberOfLines={1} style={[styles.date, {alignSelf: 'center', paddingLeft: 5}]}>
                   {moment(event.pivot.updated_at).format('YYYY/MM/DD')}
                 </Text>
               </View>
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   date: {
     fontSize: 16,
     alignSelf: 'flex-end',
-    color: '#EA6606',
+    color: colors.orange,
     marginRight: 20,
   },
   marginTop_5: {
@@ -138,6 +138,7 @@ const styles = StyleSheet.create({
   seenDate: {
     flexDirection: 'row',
     paddingTop: 5,
+    paddingLeft: 16
   },
   heartIcon: {
     backgroundColor: colors.white,

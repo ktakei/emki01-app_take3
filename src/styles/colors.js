@@ -28,7 +28,7 @@ const colors = {
   red: '#FF0000',
   lightRed: '#f40a51',
   borderColor: '#BBBBBB',
-  orange: '#ff9448',
+  orange: '#EA6606',
 
   yellowColor: '#FDD03A',
   lightYellow: '#F0EDE2',
