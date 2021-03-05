@@ -121,7 +121,7 @@ export default function Setting({navigation}) {
                     emptyStarColor={colors.yellowColor}
                   />
                   <Text style={styles.star}>
-                    {user ? user.star : 0}
+                    {user ? Number(user.star.toFixed(1)) : 0}
                   </Text>
                 </View>
               </View>
