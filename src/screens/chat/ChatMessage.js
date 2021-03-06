@@ -314,41 +314,56 @@ export default function ChatMessage({ route, navigation }) {
           </Send>
         )}
         renderBubble={props => (
-          <Bubble
-            {...props}
-            textStyle={{
-              right: {
-                color: colors.white,
-                fontSize: 14,
-              },
-              left: {
-                color: colors.gray,
-                fontSize: 14,
-              },
-            }}
-            wrapperStyle={{
-              left: {
-                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.white,
-              },
-              right: {
-                backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.yellowColor,
-              },
-            }}
-          />
+          <View>
+            <View>
+              <Bubble
+                {...props}
+                textStyle={{
+                  right: {
+                    color: colors.white,
+                    fontSize: 14,
+                  },
+                  left: {
+                    color: colors.gray,
+                    fontSize: 14,
+                  },
+                }}
+                wrapperStyle={{
+                  left: {
+                    backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.white,
+                  },
+                  right: {
+                    backgroundColor: props?.currentMessage?.isHidden ? colors.lightGray : colors.yellowColor,
+                  },
+                }}
+              />
+            </View>
+            <View style={{alignItems: props.position === 'left' ? 'flex-start' : 'flex-end'}}>
+              <Time
+                {...props}
+                containerStyle={{
+                  left: {
+                    marginLeft: 10,
+                    marginTop: 5,
+                  },
+                  right: {
+                    marginRight: 0,
+                    marginTop: 5,
+                  },
+                }}
+                timeTextStyle={{
+                  left: {
+                    color: colors.gray
+                  },
+                  right: {
+                    color: colors.gray
+                  }
+                }}
+              />
+            </View>
+          </View>
         )}
-        renderTime={props => (
-          <Time
-            {...props}
-            timeTextStyle={{
-              left: {
-                color: colors.gray
-              },
-              right: {
-                color: colors.white
-              }
-            }}
-          />
-        )}
+        renderTime={() => null}
         renderLoadEarlier={props => (
           <LoadEarlier
             {...props}
