@@ -40,7 +40,8 @@ const colors = {
   borderColorBottom: '#E5E5E5',
   textInputColor: '#60C0E3',
   darkGrey: '#202020',
-  labelColorGrey: '#878787'
+  labelColorGrey: '#878787',
+  danger: '#F4493B',
 };
 
 export default colors;

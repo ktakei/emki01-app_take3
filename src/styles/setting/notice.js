@@ -5,16 +5,16 @@ const styles = StyleSheet.create({
   container: {
     marginTop: 5,
     paddingVertical: 10,
-    paddingHorizontal: 5,
-    borderBottomWidth: 0.5,
-    borderColor: colors.colorDisabled,
+    paddingHorizontal: 15,
+    borderBottomWidth: 1,
+    borderColor: colors.borderColorBottom,
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
 
   textTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 12,
+    color: colors.labelColorGrey,
   },
 
   fontSize_18: {
@@ -30,8 +30,7 @@ const styles = StyleSheet.create({
   },
 
   textTime: {
-    marginLeft: 10,
-    fontSize: 14,
+    fontSize: 12,
   },
 
   fontWeight_bold: {
@@ -40,12 +39,18 @@ const styles = StyleSheet.create({
 
   unreadBadge: {
     flex: 1,
-    alignSelf: 'center',
-    paddingRight: 20,
+    paddingTop: 15,
   },
 
   col_5: {
     flex: 5,
+    paddingRight: 10,
+  },
+
+  content: {
+    fontWeight: 'bold',
+    fontSize: 16,
+    paddingTop: 15,
   },
 });
 
