@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   badge: {
-    backgroundColor: '#F4493B',
+    backgroundColor: colors.danger,
     color: colors.white,
     fontWeight: 'bold',
   }

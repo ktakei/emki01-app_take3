@@ -79,7 +79,7 @@ export default function NoticeEvent ({ navigation}) {
 
   const formatDate = (time) => {
     moment.locale( 'ja');
-    return moment(time, 'YYYY年MM月DD日 HH:mm').format('YYYY年MM月DD日 HH:mm');
+    return moment(time, 'YYYY/MM/DD HH:mm').format('YYYY/MM/DD HH:mm');
   }
 
   const handleNavigate = (notice) => {
@@ -100,29 +100,35 @@ export default function NoticeEvent ({ navigation}) {
     >
       <View style={styles.col_5}>
         <View>
-          <Text style={[styles.fontSize_18]} numberOfLines={1}>
+          <Text style={[styles.textTitle]} numberOfLines={1}>
             {notice.titleNotification}
           </Text>
-          <Text style={[styles.textTitle, styles.marginTop_5]} numberOfLines={1}>
+        </View>
+        <View>
+          <Text style={styles.content} numberOfLines={1}>
             {notice.content}
           </Text>
         </View>
-        <View style={styles.marginTop_5}>
-          <Text style={styles.textTime}>
+      </View>
+      <View>
+        <View>
+          <Text style={styles.textTitle}>
             {formatDate(notice.push_at)}
           </Text>
         </View>
+        {!notice.isRead && (
+          <View style={styles.unreadBadge}>
+            <Badge size={18} style={{backgroundColor: colors.danger, fontWeight: 'bold'}}>
+              N
+            </Badge>
+          </View>
+        )}
       </View>
-      {!notice.isRead && (
-        <View style={styles.unreadBadge}>
-          <Badge size={10} style={{backgroundColor: colors.darkYellow}} />
-        </View>
-      )}
     </TouchableOpacity>
   )
 
   return (
-    <>
+    <View style={{backgroundColor: colors.white, minHeight: '100%'}}>
       <FlatList
         contentContainerStyle={{paddingBottom: 30}}
         data={notifications}
@@ -151,6 +157,6 @@ export default function NoticeEvent ({ navigation}) {
           />
         )}
       />
-    </>
+    </View>
   );
 }
