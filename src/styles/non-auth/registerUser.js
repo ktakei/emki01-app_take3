@@ -76,10 +76,24 @@ const styles = StyleSheet.create({
     textAlign: "right"
   },
 
-  modalText: {
+  modalTextContainer: {
     marginBottom: 30,
     marginTop: 10,
-    textAlign: "left"
+  },
+  modalText: {
+    textAlign: "left",
+    fontSize: 13,
+    lineHeight: 15,
+  },
+  titleView: {
+    borderLeftWidth: 4,
+    borderLeftColor: colors.yellowColor,
+    paddingVertical: 5,
+    paddingLeft: 10,
+  },
+  textTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 
   errorInput: {
