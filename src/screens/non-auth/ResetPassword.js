@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import resetPasswordStyle, { InputTextElement } from '../../styles/non-auth/resetPasswords';
+import resetPasswordStyle  from '../../styles/non-auth/resetPasswords';
 import ButtonComponent from '../../components/ButtonComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
@@ -69,10 +69,10 @@ const ResetPassword = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
       >
         <LoadingComponent loading={isLoading} />
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle="light-content" />
         <VerticalContainer style={resetPasswordStyle.paddingHorizontal_15}>
-          <TextWrapper>{i18n.t('resetPasswords.pleaseEnterYourEmailAddress')}</TextWrapper>
-          <TextWrapper marginTop={50} textAlign="left">{i18n.t('resetPasswords.mailAddress')}
+          <TextWrapper textAlign="left">{i18n.t('resetPasswords.pleaseEnterYourEmailAddress')}</TextWrapper>
+          <TextWrapper marginTop={50} textAlign="left" fontWeight="bold">{i18n.t('resetPasswords.mailAddress')}
             <Text style={resetPasswordStyle.iconRequire}>{'  '}※</Text>
           </TextWrapper>
           <InputText
@@ -88,8 +88,10 @@ const ResetPassword = ({ navigation }) => {
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
               title={i18n.t('resetPasswords.passwordReissueEmail')}
-              backgroundColor={colors.lightBlue}
+              backgroundColor={colors.yellowColor}
               onPress={() => submitResetPassword()}
+              borderRadius={25}
+              height={40}
             />
           </View>
           <View style={resetPasswordStyle.stylesHr} />

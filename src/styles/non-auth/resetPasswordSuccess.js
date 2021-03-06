@@ -5,12 +5,12 @@ import colors from "../colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
 
   paddingHorizontal_15: {
     paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
 
   wrapperButton: {

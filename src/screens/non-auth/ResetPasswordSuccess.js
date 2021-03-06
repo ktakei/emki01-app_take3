@@ -1,12 +1,13 @@
 import React from 'react';
 import { StatusBar, View, } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
+import { useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import styles, { InputTextElement } from '../../styles/non-auth/resetPasswordSuccess';
+import styles  from '../../styles/non-auth/resetPasswordSuccess';
 import ButtonComponent from '../../components/ButtonComponent';
 import i18n from '../../translations';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
-import { useDispatch, useSelector } from 'react-redux';
+import InputText from '../../components/TextInput';
 
 function ResetPasswordSuccess({ navigation }){
   const dataReset = useSelector((state) => state.resetPassword.dataReset);
@@ -14,29 +15,36 @@ function ResetPasswordSuccess({ navigation }){
     <>
       <KeyboardAwareScrollView
         style={styles.container}
-        scrollEnabled={true}
-        enableOnAndroid={true}
-        enableAutomaticScroll={true}
+        scrollEnabled
+        enableOnAndroid
+        enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle="light-content" />
         <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
           <TextWrapper
             marginTop={20}
+            textAlign="left"
           >{i18n.t('resetPasswords.notificationSendPassword')}
           </TextWrapper>
           <TextWrapper
             marginTop={10}
+            textAlign="left"
           >{i18n.t('resetPasswords.notificationClickInTheEmail')}
           </TextWrapper>
           <View style={styles.wrapperInput}>
-            <InputTextElement editable={false} value={dataReset.data || ''} />
+            <InputText
+              editable={false}
+              value={dataReset.data || ''}
+            />
           </View>
           <View style={styles.wrapperButton}>
             <ButtonComponent
-              backgroundColor={colors.lightBlue}
+              backgroundColor={colors.yellowColor}
               title={i18n.t('resetPasswords.ReturnLoginScreen')}
               onPress={() => navigation.navigate("SignInScreen")}
+              borderRadius={25}
+              height={40}
             />
           </View>
           <View style={styles.stylesHr} />
@@ -59,7 +67,7 @@ function ResetPasswordSuccess({ navigation }){
             ※{i18n.t('resetPasswords.noteTextAseAMobileEmailAddress')}
           </TextWrapper>
         </VerticalContainer>
-        <View style={styles.marginTop_20}/>
+        <View style={styles.marginTop_20} />
       </KeyboardAwareScrollView>
     </>
   );

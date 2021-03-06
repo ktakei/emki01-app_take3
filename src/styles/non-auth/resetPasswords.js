@@ -1,16 +1,15 @@
 import { StyleSheet } from 'react-native';
-import styled from 'styled-components/native';
 import colors from "../colors";
 
 const resetPasswordStyle = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
 
   paddingHorizontal_15: {
     paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
 
   wrapperButton: {
@@ -20,7 +19,7 @@ const resetPasswordStyle = StyleSheet.create({
 
   stylesHr: {
     borderWidth: 1,
-    borderColor: colors.colorDisabled,
+    borderColor: colors.borderColorBottom,
     marginTop: 50,
   },
 
