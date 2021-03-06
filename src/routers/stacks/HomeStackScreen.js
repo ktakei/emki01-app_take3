@@ -33,6 +33,7 @@ const tabHiddenRoutes = [
   "ListCheckinCheckout",
   "CancelEvent",
   "ListSeenEvents",
+  "DataSearchEvent",
 ];
 
 function HomeStackScreen({ route, navigation }) {

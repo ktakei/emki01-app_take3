@@ -95,7 +95,6 @@ export default function SearchEvent ({ navigation }) {
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
-        <StatusBar barStyle="dark-content" />
         <View style={styles.marginBottom_10}>
           <View style={[styles.textTitle, styles.viewTitle]} />
 

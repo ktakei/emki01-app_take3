@@ -3,15 +3,13 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Modal,
-  Alert,
   FlatList,
-  StatusBar,
   Keyboard,
   RefreshControl,
   ActivityIndicator,
   Dimensions,
 } from 'react-native';
+import Modal from 'react-native-modal';
 import ViewMoreText from 'react-native-view-more-text';
 import moment from 'moment';
 import StarRating from 'react-native-star-rating';
@@ -180,8 +178,6 @@ function RatingEvent ({ route }) {
 
   return (
     <>
-      <StatusBar barStyle="dark-content" />
-
       <View style={styles.col_1_column}>
         <Card.Cover
           source={route.params.imageEvent.length > 0 ? {uri: route.params.imageEvent[0]} : DefaultEvent}
@@ -247,12 +243,8 @@ function RatingEvent ({ route }) {
       </View>
 
       <Modal
-        animationType="none"
-        transparent
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert("Modal has been closed.");
-        }}
+        isVisible={modalVisible}
+        backdropOpacity={0.4}
       >
         <TouchableOpacity
           style={styles.col_1}
@@ -290,10 +282,10 @@ function RatingEvent ({ route }) {
 
               <View style={styles.buttonModal}>
                 <TouchableOpacity
-                  style={{ ...styles.closeButton, backgroundColor: 'red' }}
+                  style={{ ...styles.closeButton }}
                   onPress={() => setModalVisible(false)}
                 >
-                  <Text style={styles.textStyle}>{i18n.t('common.cancel')}</Text>
+                  <Text style={[styles.textStyle, {color: colors.labelColorGrey}]}>{i18n.t('common.cancel')}</Text>
                 </TouchableOpacity>
                 {canSubmit ? (
                   <TouchableOpacity
@@ -304,10 +296,10 @@ function RatingEvent ({ route }) {
                   </TouchableOpacity>
                 ): (
                   <TouchableOpacity
-                    style={{ ...styles.closeButton, marginLeft: 10  }}
+                    style={{ ...styles.closeButton, marginLeft: 10, backgroundColor: colors.yellowColor  }}
                     onPress={() => submitComment()}
                   >
-                    <Text style={styles.textStyle}>Ok</Text>
+                    <Text style={[styles.textStyle]}>Ok</Text>
                   </TouchableOpacity>
                 )}
               </View>

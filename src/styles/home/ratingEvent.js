@@ -71,18 +71,20 @@ const styles = StyleSheet.create({
   wrapperButton: {
     display: 'flex',
     flexDirection: 'row',
-    paddingBottom: 10,
+    paddingVertical: 10,
     backgroundColor: colors.white,
     justifyContent: 'center',
     alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: colors.borderColorBottom,
   },
 
   buttonComment: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingLeft: 50,
-    paddingRight: 50,
+    paddingLeft: 70,
+    paddingRight: 70,
     height: 40,
     borderRadius: 30,
     backgroundColor: colors.yellowColor,
@@ -98,7 +100,7 @@ const styles = StyleSheet.create({
 
   modalView: {
     margin: 20,
-    backgroundColor: colors.yellowColor,
+    backgroundColor: colors.white,
     borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 20,
@@ -111,20 +113,18 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
-    width: 220
+    width: 300
   },
 
   closeButton: {
-    backgroundColor: colors.lightBlue,
-    borderRadius: 5,
+    borderRadius: 20,
     paddingVertical: 10,
     elevation: 2,
-    width: 80,
+    width: 100,
   },
 
   textStyle: {
     color: colors.white,
-    fontWeight: "bold",
     textAlign: "center",
   },
 
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     textAlign: "center",
     fontWeight: 'bold',
-    fontSize: 20,
+    fontSize: 18,
   },
 
   styleInput: {
