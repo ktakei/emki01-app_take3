@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     backgroundColor: colors.white,
+    marginTop: 5,
   },
 
   viewNameEvent: {
@@ -40,36 +41,37 @@ const styles = StyleSheet.create({
   },
 
   texViewMoreLess: {
-    color: colors.lightBlue,
+    color: colors.textInputColor,
     marginTop: 5,
+    fontSize: 12,
   },
 
   textTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
+    color: colors.darkGrey,
   },
 
   textTime: {
     marginLeft: 10,
-    fontSize: 14,
+    fontSize: 12,
+    color: colors.labelColorGrey,
   },
 
   viewComment: {
     textAlign: 'left',
-    marginTop: 10,
+    marginTop: 5,
   },
 
   wrapperRate: {
-    paddingVertical: 10,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    borderBottomColor: colors.colorDisabled,
-    borderBottomWidth: 1,
+    paddingTop: 10,
     flexDirection: 'row',
   },
 
   wrapperButton: {
-    paddingVertical: 15,
+    display: 'flex',
+    flexDirection: 'row',
+    paddingBottom: 10,
     backgroundColor: colors.white,
     justifyContent: 'center',
     alignItems: 'center',
@@ -77,13 +79,14 @@ const styles = StyleSheet.create({
 
   buttonComment: {
     flexDirection: 'row',
-    width: 150,
-    height: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor: colors.colorDisabled,
-    borderWidth: 1,
-    borderRadius: 15,
+    paddingLeft: 50,
+    paddingRight: 50,
+    height: 40,
+    borderRadius: 30,
+    backgroundColor: colors.yellowColor,
+    marginTop: 5,
   },
 
   centeredView: {
@@ -95,7 +98,7 @@ const styles = StyleSheet.create({
 
   modalView: {
     margin: 20,
-    backgroundColor: colors.darkYellow,
+    backgroundColor: colors.yellowColor,
     borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 20,
@@ -146,6 +149,29 @@ const styles = StyleSheet.create({
     padding: 10,
     width: "100%",
     marginBottom: 10,
+  },
+
+  wrapperItems: {
+    padding: 10,
+    borderBottomColor: colors.lightYellow,
+    borderBottomWidth: 10,
+  },
+
+  paddingTop: {
+    borderTopColor: colors.lightYellow,
+    borderTopWidth: 10,
+  },
+
+  textComment: {
+    fontSize: 14,
+    color: colors.white,
+    marginLeft: 10,
+  },
+
+  viewItemTop: {
+    padding: 10,
+    borderBottomColor: colors.colorDisabled,
+    borderBottomWidth: 1,
   },
 });
 

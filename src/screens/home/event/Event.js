@@ -4,10 +4,10 @@ import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import moment from 'moment';
+import { SvgUri } from 'react-native-svg';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import i18n from '../../../translations';
-import { SvgUri } from 'react-native-svg';
 import HomeDarkIcon from '../../../../assets/images/tabbar/home-dark.svg';
 import TagEventIcon from '../../../../assets/images/tabbar/tag-event.svg'
 
@@ -49,7 +49,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
             <Text style={styles.tagText}>{i18n.t("searchEvent.reserved")}</Text>
           </>
         )}
-        <Card.Cover source={event.images.length > 0 ? {uri: event.images[0]} : DefaultEvent} style={{height: Dimensions.get('window').width * 0.32}}/>
+        <Card.Cover source={event.images.length > 0 ? {uri: event.images[0]} : DefaultEvent} style={{height: Dimensions.get('window').width * 0.32}} />
         <Card.Title title={event.name} />
         <Card.Content style={styles.cardContainer}>
           <View style={styles.contentContainer}>
