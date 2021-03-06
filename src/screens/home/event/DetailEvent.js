@@ -102,7 +102,6 @@ export default function DetailEvent({ route, navigation }) {
                 <Text>{i18n.t('rateEvent.listOfComments')}</Text>
               </TouchableOpacity>
 
-              {console.log(4444, 'dataEvent', dataEvent)}
               <TouchableOpacity
                 style={styles.menuItem}
                 onPress={async () => {
