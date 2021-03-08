@@ -320,5 +320,6 @@
   "eventName": "event name",
   "TotalSales": "Total sales",
   "messSalesRegistrationComplete" : "Sales registration is complete.",
-  "PleaseEnterTotalSales" : "Please enter the total sales."
+  "PleaseEnterTotalSales" : "Please enter the total sales.",
+  "registerSales" : "Register sales"
 }
