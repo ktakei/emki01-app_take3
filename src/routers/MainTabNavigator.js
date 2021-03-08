@@ -52,6 +52,7 @@ export default function BottomTabs() {
     <>
       <StatusBar
         barStyle="light-content"
+        backgroundColor={colors.yellowColor}
       />
       <Tab.Navigator
         tabBarOptions={{
