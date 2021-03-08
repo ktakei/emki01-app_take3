@@ -74,6 +74,7 @@ const SignInScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={signInScreen.container}>
+
       <LoadingComponent loading={isLoading} />
       <KeyboardAwareScrollView
         style={signInScreen.container}
@@ -82,7 +83,7 @@ const SignInScreen = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
         enableAutomaticScroll
       >
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle="dark-content" backgroundColor={colors.lightYellow} />
         <Image
           style={signInScreen.backgroundImage}
         />
