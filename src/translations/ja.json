@@ -39,8 +39,9 @@
   },
   "registerUser": {
     "newUserRegistration": "新規ユーザー登録",
-    "passwordRequired": "パスワード（8文字以上15文字以下）",
-    "passwordRequiredConfirm": "パスワード（8文字以上15文字以下）（確認用）",
+    "password": "パスワード",
+    "passwordRequired": "（8文字以上15文字以下）",
+    "forConfirmation": "（確認用）",
     "acceptTheTermsOfUse": "利用規約に同意します。",
     "registration": "登録",
     "accountRegistration": "アカウント登録",

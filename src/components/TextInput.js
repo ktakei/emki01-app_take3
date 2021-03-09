@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   errorInput: {
     color: colors.red,
-    fontSize: 14,
+    fontSize: 10,
     marginTop: 6,
   },
   buttonRemove: {
