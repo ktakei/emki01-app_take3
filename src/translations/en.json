@@ -39,8 +39,9 @@
   },
   "registerUser": {
     "newUserRegistration": "New user registration",
-    "passwordRequired": "Password (8 to 15 characters)",
-    "passwordRequiredConfirm": "Password (8 to 15 characters) (for confirmation)",
+    "password": "Password",
+    "passwordRequired": "(8 to 15 characters)",
+    "forConfirmation": "(for confirmation)",
     "acceptTheTermsOfUse": "I accept the terms of use.",
     "registration": "Registration",
     "accountRegistration": "account registration",

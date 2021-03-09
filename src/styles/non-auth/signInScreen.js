@@ -97,12 +97,6 @@ const signInScreen = StyleSheet.create({
     padding: 10,
   },
 
-  errorInput: {
-    color: colors.red,
-    fontSize: 12,
-    marginTop: 6,
-  },
-
   alignSelf_start: {
     alignSelf: 'flex-start',
   },
