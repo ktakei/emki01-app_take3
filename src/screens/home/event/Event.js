@@ -1,15 +1,14 @@
 import React  from 'react';
-import { View, Image, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { Card } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import moment from 'moment';
-import { SvgUri } from 'react-native-svg';
 import { colors } from '../../../styles';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import i18n from '../../../translations';
-import HomeDarkIcon from '../../../../assets/images/tabbar/home-dark.svg';
-import TagEventIcon from '../../../../assets/images/tabbar/tag-event.svg'
+import IconTagEvent from '../../../../assets/images/icons/iconTagEvent';
+import IconHomeDark from '../../../../assets/images/icons/iconHomeDark';
 
 export default function Event ({event, navigation, canRemove, hideIcon, onTapHeart, onRemove, showStatus, showSeenDate, disableTag}) {
 
@@ -40,11 +39,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
         {!disableTag && event.myBooking?.pivot?.status === 1 && (
           <>
             <View style={styles.tagContainer}>
-              <SvgUri
-                width="100"
-                height="31"
-                uri={Image.resolveAssetSource(TagEventIcon).uri}
-              />
+              <IconTagEvent />
             </View>
             <Text style={styles.tagText}>{i18n.t("searchEvent.reserved")}</Text>
           </>
@@ -56,11 +51,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
             <View style={styles.bottomContent}>
               <View style={styles.dateContainer}>
                 <View style={styles.dateIcon}>
-                  <SvgUri
-                    width="100%"
-                    height="80%"
-                    uri={Image.resolveAssetSource(HomeDarkIcon).uri}
-                  />
+                  <IconHomeDark />
                 </View>
                 <Text numberOfLines={1} style={styles.date}>
                   {event.start_date}

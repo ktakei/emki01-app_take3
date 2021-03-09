@@ -4,7 +4,6 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import database, { firebase } from '@react-native-firebase/database';
-import { SvgUri } from 'react-native-svg';
 import { colors } from '../styles';
 
 import tabNavigationData from './tabNavigationData';
@@ -70,23 +69,7 @@ export default function BottomTabs() {
             component={item.component}
             options={{
               tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
-              tabBarIcon: ({ focused }) => (
-                focused
-                  ? (
-                    <SvgUri
-                      width="70%"
-                      height="70%"
-                      uri={item.highLightIcon}
-                    />
-              )
-                  : (
-                    <SvgUri
-                      width="70%"
-                      height="70%"
-                      uri={item.icon}
-                    />
-              )
-              ),
+              tabBarIcon: ({ focused }) => (focused ? item.highLightIcon : item.icon),
               tabBarLabel: item.title,
             }}
           />

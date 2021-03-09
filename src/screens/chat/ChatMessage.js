@@ -1,21 +1,20 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message, SystemMessage, Day } from 'react-native-gifted-chat';
 import { useSelector } from 'react-redux';
 import database, { firebase } from '@react-native-firebase/database';
 import ImagePicker from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { SvgUri } from 'react-native-svg';
 import i18n from '../../translations';
 import 'dayjs/locale/ja';
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
 import configs, { appEnv } from '../../constants/configs';
 import { pushNotify } from '../../repositories/remote/service/chat';
-import SendIcon from '../../../assets/images/icons/send_icon.svg';
-import MediaIcon from '../../../assets/images/icons/media_icon.svg';
-import TakePhotoIcon from '../../../assets/images/icons/take_photo_icon.svg';
+import IconTakePhoto from '../../../assets/images/icons/iconTakePhoto';
+import IconMedia from '../../../assets/images/icons/iconMedia';
+import IconSend from '../../../assets/images/icons/iconSend';
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -280,11 +279,7 @@ export default function ChatMessage({ route, navigation }) {
                 onPress={() => ImagePicker.launchCamera(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
                 hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
               >
-                <SvgUri
-                  width="25"
-                  height="25"
-                  uri={Image.resolveAssetSource(TakePhotoIcon).uri}
-                />
+                <IconTakePhoto />
               </TouchableOpacity>
             </View>
             <View style={styles.selectMedia}>
@@ -292,11 +287,7 @@ export default function ChatMessage({ route, navigation }) {
                 onPress={() => ImagePicker.launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
                 hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
               >
-                <SvgUri
-                  width="25"
-                  height="25"
-                  uri={Image.resolveAssetSource(MediaIcon).uri}
-                />
+                <IconMedia />
               </TouchableOpacity>
             </View>
           </>
@@ -306,11 +297,7 @@ export default function ChatMessage({ route, navigation }) {
             {...props}
             containerStyle={styles.sendBtn}
           >
-            <SvgUri
-              width="35"
-              height="35"
-              uri={Image.resolveAssetSource(SendIcon).uri}
-            />
+            <IconSend />
           </Send>
         )}
         renderBubble={props => (
