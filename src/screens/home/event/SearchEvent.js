@@ -109,7 +109,7 @@ export default function SearchEvent ({ navigation }) {
               <View style={styles.viewInput}>
                 <InputText
                   style={styles.stylesInput}
-                  placeholder={i18n.t("searchEvent.enterSearchKeyword")}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={keyword}
@@ -250,7 +250,7 @@ export default function SearchEvent ({ navigation }) {
                       <Text style={styles.colorDateText}>{recruitmentPeriod}</Text>
                       <TouchableOpacity
                         style={[styles.buttonRemove, styles.marginLeft_15]}
-                        onPress={() => setEndDateTime(null)}
+                        onPress={() => setRecruitmentPeriod(null)}
                       >
                         <AntDesign
                           name="closecircle"
