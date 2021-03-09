@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
-import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { TabView, SceneMap } from 'react-native-tab-view';
 import AsyncStorage from '@react-native-community/async-storage';
 import { VerticalContainer } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
@@ -9,6 +9,7 @@ import Event from './event/Event';
 import { bookingList } from '../../repositories/remote/service/event';
 import { detail } from '../../repositories/remote/service/notice';
 import renderEmptyComponent from '../../components/renderEmptyComponent';
+import { TabBar } from '../../components/TabBar';
 
 export default function BookingEvents({ route, navigation }) {
   const [loading, setLoading] = useState(false);
@@ -87,15 +88,14 @@ export default function BookingEvents({ route, navigation }) {
 
   const renderTabBar = props => (
     <TabBar
-      {...props}
-      inactiveColor={colors.black}
-      activeColor={colors.darkYellow}
-      style={{ backgroundColor: colors.white }}
+      routes={routes}
+      setIndex={setIndex}
+      currentIndex={index}
     />
   );
 
   return (
-    <VerticalContainer>
+    <VerticalContainer backgroundColor={colors.lightYellow}>
       <LoadingComponent loading={loading} />
       <TabView
         renderTabBar={renderTabBar}

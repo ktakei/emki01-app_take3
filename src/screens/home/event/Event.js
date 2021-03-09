@@ -85,7 +85,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
             {showStatus && event.pivot?.pay === 0 && (
               <View style={[styles.bottomContent, styles.marginTop_5]}>
                 <Text numberOfLines={1} style={styles.date}>
-                  ・{i18n.t("searchEvent.status")}： {event.pivot?.status === 0 ? i18n.t("searchEvent.underReservation") : (
+                  ・{i18n.t("searchEvent.status")}： {event.pivot?.status === 0 ? i18n.t("searchEvent.canceled") : (
                     event.pivot?.status === 1 ? i18n.t("searchEvent.reserved") : i18n.t("searchEvent.admitSuspension"))}
                 </Text>
               </View>

@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, RefreshControl } from 'react-native';
 import { getList } from '../../../repositories/remote/service/event';
 import Event from './Event';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
+import { colors } from '../../../styles';
 
 export default function CancelEvent ({ navigation}) {
 
@@ -55,6 +56,7 @@ export default function CancelEvent ({ navigation}) {
     <>
       <FlatList
         data={events}
+        style={{backgroundColor: colors.lightYellow}}
         renderItem={({item}) => (
           <Event
             hideIcon

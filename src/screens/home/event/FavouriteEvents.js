@@ -7,6 +7,7 @@ import Event from './Event';
 import i18n from '../../../translations';
 import { getListFavourite, removeFavourite } from '../../../repositories/remote/service/event';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
+import { colors } from '../../../styles';
 
 export default function FavouriteEvents({ navigation }) {
   const [loading, setLoading] = useState(false);
@@ -84,9 +85,10 @@ export default function FavouriteEvents({ navigation }) {
   };
 
   return (
-    <VerticalContainer>
+    <VerticalContainer backgroundColor={colors.lightYellow} >
       <FlatList
         data={events}
+        style={{paddingTop: 15}}
         renderItem={({item}) => (
           <Event
             event={item}
