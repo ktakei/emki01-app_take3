@@ -4,6 +4,7 @@ import { VerticalContainer } from '../../../styles/styledComponent';
 import Event from './Event';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 import { seenEvents } from '../../../repositories/remote/service/event';
+import { colors } from '../../../styles';
 
 export default function ListSeenEvents({ navigation }) {
   let onEndReachedCalledDuringMomentum = true;
@@ -50,8 +51,8 @@ export default function ListSeenEvents({ navigation }) {
   };
 
   return (
-    <VerticalContainer>
-      <View style={{ flex: 1 }}>
+    <VerticalContainer backgroundColor={colors.lightYellow}>
+      <View style={{ paddingTop: 15 }}>
         <FlatList
           data={events}
           renderItem={({item}) => (
