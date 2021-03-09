@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
-import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
+import { SceneMap, TabView } from 'react-native-tab-view';
 import colors from '../../../styles/colors';
 import { bookingList } from '../../../repositories/remote/service/event';
 import Event from './Event';
 import LoadingComponent from '../../../components/LoadingComponent';
 import i18n from '../../../translations';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
+import { VerticalContainer } from '../../../styles/styledComponent';
+import { TabBar } from '../../../components/TabBar';
 
 export default function ListCheckinCheckout ({ navigation}) {
 
@@ -73,15 +75,14 @@ export default function ListCheckinCheckout ({ navigation}) {
 
   const renderTabBar = props => (
     <TabBar
-      {...props}
-      inactiveColor={colors.black}
-      activeColor={colors.darkYellow}
-      style={{ backgroundColor: colors.white }}
+      routes={routes}
+      setIndex={setIndex}
+      currentIndex={index}
     />
   );
 
   return (
-    <>
+    <VerticalContainer backgroundColor={colors.lightYellow}>
       <LoadingComponent loading={loading} />
       <TabView
         renderTabBar={renderTabBar}
@@ -89,7 +90,7 @@ export default function ListCheckinCheckout ({ navigation}) {
         renderScene={renderScene}
         onIndexChange={setIndex}
       />
-    </>
+    </VerticalContainer>
   );
 }
 
