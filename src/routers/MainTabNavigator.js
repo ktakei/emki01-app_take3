@@ -1,12 +1,11 @@
 import * as React from 'react';
 import { Platform, StatusBar } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import database, { firebase } from '@react-native-firebase/database';
-import { colors } from '../styles';
 import { SvgUri } from 'react-native-svg';
+import { colors } from '../styles';
 
 import tabNavigationData from './tabNavigationData';
 import { updateUnreadMessage } from '../store/actions/messageCountAction';
@@ -52,6 +51,7 @@ export default function BottomTabs() {
     <>
       <StatusBar
         barStyle="light-content"
+        backgroundColor={colors.yellowColor}
       />
       <Tab.Navigator
         tabBarOptions={{
@@ -72,18 +72,20 @@ export default function BottomTabs() {
               tabBarBadge: unreadCount > 0 && item.name === "ChatTab" ? unreadCount : null,
               tabBarIcon: ({ focused }) => (
                 focused
-                  ?
-                <SvgUri
-                  width="70%"
-                  height="70%"
-                  uri={item.highLightIcon}
-                />
-                  :
-                <SvgUri
-                  width="70%"
-                  height="70%"
-                  uri={item.icon}
-                />
+                  ? (
+                    <SvgUri
+                      width="70%"
+                      height="70%"
+                      uri={item.highLightIcon}
+                    />
+              )
+                  : (
+                    <SvgUri
+                      width="70%"
+                      height="70%"
+                      uri={item.icon}
+                    />
+              )
               ),
               tabBarLabel: item.title,
             }}

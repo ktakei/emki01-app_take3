@@ -69,7 +69,7 @@ const ResetPassword = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
       >
         <LoadingComponent loading={isLoading} />
-        <StatusBar barStyle="light-content" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.yellowColor} />
         <VerticalContainer style={resetPasswordStyle.paddingHorizontal_15}>
           <TextWrapper textAlign="left">{i18n.t('resetPasswords.pleaseEnterYourEmailAddress')}</TextWrapper>
           <TextWrapper marginTop={50} textAlign="left" fontWeight="bold">{i18n.t('resetPasswords.mailAddress')}
