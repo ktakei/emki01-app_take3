@@ -320,5 +320,6 @@
   "eventName": "イベント名",
   "TotalSales": "総売上",
   "messSalesRegistrationComplete" : "売上登録が完了しました。",
-  "PleaseEnterTotalSales" : "総売上を入力してください。"
+  "PleaseEnterTotalSales" : "総売上を入力してください。",
+  "registerSales" : "売上登録する"
 }

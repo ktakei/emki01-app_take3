@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Alert, Text, View, StyleSheet, Keyboard } from 'react-native';
 import Moment from 'moment';
 import 'moment/locale/ja';
-import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import { colors } from '../../styles';
 import i18n from "../../translations";
@@ -64,7 +63,7 @@ function RegisterSales ({route, navigation}) {
 
   const formatDate = (time) => {
     Moment.locale( 'ja');
-    return Moment(time, 'YYYY年MM月DD日').format('YYYY年MM月DD日');
+    return Moment(time, 'YYYY/MM/DD').format('YYYY/MM/DD');
   }
 
   const onSubmit = async () => {
@@ -103,75 +102,146 @@ function RegisterSales ({route, navigation}) {
   }
 
   return (
-    <VerticalContainer backgroundColor={colors.yellow} style={styles.container}>
+    <View style={styles.container}>
       <LoadingComponent loading={loading} />
-      <TextWrapper fontWeight="bold">{i18n.t("eventName")}</TextWrapper>
-      <InputText
-        value={events.name}
-        disabled={false}
-        style={styles.inputStyle}
-      />
-      <TextWrapper fontWeight="bold">{i18n.t("home.startDate")}</TextWrapper>
-      <InputText
-        value={`${formatDate(events.start_date)} ~ ${formatDate(events.end_date)}`}
-        disabled={false}
-        style={styles.inputStyle}
-      />
-      <TextWrapper fontWeight="bold">{i18n.t("TotalSales")}</TextWrapper>
+
+      <View style={styles.height_20} />
+
+      <View style={styles.backgroundColor_White}>
+        <Text style={styles.textName}>
+          {events.name}
+        </Text>
+      </View>
+
+      <Text style={styles.titleDate}>
+        {i18n.t("home.startDate")}
+      </Text>
+
+      <View style={styles.backgroundColor_White}>
+        <Text style={styles.textDate}>
+          {`${formatDate(events.start_date)} ~ ${formatDate(events.end_date)}`}
+        </Text>
+      </View>
+
+      <Text style={styles.textSales}>
+        {i18n.t("TotalSales")}
+      </Text>
+
       <View style={styles.itemContainer}>
-        <View style={{ flex: 1}}>
+        <View style={styles.col_1}>
           <InputText
             defaultValue={totalSales}
-            style={{marginTop: 0}}
+            style={styles.stylesButton}
             onChangeText={(text) => setTotalSales(text.replace(/[^0-9]/g, ''))}
             error={validationErrors.totalSales || messageError}
             keyboardType='numeric'
+            placeholder={i18n.t("searchEvent.pleaseEnter")}
+            placeholderTextColor={colors.placeholderDate}
+            textAlign='right'
+            value={totalSales}
+            removeText={() => setTotalSales('')}
           />
         </View>
-        <Text style={styles.iconStyle}>￥</Text>
       </View>
+
       <View style={styles.wrapperButton}>
-        <ButtonComponent 
-          title={i18n.t('registerUser.registration')}
-          backgroundColor={colors.blue}
-          fontSize="30"
+        <ButtonComponent
+          title={i18n.t('registerSales')}
+          backgroundColor={colors.yellowColor}
+          fontSize="16"
           fontWeight="bold"
-          width={130}
-          height={60}
+          paddingLeft={130}
+          paddingRight={130}
+          borderRadius={30}
+          height={56}
           onPress={() => onSubmit()}
         />
       </View>
-    </VerticalContainer>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'flex-start',
-    paddingHorizontal: 20,
+    flex: 1,
+    backgroundColor: colors.lightYellow,
   },
+
+  col_1: {
+    flex: 1,
+  },
+
   inputStyle: {
     height: 60,
     backgroundColor: colors.colorDisabled
   },
+
   itemContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',
-    marginTop: 10
   },
+
   iconStyle: {
     fontSize:22,
     fontWeight: 'bold',
     marginLeft: 5
   },
+
   wrapperButton: {
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
     marginTop: 40
-  }
+  },
+
+  height_20: {
+    height: 20,
+    backgroundColor: colors.lightYellow,
+  },
+
+  backgroundColor_White: {
+    backgroundColor: colors.white,
+  },
+
+  textName: {
+    color: colors.darkGrey,
+    fontWeight: 'bold',
+    fontSize: 16,
+    padding: 10,
+  },
+
+  titleDate: {
+    color: colors.darkGrey,
+    fontWeight: 'bold',
+    fontSize: 16,
+    padding: 10,
+    paddingTop: 20,
+  },
+
+  textDate: {
+    color: colors.darkGrey,
+    fontWeight: 'bold',
+    fontSize: 14,
+    padding: 10,
+  },
+
+  textSales: {
+    color: colors.darkGrey,
+    fontWeight: 'bold',
+    fontSize: 16,
+    padding: 10,
+    paddingBottom: 5,
+    paddingTop: 20,
+  },
+
+  stylesButton: {
+    marginTop: 5,
+    borderRadius: 0,
+    fontSize: 12,
+    paddingRight: 0,
+  },
 });
 
 export default RegisterSales;
