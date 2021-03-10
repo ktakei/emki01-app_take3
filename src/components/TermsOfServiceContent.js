@@ -6,7 +6,7 @@ export default function TermsOfServiceContent () {
   return (
     <View style={styles.modalTextContainer}>
       <Text style={styles.modalText}>
-        この規約は、お客様が、エンパイアホールディングス株式会社（以下「当社」）が提供するアプリ（アプリ名：出展場。以下「本アプリ」）をご利用頂く際の取扱いにつき定めるものです。本規約に同意した上で本アプリをご利用ください。{'\n'}
+        この規約は、お客様が、エンパイアホールディングス株式会社（以下「当社」）が提供するアプリ（アプリ名：出展場、以下「本アプリ」）をご利用頂く際の取扱いにつき定めるものです。本規約に同意した上で本アプリをご利用ください。{'\n'}
       </Text>
 
       <View style={styles.titleView}>
