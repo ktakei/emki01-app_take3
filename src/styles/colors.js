@@ -42,6 +42,7 @@ const colors = {
   darkGrey: '#202020',
   labelColorGrey: '#878787',
   danger: '#F4493B',
+  yellowGold: '#FABB10',
 };
 
 export default colors;

@@ -38,6 +38,7 @@ const RNSTextInput = ({
         <TouchableOpacity
           style={styles.buttonRemove}
           onPress={removeText}
+          hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
         >
           <AntDesign
             name="closecircle"
@@ -108,7 +109,7 @@ const styles = StyleSheet.create({
   },
   errorInput: {
     color: colors.red,
-    fontSize: 14,
+    fontSize: 10,
     marginTop: 6,
   },
   buttonRemove: {

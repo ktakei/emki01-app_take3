@@ -96,96 +96,156 @@ function RegisterUser () {
         <LoadingComponent loading={isLoading} />
         <StatusBar barStyle="dark-content" />
 
-        <VerticalContainer backgroundColor={colors.aquamarineBlue} style={styles.paddingHorizontal_15}>
-
+        <VerticalContainer style={styles.paddingHorizontal_10}>
           <View style={styles.wrapperSteps}>
             <StepIndicatorComponent
               currentPosition={0}
             />
           </View>
 
-          <View>
-            <TextWrapper fontSize={20} fontWeight="bold">{i18n.t('registerUser.accountRegistration')}</TextWrapper>
-            <TextWrapper marginTop="20" color={colors.red} textAlign="left">
-              ※ {i18n.t('registerUserInformation.isRequiredItem')}
-            </TextWrapper>
-            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
-              {i18n.t('resetPasswords.mailAddress')} {' '}
-              <Text style={styles.iconRequire}>
-                ※
-              </Text>
-            </TextWrapper>
-            <InputText
-              autoCapitalize="none"
-              value={mailAddress}
-              onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
-              error={validationErrors.mailAddress}
-            />
-            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
-              {i18n.t('registerUser.passwordRequired')} {' '}
-              <Text style={styles.iconRequire}>
-                ※
-              </Text>
-            </TextWrapper>
-            <InputText
-              secureTextEntry
-              value={password}
-              onChangeText={text => setPassword(text.replace(/\s/g, ''))}
-              error={validationErrors.password}
-            />
-            <TextWrapper fontSize="16" textAlign="left" fontWeight="bold">
-              {i18n.t('registerUser.passwordRequiredConfirm')} {' '}
-              <Text style={styles.iconRequire}>
-                ※
-              </Text>
-            </TextWrapper>
-            <InputText
-              secureTextEntry
-              value={confirmPassword}
-              onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
-              error={validationErrors.confirmPassword ? validationErrors.confirmPassword : messageError}
-            />
+          <View style={styles.viewRegistration}>
+            <Text style={styles.textRegistration}>
+              {i18n.t('registerUser.accountRegistration')}
+            </Text>
+            <Text style={styles.textRequiredItem}>
+              * {i18n.t('registerUserInformation.isRequiredItem')}
+            </Text>
           </View>
+        </VerticalContainer>
 
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              style={styles.marginRight_5}
-              checkBoxColor={colors.lightBlue}
-              onClick={() => setIsSelected(!isSelected)}
-              isChecked={isSelected}
-            />
-            <TouchableOpacity
-              style={styles.alignSelf_start}
-              onPress={() => setModalVisible(true)}
-            >
-              <TextWrapper
-                textDecorationLine="underline"
-                marginTop={Platform.OS === 'ios' ? 5 : 2}
-                color={colors.colorButtonBack}
-              >{i18n.t('registerUser.acceptTheTermsOfUse')}
-              </TextWrapper>
-            </TouchableOpacity>
-          </View>
+        <VerticalContainer backgroundColor={colors.lightYellow}>
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>{i18n.t('resetPasswords.mailAddress')}</Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              style={styles.marginRight_5}
-              checkBoxColor={colors.lightBlue}
-              onClick={() => setCheckPrecautions(!checkPrecautions)}
-              isChecked={checkPrecautions}
-            />
-            <TouchableOpacity
-              style={styles.alignSelf_start}
-              onPress={() => setModalPrecautions(true)}
-            >
-              <TextWrapper
-                textDecorationLine="underline"
-                marginTop={Platform.OS === 'ios' ? 5 : 2}
-                color={colors.colorButtonBack}
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={mailAddress}
+                  onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
+                  error={validationErrors.mailAddress}
+                  removeText={() => setMailAddress('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_center}>
+                <View style={styles.row}>
+                  <Text style={styles.textTitle}>{i18n.t('registerUser.password')}</Text>
+                  <Text style={styles.iconStart}>*</Text>
+                </View>
+
+                <Text style={[styles.textTitle, styles.fontSize_10]}>
+                  {i18n.t('registerUser.passwordRequired')}
+                </Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={password}
+                  onChangeText={text => setPassword(text.replace(/\s/g, ''))}
+                  error={validationErrors.password}
+                  removeText={() => setPassword('')}
+                  textAlign='right'
+                  secureTextEntry
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_center}>
+                <View style={styles.row}>
+                  <Text style={styles.textTitle}>{i18n.t('registerUser.password')}</Text>
+                  <Text style={styles.textCharacters}>{i18n.t('registerUser.forConfirmation')}</Text>
+                  <Text style={styles.iconStart}>*</Text>
+                </View>
+
+                <Text style={[styles.textTitle, styles.fontSize_10]}>
+                  {i18n.t('registerUser.passwordRequired')}
+                </Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={confirmPassword}
+                  onChangeText={text => setConfirmPassword(text.replace(/\s/g, ''))}
+                  error={validationErrors.confirmPassword ? validationErrors.confirmPassword : messageError}
+                  removeText={() => setConfirmPassword('')}
+                  textAlign='right'
+                  secureTextEntry
+                />
+              </View>
+            </View>
+          </>
+
+          <View style={styles.paddingHorizontal_10}>
+            <View style={styles.checkboxContainer}>
+              <CheckBox
+                style={styles.marginRight_5}
+                checkBoxColor={colors.blurYellow}
+                onClick={() => setIsSelected(!isSelected)}
+                isChecked={isSelected}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+
+              <TouchableOpacity
+                style={styles.alignSelf_start}
+                onPress={() => setModalVisible(true)}
               >
-                {i18n.t('registerUser.iAgreeWithTheNotes')}
-              </TextWrapper>
-            </TouchableOpacity>
+                <TextWrapper
+                  textDecorationLine="underline"
+                  marginTop={Platform.OS === 'ios' ? 5 : 2}
+                  color={colors.lightPrimary}
+                  fontWeight="bold"
+                >
+                  {i18n.t('registerUser.acceptTheTermsOfUse')}
+                </TextWrapper>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.checkboxContainer}>
+              <CheckBox
+                style={styles.marginRight_5}
+                checkBoxColor={colors.blurYellow}
+                onClick={() => setCheckPrecautions(!checkPrecautions)}
+                isChecked={checkPrecautions}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+
+              <TouchableOpacity
+                style={styles.alignSelf_start}
+                onPress={() => setModalPrecautions(true)}
+              >
+                <TextWrapper
+                  textDecorationLine="underline"
+                  marginTop={Platform.OS === 'ios' ? 5 : 2}
+                  color={colors.lightPrimary}
+                  fontWeight="bold"
+                >
+                  {i18n.t('registerUser.iAgreeWithTheNotes')}
+                </TextWrapper>
+              </TouchableOpacity>
+            </View>
           </View>
 
         </VerticalContainer>
@@ -195,13 +255,14 @@ function RegisterUser () {
       <View style={styles.wrapperButton}>
         <View style={styles.alignItems_center}>
           <ButtonComponent
-            fontSize="30"
-            height="55"
-            width="130"
-            isArrowRight
+            fontSize="18"
+            height="60"
+            paddingLeft="140"
+            paddingRight="140"
+            borderRadius="30"
             onPress={() => onNextPress()}
             title={i18n.t('registerItem.next')}
-            backgroundColor={!isSelected || !checkPrecautions || isLoading ? colors.colorDisabled : colors.lightBlue}
+            backgroundColor={!isSelected || !checkPrecautions || isLoading ? colors.colorDisabled : colors.yellowColor}
             disabled={!isSelected || !checkPrecautions || isLoading}
           />
         </View>

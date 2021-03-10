@@ -3,15 +3,15 @@ import {TransitionPresets} from '@react-navigation/stack';
 import colors from './colors';
 
 const headerOptions = {
-  headerTintColor: '#fff',
+  headerTintColor: colors.white,
   headerTitleAlign: 'center',
   headerTitleStyle: {
-    fontSize: 20,
+    fontSize: 17,
     fontWeight: 'bold',
-    color: '#fff',
+    color: colors.white,
   },
   headerStyle: {
-    backgroundColor: '#FDD03A',
+    backgroundColor: colors.yellowColor,
     elevation: 0,
     shadowOpacity: 0,
     borderBottomWidth: 0,
