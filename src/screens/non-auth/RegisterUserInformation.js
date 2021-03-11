@@ -410,8 +410,8 @@ const RegisterUserInformation = ({ navigation }) => {
                   selectedButtonColor={colors.yellow}
                   selectedLabelColor={colors.yellow}
                   labelStyle={styles.labelGender}
-                  buttonColor={colors.colorDisabled}
-                  labelColor={colors.colorDisabled}
+                  buttonColor={colors.labelColorGrey}
+                  labelColor={colors.labelColorGrey}
                   radio_props={common.genderData}
                   initial={0}
                   formHorizontal
