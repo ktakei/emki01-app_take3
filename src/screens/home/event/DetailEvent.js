@@ -193,7 +193,6 @@ export default function DetailEvent({ route, navigation }) {
 
       if (response.status === 200) {
         const event = response.data;
-        console.log(event);
         setCanShowCheckIn(event?.myBooking?.pivot?.status === 1 && event?.myBooking?.pivot?.participate === 0);
         setDataEvent(event);
       }
