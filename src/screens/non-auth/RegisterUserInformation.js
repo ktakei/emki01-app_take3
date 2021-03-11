@@ -25,7 +25,7 @@ import { TabBar } from '../../components/TabBar';
 
 const currentDate = moment()
   .utcOffset('+08:00')
-  .format('YYYY-MM-DD');
+  .format('YYYY/MM/DD');
 
 const RegisterUserInformation = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -280,8 +280,8 @@ const RegisterUserInformation = ({ navigation }) => {
   }
 
   const handleConfirmBirthday = (date) => {
-    setBirthday(moment(date).format('YYYY-MM-DD'))
     setBirthdayVisibility(false);
+    setBirthday(new Date(date));
   };
 
   const PersonalRoute = () => null;
