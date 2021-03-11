@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { SafeAreaView } from 'react-native';
+import { SafeAreaView, StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { NotifierWrapper } from 'react-native-notifier';
 import AuthStackScreen from './stacks/AuthStackScreen';
@@ -24,6 +24,7 @@ function MainNavigator() {
 
   return (
     <NavigationContainer ref={navigationRef}>
+      <StatusBar barStyle="dark-content" />
       {!isLogged ? (
         <AuthStackScreen />
       ) : (
