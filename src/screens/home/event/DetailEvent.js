@@ -131,6 +131,10 @@ export default function DetailEvent({ route, navigation }) {
                   .then(() => {});
               }
               await setLoading(false);
+
+              if (channelData.val().disabled) {
+                return;
+              }
               navigation.navigate('ChatMessage', {
                 data: {
                   targetUser: dataEvent.organizers.id.toString(),
@@ -553,7 +557,7 @@ export default function DetailEvent({ route, navigation }) {
               {i18n.t('home.itemsThatCanDeUsedInTheField')}
             </Text>
             <Text style={styles.description}>
-              {dataEvent.services.map((service, serviceIndex) => {
+              {dataEvent?.services && dataEvent.services.map((service, serviceIndex) => {
                 if (service) {
                   return (
                     <Text>
