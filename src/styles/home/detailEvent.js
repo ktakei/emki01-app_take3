@@ -18,10 +18,6 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
 
-  marginBottom_20: {
-    marginBottom: 20,
-  },
-
   height_250: {
     height: 250,
   },
@@ -31,10 +27,10 @@ const styles = StyleSheet.create({
   },
 
   textTitle: {
-    marginLeft: 5,
     fontSize: 16,
-    paddingVertical: 5,
+    paddingTop: 10,
     fontWeight: 'bold',
+    marginHorizontal: 15,
   },
 
   marginTop_3: {
@@ -50,17 +46,30 @@ const styles = StyleSheet.create({
   },
 
   textIndexing: {
-    marginLeft: 5,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
-    paddingVertical: 2,
   },
 
   textDate: {
-    marginLeft: 5,
-    fontSize: 16,
+    marginLeft: 10,
+    fontSize: 14,
     fontWeight: 'bold',
-    paddingVertical: 3,
+    alignSelf: 'center',
+    flexDirection: 'row',
+  },
+
+  textOnlyDate: {
+    fontSize: 18,
+    marginRight: 10,
+    fontWeight: 'bold',
+    alignSelf: 'center',
+  },
+
+  textOnlyTime: {
+    fontSize: 14,
+    marginRight: 10,
+    fontWeight: 'bold',
+    alignSelf: 'center',
   },
 
   viewCheckBox: {
@@ -83,8 +92,20 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
 
-  marginBottom_3: {
-    marginBottom: 3,
+  description: {
+    fontSize: 14,
+    paddingTop: 10,
+    color: colors.darkGray,
+    marginBottom: 20,
+    marginHorizontal: 15,
+  },
+
+  province: {
+    fontSize: 14,
+    paddingTop: 20,
+    marginBottom: 5,
+    color: colors.darkGray,
+    marginHorizontal: 15,
   },
 
   textMail: {
@@ -113,23 +134,25 @@ const styles = StyleSheet.create({
 
   checkInBtn: {
     flexDirection: 'column',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    backgroundColor: colors.yellowColor,
+    padding: 15,
+    borderRadius: 30,
   },
 
   bookingContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingVertical: 20,
     borderTopWidth: 1,
     borderTopColor: colors.grey
   },
 
   wrapperRate: {
-    paddingVertical: 10,
-    justifyContent: 'flex-end',
+    paddingTop: 10,
+    justifyContent: 'flex-start',
     alignItems: 'center',
     flexDirection: 'row',
-    paddingRight: 5
+    marginHorizontal: 15,
   },
 
   col_1_center: {
@@ -192,12 +215,6 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.grey
   },
 
-  viewButtonRouteGuidance: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-
   styleIcon: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -210,10 +227,54 @@ const styles = StyleSheet.create({
   linking: {
     flex: 1,
     flexDirection: 'row',
-    marginRight: 5,
     alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginRight: 15,
+  },
+  linkingBtn: {
+    backgroundColor: colors.yellowColor,
+    flexDirection: 'row',
+    padding: 10,
+    borderRadius: 20,
+  },
+  linkingBtnText: {
+    color: colors.white,
+    marginLeft: 5,
+    alignSelf: 'center'
+  },
+
+  section: {
+    marginTop: 15,
+    backgroundColor: colors.white,
+  },
+
+  mapHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  dateSection: {
+    backgroundColor: colors.borderColorBottom,
+    flexDirection: 'row',
     justifyContent: 'center',
-  }
+    paddingVertical: 10,
+    marginHorizontal: 15,
+    marginBottom: 5,
+    borderRadius: 5,
+  },
+
+  btnBookingContainer: {
+    marginHorizontal: 40,
+    color: colors.white,
+    paddingVertical: 5,
+    borderRadius: 25,
+    borderWidth: 0,
+    marginTop: 10,
+  },
+  btnBookingText: {
+    fontSize: 14,
+    color: colors.white,
+  },
 });
 
 export default styles;
