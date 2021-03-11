@@ -81,10 +81,6 @@ const RegisterUserInformation = ({ navigation }) => {
     setValidationErrorsCorporation('')
   }, [selectIndividual]);
 
-  useEffect(() => {
-    setBirthday(currentDate);
-  }, []);
-
   const isInvalidCorporation = () => {
     let isError = false;
     const validationInputErrors = {};
@@ -1021,7 +1017,7 @@ const RegisterUserInformation = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
       >
         <LoadingComponent loading={isLoading} />
-        <StatusBar barStyle="dark-content" />
+        <StatusBar barStyle="light-content" />
 
         <VerticalContainer style={styles.paddingHorizontal_10}>
           <View style={styles.marginTop_20}>
