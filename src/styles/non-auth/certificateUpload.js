@@ -4,24 +4,23 @@ import colors from "../colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
   col_1: {
     flex: 1,
   },
   col_2: {
     flex: 2,
-    marginLeft: 40,
+    backgroundColor: colors.white
   },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
   },
   wrapperButton: {
     justifyContent: 'center',
     display: 'flex',
     flexDirection: 'row',
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     paddingBottom: 20,
   },
   wrapperSteps: {
@@ -29,23 +28,22 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   wrapperMessage: {
-    backgroundColor: colors.yellow,
-    marginHorizontal: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 20,
+    backgroundColor: colors.lightYellow,
   },
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    // justifyContent: 'center',
   },
   headerContainer: {
+    paddingHorizontal: 15,
     display: 'flex',
     flex: 0.8,
   },
   wrapperTitle: {
-    display: 'flex', flexDirection: 'row',
-    marginTop: 20
+    display: 'flex',
+    flexDirection: 'row',
+    marginVertical: 20,
+    paddingHorizontal: 15,
   },
   verticalLine:{
     height: "100%",
@@ -57,7 +55,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 8,
     alignItems: 'center',
-    flex: 1,
+    paddingRight: 10
   },
   wrapperImg: {
     marginLeft: 5,
@@ -72,7 +70,6 @@ const styles = StyleSheet.create({
   wrapperImgFooter: {
     marginLeft: 5,
     marginRight: 8,
-    // backgroundColor: '#e7e7e7',
     width: 40,
     height: 40,
     justifyContent: 'center',
@@ -87,20 +84,16 @@ const styles = StyleSheet.create({
     marginVertical: 25
   },
   iconDelete: {
-    padding:2,
     paddingBottom:0,
     position: 'absolute',
-    left: 90,
+    left: 80,
     top: -10,
-    borderWidth: 2,
-    borderColor: colors.colorDisabled,
     textAlign: 'center',
     borderRadius: 10,
-    backgroundColor: colors.white
   },
   imageStyle: {
-    width: 100,
-    height: 80,
+    width: 90,
+    height: 60,
     position: 'relative'
   },
   alignItems_center: {
@@ -116,6 +109,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    paddingLeft: 10,
+    borderBottomWidth: 1,
+    borderColor: colors.borderColorBottom
   },
   radioForm: {
     height: 24,
@@ -130,8 +126,36 @@ const styles = StyleSheet.create({
     height: 12,
     width: 12,
     borderRadius: 6,
-    backgroundColor: colors.lightBlue,
+    backgroundColor: colors.black,
   },
+  stylesInput: {
+    borderColor: colors.white,
+    color: colors.textInputColor,
+    height: 40,
+    fontSize: 12,
+  },
+  viewInput: {
+    flex: 3,
+    paddingHorizontal: 10,
+    paddingBottom: 5,
+    marginTop: -5,
+  },
+  selectItemContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: colors.white,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: colors.borderColorBottom
+  },
+  imageFooterStyle: {
+    width: 60,
+    borderRadius: 60
+  },
+  textDes: {
+    color: colors.labelColorGrey,
+    paddingTop: 5
+  }
 });
 
 export default styles;
