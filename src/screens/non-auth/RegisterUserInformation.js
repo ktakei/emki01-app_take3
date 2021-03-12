@@ -1,20 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { View, StatusBar, Keyboard, StyleSheet } from 'react-native';
+import { View, StatusBar, Keyboard, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import RadioForm from 'react-native-simple-radio-button';
 import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
 import moment from 'moment';
-import Icon from 'react-native-vector-icons/FontAwesome';
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { useDispatch, useSelector } from 'react-redux';
+import { SceneMap, TabView } from 'react-native-tab-view';
 import { VerticalContainer, TextWrapper, HorizontalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import { styles, InputTextElement } from '../../styles/non-auth/registerUserInformation';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
-import DownBack from '../../../assets/images/icons/downBack';
 import common from '../../constants/common';
 import { registerUserLoadingAction, updateUserData } from '../../store/actions/createUserActions';
 import companyBusiness from '../../constants/companyBusiness';
@@ -22,10 +21,11 @@ import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
+import { TabBar } from '../../components/TabBar';
 
 const currentDate = moment()
   .utcOffset('+08:00')
-  .format('YYYY-MM-DD');
+  .format('YYYY/MM/DD');
 
 const RegisterUserInformation = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -70,6 +70,12 @@ const RegisterUserInformation = ({ navigation }) => {
   const [validationErrorsCorporation, setValidationErrorsCorporation] = useState('');
   let onSubmittingCorporation = false;
 
+  const [routes] = useState([
+    { key: 'personal', title: '個人' },
+    { key: 'legalPerson', title: '法人' },
+  ]);
+  const [index, setIndex] = useState(0);
+
   useEffect(() => {
     setValidationErrorsIndividual('')
     setValidationErrorsCorporation('')
@@ -87,8 +93,6 @@ const RegisterUserInformation = ({ navigation }) => {
     const errorCuratorFurigana = Validator.isInvalidCuratorFurigana(curatorFurigana);
     const errorLandlineNumber = Validator.isInvalidSmartPhone(landlineNumber);
     const errorSelectCompany = Validator.isInvalidSelectCompany(selectCompany);
-    const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
-    const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
     const errorTypeKnowOther = Validator.isInvalidOther(typeKnowOther);
     const errorPrProduct = Validator.isInvalidPrProduct(prProduct);
 
@@ -128,18 +132,6 @@ const RegisterUserInformation = ({ navigation }) => {
       validationInputErrors.selectCompany = errorSelectCompany;
       isError = true;
     }
-    if (errorStoreTime) {
-      validationInputErrors.openStoreTime = errorStoreTime;
-      isError = true;
-    }
-    if (errorStoreDesc) {
-      validationInputErrors.storeDesc = errorStoreDesc;
-      isError = true;
-    }
-    if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
-      validationInputErrors.messageQuestionError = '出店場を知ったきっかけを選択してください。';
-      isError = true;
-    }
     if (other) {
       if (errorTypeKnowOther) {
         validationInputErrors.other = errorTypeKnowOther;
@@ -167,8 +159,6 @@ const RegisterUserInformation = ({ navigation }) => {
     const errorPhone = Validator.isInvalidPhone(phone);
     const errorStreetAddress = Validator.isInvalidAddress(streetAddress);
     const errorSelectBusiness = Validator.isInvalidMainBusiness(selectBusiness);
-    const errorStoreTime = Validator.isInvalidStoreTime(openStoreTime);
-    const errorStoreDesc = Validator.isInvalidStoreDesc(storeDesc);
     const errorTypeKnowOther = Validator.isInvalidOther(typeKnowOther);
     const errorPrProduct = Validator.isInvalidPrProduct(prProduct);
 
@@ -190,18 +180,6 @@ const RegisterUserInformation = ({ navigation }) => {
     }
     if (errorSelectBusiness) {
       validationInputErrors.selectBusiness = errorSelectBusiness;
-      isError = true;
-    }
-    if (errorStoreTime) {
-      validationInputErrors.openStoreTime = errorStoreTime;
-      isError = true;
-    }
-    if (errorStoreDesc) {
-      validationInputErrors.storeDesc = errorStoreDesc;
-      isError = true;
-    }
-    if (!(worksHomepage || sns || signboard || acquaintances || relationship || other)) {
-      validationInputErrors.messageQuestionError = '出店場を知ったきっかけを選択してください。';
       isError = true;
     }
     if (other) {
@@ -302,477 +280,730 @@ const RegisterUserInformation = ({ navigation }) => {
     setBirthday(new Date(date));
   };
 
+  const PersonalRoute = () => null;
+
+  const LegalPersonRoute = () => null;
+
+  const renderScene = SceneMap({
+    personal: PersonalRoute,
+    legalPerson: LegalPersonRoute,
+  });
+
+  const renderTabBar = () => (
+    <TabBar
+      routes={routes}
+      setIndex={SetSelectIndividual}
+      currentIndex={selectIndividual}
+    />
+  );
+
   const renderInformationRegister = () => (
     <>
       {selectIndividual === 0 ? (
         <>
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={name}
-            onChangeText={setName}
-            error={validationErrorsIndividual.name}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.furiName')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={furiName}
-            onChangeText={setFuriName}
-            error={validationErrorsIndividual.furiName}
-          />
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            defaultValue={userData.email}
-            backgroundColor={colors.colorDisabled}
-            editable={false}
-            value={userData.email}
-            onFocus={() => Keyboard.dismiss()}
-          />
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.phoneNumber')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={phone}
-            onChangeText={setPhone}
-            keyboardType="phone-pad"
-            error={validationErrorsIndividual.phone}
-          />
-
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.gender')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-            <View>
-              <RadioForm
-                style={styles.width_215_px}
-                buttonSize={15}
-                selectedButtonColor={colors.lightBlue}
-                selectedLabelColor={colors.lightBlue}
-                labelStyle={styles.labelGender}
-                buttonColor={colors.colorDisabled}
-                labelColor={colors.colorDisabled}
-                radio_props={common.genderData}
-                initial={0}
-                formHorizontal
-                labelHorizontal
-                onPress={(item) => setSelectGender(item)}
-              />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={name}
+                  onChangeText={setName}
+                  error={validationErrorsIndividual.name}
+                  removeText={() => setName('')}
+                  textAlign='right'
+                />
+              </View>
             </View>
-          </HorizontalContainer>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.birthday')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <View style={styles.wrapperCheckbox} />
-          <View style={{width: "100%"}}>
-            <InputText
-              disabled={false}
-              defaultValue={moment(birthday).format('YYYY-MM-DD')}
-            />
-            <Icon
-              name="calendar-o"
-              size={15}
-              style={{ position: 'absolute', right: 10, top: 18 }}
-              onPress={() => setBirthdayVisibility(true)}
-            />
-          </View>
-          <DateTimePickerModal
-            date={new Date(birthday)}
-            maximumDate={new Date()}
-            isVisible={birthdayVisibility}
-            mode="date"
-            format="YYYY/MM/DD"
-            onConfirm={handleConfirmBirthday}
-            onCancel={() => setBirthdayVisibility(false)}
-            cancelTextIOS={i18n.t('common.cancel')}
-            confirmTextIOS={i18n.t('common.confirm')}
-            locale="ja"
-            headerTextIOS={i18n.t('common.pickerADate')}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.furiName')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={streetAddress}
-            onChangeText={setStreetAddress}
-            error={validationErrorsIndividual.streetAddress}
-          />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={furiName}
+                  onChangeText={setFuriName}
+                  error={validationErrorsIndividual.furiName}
+                  removeText={() => setFuriName('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.currentOccupation')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <View style={styles.wrapperCheckbox}>
-            <RNPickerSelect
-              placeholder={{
-                label: i18n.t('registerUserInformation.pleaseSelect'),
-                value: null,
-              }}
-              doneText={i18n.t('common.confirm')}
-              items={common.mainBusiness}
-              onValueChange={setSelectBusiness}
-              value={selectBusiness}
-              style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
-              useNativeAndroidPickerStyle={false}
-              Icon={() => <DownBack style={styles.iconStyle} />}
-            />
-          </View>
-          {validationErrorsIndividual.selectBusiness ? (
-            <TextWrapper
-              marginTop="10"
-              color={colors.red}
-              textAlign="left"
-            >{validationErrorsIndividual.selectBusiness}
-            </TextWrapper>
-          ) : null}
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_15]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.mailAddress')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.col_3_center}>
+                <Text style={styles.textEmail}>
+                  {userData.email}
+                </Text>
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.phoneNumber')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={phone}
+                  onChangeText={setPhone}
+                  keyboardType="phone-pad"
+                  error={validationErrorsIndividual.phone}
+                  removeText={() => setPhone('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_5]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.gender')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <RadioForm
+                  style={styles.styleRadio}
+                  buttonSize={10}
+                  selectedButtonColor={colors.yellow}
+                  selectedLabelColor={colors.yellow}
+                  labelStyle={styles.labelGender}
+                  buttonColor={colors.labelColorGrey}
+                  labelColor={colors.labelColorGrey}
+                  radio_props={common.genderData}
+                  initial={0}
+                  formHorizontal
+                  labelHorizontal
+                  onPress={(item) => setSelectGender(item)}
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_10]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t("registerUserInformation.birthday")}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={[styles.viewInput, styles.paddingBottom_0 ]}>
+                <View style={styles.col_1}>
+                  {birthday === null ? (
+                    <TouchableOpacity
+                      style={[styles.placeholderDate, styles.paddingVertical_10]}
+                      activeOpacity={0.8}
+                      onPress={() => setBirthdayVisibility(true)}
+                    >
+                      <Text style={styles.placeholderDateText}>
+                        {i18n.t("searchEvent.pleaseSelectADateAndTime")}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <TouchableOpacity activeOpacity={0.8} onPress={() => setBirthdayVisibility(true)}>
+                        <Text style={styles.colorDateText}>{birthday}</Text>
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                </View>
+
+                <DateTimePickerModal
+                  date={new Date(birthday)}
+                  maximumDate={new Date()}
+                  isVisible={birthdayVisibility}
+                  mode="date"
+                  format="YYYY/MM/DD"
+                  onConfirm={handleConfirmBirthday}
+                  onCancel={() => setBirthdayVisibility(false)}
+                  cancelTextIOS={i18n.t('common.cancel')}
+                  confirmTextIOS={i18n.t('common.confirm')}
+                  locale="ja"
+                  headerTextIOS={i18n.t('common.pickerADate')}
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.streetAddress')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={streetAddress}
+                  onChangeText={setStreetAddress}
+                  error={validationErrorsIndividual.streetAddress}
+                  removeText={() => setStreetAddress('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_10]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.currentOccupation')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewSelectPicker}>
+                <RNPickerSelect
+                  placeholder={{
+                    label: i18n.t('registerUserInformation.pleaseSelect'),
+                    value: null,
+                  }}
+                  doneText={i18n.t('common.confirm')}
+                  items={common.mainBusiness}
+                  onValueChange={setSelectBusiness}
+                  value={selectBusiness}
+                  style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
+                  useNativeAndroidPickerStyle={false}
+                  textInputProps={styles.textSelectPicker}
+                />
+                {validationErrorsIndividual.selectBusiness ? (
+                  <TextWrapper
+                    marginTop="10"
+                    fontSize="10"
+                    color={colors.red}
+                    textAlign="left"
+                  >{validationErrorsIndividual.selectBusiness}
+                  </TextWrapper>
+                ) : null}
+              </View>
+            </View>
+          </>
         </>
       ) : (
         <>
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.company_name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={companyName}
-            onChangeText={setCompanyName}
-            error={validationErrorsCorporation.companyName}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.company_name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={representativeName}
-            onChangeText={setRepresentativeName}
-            error={validationErrorsCorporation.representativeName}
-          />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={companyName}
+                  onChangeText={setCompanyName}
+                  error={validationErrorsCorporation.companyName}
+                  removeText={() => setCompanyName('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.representative_furi_name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={representativeFuriName}
-            onChangeText={setRepresentativeFuriName}
-            error={validationErrorsCorporation.representativeFuriName}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.representative_name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.streetAddress')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={streetAddress}
-            onChangeText={setStreetAddress}
-            error={validationErrorsCorporation.streetAddress}
-          />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={representativeName}
+                  onChangeText={setRepresentativeName}
+                  error={validationErrorsCorporation.representativeName}
+                  removeText={() => setRepresentativeName('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
-              {i18n.t('registerUserInformation.representative_phone')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            keyboardType="phone-pad"
-            value={representativePhone}
-            onChangeText={setRepresentativePhone}
-            error={validationErrorsCorporation.representativePhone}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.representative_furi_name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
-              {i18n.t('registerUserInformation.person_in_charge_name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={curator}
-            onChangeText={setCurator}
-            error={validationErrorsCorporation.curator}
-          />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={representativeFuriName}
+                  onChangeText={setRepresentativeFuriName}
+                  error={validationErrorsCorporation.representativeFuriName}
+                  removeText={() => setRepresentativeFuriName('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
-              {i18n.t('registerUserInformation.person_in_charge_furi_name')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            value={curatorFurigana}
-            onChangeText={setCuratorFurigana}
-            error={validationErrorsCorporation.curatorFurigana}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.streetAddress')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" textAlign="left">
-              {i18n.t('registerUserInformation.contact_phone')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            keyboardType="phone-pad"
-            value={landlineNumber}
-            onChangeText={setLandlineNumber}
-            error={validationErrorsCorporation.landlineNumber}
-          />
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={streetAddress}
+                  onChangeText={setStreetAddress}
+                  error={validationErrorsCorporation.streetAddress}
+                  removeText={() => setStreetAddress('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.mailAddress')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <InputText
-            editable={false}
-            defaultValue={userData.email}
-            backgroundColor={colors.colorDisabled}
-            value={userData.email}
-            onFocus={() => Keyboard.dismiss()}
-          />
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.representative_phone')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
 
-          <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-            <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.occupation')}
-              <TextWrapper color={colors.red}> ※</TextWrapper>
-            </TextWrapper>
-          </HorizontalContainer>
-          <View style={styles.wrapperCheckbox}>
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  keyboardType="phone-pad"
+                  value={representativePhone}
+                  onChangeText={setRepresentativePhone}
+                  error={validationErrorsCorporation.representativePhone}
+                  removeText={() => setRepresentativePhone('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.person_in_charge_name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={curator}
+                  onChangeText={setCurator}
+                  error={validationErrorsCorporation.curator}
+                  removeText={() => setCurator('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.person_in_charge_furi_name')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  value={curatorFurigana}
+                  onChangeText={setCuratorFurigana}
+                  error={validationErrorsCorporation.curatorFurigana}
+                  removeText={() => setCuratorFurigana('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={styles.viewItem}>
+              <View style={styles.justifyContent_center}>
+                <View style={[styles.row, styles.alignItems_center]}>
+                  <Text style={styles.textTitle}>
+                    {i18n.t('registerUserInformation.contact_phone')}
+                  </Text>
+                  <Text style={styles.iconStart}>*</Text>
+                </View>
+                <View>
+                  <Text style={[styles.textTitle]}>
+                    {i18n.t('registerUserInformation.Portable')}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.viewInput}>
+                <InputText
+                  style={styles.stylesInput}
+                  placeholder={i18n.t("searchEvent.pleaseEnter")}
+                  placeholderTextColor={colors.placeholderDate}
+                  autoCapitalize="none"
+                  keyboardType="phone-pad"
+                  value={landlineNumber}
+                  onChangeText={setLandlineNumber}
+                  error={validationErrorsCorporation.landlineNumber}
+                  removeText={() => setLandlineNumber('')}
+                  textAlign='right'
+                />
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_15]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.mailAddress')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.col_3_center}>
+                <Text style={styles.textEmail}>
+                  {userData.email}
+                </Text>
+              </View>
+            </View>
+          </>
+
+          <>
+            <View style={[styles.viewItem, styles.paddingVertical_10]}>
+              <View style={styles.col_2_start}>
+                <Text style={styles.textTitle}>
+                  {i18n.t('registerUserInformation.occupation')}
+                </Text>
+                <Text style={styles.iconStart}>*</Text>
+              </View>
+
+              <View style={styles.viewSelectPicker}>
+                <RNPickerSelect
+                  placeholder={{
+                    label: i18n.t('registerUserInformation.pleaseSelect'),
+                    value: null,
+                  }}
+                  doneText={i18n.t('common.confirm')}
+                  items={companyBusiness}
+                  onValueChange={(value) => setSelectCompany(value)}
+                  value={selectCompany}
+                  style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
+                  useNativeAndroidPickerStyle={false}
+                  textInputProps={styles.textSelectPicker}
+                />
+                {validationErrorsCorporation.selectCompany ? (
+                  <TextWrapper
+                    marginTop="10"
+                    fontSize="10"
+                    color={colors.red}
+                    textAlign="left"
+                  >{validationErrorsCorporation.selectCompany}
+                  </TextWrapper>
+                ) : null}
+              </View>
+            </View>
+          </>
+        </>
+      )}
+
+      <HorizontalContainer
+        style={[styles.wrapperItemInformation, styles.marginBottom_15, styles.marginLeft_10]}
+        backgroundColor={colors.lightYellow}
+      >
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" color={colors.darkGrey}>
+          {i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
+        </TextWrapper>
+      </HorizontalContainer>
+
+      <>
+        <View style={[styles.viewItem, styles.paddingVertical_10]}>
+          <View style={styles.col_2_start}>
+            <Text style={styles.textTitle}>
+              {i18n.t('registerUserInformation.numberOfStoreOpenings')}
+            </Text>
+          </View>
+
+          <View style={styles.viewSelectPicker}>
             <RNPickerSelect
               placeholder={{
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
               doneText={i18n.t('common.confirm')}
-              items={companyBusiness}
-              onValueChange={(value) => setSelectCompany(value)}
-              value={selectCompany}
-              style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
+              items={common.annualIncomeInformation}
+              style={stylesSelect}
+              onValueChange={setOpenStoreTime}
               useNativeAndroidPickerStyle={false}
-              Icon={() => <DownBack style={styles.iconStyle} />}
+              textInputProps={styles.textSelectPicker}
             />
           </View>
-          {validationErrorsCorporation.selectCompany ? (
-            <TextWrapper
-              marginTop="10"
-              color={colors.red}
-              textAlign="left"
-            >{validationErrorsCorporation.selectCompany}
-            </TextWrapper>
-          ) : null}
-        </>
-      )}
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.aboutStoreOpeningExperience')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.howManyTimesHaveYouOpenedAStore')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <View style={styles.col_1}>
-          <RNPickerSelect
-            placeholder={{
-              label: i18n.t('registerUserInformation.none'),
-              value: null,
-            }}
-            doneText={i18n.t('common.confirm')}
-            items={common.annualIncomeInformation}
-            style={(
-              validationErrorsIndividual.openStoreTime ||
-              validationErrorsCorporation.openStoreTime) ?
-              stylesSelectError : stylesSelect}
-            onValueChange={setOpenStoreTime}
-            useNativeAndroidPickerStyle={false}
-            Icon={() => <DownBack style={styles.iconStyle} />}
-          />
         </View>
-      </HorizontalContainer>
-      {validationErrorsIndividual.openStoreTime ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{validationErrorsIndividual.openStoreTime}
-        </TextWrapper>
-      ) : null}
+      </>
 
-      {validationErrorsCorporation.openStoreTime ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{validationErrorsCorporation.openStoreTime}
-        </TextWrapper>
-      ) : null}
+      <>
+        <View style={styles.viewItem}>
+          <View style={styles.col_2_start}>
+            <Text style={styles.textTitle}>
+              {i18n.t('registerUserInformation.detailedInformationOnStoreOpenings')}
+            </Text>
+          </View>
 
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.pleaseExplainTheDetailsOfTheStoreOpening')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
-        </TextWrapper>
-      </HorizontalContainer>
+          <View style={styles.viewInput}>
+            <InputText
+              style={styles.stylesInput}
+              placeholder={i18n.t("searchEvent.pleaseEnter")}
+              placeholderTextColor={colors.placeholderDate}
+              autoCapitalize="none"
+              value={storeDesc}
+              onChangeText={setStoreDesc}
+              removeText={() => setName('')}
+              textAlign='right'
+            />
+          </View>
+        </View>
+      </>
 
-      <TextWrapper marginTop="5" fontSize='14'>
-        {i18n.t('registerUserInformation.ifThereIsNoEventNamePleaseEnterNone')}
-      </TextWrapper>
-      <InputText
-        value={storeDesc}
-        onChangeText={setStoreDesc}
-        placeholder={i18n.t('registerUserInformation.pleaseFillIn')}
-        placeholderTextColor={colors.borderColor}
-        error={validationErrorsIndividual.storeDesc || validationErrorsCorporation.storeDesc}
-      />
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.questionOpenAStore')}
-          <TextWrapper color={colors.red}> ※</TextWrapper>
+      <HorizontalContainer
+        style={[styles.wrapperItemInformation, styles.marginBottom_15, styles.marginLeft_10]}
+        backgroundColor={colors.lightYellow}
+      >
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" color={colors.darkGrey}>
+          {i18n.t('registerUserInformation.questionOpenAStore')}
         </TextWrapper>
       </HorizontalContainer>
 
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <CheckBox
-          onClick={() => setWorksHomepage(!worksHomepage)}
-          isChecked={worksHomepage}
-          checkBoxColor={colors.lightBlue}
-        />
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.EWorksHomepage')}</TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <CheckBox
-          onClick={() => setSns(!sns)}
-          isChecked={sns}
-          checkBoxColor={colors.lightBlue}
-        />
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.SNS')}</TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <CheckBox
-          onClick={() => setSignboard(!signboard)}
-          isChecked={signboard}
-          checkBoxColor={colors.lightBlue}
-        />
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Signboard')}</TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <CheckBox
-          onClick={() => setAcquaintances(!acquaintances)}
-          isChecked={acquaintances}
-          checkBoxColor={colors.lightBlue}
-        />
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}</TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.yellow}>
-        <CheckBox
-          onClick={() => setRelationship(!relationship)}
-          isChecked={relationship}
-          checkBoxColor={colors.lightBlue}
-        />
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.flyer')}</TextWrapper>
-      </HorizontalContainer>
-
-      <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.yellow}>
-        <View style={styles.other_row}>
+      <View style={styles.checkboxContainer}>
+        <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
           <CheckBox
-            onClick={() => setOther(!other)}
-            isChecked={other}
-            checkBoxColor={colors.lightBlue}
+            onClick={() => setWorksHomepage(!worksHomepage)}
+            isChecked={worksHomepage}
+            checkBoxColor={colors.blurYellow}
+            checkedCheckBoxColor={colors.yellowColor}
           />
-          <TextWrapper fontSize="16" fontWeight="bold" marginTop="0">{i18n.t('registerUserInformation.Other')}</TextWrapper>
+          <TextWrapper fontSize="14" marginTop="4">
+            {i18n.t('registerUserInformation.EWorksHomepage')}
+          </TextWrapper>
+        </HorizontalContainer>
+
+        <View style={styles.col_1_row}>
+          <View style={styles.col_1_row}>
+            <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
+              <CheckBox
+                onClick={() => setSns(!sns)}
+                isChecked={sns}
+                checkBoxColor={colors.blurYellow}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+              <TextWrapper fontSize="14" marginTop="4">
+                {i18n.t('registerUserInformation.SNS')}
+              </TextWrapper>
+            </HorizontalContainer>
+          </View>
+          <View style={styles.col_1_row}>
+            <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
+              <CheckBox
+                onClick={() => setSignboard(!signboard)}
+                isChecked={signboard}
+                checkBoxColor={colors.blurYellow}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+              <TextWrapper fontSize="14" marginTop="5">
+                {i18n.t('registerUserInformation.Signboard')}
+              </TextWrapper>
+            </HorizontalContainer>
+          </View>
         </View>
-        <InputTextElement
-          width="65%"
-          marginTop="0"
-          editable={!!other}
-          backgroundColor={other ? colors.white : colors.colorDisabled}
-          onChangeText={setTypeKnowOther}
-          value={typeKnowOther}
-          placeholder={i18n.t('registerUserInformation.EntryField')}
-          borderColor={selectIndividual === 0 ?
-            (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
-            (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)
-          }
+
+        <View style={styles.col_1_row}>
+          <View style={styles.col_1_row}>
+            <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
+              <CheckBox
+                onClick={() => setAcquaintances(!acquaintances)}
+                isChecked={acquaintances}
+                checkBoxColor={colors.blurYellow}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+              <TextWrapper fontSize="14" marginTop="5">
+                {i18n.t('registerUserInformation.FamilyFriendsAcquaintances')}
+              </TextWrapper>
+            </HorizontalContainer>
+          </View>
+          <View style={styles.col_1_row}>
+            <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
+              <CheckBox
+                onClick={() => setRelationship(!relationship)}
+                isChecked={relationship}
+                checkBoxColor={colors.blurYellow}
+                checkedCheckBoxColor={colors.yellowColor}
+              />
+              <TextWrapper fontSize="14" marginTop="5">
+                {i18n.t('registerUserInformation.flyer')}
+              </TextWrapper>
+            </HorizontalContainer>
+          </View>
+        </View>
+
+        <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.white}>
+          <View style={styles.other_row}>
+            <CheckBox
+              onClick={() => setOther(!other)}
+              isChecked={other}
+              checkBoxColor={colors.blurYellow}
+              checkedCheckBoxColor={colors.yellowColor}
+            />
+            <TextWrapper fontSize="14" marginTop="2">
+              {i18n.t('registerUserInformation.Other')}
+            </TextWrapper>
+          </View>
+          <InputTextElement
+            width="65%"
+            marginTop="0"
+            fontSize="12"
+            editable={!!other}
+            backgroundColor={other ? colors.white : colors.colorDisabled}
+            onChangeText={setTypeKnowOther}
+            value={typeKnowOther}
+            placeholder={i18n.t('registerUserInformation.EntryField')}
+            borderColor={selectIndividual === 0 ?
+              (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
+              (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)
+            }
+          />
+        </HorizontalContainer>
+        {validationErrorsIndividual.other ? (
+          <TextWrapper
+            marginTop="10"
+            fontSize="10"
+            color={colors.red}
+            textAlign="left"
+          >{validationErrorsIndividual.other}
+          </TextWrapper>
+        ) : null}
+
+        {validationErrorsCorporation.other ? (
+          <TextWrapper
+            marginTop="10"
+            fontSize="10"
+            color={colors.red}
+            textAlign="left"
+          >{validationErrorsCorporation.other}
+          </TextWrapper>
+        ) : null}
+      </View>
+
+      <HorizontalContainer
+        style={[styles.wrapperItemInformation, styles.marginBottom_5, styles.marginLeft_10]}
+        backgroundColor={colors.lightYellow}
+      >
+        <TextWrapper fontSize="16" fontWeight="bold" marginTop="0" color={colors.darkGrey}>
+          {i18n.t('registerUserInformation.pRAboutProductsForSale')}
+        </TextWrapper>
+      </HorizontalContainer>
+
+      <View style={styles.paddingHorizontal_10}>
+        <InputText
+          placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
+          placeholderTextColor={colors.placeholderDate}
+          onChangeText={setPrProduct}
+          value={prProduct}
+          error={validationErrorsIndividual.prProduct || validationErrorsCorporation.prProduct}
+          style={[styles.stylesInput, styles.height_150]}
+          autoCapitalize="none"
+          removeText={() => setPrProduct('')}
+          multiline
+          numberOfLines={10}
         />
-      </HorizontalContainer>
-      {validationErrorsIndividual.messageQuestionError ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{ validationErrorsIndividual.messageQuestionError}
-        </TextWrapper>
-      ) : null}
-
-      {validationErrorsCorporation.messageQuestionError ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{validationErrorsCorporation.messageQuestionError}
-        </TextWrapper>
-      ) : null}
-
-      {validationErrorsIndividual.other ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{validationErrorsIndividual.other}
-        </TextWrapper>
-      ) : null}
-
-      {validationErrorsCorporation.other ? (
-        <TextWrapper
-          marginTop="10"
-          color={colors.red}
-          textAlign="left"
-        >{validationErrorsCorporation.other}
-        </TextWrapper>
-      ) : null}
-
-      <HorizontalContainer backgroundColor={colors.yellow} style={styles.wrapperItemInformation}>
-        <TextWrapper fontSize="16" fontWeight="bold" marginTop="20">{i18n.t('registerUserInformation.pRAboutProductsForSale')}</TextWrapper>
-      </HorizontalContainer>
-      <InputText
-        placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
-        placeholderTextColor={colors.colorDisabled}
-        onChangeText={setPrProduct}
-        value={prProduct}
-        error={validationErrorsIndividual.prProduct || validationErrorsCorporation.prProduct}
-      />
+      </View>
     </>
   )
 
@@ -786,55 +1017,53 @@ const RegisterUserInformation = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
       >
         <LoadingComponent loading={isLoading} />
-        <StatusBar barStyle="dark-content" />
-        <VerticalContainer style={styles.paddingHorizontal_15}>
-          <View style={styles.wrapperSteps}>
+        <StatusBar barStyle="light-content" />
+
+        <VerticalContainer style={styles.paddingHorizontal_10}>
+          <View style={styles.marginTop_20}>
             <StepIndicatorComponent
               currentPosition={1}
             />
           </View>
-          <TextWrapper marginTop="0" fontSize={20} fontWeight="bold">
-            {i18n.t('registerUserInformation.basicInformationRegistration')}
-          </TextWrapper>
-          <TextWrapper color={colors.red} textAlign="left">
-            ※ {i18n.t('registerUserInformation.isRequiredItem')}
-          </TextWrapper>
-          <View>
-            <RadioForm
-              style={styles.width_100_space_around}
-              buttonSize={20}
-              selectedButtonColor={colors.lightBlue}
-              selectedLabelColor={colors.lightBlue}
-              labelStyle={styles.fontSize_20}
-              buttonColor={colors.colorDisabled}
-              labelColor={colors.colorDisabled}
-              radio_props={common.individualOrCorporation}
-              initial={0}
-              formHorizontal
-              labelHorizontal
-              onPress={(item) => SetSelectIndividual(item)}
-            />
+
+          <TabView
+            renderTabBar={renderTabBar}
+            navigationState={{ index, routes }}
+            renderScene={renderScene}
+            onIndexChange={setIndex}
+          />
+
+          <View style={styles.viewRegistration}>
+            <Text style={styles.textRegistration}>
+              {i18n.t('registerUserInformation.basicInformation')}
+            </Text>
+            <Text style={styles.textRequiredItem}>
+              * {i18n.t('registerUserInformation.isRequiredItem')}
+            </Text>
           </View>
+        </VerticalContainer>
+
+        <VerticalContainer backgroundColor={colors.lightYellow}>
 
           {renderInformationRegister()}
 
         </VerticalContainer>
-        <View style={styles.marginTop_20} />
-      </KeyboardAwareScrollView>
-      <View style={styles.wrapperButton}>
-        <View style={styles.alignItems_center}>
-          <ButtonComponent
-            fontSize="30"
-            height="55"
-            width="130"
-            isArrowRight
-            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
-            title={i18n.t('registerUserInformation.next')}
-            onPress={() => onSubmit()}
-            disabled={isLoading}
-          />
+        <View style={styles.wrapperButton}>
+          <View style={styles.alignItems_center}>
+            <ButtonComponent
+              fontSize="18"
+              height="60"
+              paddingLeft="140"
+              paddingRight="140"
+              borderRadius="30"
+              backgroundColor={isLoading ? colors.colorDisabled : colors.yellowColor}
+              title={i18n.t('registerUserInformation.next')}
+              onPress={() => onSubmit()}
+              disabled={isLoading}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAwareScrollView>
     </>
   );
 }

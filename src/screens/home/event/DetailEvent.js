@@ -1,23 +1,19 @@
+/* eslint-disable no-nested-ternary */
 import React, { useEffect, useState, useLayoutEffect } from 'react';
 import {
   View,
   Text,
   ScrollView,
   TouchableOpacity,
-  Platform,
   Modal,
   ActivityIndicator,
   Alert,
   Linking,
 } from 'react-native';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Popover from 'react-native-popover-view';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import { Button } from 'react-native-paper';
-import CheckBox from 'react-native-check-box';
 import ImageSlider from 'react-native-image-slider';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
@@ -29,8 +25,8 @@ import { v4 as uuidV4 } from 'uuid';
 import { useSelector } from 'react-redux';
 import database, { firebase } from '@react-native-firebase/database';
 import StarRating from 'react-native-star-rating';
+import { SceneMap, TabView } from 'react-native-tab-view';
 import colors from '../../../styles/colors';
-import { TextWrapper } from '../../../styles/styledComponent';
 import i18n from '../../../translations';
 import styles from '../../../styles/home/detailEvent';
 import {
@@ -42,14 +38,24 @@ import {
   unBooking,
   checkout,
 } from '../../../repositories/remote/service/event';
-import { InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 import LoadingComponent from '../../../components/LoadingComponent';
 import calculateDistance from '../../../utils/map';
 import configs, { appEnv } from '../../../constants/configs';
 import { detail } from '../../../repositories/remote/service/notice';
+import { TabBar } from '../../../components/TabBar';
+import RatingEvent from './RatingEvent';
+import IconDirection from '../../../../assets/images/icons/iconDirection';
 
 const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
+
+const servicesText = [
+  i18n.t('home.electrical'),
+  i18n.t('home.waterSupply'),
+  i18n.t('home.garbageDisposal'),
+  i18n.t('home.toilet'),
+  i18n.t('home.nonSmokingPlace'),
+];
 
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
@@ -60,6 +66,11 @@ export default function DetailEvent({ route, navigation }) {
   const [menuVisible, setMenuVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const user = useSelector((state) => state.authReducer.user);
+  const [index, setIndex] = useState(0);
+  const [routes] = useState([
+    { key: 'first', title: 'イベント詳細' },
+    { key: 'second', title: 'コメント' },
+  ]);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -72,39 +83,24 @@ export default function DetailEvent({ route, navigation }) {
             <FontAwesome
               name={dataEvent?.isFavourite && dataEvent.isFavourite ? "heart" : "heart-o"}
               size={25}
-              color={colors.black}
+              color={dataEvent?.isFavourite && dataEvent.isFavourite ? colors.danger : colors.white}
             />
           </TouchableOpacity>
-          <Popover
-            isVisible={menuVisible}
-            onRequestClose={() => setMenuVisible(false)}
-            from={(
-              <TouchableOpacity
-                style={styles.marginRight_10}
-                onPress={() => setMenuVisible(true)}
-              >
-                <MaterialIcons name="keyboard-arrow-down" size={30} />
-              </TouchableOpacity>
-            )}
-            placement="bottom"
-          >
-            <View>
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => {
-                  setMenuVisible(false);
-                  navigation.navigate("RatingEvent", {
-                    idEvent: dataEvent?.id,
-                    imageEvent: dataEvent?.images,
-                  });
-                }}
-              >
-                <Text>{i18n.t('rateEvent.listOfComments')}</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={async () => {
+          {dataEvent?.myBooking?.pivot?.status === 1 && (
+            <TouchableOpacity
+              style={styles.paddingRight_8}
+              onPress={() => navigation.navigate("RegisterSales", {idEvent: dataEvent?.id})}
+            >
+              <SimpleLineIcons
+                name="calculator"
+                size={25}
+                color={colors.white}
+              />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            style={styles.paddingRight_8}
+            onPress={async () => {
               setLoading(true);
               setMenuVisible(false);
               const channelKey = parseInt(user.id, 10) < parseInt(dataEvent.organizers.id, 10) ?
@@ -135,6 +131,10 @@ export default function DetailEvent({ route, navigation }) {
                   .then(() => {});
               }
               await setLoading(false);
+
+              if (channelData.val().disabled) {
+                return;
+              }
               navigation.navigate('ChatMessage', {
                 data: {
                   targetUser: dataEvent.organizers.id.toString(),
@@ -143,22 +143,13 @@ export default function DetailEvent({ route, navigation }) {
                 }
               });
             }}
-              >
-                <Text>{i18n.t('tab.chat')}</Text>
-              </TouchableOpacity>
-              {dataEvent?.myBooking?.pivot?.status === 1 && (
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => {
-                setMenuVisible(false);
-                navigation.navigate("RegisterSales", {idEvent: dataEvent?.id});
-              }}
-              >
-                <Text>{i18n.t('SalesRegistration')}</Text>
-              </TouchableOpacity>
-              )}
-            </View>
-          </Popover>
+          >
+            <AntDesign
+              name="message1"
+              size={25}
+              color={colors.white}
+            />
+          </TouchableOpacity>
         </View>
       ),
     });
@@ -190,7 +181,12 @@ export default function DetailEvent({ route, navigation }) {
 
   const formatDate = (time) => {
     Moment.locale( 'ja');
-    return Moment(time, 'YYYY年MM月DD日 (dd) HH:mm').format('YYYY年MM月DD日 (dd) HH:mm');
+    return Moment(time, 'YYYY/MM/DD').format('YYYY/MM/DD');
+  };
+
+  const formatTime = (time) => {
+    Moment.locale( 'ja');
+    return Moment(time, 'HH:mm').format('HH:mm');
   }
 
   const eventDetail = async () => {
@@ -386,169 +382,120 @@ export default function DetailEvent({ route, navigation }) {
     );
   };
 
-  return (
-    <>
-      <LoadingComponent loading={loading} />
-      <ScrollView>
-        <View style={{
-          flexDirection: 'row',
-          justifyContent: canShowCheckIn || dataEvent?.myBooking?.pivot?.participate === 1 ? 'space-between' : 'flex-end'}}
-        >
-          {canShowCheckIn && (
-            <View style={{padding: 10}}>
-              <TouchableOpacity
-                style={styles.checkInBtn}
-                onPress={() => {
-                  Alert.alert(null, i18n.t('detailEvent.confirmCheckin'),
-                    [
-                      {
-                        text: i18n.t('common.cancel'),
-                        onPress: () => {},
-                        style: "cancel"
-                      },
-                      { text: "OK", onPress: () => onCheckIn() }
-                    ],
-                    { cancelable: false }
-                  );
-                }}
-              >
-                <View style={{flexDirection: 'row'}}>
-                  <MaterialCommunityIcons name="map-marker-radius-outline" size={30} />
-                  <Text style={{alignSelf: 'center'}}>{i18n.t('detailEvent.checkIn')}</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          )}
-          {dataEvent?.myBooking?.pivot?.participate === 1 && (
-            <View style={{padding: 10}}>
-              <TouchableOpacity
-                style={styles.checkInBtn}
-                onPress={() => {
-                  Alert.alert(null, i18n.t('detailEvent.doYouWantToCheckout'),
-                    [
-                      {
-                        text: i18n.t('common.cancel'),
-                        onPress: () => {},
-                        style: "cancel"
-                      },
-                      { text: "OK", onPress: () => onCheckOut() }
-                    ],
-                    { cancelable: false }
-                  );
-                }}
-              >
-                <View style={{flexDirection: 'row'}}>
-                  <MaterialCommunityIcons name="map-marker-radius-outline" size={30} />
-                  <Text style={{alignSelf: 'center'}}>{i18n.t('detailEvent.checkOut')}</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          )}
-          <View style={styles.wrapperRate}>
-            <Text>{i18n.t('rateEvent.averageRate')}: </Text>
-            <StarRating
-              disabled
-              rating={dataEvent?.star}
-              maxStars={5}
-              fullStarColor={colors.yellowColor}
-              halfStarColor={colors.yellowColor}
-              starSize={25}
-              emptyStarColor={colors.yellowColor}
+  const FirstRoute = () => (
+    <ScrollView style={{ flex: 1, backgroundColor: colors.lightYellow }}>
+      <View>
+        <>
+          <View style={styles.height_250}>
+            <ImageSlider
+              images={dataEvent?.images.length > 0 ? dataEvent.images : [DefaultEvent]}
+              onPress={() => {
+                setOpenVisible(true);
+                setOpenTransparent(true);
+              }}
             />
           </View>
-        </View>
-        <View style={styles.marginBottom_20}>
-          <>
-            <View style={styles.height_250}>
-              <ImageSlider
-                images={dataEvent?.images.length > 0 ? dataEvent.images : [DefaultEvent]}
-                onPress={() => {
-                  setOpenVisible(true);
-                  setOpenTransparent(true);
-                }}
+
+          <View style={{backgroundColor: colors.white}}>
+            {dataEvent?.province && (
+              <Text style={styles.province}>
+                {dataEvent.province}
+              </Text>
+            )}
+            <Text style={styles.textTitle}>
+              {dataEvent?.name && dataEvent.name}
+            </Text>
+            <View style={styles.wrapperRate}>
+              <StarRating
+                disabled
+                rating={dataEvent?.star}
+                maxStars={5}
+                fullStarColor={colors.yellowColor}
+                halfStarColor={colors.yellowColor}
+                starSize={20}
+                emptyStarColor={colors.yellowColor}
               />
             </View>
+            <Text style={[styles.description]}>
+              {dataEvent?.description && dataEvent.description}
+            </Text>
 
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.eventInformation')}
-              </Text>
-            </View>
-
-            <View>
-              <Text style={styles.textTitle}>
-                {dataEvent?.name && dataEvent.name}
-              </Text>
-              <Text style={[styles.marginLeft_5, styles.marginBottom_3]}>
-                {dataEvent?.description && dataEvent.description}
-              </Text>
-            </View>
-          </>
-
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
+            <View style={styles.dateSection}>
+              <Text style={styles.textDate}>
                 {i18n.t('home.startDate')}
               </Text>
+
+              <View style={styles.textDate}>
+                <Text style={styles.textOnlyDate}>
+                  {formatDate(dataEvent?.start_date && dataEvent.start_date)}
+                </Text>
+                <Text style={styles.textOnlyTime}>
+                  {formatTime(dataEvent?.start_date && dataEvent.start_date)}
+                </Text>
+              </View>
             </View>
 
-            <Text style={styles.textDate}>
-              {formatDate(dataEvent?.start_date && dataEvent.start_date)}
-            </Text>
-          </>
-
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
+            <View style={styles.dateSection}>
+              <Text style={styles.textDate}>
                 {i18n.t('home.endDate')}
               </Text>
+
+              <View style={styles.textDate}>
+                <Text style={styles.textOnlyDate}>
+                  {formatDate(dataEvent?.end_date && dataEvent.end_date)}
+                </Text>
+                <Text style={styles.textOnlyTime}>
+                  {formatTime(dataEvent?.end_date && dataEvent.end_date)}
+                </Text>
+              </View>
             </View>
 
-            <Text style={styles.textTitle}>
-              {formatDate(dataEvent?.end_date && dataEvent.end_date)}
-            </Text>
-          </>
-
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
+            <View style={[styles.dateSection, {backgroundColor: colors.white}]}>
+              <Text style={[styles.textDate, {color: colors.danger}]}>
                 {i18n.t('home.expiredDate')}
               </Text>
+
+              <View style={styles.textDate}>
+                <Text style={[styles.textOnlyDate, {color: colors.danger}]}>
+                  {formatDate(dataEvent?.expired_date && dataEvent.expired_date)}
+                </Text>
+                <Text style={[styles.textOnlyTime, {color: colors.danger}]}>
+                  {formatTime(dataEvent?.expired_date && dataEvent.expired_date)}
+                </Text>
+              </View>
             </View>
+          </View>
 
-            <Text style={styles.textDate}>
-              {formatDate(dataEvent?.expired_date && dataEvent.expired_date)} 時まで
-            </Text>
-          </>
-
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.venue')}
-              </Text>
-            </View>
-
-            <View>
-              <View style={styles.viewButtonRouteGuidance}>
-                <View style={styles.col_3}>
-                  <Text style={styles.textDate}>
-                    {dataEvent?.address && dataEvent.address}
-                  </Text>
-                </View>
+          <View style={styles.section}>
+            <View style={styles.mapHeader}>
+              <View>
+                <Text style={styles.textTitle}>
+                  {i18n.t('home.venue')}
+                </Text>
+                <Text style={styles.description}>
+                  {dataEvent?.address && dataEvent.address}
+                </Text>
+              </View>
+              <View
+                style={styles.linking}
+              >
                 <TouchableOpacity
-                  style={styles.linking}
                   onPress={() => {
                     Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${dataEvent?.latitude && dataEvent.latitude},${dataEvent?.longitude && dataEvent.longitude}`)
                   }}
+                  style={styles.linkingBtn}
                 >
-                  <Text style={[styles.textDate, styles.marginRight_5]}>
+                  <View style={styles.styleIcon}>
+                    <IconDirection />
+                  </View>
+                  <Text style={styles.linkingBtnText}>
                     {i18n.t('detailEvent.routeGuidance')}
                   </Text>
-                  <View style={styles.styleIcon}>
-                    <FontAwesome5 name="directions" size={16} color={colors.black} />
-                  </View>
                 </TouchableOpacity>
               </View>
+            </View>
+
+            <View>
               {dataEvent?.latitude && dataEvent?.longitude && (
                 <View style={styles.height_250}>
                   <View style={styles.col_1}>
@@ -576,200 +523,97 @@ export default function DetailEvent({ route, navigation }) {
                 </View>
               )}
             </View>
-          </>
+          </View>
 
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.storeOpeningFee')}
-              </Text>
-            </View>
-
-            <Text style={styles.textDate}>
+          <View style={styles.section}>
+            <Text style={styles.textTitle}>
+              {i18n.t('home.storeOpeningFee')}
+            </Text>
+            <Text style={styles.description}>
               {dataEvent?.fee && dataEvent.fee}
             </Text>
-          </>
+          </View>
 
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.recruitmentNumber')}
-              </Text>
-            </View>
-
-            <Text style={styles.textDate}>
+          <View style={styles.section}>
+            <Text style={styles.textTitle}>
+              {i18n.t('home.recruitmentNumber')}
+            </Text>
+            <Text style={styles.description}>
               {dataEvent?.number_car && dataEvent.number_car}
             </Text>
-          </>
+          </View>
 
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.recruitmentItems')}
-              </Text>
-            </View>
-
+          <View style={styles.section}>
             <Text style={styles.textTitle}>
+              {i18n.t('home.recruitmentItems')}
+            </Text>
+            <Text style={styles.description}>
               {dataEvent?.main_function && dataEvent.main_function}
             </Text>
-          </>
+          </View>
 
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.itemsThatCanDeUsedInTheField')}
-              </Text>
-            </View>
+          <View style={styles.section}>
+            <Text style={styles.textTitle}>
+              {i18n.t('home.itemsThatCanDeUsedInTheField')}
+            </Text>
+            <Text style={styles.description}>
+              {dataEvent?.services && dataEvent.services.map((service, serviceIndex) => {
+                if (service) {
+                  return (
+                    <Text>
+                      {serviceIndex !== servicesText.length - 1 && serviceIndex !== 0 && '、'}
+                      {servicesText[serviceIndex] !== undefined && servicesText[serviceIndex]}
+                    </Text>
+                  )
+                }
+                return null;
+              })}
+              {dataEvent?.others_service && <Text>、{dataEvent.others_service}</Text>}
+            </Text>
+          </View>
 
-            <View style={styles.viewCheckBox}>
-              {dataEvent?.services && dataEvent.services[0] === true && (
-                <View style={styles.itemCheckBox}>
-                  <CheckBox
-                    style={styles.marginRight_5}
-                    checkBoxColor={colors.lightBlue}
-                    disabled
-                    isChecked
-                  />
-                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                    {i18n.t('home.electrical')}
-                  </TextWrapper>
-                </View>
-              )}
-              {dataEvent?.services && dataEvent.services[1] === true && (
-                <View style={styles.itemCheckBox}>
-                  <CheckBox
-                    style={styles.marginRight_5}
-                    checkBoxColor={colors.lightBlue}
-                    disabled
-                    isChecked
-                  />
-                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                    {i18n.t('home.waterSupply')}
-                  </TextWrapper>
-                </View>
-              )}
-              {dataEvent?.services && dataEvent.services[2] === true && (
-                <View style={styles.itemCheckBox}>
-                  <CheckBox
-                    style={styles.marginRight_5}
-                    checkBoxColor={colors.lightBlue}
-                    disabled
-                    isChecked
-                  />
-                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                    {i18n.t('home.garbageDisposal')}
-                  </TextWrapper>
-                </View>
-              )}
-              {dataEvent?.services && dataEvent.services[3] === true && (
-                <View style={styles.itemCheckBox}>
-                  <CheckBox
-                    style={styles.marginRight_5}
-                    checkBoxColor={colors.lightBlue}
-                    disabled
-                    isChecked
-                  />
-                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                    {i18n.t('home.toilet')}
-                  </TextWrapper>
-                </View>
-              )}
-              {dataEvent?.services && dataEvent.services[4] === true && (
-                <View style={styles.itemCheckBox}>
-                  <CheckBox
-                    style={styles.marginRight_5}
-                    checkBoxColor={colors.lightBlue}
-                    disabled
-                    isChecked
-                  />
-                  <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                    {i18n.t('home.nonSmokingPlace')}
-                  </TextWrapper>
-                </View>
-              )}
-              {dataEvent?.services && dataEvent.services[5] === true && (
-                <View style={styles.row}>
-                  <View style={styles.itemCheckBox}>
-                    <CheckBox
-                      style={styles.marginRight_5}
-                      checkBoxColor={colors.lightBlue}
-                      disabled
-                      isChecked
-                    />
-                    <TextWrapper fontSize="14" marginTop={Platform.OS === 'ios' ? '5' : '3'}>
-                      {i18n.t('home.other')}
-                    </TextWrapper>
-                  </View>
-                  <InputTextElement
-                    width="65%"
-                    marginTop="10"
-                    editable={false}
-                    backgroundColor={colors.colorDisabled}
-                    value={dataEvent?.others_service && dataEvent.others_service}
-                    placeholder={i18n.t('registerUserInformation.EntryField')}
-                  />
-                </View>
-              )}
-            </View>
-          </>
+          <View style={styles.section}>
+            <Text style={styles.textTitle}>
+              {i18n.t('home.contact')}
+            </Text>
+            <Text style={styles.description}>
+              {dataEvent?.contact_info && dataEvent.contact_info}
+            </Text>
+          </View>
 
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.contact')}
-              </Text>
-            </View>
-
-            <View style={styles.marginLeft_5}>
-              <Text style={styles.textMail}>
-                {dataEvent?.contact_info && dataEvent.contact_info}
-              </Text>
-            </View>
-          </>
-
-          <>
-            <View style={styles.backgroundBlue}>
-              <Text style={styles.textIndexing}>
-                {i18n.t('home.remarks')}
-              </Text>
-            </View>
-
-            <Text style={styles.textDate}>
+          <View style={styles.section}>
+            <Text style={styles.textTitle}>
+              {i18n.t('home.remarks')}
+            </Text>
+            <Text style={styles.description}>
               {dataEvent?.note && dataEvent.note}
             </Text>
-          </>
-
-          <View style={styles.bookingContainer}>
-            <Button
-              icon={() => (
-                <MaterialCommunityIcons
-                  name="alarm"
-                  size={25}
-                  color={dataEvent?.myBooking?.pivot?.status === 1 || dataEvent?.myBooking?.pivot?.status === -1
-                    ? colors.colorDisabled : colors.darkYellow
-                  }
-                />
-              )}
-              labelStyle={{fontSize: 18}}
-              color={dataEvent?.myBooking?.pivot?.status === 1 || dataEvent?.myBooking?.pivot?.status === -1
-                ? colors.colorDisabled : colors.darkYellow
-              }
-              mode="outlined"
-              disabled={dataEvent?.myBooking?.pivot?.status === 1
-              || dataEvent?.myBooking?.pivot?.status === -1}
-              onPress={() => onSubmit()}
-            >
-              {dataEvent?.myBooking?.pivot?.status === 0 ? i18n.t("detailEvent.cancelReservation")
-                : (dataEvent?.myBooking?.pivot?.status === 1 ? i18n.t("searchEvent.reserved")
-                  : (dataEvent?.myBooking?.pivot?.status === -1 ? i18n.t("detailEvent.reservationRefused")
-                    : i18n.t("detailEvent.book")
-                  )
-                )
-              }
-            </Button>
           </View>
+        </>
+
+        <View style={styles.section}>
+          <Button
+            labelStyle={styles.btnBookingText}
+            mode="outlined"
+            disabled={dataEvent?.myBooking?.pivot?.status === 1
+            || dataEvent?.myBooking?.pivot?.status === -1}
+            onPress={() => onSubmit()}
+            style={[
+              styles.btnBookingContainer,
+              {backgroundColor: dataEvent?.myBooking?.pivot?.status === 1 || dataEvent?.myBooking?.pivot?.status === -1
+                  ? colors.colorDisabled : colors.yellowColor}
+            ]}
+          >
+            {dataEvent?.myBooking?.pivot?.status === 0 ? i18n.t("detailEvent.cancelReservation")
+              : (dataEvent?.myBooking?.pivot?.status === 1 ? i18n.t("searchEvent.reserved")
+                  : (dataEvent?.myBooking?.pivot?.status === -1 ? i18n.t("detailEvent.reservationRefused")
+                      : i18n.t("detailEvent.book")
+                  )
+              )
+            }
+          </Button>
         </View>
-      </ScrollView>
+      </View>
 
       {dataEvent?.images.length > 0 && (
         <Modal visible={openVisible} transparent={openTransparent}>
@@ -833,7 +677,96 @@ export default function DetailEvent({ route, navigation }) {
           </View>
         </View>
       </Modal>
+    </ScrollView>
+  );
 
+  const SecondRoute = () => (
+    <View style={{ flex: 1 }}>
+      <RatingEvent eventId={dataEvent?.id} />
+    </View>
+  );
+
+  const renderScene = SceneMap({
+    first: FirstRoute,
+    second: SecondRoute,
+  });
+
+  const renderTabBar = () => (
+    <TabBar
+      routes={routes}
+      setIndex={setIndex}
+      currentIndex={index}
+    />
+  );
+
+  return (
+    <>
+      <LoadingComponent loading={loading} />
+      {index === 0 && (
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            right: 0,
+            zIndex: 1
+          }}
+        >
+          {canShowCheckIn && (
+          <View style={{padding: 10}}>
+            <TouchableOpacity
+              style={styles.checkInBtn}
+              onPress={() => {
+                Alert.alert(null, i18n.t('detailEvent.confirmCheckin'),
+                  [
+                    {
+                      text: i18n.t('common.cancel'),
+                      onPress: () => {},
+                      style: "cancel"
+                    },
+                    { text: "OK", onPress: () => onCheckIn() }
+                  ],
+                  { cancelable: false }
+                );
+              }}
+            >
+              <View style={{flexDirection: 'row'}}>
+                <AntDesign name="login" size={20} color={colors.white} />
+              </View>
+            </TouchableOpacity>
+          </View>
+          )}
+          {dataEvent?.myBooking?.pivot?.participate === 1 && (
+          <View style={{padding: 10}}>
+            <TouchableOpacity
+              style={styles.checkInBtn}
+              onPress={() => {
+                Alert.alert(null, i18n.t('detailEvent.doYouWantToCheckout'),
+                  [
+                    {
+                      text: i18n.t('common.cancel'),
+                      onPress: () => {},
+                      style: "cancel"
+                    },
+                    { text: "OK", onPress: () => onCheckOut() }
+                  ],
+                  { cancelable: false }
+                );
+              }}
+            >
+              <View style={{flexDirection: 'row'}}>
+                <AntDesign name="logout" size={20} color={colors.white} />
+              </View>
+            </TouchableOpacity>
+          </View>
+          )}
+        </View>
+      )}
+      <TabView
+        renderTabBar={renderTabBar}
+        navigationState={{ index, routes }}
+        renderScene={renderScene}
+        onIndexChange={setIndex}
+      />
     </>
   );
 }

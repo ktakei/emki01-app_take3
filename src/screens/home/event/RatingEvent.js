@@ -7,32 +7,27 @@ import {
   Keyboard,
   RefreshControl,
   ActivityIndicator,
-  Dimensions,
 } from 'react-native';
 import Modal from 'react-native-modal';
 import ViewMoreText from 'react-native-view-more-text';
 import moment from 'moment';
 import StarRating from 'react-native-star-rating';
 import Feather from 'react-native-vector-icons/Feather';
-import { Card } from 'react-native-paper';
 import colors from '../../../styles/colors';
 import i18n from '../../../translations';
 import InputText from '../../../components/TextInput';
 import styles from '../../../styles/home/ratingEvent';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
-import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
 
 const listEventService = require('../../../repositories/remote/service/event');
 
-function RatingEvent ({ route }) {
+function RatingEvent ({ eventId }) {
   let onEndReachedCalledDuringMomentum = true;
   const [loading, setLoading] = useState(false);
   const [starCount, setStarCount] = useState(0);
   const [modalVisible, setModalVisible] = useState(false);
   const [comment, setComment] = useState("");
   const [dataCommentsEvent, setDataCommentsEvent] = useState([]);
-  const [nameEvent, setNameEvent] = useState("");
-  const [averageRate, setAverageRate] = useState(0);
   const [canSubmit, setCanSubmit] = useState(false);
   const [page, setPage] = useState(1);
   const [canLoadMore, setCanLoadMore] = useState(true);
@@ -61,10 +56,8 @@ function RatingEvent ({ route }) {
   useEffect(() => {
     getCommentsEvent().then(data => {
       setDataCommentsEvent(data.comments.data);
-      setNameEvent(data.event.name);
-      setAverageRate(data.event.star);
     });
-  }, [route.params.idEvent]);
+  }, [eventId]);
 
   useEffect(() => {
     if (starCount === 0 || comment === "") {
@@ -78,7 +71,7 @@ function RatingEvent ({ route }) {
     await setLoading(true);
 
     try {
-      const res = await listEventService.listCommentEvent(route.params.idEvent, {page: currentPage});
+      const res = await listEventService.listCommentEvent(eventId, {page: currentPage});
 
       if (res.data.comments.current_page === res.data.comments.last_page) {
         setCanLoadMore(false);
@@ -113,20 +106,18 @@ function RatingEvent ({ route }) {
 
   const submitComment = async () => {
     const data = {
-      id : route.params.idEvent,
+      id : eventId,
       star : starCount,
       comment
     }
     await setLoading(true);
     const res = await listEventService.addCommentEvent(data);
 
-    if (res.status === 200){
+    if (res.status === 200) {
       setCanLoadMore(true);
       setPage(1);
       getCommentsEvent().then(item => {
         setDataCommentsEvent(item.comments.data);
-        setNameEvent(item.event.name);
-        setAverageRate(item.event.star);
       });
       setModalVisible(false);
       setLoading(false);
@@ -179,24 +170,6 @@ function RatingEvent ({ route }) {
   return (
     <>
       <View style={styles.col_1_column}>
-        <Card.Cover
-          source={route.params.imageEvent.length > 0 ? {uri: route.params.imageEvent[0]} : DefaultEvent}
-          style={{height: Dimensions.get('window').width * 0.4}}
-        />
-        <View style={styles.viewItemTop}>
-          <Text style={styles.textTitle}>{nameEvent}</Text>
-          <View style={styles.wrapperRate}>
-            <StarRating
-              disabled
-              rating={averageRate}
-              maxStars={5}
-              fullStarColor={colors.yellowColor}
-              halfStarColor={colors.yellowColor}
-              starSize={20}
-              emptyStarColor={colors.yellowColor}
-            />
-          </View>
-        </View>
         <FlatList
           showsVerticalScrollIndicator={false}
           data={dataCommentsEvent}
