@@ -4,18 +4,11 @@ import colors from "../colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
-  },
-  wrapperButton: {
-    backgroundColor: colors.yellow,
-    justifyContent: 'center',
-    display: 'flex',
-    flexDirection: 'row',
-    paddingBottom: 20,
+    backgroundColor: colors.lightYellow,
   },
   wrapperSteps: {
     marginTop: 20,
@@ -28,14 +21,14 @@ const styles = StyleSheet.create({
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    marginTop: 40,
+    marginTop: 30,
   },
   headerContainer: {
     display: 'flex', flex: 0.6,
   },
   horizontalLine: {
     height: 20,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     borderWidth: 1,
     borderColor: 'rgba(16, 16, 16, 1)',
     borderRadius: 1,
@@ -48,7 +41,7 @@ const styles = StyleSheet.create({
     top: -1,
     width: '100%',
     height: '100%',
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     zIndex: 1,
   },
   hideLeftLine: {
@@ -57,7 +50,7 @@ const styles = StyleSheet.create({
     top: -1,
     width: 1,
     height: '100%',
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     zIndex: 1
   },
   alignItems_center: {

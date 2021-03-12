@@ -19,68 +19,66 @@ function RegisterInformationFinished({ navigation }) {
         enableAutomaticScroll
         showsVerticalScrollIndicator={false}
       >
-        <StatusBar barStyle="dark-content" />
-        <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
+        <StatusBar barStyle="light-content" />
+        <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
             <View style={styles.wrapperSteps}>
               <StepIndicatorComponent
                 currentPosition={5}
               />
             </View>
-            <TextWrapper
-              marginTop="0"
-              fontSize={25}
-              fontWeight="bold"
-            >{i18n.t('registerInformationFinished.registerInformationFinished')}
+            <TextWrapper marginTop="0" fontWeight="bold" fontSize={18}>
+              {i18n.t('registerInformationFinished.registerInformationFinished')}
             </TextWrapper>
           </View>
           <View style={styles.wrapperItemContainer}>
-            <TextWrapper textAlign='left' marginTop="0" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="0" fontSize={14}>
               {i18n.t('registerInformationFinished.messThankYouRegistration')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messSentEmailToYourRegisteredAddress')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.pleaseConfirm')}
             </TextWrapper>
             <View style={styles.horizontalLine}>
               <View style={styles.hideTopLine} />
               <View style={styles.hideLeftLine} />
             </View>
-            <TextWrapper textAlign='left' fontSize={18}>
+            <TextWrapper textAlign='left' fontSize={14}>
               {i18n.t('registerInformationFinished.messtemporaryRegistration')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messRegistrationOfCustomerInformationCompleted')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messRegisteredEmailAddress')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messSendYouTheRequiredUsageID')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messReturnloggin')}
             </TextWrapper>
-            <TextWrapper textAlign='left' marginTop="5" fontSize={18}>
+            <TextWrapper textAlign='left' marginTop="5" fontSize={14}>
               {i18n.t('registerInformationFinished.messLast')}
             </TextWrapper>
           </View>
         </VerticalContainer>
+        <View style={styles.alignItems_center}>
+          <ButtonComponent
+            fontSize="18"
+            paddingLeft="80"
+            paddingRight="80"
+            height="60"
+            marginTop="60"
+            borderRadius="30"
+            backgroundColor={colors.yellowColor}
+            title={i18n.t('resetPasswords.ReturnLoginScreen')}
+            onPress={() => navigation.navigate('SignInScreen')}
+          />
+        </View>
       </KeyboardAwareScrollView>
-      <View style={styles.wrapperButton}>
-        <ButtonComponent
-          fontSize="30"
-          paddingLeft="10"
-          paddingRight="10"
-          height="55"
-          fontWeight="bold"
-          backgroundColor={colors.lightBlue}
-          title={i18n.t('resetPasswords.ReturnLoginScreen')}
-          onPress={() => navigation.navigate('SignInScreen')}
-        />
-      </View>
     </>
   );
 }

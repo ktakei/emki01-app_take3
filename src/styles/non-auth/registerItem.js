@@ -5,25 +5,18 @@ import colors from "../colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
   paddingHorizontal_15: {
     paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
-  },
-  wrapperButton: {
-    justifyContent: 'center',
-    display: 'flex',
-    flexDirection: 'row',
-    backgroundColor: colors.yellow,
-    paddingBottom: 20,
+    backgroundColor: colors.lightYellow,
   },
   wrapperSteps: {
     marginTop: 20,
     marginBottom: 25
   },
   wrapperMessage: {
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     marginHorizontal: 5,
     paddingHorizontal: 10,
     paddingVertical: 20,
@@ -75,16 +68,34 @@ const styles = StyleSheet.create({
   },
   alignItems_center: {
     alignItems: 'center',
+    marginBottom: 20,
   },
   marginRight_2: {
     marginRight: 2,
+  },
+  col_1_align_center: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  fontSize_25: {
+    fontSize: 25,
+    color:  colors.yellowColor,
+    fontWeight: 'bold',
+  },
+  stylesInput: {
+    borderColor: colors.white,
+    color: colors.textInputColor,
+    height: 40,
+    fontSize: 12,
   },
 });
 
 export const InputTextElement = styled.TextInput({
   borderRadius: 4,
   padding: 5,
-  fontSize: 16,
+  fontSize: props => props.fontSize || 16,
+  color: props => props.color || colors.darkGrey,
   backgroundColor: colors.white,
   borderColor: props => props.borderColor || colors.colorDisabled,
   borderWidth: 1,
