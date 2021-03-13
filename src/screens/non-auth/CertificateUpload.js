@@ -32,6 +32,56 @@ import IconTakePhotoBig from '../../../assets/images/icons/iconTakePhotoBig';
 
 const authService = require('../../repositories/remote/service/authService');
 
+const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage}) => (
+  <View style={{ backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
+    <View
+      style={[styles.selectItemContainer, {
+        paddingBottom: errorMessage ? 0 : 10,
+        borderWidth: errorMessage ? 0 : 1,
+        borderColor: colors.borderColorBottom,
+      }]}
+    >
+      { imgUri ? (
+        <View style={styles.wrapperItem}>
+          <TouchableOpacity activeOpacity={0.8} onPress={onPress}>
+            <Image
+              style={[styles.imageStyle, footerSelect && styles.imageFooterStyle]}
+              source={{uri: imgUri}}
+            />
+          </TouchableOpacity>
+          <Icon
+            style={[styles.iconDelete, footerSelect && {left: 50}]}
+            name="times"
+            size={20}
+            color={colors.colorDisabled}
+            onPress={handleRemoveImage}
+          />
+        </View>
+      ) : (
+        <TouchableOpacity style={{ paddingRight: 10 }} onPress={onPress}>
+          {footerSelect ? <IconTakePhotoBig /> : <IconImage />}
+        </TouchableOpacity>
+      )}
+      <View style={{ justifyContent: 'center' }}>
+        <Text>{ title }{ !noRequired && <Text style={{ color: colors.red }}> *</Text> }</Text>
+        { !footerSelect && <Text style={styles.textDes}>{ des }</Text> }
+      </View>
+    </View>
+    {errorMessage ? (
+      <View style={styles.viewError}>
+        <TextWrapper
+          marginTop="6"
+          fontSize="10"
+          color={colors.red}
+          fontWeight="normal"
+        >
+          {errorMessage}
+        </TextWrapper>
+      </View>
+    ) : null}
+  </View>
+)
+
 function CertificateUpload({ route }){
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.createUser.userData);
@@ -304,40 +354,6 @@ const onSubmit = async () => {
     } else {
       setOthers(Others.concat(data));
     }
-  }
-
-  const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired}) => {
-    return (
-      <View
-        style={styles.selectItemContainer}
-      >
-        { imgUri ? (
-          <View style={styles.wrapperItem}>
-            <TouchableOpacity activeOpacity={0.8} onPress={onPress}>
-              <Image
-                style={[styles.imageStyle, footerSelect && styles.imageFooterStyle]}
-                source={{uri: imgUri}}
-              />
-            </TouchableOpacity>
-            <Icon
-              style={[styles.iconDelete, footerSelect && {left: 50}]}
-              name="times"
-              size={20}
-              color={colors.colorDisabled}
-              onPress={handleRemoveImage}
-            />
-          </View>
-        ) : (
-          <TouchableOpacity style={{paddingRight: 10}} onPress={onPress}>
-            {footerSelect ? <IconTakePhotoBig /> : <IconImage />}
-          </TouchableOpacity>
-        )}
-        <View style={{justifyContent: 'center'}}>
-          <Text>{ title }{ !noRequired && <Text style={{color: colors.red}}> *</Text> }</Text>
-          { !footerSelect && <Text style={styles.textDes}>{ des }</Text> }
-        </View>
-      </View>
-    )
   }
 
   return (
@@ -792,3 +808,4 @@ const onSubmit = async () => {
 }
 
 export default CertificateUpload;
+export { SelectImageComponent };

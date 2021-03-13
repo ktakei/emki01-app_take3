@@ -111,6 +111,8 @@ const styles = StyleSheet.create({
     color: colors.red,
     fontSize: 10,
     marginTop: 6,
+    textAlign: 'right',
+    marginRight: 5,
   },
   buttonRemove: {
     position: 'absolute',

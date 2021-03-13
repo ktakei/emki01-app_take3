@@ -39,7 +39,7 @@ const RegisterUserInformation = ({ navigation }) => {
   const [selectGender, setSelectGender] = useState(0);
   const [birthday, setBirthday] = useState(currentDate);
   const [streetAddress, setStreetAddress] = useState('');
-  const [selectBusiness, setSelectBusiness] = useState('');
+  const [selectBusiness, setSelectBusiness] = useState(null);
 
   const [selectIndividual, SetSelectIndividual] = useState(0);
 
@@ -50,7 +50,7 @@ const RegisterUserInformation = ({ navigation }) => {
   const [curator, setCurator] = useState('');
   const [curatorFurigana, setCuratorFurigana] = useState('');
   const [landlineNumber, setLandlineNumber] = useState('');
-  const [selectCompany, setSelectCompany] = useState('');
+  const [selectCompany, setSelectCompany] = useState(null);
 
   const [worksHomepage, setWorksHomepage] = useState(false);
   const [sns, setSns] = useState(false);
@@ -212,7 +212,7 @@ const RegisterUserInformation = ({ navigation }) => {
         onSubmittingIndividual = true;
         if (!isInvalidIndividual()) {
           let info = {
-            open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+            open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
             store_description: storeDesc,
             type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
@@ -245,7 +245,7 @@ const RegisterUserInformation = ({ navigation }) => {
         onSubmittingCorporation = true;
         if (!isInvalidCorporation()) {
           let info = {
-            open_store_times: common.annualIncomeInformation.find(item => item.value === openStoreTime).label,
+            open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
             store_description: storeDesc,
             type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
@@ -515,15 +515,22 @@ const RegisterUserInformation = ({ navigation }) => {
                   value={selectBusiness}
                   style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
-                  textInputProps={styles.textSelectPicker}
+                  textInputProps={{
+                    textAlign: 'right',
+                    paddingRight: 0,
+                    borderWidth: 0,
+                    color: selectBusiness === null ? colors.placeholderDate : colors.textInputColor
+                  }}
                 />
                 {validationErrorsIndividual.selectBusiness ? (
                   <TextWrapper
-                    marginTop="10"
+                    marginTop="6"
                     fontSize="10"
                     color={colors.red}
-                    textAlign="left"
-                  >{validationErrorsIndividual.selectBusiness}
+                    textAlign="right"
+                    fontWeight="normal"
+                  >
+                    {validationErrorsIndividual.selectBusiness}
                   </TextWrapper>
                 ) : null}
               </View>
@@ -779,15 +786,22 @@ const RegisterUserInformation = ({ navigation }) => {
                   value={selectCompany}
                   style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
-                  textInputProps={styles.textSelectPicker}
+                  textInputProps={{
+                    textAlign: 'right',
+                    paddingRight: 0,
+                    borderWidth: 0,
+                    color: selectCompany === null ? colors.placeholderDate : colors.textInputColor
+                  }}
                 />
                 {validationErrorsCorporation.selectCompany ? (
                   <TextWrapper
-                    marginTop="10"
+                    marginTop="6"
                     fontSize="10"
                     color={colors.red}
-                    textAlign="left"
-                  >{validationErrorsCorporation.selectCompany}
+                    textAlign="right"
+                    fontWeight="normal"
+                  >
+                    {validationErrorsCorporation.selectCompany}
                   </TextWrapper>
                 ) : null}
               </View>
@@ -824,7 +838,12 @@ const RegisterUserInformation = ({ navigation }) => {
               style={stylesSelect}
               onValueChange={setOpenStoreTime}
               useNativeAndroidPickerStyle={false}
-              textInputProps={styles.textSelectPicker}
+              textInputProps={{
+                textAlign: 'right',
+                paddingRight: 0,
+                borderWidth: 0,
+                color: openStoreTime === null ? colors.placeholderDate : colors.textInputColor
+              }}
             />
           </View>
         </View>
@@ -962,21 +981,25 @@ const RegisterUserInformation = ({ navigation }) => {
         </HorizontalContainer>
         {validationErrorsIndividual.other ? (
           <TextWrapper
-            marginTop="10"
+            marginTop="6"
             fontSize="10"
             color={colors.red}
-            textAlign="left"
-          >{validationErrorsIndividual.other}
+            textAlign="right"
+            fontWeight="normal"
+          >
+            {validationErrorsIndividual.other}
           </TextWrapper>
         ) : null}
 
         {validationErrorsCorporation.other ? (
           <TextWrapper
-            marginTop="10"
+            marginTop="6"
             fontSize="10"
             color={colors.red}
-            textAlign="left"
-          >{validationErrorsCorporation.other}
+            textAlign="right"
+            fontWeight="normal"
+          >
+            {validationErrorsCorporation.other}
           </TextWrapper>
         ) : null}
       </View>
