@@ -73,7 +73,7 @@ const ResetPassword = ({ navigation }) => {
         <VerticalContainer style={resetPasswordStyle.paddingHorizontal_15}>
           <TextWrapper textAlign="left">{i18n.t('resetPasswords.pleaseEnterYourEmailAddress')}</TextWrapper>
           <TextWrapper marginTop={50} textAlign="left" fontWeight="bold">{i18n.t('resetPasswords.mailAddress')}
-            <Text style={resetPasswordStyle.iconRequire}>{'  '}※</Text>
+            <Text style={resetPasswordStyle.iconRequire}>*</Text>
           </TextWrapper>
           <InputText
             placeholder={i18n.t('resetPasswords.enterYourEmail')}
@@ -97,10 +97,10 @@ const ResetPassword = ({ navigation }) => {
           <View style={resetPasswordStyle.stylesHr} />
           <TextWrapper fontWeight="bold" marginTop={30} textAlign="left">{i18n.t('resetPasswords.notReceiveTheEmail')}</TextWrapper>
           <TextWrapper fontSize={14} textAlign="left">
-            ※{' '}{i18n.t('resetPasswords.noteTextConfirm')}
+            *{' '}{i18n.t('resetPasswords.noteTextConfirm')}
           </TextWrapper>
           <TextWrapper marginTop="10" fontSize={14} textAlign="left">
-            ※{' '}{i18n.t('resetPasswords.noteTextAseAMobileEmailAddress')}
+            *{' '}{i18n.t('resetPasswords.noteTextAseAMobileEmailAddress')}
           </TextWrapper>
         </VerticalContainer>
         <View style={resetPasswordStyle.marginTop_20} />

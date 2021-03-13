@@ -5,17 +5,17 @@ import colors from "../colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
   },
-  paddingHorizontal_15: {
-    paddingHorizontal: 15,
-    backgroundColor: colors.yellow,
+  paddingHorizontal_10: {
+    paddingHorizontal: 10,
+    backgroundColor: colors.lightYellow,
   },
   wrapperButton: {
     justifyContent: 'center',
     display: 'flex',
     flexDirection: 'row',
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.lightYellow,
     paddingBottom: 20,
   },
   wrapperSteps: {
@@ -23,15 +23,12 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   wrapperMessage: {
-    backgroundColor: colors.yellow,
-    marginHorizontal: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 20,
+    backgroundColor: colors.lightYellow,
+    paddingBottom: 20,
   },
   wrapperItemContainer: {
     display: 'flex',
     flex: 3,
-    // justifyContent: 'center',
   },
   iconStyle: {
     top: 15,
@@ -44,19 +41,22 @@ const styles = StyleSheet.create({
   },
   buttonAddAddress: {
     marginTop: 30,
-    paddingHorizontal: 85
+    alignItems: 'center',
   },
   alignItems_center: {
     alignItems: 'center',
   },
   wrapperTitle: {
-    display: 'flex', flexDirection: 'row',
-    marginTop: 20
+    display: 'flex',
+    flexDirection: 'row',
+    marginTop: 20,
+    marginBottom: 5,
   },
   verticalLine:{
     height: "100%",
     width: 3,
-    backgroundColor: colors.blue,
+    backgroundColor: colors.yellowColor,
+    marginRight: 10,
   },
   wrapperItem: {
     display: 'flex',
@@ -102,6 +102,77 @@ const styles = StyleSheet.create({
     height: 80,
     position: 'relative',
     marginTop: 10
+  },
+  viewRegistration: {
+    flexDirection: 'row',
+    marginTop: 5,
+    marginBottom: 10,
+    justifyContent: 'space-between',
+  },
+  textRegistration: {
+    fontSize: 16,
+    color: colors.black,
+  },
+  textRequiredItem: {
+    fontSize: 13,
+    color: colors.red,
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  justifyContent_Between: {
+    justifyContent: 'space-between',
+  },
+  viewItem: {
+    flexDirection: 'row',
+    height: 'auto',
+    backgroundColor: colors.white,
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderRightWidth: 1,
+    borderLeftWidth: 1,
+    borderColor: colors.borderColorBottom,
+  },
+  col_2_start: {
+    flex: 2,
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  col_2_center: {
+    flex: 2,
+    justifyContent: 'center',
+  },
+  textTitle: {
+    paddingLeft: 10,
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: colors.darkGrey,
+  },
+  iconStart: {
+    fontWeight: 'bold',
+    fontSize: 14,
+    color: colors.red,
+  },
+  viewInput: {
+    flex: 3,
+    paddingBottom: 5,
+    marginTop: -5,
+  },
+  stylesInput: {
+    borderColor: colors.white,
+    color: colors.textInputColor,
+    height: 40,
+    fontSize: 12,
+  },
+  viewSelectPicker: {
+    flex: 3,
+    paddingHorizontal: 10,
+    borderWidth: 0,
+    marginBottom: 4,
+  },
+  marginBottom_5: {
+    marginBottom: 5,
   },
 });
 

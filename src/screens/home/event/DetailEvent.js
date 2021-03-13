@@ -612,6 +612,7 @@ export default function DetailEvent({ route, navigation }) {
               )
             }
           </Button>
+          <View style={{ paddingBottom: 20 }} />
         </View>
       </View>
 

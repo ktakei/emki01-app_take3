@@ -4,17 +4,19 @@ import {
   StatusBar,
   StyleSheet,
   Keyboard,
-  Image,
   Alert,
+  Text,
+  TouchableOpacity,
 } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import ImagePicker from 'react-native-image-picker';
 import { useDispatch, useSelector } from 'react-redux';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
-import styles, {InputTextElement} from '../../styles/non-auth/registerActivityField';
+import styles from '../../styles/non-auth/registerActivityField';
 import ButtonComponent from '../../components/ButtonComponent';
 import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
@@ -24,6 +26,8 @@ import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
 import url from '../../repositories/remote/urls';
 import configs from '../../constants/configs';
+import InputText from '../../components/TextInput';
+import {SelectImageComponent} from './CertificateUpload'
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -166,33 +170,35 @@ const selectImage =  async (index) => {
         showsVerticalScrollIndicator={false}
       >
         <LoadingComponent loading={isLoading} />
-        <StatusBar barStyle="dark-content" />
-        <VerticalContainer backgroundColor={colors.yellow} style={styles.paddingHorizontal_15}>
+        <StatusBar barStyle="light-content" />
+        <VerticalContainer style={styles.paddingHorizontal_10}>
           <View style={styles.headerContainer}>
             <View style={styles.wrapperSteps}>
               <StepIndicatorComponent
                 currentPosition={3}
               />
             </View>
-            <TextWrapper marginTop="0" fontSize={25} fontWeight="bold">{i18n.t('registerActivityField.registerActivityField')}</TextWrapper>
+            <TextWrapper marginTop="0" fontSize={18} fontWeight="bold">
+              {i18n.t('registerActivityField.registerActivityField')}
+            </TextWrapper>
           </View>
+
+          <View style={styles.viewRegistration}>
+            <Text style={styles.textRegistration}>
+              {i18n.t('registerActivityField.ActivityFieldInformationRegistration')}
+            </Text>
+            <Text style={styles.textRequiredItem}>
+              * {i18n.t('registerActivityField.requiredItem')}
+            </Text>
+          </View>
+
           <View style={styles.wrapperItemContainer}>
             <View style={styles.wrapperMessage}>
-              <TextWrapper textAlign='left' marginTop="0" fontSize="20" fontWeight="bold">
-                {i18n.t('registerActivityField.ActivityFieldInformationRegistration')}
-              </TextWrapper>
-              <TextWrapper textAlign='left' marginTop="10" color={colors.red}>
-                ※ {i18n.t('registerActivityField.requiredItem')}
-              </TextWrapper>
 
               {addresses.length > 0 && addresses.map((item, index) => (
                 <>
-                  <View style={{
-                    justifyContent: 'space-between',
-                    flexDirection: 'row',
-                  }}
-                  >
-                    <TextWrapper marginTop='15' color={colors.lightBlue} fontSize='18' textAlign='left' fontWeight="bold">
+                  <View style={[styles.justifyContent_Between, styles.row, styles.marginBottom_5]}>
+                    <TextWrapper marginTop='15' color={colors.lightPrimary} fontSize='16' textAlign='left' fontWeight="bold">
                       {i18n.t('registerActivityField.address')} {index + 1}
                     </TextWrapper>
                     {index > 0 && (
@@ -210,27 +216,13 @@ const selectImage =  async (index) => {
                     )}
                   </View>
 
-                  <View style={styles.wrapperTitle}>
-                    <View
-                      style={styles.verticalLine}
-                    />
-                    <TextWrapper marginTop="0" fontWeight="bold" fontSize="16" textAlign="left">
-                      {i18n.t('certificateUpload.attachmentBusinessPermit')}
-                      <TextWrapper color={colors.red}>※</TextWrapper>
-                    </TextWrapper>
-                  </View>
                   {addresses[index].url_Img.map(image => (
-                    <View style={styles.wrapperItem}>
-                      <Image
-                        style={styles.imageStyle}
-                        source={{uri: `${url.DOMAIN_IMG}/${image.filename}.${image.extension}`}}
-                      />
-                      <Icon
-                        style={styles.iconDelete}
-                        name="times"
-                        size={20}
-                        color={colors.colorDisabled}
-                        onPress={() => {
+                    <>
+                      <SelectImageComponent
+                        title={i18n.t('certificateUpload.attachmentBusinessPermit')}
+                        des={i18n.t('certificateUpload.selectBusinessPermit')}
+                        imgUri={`${url.DOMAIN_IMG}/${image.filename}.${image.extension}`}
+                        handleRemoveImage={() => {
                           const copyAddresses = [...addresses];
                           const editingAddress = copyAddresses[index];
                           const indexImg = editingAddress.url_Img.indexOf(image);
@@ -242,103 +234,155 @@ const selectImage =  async (index) => {
                           setAddresses(copyAddresses);
                         }}
                       />
-                    </View>
+                    </>
                   ))}
+
                   {addresses[index].url_Img.length < 1 && (
-                  <View style={styles.wrapperItem}>
-                    <View style={styles.wrapperImgFooter}>
-                      <Icon onPress={() => selectImage(index)} name="camera-retro" size={20} color={colors.blue} />
-                    </View>
-                    <View style={styles.col_1}>
-                      <TextWrapper fontSize="16" marginTop="0" textAlign="left">
-                        {i18n.t('certificateUpload.selectBusinessPermit')}
-                      </TextWrapper>
-                    </View>
-                  </View>
+                    <>
+                      <SelectImageComponent
+                        title={i18n.t('certificateUpload.attachmentBusinessPermit')}
+                        des={i18n.t('certificateUpload.selectBusinessPermit')}
+                        onPress={() => selectImage(index)}
+                        errorMessage={messageError.messageImageError && item.url_Img.length <= 0 ? messageError.messageImageError : null}
+                      />
+                    </>
                   )}
 
-                  {messageError.messageImageError && item.url_Img.length <= 0 ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{messageError.messageImageError}</TextWrapper>
-                  ) : null}
+                  <>
+                    <View style={styles.viewItem}>
+                      <View style={styles.col_2_start}>
+                        <Text style={styles.textTitle}>
+                          {i18n.t('registerActivityField.postalCode')}
+                        </Text>
+                        <Text style={styles.iconStart}>*</Text>
+                      </View>
 
-                  <TextWrapper marginTop='20' fontSize="16" textAlign='left' fontWeight="bold">
-                    {i18n.t('registerActivityField.postalCode')}
-                    <TextWrapper color={colors.red}> ※</TextWrapper>
-                  </TextWrapper>
-                  <InputTextElement
-                    placeholder={i18n.t('registerActivityField.EnterYourZipCode')}
-                    value={item.zip_code}
-                    keyboardType="phone-pad"
-                    onChangeText={text => {
-                      const copyAddresses = [...addresses];
-                      const editingAddress = copyAddresses[index];
-                      editingAddress.zip_code = text;
-                      setAddresses(copyAddresses);
-                    }}
-                    borderColor={messageError.zipCode &&
-                    (item.zip_code === '' || item.zip_code.length > 10) ?
-                      colors.red : colors.colorDisabled}
-                  />
-                  {messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{zipCode}</TextWrapper>
-                  ) : null}
+                      <View style={styles.viewInput}>
+                        <InputText
+                          style={styles.stylesInput}
+                          placeholder={i18n.t("searchEvent.pleaseEnter")}
+                          placeholderTextColor={colors.placeholderDate}
+                          autoCapitalize="none"
+                          value={item.zip_code}
+                          keyboardType="phone-pad"
+                          onChangeText={text => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.zip_code = text;
+                            setAddresses(copyAddresses);
+                          }}
+                          removeText={() => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.zip_code = '';
+                            setAddresses(copyAddresses);
+                          }}
+                          textAlign='right'
+                          borderColor={messageError.zipCode &&
+                          (item.zip_code === '' || item.zip_code.length > 10) ?
+                            colors.red : colors.colorDisabled}
+                          error={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? zipCode : null}
+                        />
+                      </View>
+                    </View>
+                  </>
 
-                  <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">
-                    {i18n.t('registerActivityField.Prefectures')}
-                    <TextWrapper color={colors.red}> ※</TextWrapper>
-                  </TextWrapper>
-                  <RNPickerSelect
-                    placeholder={{
-                      label: i18n.t('registerUserInformation.none'),
-                      value: null
-                    }}
-                    doneText={i18n.t('common.confirm')}
-                    items={provinces}
-                    onValueChange={(value) => {
-                      const copyAddresses = [...addresses];
-                      const editingAddress = copyAddresses[index];
-                      editingAddress.province = value;
-                      setAddresses(copyAddresses);
-                    }}
-                    value={addresses.province}
-                    style={messageError.province && item.province === null ?
-                      pickerSelectStylesError : pickerSelectStyles}
-                    useNativeAndroidPickerStyle={false}
-                    Icon={() => <Icon name="chevron-down" size={20} style={styles.iconStyle} color={colors.colorDisabled} />}
-                  />
-                  {messageError.province && item.province === null ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{province}</TextWrapper>
-                  ) : null}
+                  <>
+                    <View style={[styles.viewItem, styles.paddingVertical_10]}>
+                      <View style={styles.col_2_start}>
+                        <Text style={styles.textTitle}>
+                          {i18n.t('registerActivityField.Prefectures')}
+                        </Text>
+                        <Text style={styles.iconStart}>*</Text>
+                      </View>
 
-                  <TextWrapper textAlign='left' fontSize="16" fontWeight="bold">
-                    {i18n.t('registerActivityField.metropolitanArea')}
-                    <TextWrapper color={colors.red}> ※</TextWrapper>
-                  </TextWrapper>
-                  <InputTextElement
-                    placeholder=""
-                    value={item.district}
-                    onChangeText={text => {
-                      const copyAddresses = [...addresses];
-                      const editingAddress = copyAddresses[index];
-                      editingAddress.district = text;
-                      setAddresses(copyAddresses);
-                    }}
-                    borderColor={messageError.district &&
-                    (item.district === '' || item.district.length > 255) ?
-                      colors.red : colors.colorDisabled}
-                  />
-                  {messageError.district && (item.district === '' || item.district.length > 255) ? (
-                    <TextWrapper textAlign='left' marginTop="10" color={colors.red}>{district}</TextWrapper>
-                  ) : null}
+                      <View style={styles.viewSelectPicker}>
+                        <RNPickerSelect
+                          placeholder={{
+                            label: i18n.t('registerUserInformation.pleaseSelect'),
+                            value: null,
+                          }}
+                          doneText={i18n.t('common.confirm')}
+                          items={provinces}
+                          onValueChange={(value) => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.province = value;
+                            setAddresses(copyAddresses);
+                          }}
+                          value={addresses.province}
+                          style={messageError.province && item.province === null ?
+                            pickerSelectStylesError : pickerSelectStyles}
+                          useNativeAndroidPickerStyle={false}
+                          textInputProps={{
+                            textAlign: 'right',
+                            paddingRight: 0,
+                            borderWidth: 0,
+                            color: item.province === null ? colors.placeholderDate : colors.textInputColor
+                          }}
+                        />
+                        {messageError.province && item.province === null ? (
+                          <TextWrapper
+                            textAlign='right'
+                            marginTop="6"
+                            color={colors.red}
+                            fontSize="10"
+                            marginRight="-5"
+                            fontWeight="normal"
+                          >
+                            {province}
+                          </TextWrapper>
+                        ) : null}
+                      </View>
+                    </View>
+                  </>
+
+
+                  <>
+                    <View style={styles.viewItem}>
+                      <View style={styles.col_2_start}>
+                        <Text style={styles.textTitle}>
+                          {i18n.t('registerActivityField.metropolitanArea')}
+                        </Text>
+                        <Text style={styles.iconStart}>*</Text>
+                      </View>
+
+                      <View style={styles.viewInput}>
+                        <InputText
+                          style={styles.stylesInput}
+                          placeholder={i18n.t("searchEvent.pleaseEnter")}
+                          placeholderTextColor={colors.placeholderDate}
+                          autoCapitalize="none"
+                          value={item.district}
+                          keyboardType="phone-pad"
+                          onChangeText={text => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.district = text;
+                            setAddresses(copyAddresses);
+                          }}
+                          removeText={() => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.district = '';
+                            setAddresses(copyAddresses);
+                          }}
+                          // removeText={() => setName('')}
+                          textAlign='right'
+                          borderColor={messageError.district &&
+                          (item.district === '' || item.district.length > 255) ?
+                            colors.red : colors.colorDisabled}
+                          error={messageError.district && (item.district === '' || item.district.length > 255) ? district : null}
+                        />
+                      </View>
+                    </View>
+                  </>
 
                 </>
               ))}
               <View style={styles.buttonAddAddress}>
-                <ButtonComponent
-                  fontSize="30"
-                  height="55"
-                  backgroundColor={colors.red}
-                  title={i18n.t('registerActivityField.addAddress')}
+                <TouchableOpacity
+                  activeOpacity={0.8}
                   onPress={() => {
                     const copyAddresses = [...addresses];
                     copyAddresses.push({
@@ -350,26 +394,35 @@ const selectImage =  async (index) => {
                     });
                     setAddresses(copyAddresses);
                   }}
-                />
+                >
+                  <View style={{ padding: 5, backgroundColor: colors.yellowColor, borderRadius: 50}}>
+                    <FontAwesome5
+                      name="plus"
+                      size={20}
+                      color={colors.white}
+                    />
+                  </View>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
         </VerticalContainer>
-      </KeyboardAwareScrollView>
-      <View style={styles.wrapperButton}>
-        <View style={styles.alignItems_center}>
-          <ButtonComponent
-            fontSize="30"
-            height="55"
-            width="130"
-            isArrowRight
-            title={i18n.t('registerItem.next')}
-            onPress={() => onSubmit()}
-            backgroundColor={isLoading ? colors.colorDisabled : colors.lightBlue}
-            disabled={isLoading}
-          />
+        <View style={styles.wrapperButton}>
+          <View style={styles.alignItems_center}>
+            <ButtonComponent
+              fontSize="18"
+              height="60"
+              paddingLeft="140"
+              paddingRight="140"
+              borderRadius="30"
+              title={i18n.t('registerItem.next')}
+              onPress={() => onSubmit()}
+              backgroundColor={isLoading ? colors.colorDisabled : colors.yellowColor}
+              disabled={isLoading}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAwareScrollView>
     </>
   );
 }

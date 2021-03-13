@@ -155,7 +155,12 @@ const styles = StyleSheet.create({
   textDes: {
     color: colors.labelColorGrey,
     paddingTop: 5
-  }
+  },
+  viewError: {
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    marginBottom: 4,
+  },
 });
 
 export default styles;

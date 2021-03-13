@@ -58,13 +58,13 @@ function ResetPasswordSuccess({ navigation }){
           <TextWrapper
             textAlign='left'
             marginTop={20}
-          >※{i18n.t('resetPasswords.noteTextConfirm')}
+          >* {i18n.t('resetPasswords.noteTextConfirm')}
           </TextWrapper>
           <TextWrapper
             textAlign='left'
             marginTop={10}
           >
-            ※{i18n.t('resetPasswords.noteTextAseAMobileEmailAddress')}
+            * {i18n.t('resetPasswords.noteTextAseAMobileEmailAddress')}
           </TextWrapper>
         </VerticalContainer>
         <View style={styles.marginTop_20} />

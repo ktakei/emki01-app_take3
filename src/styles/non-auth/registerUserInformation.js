@@ -208,12 +208,6 @@ export const styles = StyleSheet.create({
     marginRight: -10,
   },
 
-  textSelectPicker: {
-    textAlign: 'right',
-    paddingRight: 0,
-    borderWidth: 0,
-  },
-
   justifyContent_center: {
     justifyContent: 'center'
   },

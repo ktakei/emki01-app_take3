@@ -20,6 +20,7 @@ export const ItemContainer = styled.View({
 export const TextWrapper = styled.Text({
   marginTop: (props) => props.marginTop || 25,
   marginLeft: (props) => props.marginLeft || 0,
+  marginRight: (props) => props.marginRight || 0,
   textAlign: (props) => props.textAlign || 'center',
   color: (props) => props.color || colors.darkGrey,
   fontSize: (props) => props.fontSize || 14,
