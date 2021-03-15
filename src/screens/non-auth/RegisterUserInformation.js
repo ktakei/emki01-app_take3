@@ -865,7 +865,7 @@ const RegisterUserInformation = ({ navigation }) => {
               autoCapitalize="none"
               value={storeDesc}
               onChangeText={setStoreDesc}
-              removeText={() => setName('')}
+              removeText={() => setStoreDesc('')}
               textAlign='right'
             />
           </View>
