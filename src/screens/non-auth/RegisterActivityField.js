@@ -354,7 +354,6 @@ const selectImage =  async (index) => {
                           placeholderTextColor={colors.placeholderDate}
                           autoCapitalize="none"
                           value={item.district}
-                          keyboardType="phone-pad"
                           onChangeText={text => {
                             const copyAddresses = [...addresses];
                             const editingAddress = copyAddresses[index];
