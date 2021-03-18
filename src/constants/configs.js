@@ -8,10 +8,10 @@ configs.FIREBASE_PROD_HOST = 'https://prod-kitchencar.firebaseio.com';
 configs.MAX_DISTANCE_CHECKIN = 200 // meters;
 
 configs.IMAGE_PICKER_OPTIONS = {
-  title: i18n.t('pickerImageOptions.title'),
-  cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
-  takePhotoButtonTitle: i18n.t('pickerImageOptions.takePhotoButtonTitle'),
-  chooseFromLibraryButtonTitle: i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
+  // title: i18n.t('pickerImageOptions.title'),
+  // cancelButtonTitle: i18n.t('pickerImageOptions.cancelButtonTitle'),
+  // takePhotoButtonTitle: i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+  // chooseFromLibraryButtonTitle: i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
   storageOptions: {
     skipBackup: true,
     path: 'images',

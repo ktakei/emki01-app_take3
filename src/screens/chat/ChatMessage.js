@@ -3,7 +3,7 @@ import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message, SystemMessage, Day } from 'react-native-gifted-chat';
 import { useSelector } from 'react-redux';
 import database, { firebase } from '@react-native-firebase/database';
-import ImagePicker from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import i18n from '../../translations';
@@ -276,7 +276,7 @@ export default function ChatMessage({ route, navigation }) {
           <>
             <View style={styles.selectMedia}>
               <TouchableOpacity
-                onPress={() => ImagePicker.launchCamera(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
+                onPress={() => launchCamera(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
                 hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
               >
                 <IconTakePhoto />
@@ -284,7 +284,7 @@ export default function ChatMessage({ route, navigation }) {
             </View>
             <View style={styles.selectMedia}>
               <TouchableOpacity
-                onPress={() => ImagePicker.launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
+                onPress={() => launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, onSendImage)}
                 hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
               >
                 <IconMedia />

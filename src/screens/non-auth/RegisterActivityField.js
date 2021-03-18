@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   StatusBar,
@@ -12,8 +12,9 @@ import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
-import ImagePicker from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { useDispatch, useSelector } from 'react-redux';
+import ActionSheet from 'react-native-actionsheet';
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/non-auth/registerActivityField';
@@ -29,9 +30,16 @@ import configs from '../../constants/configs';
 import InputText from '../../components/TextInput';
 import {SelectImageComponent} from './CertificateUpload'
 
+const options = [
+  i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+  i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
+  i18n.t('pickerImageOptions.cancelButtonTitle'),
+];
+
 const authService = require('../../repositories/remote/service/authService');
 
 function RegisterActivityField({ route, navigation }){
+  const pickerRef = useRef();
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
@@ -48,37 +56,45 @@ function RegisterActivityField({ route, navigation }){
   const [district, setDistrict] = useState('');
   const [zipCode, setZipCode] = useState('');
   const [province, setProvince] = useState('');
+  const [imageIndex, setImageIndex] = useState('');
 
   let onSubmitting = false;
 
-  const pickerImage = () => new Promise(((resolve, reject) => {
-    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
-        if (response.didCancel) {
-          reject('User cancelled image picker');
-        } else if (response.error) {
-          reject('ImagePicker Error: ', response.error);
-        } else if (response.camera) {
-          reject('User tapped custom button: ', response.camera);
-        } else {
-          resolve(response);
-        }
-      await dispatch(registerUserLoadingAction(false));
-    })
-  }));
+  const imageResponse = async (response, resolve, reject) => {
+    if (response.didCancel) {
+      reject('User cancelled image picker');
+    } else if (response.error) {
+      reject('ImagePicker Error: ', response.error);
+    } else if (response.camera) {
+      reject('User tapped custom button: ', response.camera);
+    } else {
+      resolve(response);
+    }
+    await dispatch(registerUserLoadingAction(false));
+  }
 
-const selectImage =  async (index) => {
-  const data = await pickerImage();
+  const pickerImage = (type) => new Promise(((resolve, reject) => {
+    if (type === 0) {
+      launchCamera(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
+    } if (type === 1) {
+      launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
+    }
+  }))
+
+const selectImage =  async type => {
+  const data = await pickerImage(type);
   const file = {
       name: data.fileName || Math.random().toString(36).substring(7),
       type: data.type,
       uri: data.uri
   }
+
   await dispatch(registerUserLoadingAction(true));
   const response = await authService.uploadImg({file});
   await dispatch(registerUserLoadingAction(false));
   if (response.status === 200) {
     const copyAddresses = [...addresses];
-    const editingAddress = copyAddresses[index];
+    const editingAddress = copyAddresses[imageIndex];
     editingAddress.images.push(response.data.id);
     editingAddress.url_Img.push(response.data);
     setAddresses(copyAddresses);
@@ -242,7 +258,10 @@ const selectImage =  async (index) => {
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.attachmentBusinessPermit')}
                         des={i18n.t('certificateUpload.selectBusinessPermit')}
-                        onPress={() => selectImage(index)}
+                        onPress={async () => {
+                          await setImageIndex(index);
+                          pickerRef.current.show();
+                        }}
                         errorMessage={messageError.messageImageError && item.url_Img.length <= 0 ? messageError.messageImageError : null}
                       />
                     </>
@@ -422,6 +441,17 @@ const selectImage =  async (index) => {
           </View>
         </View>
       </KeyboardAwareScrollView>
+      <>
+        <ActionSheet
+          ref={pickerRef}
+          title={i18n.t('pickerImageOptions.title')}
+          options={options}
+          tintColor={colors.lightPrimary}
+          cancelButtonIndex={2}
+          destructiveButtonIndex={2}
+          onPress={(type) => {selectImage(type)}}
+        />
+      </>
     </>
   );
 }

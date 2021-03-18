@@ -49,7 +49,7 @@ function registerUser(data) {
 
 const uploadImg = (params) => {
   const requestHeaders = {
-    [headersConst.CONTENT_TYPE]: headersConst.MULTIPART_FORMDATA,
+    [headersConst.CONTENT_TYPE]: headersConst.MULTIPART_FORM_DATA,
     [headersConst.API_SECURE_KEY]: headersConst.API_KEY,
     [headersConst.ACCEPT]: headersConst.APPLICATION_JSON
   };
