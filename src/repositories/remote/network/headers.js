@@ -1,5 +1,5 @@
 export default {
-  MULTIPART_FORM_DATA: 'multipart/form-data',
+  MULTIPART_FORM_DATA: 'multipart-formdata',
   APPLICATION_JSON: 'application/json',
   CONTENT_TYPE: 'Content-Type',
   API_SECURE_KEY: 'Api-secure-key',

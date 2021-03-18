@@ -5,7 +5,6 @@ import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/non-auth/registerInformationFinished';
 import ButtonComponent from '../../components/ButtonComponent';
-import StepIndicatorComponent from '../../styles/component/StepIndicatorComponent';
 import i18n from '../../translations';
 
 function RegisterInformationFinished({ navigation }) {
@@ -22,11 +21,7 @@ function RegisterInformationFinished({ navigation }) {
         <StatusBar barStyle="light-content" />
         <VerticalContainer style={styles.paddingHorizontal_15}>
           <View style={styles.headerContainer}>
-            <View style={styles.wrapperSteps}>
-              <StepIndicatorComponent
-                currentPosition={5}
-              />
-            </View>
+            <View style={styles.wrapperSteps} />
             <TextWrapper marginTop="0" fontWeight="bold" fontSize={18}>
               {i18n.t('registerInformationFinished.registerInformationFinished')}
             </TextWrapper>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   StatusBar,
@@ -9,9 +9,10 @@ import {
 } from 'react-native';
 import isEmpty from 'lodash/isEmpty';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import ImagePicker from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import { useDispatch, useSelector } from 'react-redux';
+import ActionSheet from 'react-native-actionsheet'
 import { VerticalContainer, TextWrapper } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import styles from '../../styles/non-auth/certificateUpload';
@@ -31,6 +32,12 @@ import IconImage from '../../../assets/images/icons/iconImage';
 import IconTakePhotoBig from '../../../assets/images/icons/iconTakePhotoBig';
 
 const authService = require('../../repositories/remote/service/authService');
+
+const options = [
+  i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+  i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
+  i18n.t('pickerImageOptions.cancelButtonTitle'),
+];
 
 const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage}) => (
   <View style={{ backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
@@ -83,6 +90,7 @@ const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, f
 )
 
 function CertificateUpload({ route }){
+  const pickerRef = useRef();
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.createUser.userData);
   const isLoading = useSelector((state) => state.createUser.isLoading);
@@ -109,6 +117,7 @@ function CertificateUpload({ route }){
   const [bodyNumber, setBodyNumber] = useState([]);
 
   const [individual] = useState(route.params.selectIndividual);
+  const [positionImage, setPositionImage] = useState({});
 
   useEffect(() => {
     if (bodyNumber.length > 0) {
@@ -152,50 +161,56 @@ function CertificateUpload({ route }){
     valueInput,
   ]);
 
-  const pickerImage = (position, imageId) => new Promise(((resolve, reject) => {
-    ImagePicker.showImagePicker(configs.IMAGE_PICKER_OPTIONS, async (response) => {
-      if (response.didCancel) {
-        reject('User cancelled image picker');
-      } else if (response.error) {
-        reject('ImagePicker Error: ', response.error);
-      } else if (response.camera) {
-        reject('User tapped custom button: ', response.camera);
-      } else {
-        const file = {
-          name: response.fileName || Math.random().toString(36).substring(7),
-          type: response.type,
-          uri: response.uri
-        }
-
-        const uploadImageRes = await authService.uploadImage({ file });
-        if (uploadImageRes.status === 200) {
-          if (uploadImageRes) {
-            const dataIdImage = dataImage;
-            dataIdImage[uploadImageRes.data.id] = position;
-            if (imageId) {
-              delete dataIdImage[imageId];
-            }
-            setDataImage(dataIdImage);
-
-            const source = {
-              uri: response.uri,
-              id: uploadImageRes.data.id,
-            };
-            resolve(source);
-          }
-        } else {
-          Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
-        }
+  const imageResponse = async (response, resolve, reject) => {
+    if (response.didCancel) {
+      reject('User cancelled image picker');
+    } else if (response.error) {
+      reject('ImagePicker Error: ', response.error);
+    } else if (response.camera) {
+      reject('User tapped custom button: ', response.camera);
+    } else {
+      const file = {
+        name: response.fileName || Math.random().toString(36).substring(7),
+        type: response.type,
+        uri: response.uri
       }
-    });
+
+      const uploadImageRes = await authService.uploadImage({ file });
+      if (uploadImageRes.status === 200) {
+        if (uploadImageRes) {
+          const dataIdImage = dataImage;
+          dataIdImage[uploadImageRes.data.id] = positionImage.position;
+          if (positionImage.imageId) {
+            delete dataIdImage[positionImage.imageId];
+          }
+          setDataImage(dataIdImage);
+
+          const source = {
+            uri: response.uri,
+            id: uploadImageRes.data.id,
+          };
+          resolve(source);
+        }
+      } else {
+        Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
+      }
+    }
+  }
+
+  const pickerImage = (type) => new Promise(((resolve, reject) => {
+    if (type === 0) {
+      launchCamera(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
+    } else if (type === 1) {
+      launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
+    }
   }))
 
-const attachmentCertificatePicker =  async (imageId) => {
-  const data = await pickerImage('attachment_seal_certificate', imageId);
+const attachmentCertificatePicker =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...attachmentCertificate];
-    const dataIndex = attachmentCertificate.findIndex(item => item.id === imageId);
+    const dataIndex = attachmentCertificate.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setAttachmentCertificate(imageData);
 
@@ -204,12 +219,12 @@ const attachmentCertificatePicker =  async (imageId) => {
   }
 }
 
-const selectRegisterPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_registry', imageId);
+const selectRegisterPicker =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...selectRegister];
-    const dataIndex = selectRegister.findIndex(item => item.id === imageId);
+    const dataIndex = selectRegister.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setSelectRegister(imageData);
 
@@ -218,12 +233,12 @@ const selectRegisterPicker =  async (imageId) => {
   }
 }
 
-const selectVehicleInspectionPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_vehicle', imageId);
+const selectVehicleInspectionPicker =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...selectVehicleInspection];
-    const dataIndex = selectVehicleInspection.findIndex(item => item.id === imageId);
+    const dataIndex = selectVehicleInspection.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setSelectVehicleInspection(imageData);
 
@@ -239,12 +254,12 @@ const selectVehicleInspectionPicker =  async (imageId) => {
   }
 }
 
-const chooseFoodHygieneOfficerPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_food_hygiene', imageId);
+const chooseFoodHygieneOfficerPicker =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...chooseFoodHygieneOfficer];
-    const dataIndex = chooseFoodHygieneOfficer.findIndex(item => item.id === imageId);
+    const dataIndex = chooseFoodHygieneOfficer.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setChooseFoodHygieneOfficer(imageData);
 
@@ -253,12 +268,12 @@ const chooseFoodHygieneOfficerPicker =  async (imageId) => {
   }
 }
 
-const selectPLInsurancePicker =  async (imageId) => {
-  const data = await pickerImage('attachment_insurance', imageId);
+const selectPLInsurancePicker =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...selectPLInsurance];
-    const dataIndex = selectPLInsurance.findIndex(item => item.id === imageId);
+    const dataIndex = selectPLInsurance.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setSelectPLInsurance(imageData);
 
@@ -267,12 +282,12 @@ const selectPLInsurancePicker =  async (imageId) => {
   }
 }
 
-const faceOwnerOrSellerCamera =  async (imageId) => {
-  const data = await pickerImage('attachment_face_photo', imageId);
+const faceOwnerOrSellerCamera =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...faceOwnerOrSeller];
-    const dataIndex = faceOwnerOrSeller.findIndex(item => item.id === imageId);
+    const dataIndex = faceOwnerOrSeller.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setFaceOwnerOrSeller(imageData);
 
@@ -281,12 +296,12 @@ const faceOwnerOrSellerCamera =  async (imageId) => {
   }
 }
 
-const carPhotoCamera =  async (imageId) => {
-  const data = await pickerImage('attachment_car_photo', imageId);
+const carPhotoCamera =  async type => {
+  const data = await pickerImage(type);
 
-  if (imageId && data) {
+  if (positionImage.imageId && data) {
     const imageData = [...carPhoto];
-    const dataIndex = carPhoto.findIndex(item => item.id === imageId);
+    const dataIndex = carPhoto.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setCarPhoto(imageData);
 
@@ -295,21 +310,21 @@ const carPhotoCamera =  async (imageId) => {
   }
 }
 
-const selectADriverTablePicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id_front', imageId);
+const selectADriverTablePicker =  async type => {
+  const data = await pickerImage(type);
   setSelectADriverTable(data);
 }
 
-const selectADriverBackPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id_back', imageId);
+const selectADriverBackPicker =  async type => {
+  const data = await pickerImage(type);
   setSelectADriverBack(data);
 }
 
-const selectAnotherEtcPicker =  async (imageId) => {
-  const data = await pickerImage('attachment_id', imageId);
-  if (imageId && data) {
+const selectAnotherEtcPicker =  async type => {
+  const data = await pickerImage(type );
+  if (positionImage.imageId && data) {
     const imageData = [...selectAnotherEtc];
-    const dataIndex = selectAnotherEtc.findIndex(item => item.id === imageId);
+    const dataIndex = selectAnotherEtc.findIndex(item => item.id === positionImage.imageId);
     imageData[dataIndex] = data;
     setSelectAnotherEtc(imageData);
 
@@ -317,6 +332,20 @@ const selectAnotherEtcPicker =  async (imageId) => {
     setSelectAnotherEtc(selectAnotherEtc.concat(data));
   }
 }
+
+  const othersCamera =  async type => {
+    const data = await pickerImage(type);
+
+    if (positionImage.imageId && data) {
+      const imageData = [...Others];
+      const dataIndex = Others.findIndex(item => item.id === positionImage.imageId);
+      imageData[dataIndex] = data;
+      setOthers(imageData);
+
+    } else {
+      setOthers(Others.concat(data));
+    }
+  }
 
 const onSubmit = async () => {
   Alert.alert(null, i18n.t('registerUser.confirmInformationRegisterUser'), [
@@ -341,20 +370,6 @@ const onSubmit = async () => {
     { cancelable: false }
   )
 }
-
-  const othersCamera =  async (imageId) => {
-    const data = await pickerImage('attachment_other_photo', imageId);
-
-    if (imageId && data) {
-      const imageData = [...Others];
-      const dataIndex = Others.findIndex(item => item.id === imageId);
-      imageData[dataIndex] = data;
-      setOthers(imageData);
-
-    } else {
-      setOthers(Others.concat(data));
-    }
-  }
 
   return (
     <>
@@ -399,13 +414,25 @@ const onSubmit = async () => {
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTableDes')}
-                        onPress={() => selectADriverTablePicker()}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_id_front',
+                            imageId: null,
+                          });
+                          pickerRef.current.show();
+                        }}
                       />
                     ) : (
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTableDes')}
-                        onPress={() => selectADriverTablePicker()}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_id_front',
+                            imageId: null,
+                          });
+                          pickerRef.current.show();
+                        }}
                         imgUri={selectADriverTable.uri}
                         handleRemoveImage={() => {
                           setSelectADriverTable('');
@@ -422,13 +449,25 @@ const onSubmit = async () => {
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBackDes')}
-                        onPress={() => selectADriverBackPicker()}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_id_back',
+                            imageId: null,
+                          });
+                          pickerRef.current.show();
+                        }}
                       />
                     ) : (
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBackDes')}
-                        onPress={() => selectADriverBackPicker()}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_id_back',
+                            imageId: null,
+                          });
+                          pickerRef.current.show();
+                        }}
                         imgUri={selectADriverBack.uri}
                         handleRemoveImage={() => {
                           setSelectADriverBack('');
@@ -444,7 +483,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
                       des={i18n.t('certificateUpload.pleaseSelectAnotherDocumentDes')}
-                      onPress={() => selectAnotherEtcPicker(image.id)}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_id',
+                          imageId: image.id,
+                        });
+                        pickerRef.current.show();
+                      }}
                       imgUri={image.uri}
                       handleRemoveImage={() => {
                         setSelectAnotherEtc(selectAnotherEtc.filter(item => item.id !== image.id));
@@ -458,7 +503,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
                       des={i18n.t('certificateUpload.pleaseSelectAnotherDocumentDes')}
-                      onPress={() => selectAnotherEtcPicker()}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_id',
+                          imageId: null,
+                        });
+                        pickerRef.current.show();
+                      }}
                     />
                   )}
                 </>
@@ -476,7 +527,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentCertificate')}
                       des={i18n.t('certificateUpload.selectCertificate')}
-                      onPress={() => attachmentCertificatePicker(image.id)}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_seal_certificate',
+                          imageId: image.id,
+                        });
+                        pickerRef.current.show();
+                      }}
                       imgUri={image.uri}
                       handleRemoveImage={() => {
                         setAttachmentCertificate(attachmentCertificate.filter(item => item.id !== image.id));
@@ -490,7 +547,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentCertificate')}
                       des={i18n.t('certificateUpload.selectCertificate')}
-                      onPress={() => attachmentCertificatePicker()}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_seal_certificate',
+                          imageId: null,
+                        });
+                        pickerRef.current.show();
+                      }}
                     />
                   )}
 
@@ -499,7 +562,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentRegister')}
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
-                      onPress={() => selectRegisterPicker(image.id)}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_registry',
+                          imageId: image.id,
+                        });
+                        pickerRef.current.show();
+                      }}
                       imgUri={image.uri}
                       handleRemoveImage={() => {
                         setSelectRegister(selectRegister.filter(item => item.id !== image.id));
@@ -513,7 +582,13 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentRegister')}
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
-                      onPress={() => selectRegisterPicker()}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_registry',
+                          imageId: null,
+                        });
+                        pickerRef.current.show();
+                      }}
                     />
                   )}
                 </>
@@ -533,7 +608,14 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentVehicleVerification')}
                       des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                      onPress={() => selectVehicleInspectionPicker(image.id)}
+                      // onPress={() => selectVehicleInspectionPicker(image.id)}
+                      onPress={async () => {
+                        await setPositionImage({
+                          position: 'attachment_vehicle',
+                          imageId: image.id,
+                        });
+                        pickerRef.current.show();
+                      }}
                       imgUri={image.uri}
                       handleRemoveImage={() => {
                         setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
@@ -647,7 +729,13 @@ const onSubmit = async () => {
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.attachmentVehicleVerification')}
                   des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                  onPress={() => selectVehicleInspectionPicker()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_vehicle',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                 />
               )}
 
@@ -665,7 +753,13 @@ const onSubmit = async () => {
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
-                  onPress={() =>  chooseFoodHygieneOfficerPicker(image.id)}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_food_hygiene',
+                      imageId: image.id,
+                    });
+                    pickerRef.current.show();
+                  }}
                   imgUri={image.uri}
                   handleRemoveImage={() => {
                     setChooseFoodHygieneOfficer(chooseFoodHygieneOfficer.filter(item => item.id !== image.id));
@@ -679,7 +773,13 @@ const onSubmit = async () => {
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
-                  onPress={() => chooseFoodHygieneOfficerPicker()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_food_hygiene',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                 />
               )}
 
@@ -688,7 +788,13 @@ const onSubmit = async () => {
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
                   des={i18n.t('certificateUpload.selectPLInsuranceDes')}
-                  onPress={() => selectPLInsurancePicker(image.id)}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_insurance',
+                      imageId: image.id,
+                    });
+                    pickerRef.current.show();
+                  }}
                   imgUri={image.uri}
                   handleRemoveImage={() => {
                     setSelectPLInsurance(selectPLInsurance.filter(item => item.id !== image.id));
@@ -702,7 +808,13 @@ const onSubmit = async () => {
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
-                  onPress={() => selectPLInsurancePicker()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_insurance',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                 />
               )}
 
@@ -718,7 +830,13 @@ const onSubmit = async () => {
               {faceOwnerOrSeller.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
-                  onPress={() => faceOwnerOrSellerCamera(image.id)}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_face_photo',
+                      imageId: image.id,
+                    });
+                    pickerRef.current.show();
+                  }}
                   imgUri={image.uri}
                   handleRemoveImage={() => {
                     setFaceOwnerOrSeller(faceOwnerOrSeller.filter(item => item.id !== image.id));
@@ -732,7 +850,13 @@ const onSubmit = async () => {
               {faceOwnerOrSeller.length < 3 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
-                  onPress={() => faceOwnerOrSellerCamera()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_face_photo',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                   footerSelect
                 />
               )}
@@ -741,7 +865,13 @@ const onSubmit = async () => {
               {carPhoto.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.carPhoto')}
-                  onPress={() => carPhotoCamera(image.id)}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_car_photo',
+                      imageId: image.id,
+                    });
+                    pickerRef.current.show();
+                  }}
                   imgUri={image.uri}
                   handleRemoveImage={() => {
                     setCarPhoto(carPhoto.filter(item => item.id !== image.id));
@@ -755,7 +885,13 @@ const onSubmit = async () => {
               {carPhoto.length < 3 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.carPhoto')}
-                  onPress={() => carPhotoCamera()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_car_photo',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                   footerSelect
                 />
               )}
@@ -764,7 +900,13 @@ const onSubmit = async () => {
               {Others.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
-                  onPress={() => othersCamera(image.id)}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_other_photo',
+                      imageId: image.id,
+                    });
+                    pickerRef.current.show();
+                  }}
                   imgUri={image.uri}
                   handleRemoveImage={() => {
                     setOthers(Others.filter(item => item.id !== image.id));
@@ -778,7 +920,13 @@ const onSubmit = async () => {
               {Others.length < 3 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
-                  onPress={() => othersCamera()}
+                  onPress={async () => {
+                    await setPositionImage({
+                      position: 'attachment_other_photo',
+                      imageId: null,
+                    });
+                    pickerRef.current.show();
+                  }}
                   footerSelect
                   noRequired
                 />
@@ -803,6 +951,51 @@ const onSubmit = async () => {
           />
         </View>
       </View>
+      <>
+        <ActionSheet
+          ref={pickerRef}
+          title={i18n.t('pickerImageOptions.title')}
+          options={options}
+          tintColor={colors.lightPrimary}
+          cancelButtonIndex={2}
+          destructiveButtonIndex={2}
+          onPress={(index) => {
+            if (positionImage.position === 'attachment_seal_certificate') {
+              attachmentCertificatePicker(index);
+            }
+            if (positionImage.position === 'attachment_registry') {
+              selectRegisterPicker(index);
+            }
+            if (positionImage.position === 'attachment_vehicle') {
+              selectVehicleInspectionPicker(index);
+            }
+            if (positionImage.position === 'attachment_food_hygiene') {
+              chooseFoodHygieneOfficerPicker(index);
+            }
+            if (positionImage.position === 'attachment_insurance') {
+              selectPLInsurancePicker(index);
+            }
+            if (positionImage.position === 'attachment_face_photo') {
+              faceOwnerOrSellerCamera(index);
+            }
+            if (positionImage.position === 'attachment_car_photo') {
+              carPhotoCamera(index);
+            }
+            if (positionImage.position === 'attachment_id_front') {
+              selectADriverTablePicker(index);
+            }
+            if (positionImage.position === 'attachment_id_back') {
+              selectADriverBackPicker(index);
+            }
+            if (positionImage.position === 'attachment_id') {
+              selectAnotherEtcPicker(index);
+            }
+            if (positionImage.position === 'attachment_other_photo') {
+              othersCamera(index);
+            }
+          }}
+        />
+      </>
     </>
   );
 }
