@@ -40,7 +40,7 @@ const options = [
 ];
 
 const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage}) => (
-  <View style={{ backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
+  <View style={{ flex: 1, backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
     <View
       style={[styles.selectItemContainer, {
         paddingBottom: errorMessage ? 0 : 10,
@@ -597,7 +597,7 @@ const onSubmit = async () => {
               {/* 3 */}
               <View style={styles.wrapperTitle}>
                 <TextWrapper marginTop="0" fontSize="16" textAlign="left">
-                  車検証
+                  {i18n.t('certificateUpload.vehicleInspectionCertificate')}
                   <TextWrapper color={colors.red}>*</TextWrapper>
                 </TextWrapper>
               </View>
@@ -608,7 +608,6 @@ const onSubmit = async () => {
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentVehicleVerification')}
                       des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                      // onPress={() => selectVehicleInspectionPicker(image.id)}
                       onPress={async () => {
                         await setPositionImage({
                           position: 'attachment_vehicle',

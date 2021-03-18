@@ -225,7 +225,7 @@ const RegisterUserInformation = ({ navigation }) => {
             info = {
               furigana: furiName,
               gender: selectGender,
-              birthday: moment(birthday).format('YYYY-MM-DD'),
+              birthday,
               address: streetAddress,
               occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
               ...info
@@ -277,7 +277,7 @@ const RegisterUserInformation = ({ navigation }) => {
 
   const handleConfirmBirthday = (date) => {
     setBirthdayVisibility(false);
-    setBirthday(new Date(date));
+    setBirthday(moment(date).format('YYYY/MM/DD'))
   };
 
   const PersonalRoute = () => null;
