@@ -191,6 +191,7 @@
     "attachmentRegister": "登録簿の添付",
     "attachmentRegisterDes": "登録簿を選択してください",
     "selectRegister": "登記簿を選択してください",
+    "vehicleInspectionCertificate": "車検証",
     "attachmentVehicleVerification": "車検証の添付",
     "selectVehicleInspection": "車検を選択してください",
     "attachmentBusinessPermit": "営業許可証の添付",
@@ -240,8 +241,8 @@
     "remarks": "備考",
     "newArrival": "新着",
     "eventSearchResults": "イベント検索結果",
-    "listCheckinCheckout": "参加イベント",
-    "cancelEvent": "キャンセルイベント"
+    "listCheckinCheckout": "参加予定",
+    "cancelEvent": "キャンセル済み"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",
@@ -276,11 +277,11 @@
     "viewMore": "さらに表示"
   },
   "bookingEvents": {
-    "title": "予約イベント"
+    "title": "予約済み"
   },
   "setting": {
     "eventFavourite": "気になるイベント",
-    "seenEvents": "見たイベント",
+    "seenEvents": "閲覧履歴",
     "termsOfService": "利用規約",
     "privacyPolicy": "プライバシーポリシー",
     "inquiries": "お問合せ",
