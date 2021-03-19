@@ -249,24 +249,22 @@ function RegisterUser () {
           </View>
 
         </VerticalContainer>
-        <View style={styles.wrapperSteps} />
-      </KeyboardAwareScrollView>
-
-      <View style={styles.wrapperButton}>
-        <View style={styles.alignItems_center}>
-          <ButtonComponent
-            fontSize="18"
-            height="60"
-            paddingLeft="140"
-            paddingRight="140"
-            borderRadius="30"
-            onPress={() => onNextPress()}
-            title={i18n.t('registerItem.next')}
-            backgroundColor={!isSelected || !checkPrecautions || isLoading ? colors.colorDisabled : colors.yellowColor}
-            disabled={!isSelected || !checkPrecautions || isLoading}
-          />
+        <View style={[styles.wrapperButton, styles.marginTop_70]}>
+          <View style={styles.alignItems_center}>
+            <ButtonComponent
+              fontSize="18"
+              height="60"
+              paddingLeft="140"
+              paddingRight="140"
+              borderRadius="30"
+              onPress={() => onNextPress()}
+              title={i18n.t('registerItem.next')}
+              backgroundColor={!isSelected || !checkPrecautions || isLoading ? colors.colorDisabled : colors.yellowColor}
+              disabled={!isSelected || !checkPrecautions || isLoading}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAwareScrollView>
 
       <ModalTermsOfService
         modalVisible={modalVisible}

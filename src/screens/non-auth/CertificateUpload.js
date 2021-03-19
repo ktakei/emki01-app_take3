@@ -934,22 +934,22 @@ const onSubmit = async () => {
             </View>
           </View>
         </VerticalContainer>
-      </KeyboardAwareScrollView>
-      <View style={styles.wrapperButton}>
-        <View style={styles.alignItems_center}>
-          <ButtonComponent
-            fontSize="18"
-            height="60"
-            paddingLeft="140"
-            paddingRight="140"
-            borderRadius="30"
-            onPress={() => onSubmit()}
-            title={i18n.t('registerItem.next')}
-            backgroundColor={!canNext || isLoading ? colors.colorDisabled : colors.yellowColor}
-            disabled={!canNext || isLoading}
-          />
+        <View style={styles.wrapperButton}>
+          <View style={styles.alignItems_center}>
+            <ButtonComponent
+              fontSize="18"
+              height="60"
+              paddingLeft="140"
+              paddingRight="140"
+              borderRadius="30"
+              onPress={() => onSubmit()}
+              title={i18n.t('registerItem.next')}
+              backgroundColor={!canNext || isLoading ? colors.colorDisabled : colors.yellowColor}
+              disabled={!canNext || isLoading}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAwareScrollView>
       <>
         <ActionSheet
           ref={pickerRef}
