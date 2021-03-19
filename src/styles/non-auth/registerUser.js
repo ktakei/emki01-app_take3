@@ -194,6 +194,10 @@ const styles = StyleSheet.create({
     color: colors.red,
   },
 
+  marginTop_70:{
+    marginTop: 70,
+  },
+
 });
 
 export const InputTextElement = styled.TextInput({
