@@ -383,7 +383,10 @@ export default function DetailEvent({ route, navigation }) {
   };
 
   const FirstRoute = () => (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.lightYellow }}>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.lightYellow}}
+      showsVerticalScrollIndicator={false}
+    >
       <View>
         <>
           <View style={styles.height_250}>
@@ -468,7 +471,7 @@ export default function DetailEvent({ route, navigation }) {
 
           <View style={styles.section}>
             <View style={styles.mapHeader}>
-              <View>
+              <View style={{flex: 4}}>
                 <Text style={styles.textTitle}>
                   {i18n.t('home.venue')}
                 </Text>
