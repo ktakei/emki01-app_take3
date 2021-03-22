@@ -18,7 +18,6 @@ import ImageSlider from 'react-native-image-slider';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import Moment from 'moment';
-import 'moment/locale/ja';
 import AsyncStorage from '@react-native-community/async-storage';
 import GetLocation from 'react-native-get-location';
 import { v4 as uuidV4 } from 'uuid';
@@ -69,7 +68,7 @@ export default function DetailEvent({ route, navigation }) {
   const [index, setIndex] = useState(0);
   const [routes] = useState([
     { key: 'first', title: 'イベント詳細' },
-    { key: 'second', title: 'コメント' },
+    { key: 'second', title: 'イベントレビュー' },
   ]);
 
   useLayoutEffect(() => {
@@ -155,14 +154,16 @@ export default function DetailEvent({ route, navigation }) {
     });
   }, [navigation, route, dataEvent?.isFavourite, menuVisible]);
 
-  useEffect(() => {
-    eventDetail();
-  }, []);
+  // useEffect(() => {
+  //   eventDetail();
+  // }, []);
 
   useEffect(() => {
-    navigation.addListener('focus', () => {
+    const unsubscribe = navigation.addListener('focus', () => {
       eventDetail();
-    })
+    });
+
+    return unsubscribe;
   }, [dataEvent?.star]);
 
   useEffect(() => {
@@ -179,15 +180,9 @@ export default function DetailEvent({ route, navigation }) {
     }
   }, []);
 
-  const formatDate = (time) => {
-    Moment.locale( 'ja');
-    return Moment(time, 'YYYY/MM/DD').format('YYYY/MM/DD');
-  };
+  const formatDate = (time) => Moment(time, 'YYYY/MM/DD HH:mm').format('YYYY/MM/DD');
 
-  const formatTime = (time) => {
-    Moment.locale( 'ja');
-    return Moment(time, 'HH:mm').format('HH:mm');
-  }
+  const formatTime = (time) => Moment(time, 'YYYY/MM/DD HH:mm').format('HH:mm')
 
   const eventDetail = async () => {
     await setLoading(true);

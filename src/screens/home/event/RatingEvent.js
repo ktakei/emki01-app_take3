@@ -54,10 +54,12 @@ function RatingEvent ({ eventId }) {
   }
 
   useEffect(() => {
-    getCommentsEvent().then(data => {
-      setDataCommentsEvent(data.comments.data);
-    });
-  }, [eventId]);
+    if (eventId) {
+      getCommentsEvent().then(data => {
+        setDataCommentsEvent(data.comments.data);
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (starCount === 0 || comment === "") {

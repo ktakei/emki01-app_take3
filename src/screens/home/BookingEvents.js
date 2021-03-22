@@ -16,8 +16,8 @@ export default function BookingEvents({ route, navigation }) {
   const [events, setEvents] = useState([]);
   const [index, setIndex] = useState(0);
   const [routes] = useState([
-    { key: 'first', title: '未決済' },
-    { key: 'second', title: '決済済' },
+    { key: 'first', title: '未入金' },
+    { key: 'second', title: '入金済' },
   ]);
 
   useEffect(() => {
@@ -54,7 +54,6 @@ export default function BookingEvents({ route, navigation }) {
             hideIcon
             event={item}
             navigation={navigation}
-            showStatus
             disableTag
           />
         )}
@@ -86,7 +85,7 @@ export default function BookingEvents({ route, navigation }) {
     second: SecondRoute,
   });
 
-  const renderTabBar = props => (
+  const renderTabBar = () => (
     <TabBar
       routes={routes}
       setIndex={setIndex}

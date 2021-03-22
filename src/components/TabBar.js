@@ -8,6 +8,7 @@ export function TabBar({routes, setIndex, currentIndex}) {
     <View style={styles.container}>
       {routes.map((button, i) => (
         <TouchableOpacity
+          key={Math.random()}
           style={[styles.button, i === currentIndex && styles.buttonHighlight]}
           onPress={() => setIndex(i)}
         >

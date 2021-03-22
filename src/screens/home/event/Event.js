@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import React  from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { Card } from 'react-native-paper';
@@ -36,7 +37,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
             )}
           </TouchableOpacity>
         )}
-        {!disableTag && event.myBooking?.pivot?.status === 1 && (
+        {!disableTag && moment().isBetween(event.start_date, event.end_date) && (
           <>
             <View style={styles.tagContainer}>
               <IconTagEvent />
@@ -53,8 +54,8 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
                 <View style={styles.dateIcon}>
                   <IconHomeDark />
                 </View>
-                <Text numberOfLines={1} style={styles.date}>
-                  {event.start_date}
+                <Text numberOfLines={3} style={styles.date}>
+                  {event.start_date}{'\n'}{event.end_date}
                 </Text>
               </View>
               <Text numberOfLines={1} style={styles.address}>
