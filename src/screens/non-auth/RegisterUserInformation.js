@@ -516,7 +516,6 @@ const RegisterUserInformation = ({ navigation }) => {
                   style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
-                    textAlign: 'right',
                     paddingRight: 0,
                     borderWidth: 0,
                     color: selectBusiness === null ? colors.placeholderDate : colors.textInputColor
@@ -787,7 +786,6 @@ const RegisterUserInformation = ({ navigation }) => {
                   style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
-                    textAlign: 'right',
                     paddingRight: 0,
                     borderWidth: 0,
                     color: selectCompany === null ? colors.placeholderDate : colors.textInputColor
@@ -839,7 +837,6 @@ const RegisterUserInformation = ({ navigation }) => {
               onValueChange={setOpenStoreTime}
               useNativeAndroidPickerStyle={false}
               textInputProps={{
-                textAlign: 'right',
                 paddingRight: 0,
                 borderWidth: 0,
                 color: openStoreTime === null ? colors.placeholderDate : colors.textInputColor
@@ -1103,6 +1100,7 @@ export const stylesSelect = StyleSheet.create({
     borderColor: colors.colorDisabled,
     borderWidth: 1,
     height: 32,
+    alignSelf: 'flex-end'
   },
 
   inputAndroid: {
@@ -1116,6 +1114,7 @@ export const stylesSelect = StyleSheet.create({
     borderColor: colors.colorDisabled,
     borderWidth: 1,
     height: 32,
+    alignSelf: 'flex-end'
   },
 })
 
@@ -1131,6 +1130,7 @@ export const stylesSelectError = StyleSheet.create({
     borderColor: colors.red,
     borderWidth: 1,
     height: 32,
+    alignSelf: 'flex-end'
   },
 
   inputAndroid: {
@@ -1144,6 +1144,7 @@ export const stylesSelectError = StyleSheet.create({
     borderColor: colors.red,
     borderWidth: 1,
     height: 32,
+    alignSelf: 'flex-end'
   },
 })
 

@@ -334,7 +334,6 @@ const selectImage =  async type => {
                             pickerSelectStylesError : pickerSelectStyles}
                           useNativeAndroidPickerStyle={false}
                           textInputProps={{
-                            textAlign: 'right',
                             paddingRight: 0,
                             borderWidth: 0,
                             color: item.province === null ? colors.placeholderDate : colors.textInputColor
@@ -469,6 +468,7 @@ const pickerSelectStyles = StyleSheet.create({
     borderWidth: 1,
     height: 32,
     marginTop: 10,
+    alignSelf: 'flex-end'
   },
   inputAndroid: {
     fontSize: 14,
@@ -482,6 +482,7 @@ const pickerSelectStyles = StyleSheet.create({
     borderColor: colors.colorDisabled,
     borderWidth: 1,
     marginTop: 10,
+    alignSelf: 'flex-end'
   },
 });
 
@@ -498,6 +499,7 @@ const pickerSelectStylesError = StyleSheet.create({
     borderWidth: 1,
     height: 32,
     marginTop: 10,
+    alignSelf: 'flex-end'
   },
   inputAndroid: {
     fontSize: 14,
@@ -511,6 +513,7 @@ const pickerSelectStylesError = StyleSheet.create({
     borderColor: colors.red,
     borderWidth: 1,
     marginTop: 10,
+    alignSelf: 'flex-end'
   },
 });
 
