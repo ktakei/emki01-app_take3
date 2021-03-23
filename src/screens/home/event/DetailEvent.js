@@ -132,6 +132,7 @@ export default function DetailEvent({ route, navigation }) {
               await setLoading(false);
 
               if (channelData.val().disabled) {
+                Alert.alert(null, i18n.t('chat.userBlocked'));
                 return;
               }
               navigation.navigate('ChatMessage', {
@@ -700,7 +701,7 @@ export default function DetailEvent({ route, navigation }) {
 
   return (
     <>
-      <LoadingComponent loading={loading} />
+      {/*<LoadingComponent loading={loading} />*/}
       {index === 0 && (
         <View
           style={{

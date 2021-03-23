@@ -325,7 +325,8 @@
     "messageNotify": "1件のメッセージ",
     "messageDeleted": "削除しました。",
     "confirmReport": "このユーザーを報告しますか？",
-    "reportSuccess": "報告、24時間以内に処理します！"
+    "reportSuccess": "報告、24時間以内に処理します！",
+    "userBlocked": "このユーザーを報告されたため、チャットできません。"
   },
   "SalesRegistration" : "売上登録",
   "eventName": "イベント名",

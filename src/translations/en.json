@@ -317,7 +317,8 @@
     "messageNotify": "You have new message",
     "messageDeleted": "Message deleted",
     "confirmReport": "Do you want to report this user?",
-    "reportSuccess": "Reported, We will process within 24 hours!"
+    "reportSuccess": "Reported, We will process within 24 hours!",
+    "userBlocked": "User blocked!"
   },
   "SalesRegistration": "Sales registration",
   "eventName": "event name",
