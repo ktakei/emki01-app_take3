@@ -30,7 +30,7 @@ const colors = {
   borderColor: '#BBBBBB',
   orange: '#EA6606',
 
-  yellowColor: '#FDD03A',
+  yellowColor: '#FABB10',
   lightYellow: '#F0EDE2',
   lightPrimary: '#1c8fd8',
   colorDisabled: '#DDDDDD',
@@ -42,7 +42,6 @@ const colors = {
   darkGrey: '#202020',
   labelColorGrey: '#878787',
   danger: '#F4493B',
-  yellowGold: '#FABB10',
 };
 
 export default colors;
