@@ -21,7 +21,7 @@ import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
-import { TabBar } from '../../components/TabBar';
+import TabBar from '../../components/TabBar';
 
 const currentDate = moment()
   .utcOffset('+08:00')

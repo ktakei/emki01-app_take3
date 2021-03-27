@@ -98,7 +98,7 @@ export default function Setting({navigation}) {
       <ScrollView>
         <SettingItem
           key="user-profile"
-          onPress={() => {}}
+          onPress={() => navigation.navigate('EditProfile')}
           leftComponent={(
             <View style={{flexDirection: 'row'}}>
               <Avatar.Image
@@ -162,7 +162,7 @@ export default function Setting({navigation}) {
           onPress={() => logout()}
           style={styles.wrapperButton}
         >
-          <TextWrapper color={colors.red} fontWeight="bold" fontSize={14} textAlign="left">
+          <TextWrapper color={colors.red} fontWeight="bold" fontSize={14} textAlign="left" marginTop="20">
             {i18n.t('home.logout')}
           </TextWrapper>
         </TouchableOpacity>

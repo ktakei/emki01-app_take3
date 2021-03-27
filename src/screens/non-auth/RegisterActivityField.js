@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import {
   View,
   StatusBar,
-  StyleSheet,
   Keyboard,
   Alert,
   Text,
@@ -26,15 +25,10 @@ import { registerUserLoadingAction, updateUserData } from '../../store/actions/c
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
 import url from '../../repositories/remote/urls';
-import configs from '../../constants/configs';
+import configs, { optionsPicker } from '../../constants/configs';
 import InputText from '../../components/TextInput';
 import {SelectImageComponent} from './CertificateUpload'
-
-const options = [
-  i18n.t('pickerImageOptions.takePhotoButtonTitle'),
-  i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
-  i18n.t('pickerImageOptions.cancelButtonTitle'),
-];
+import { stylesSelect, stylesSelectError } from "./RegisterUserInformation";
 
 const authService = require('../../repositories/remote/service/authService');
 
@@ -45,6 +39,7 @@ function RegisterActivityField({ route, navigation }){
   const userData = useSelector((state) => state.createUser.userData);
 
   const [selectIndividual] = useState(route.params.individual);
+
   const [addresses, setAddresses] = useState([{
     zip_code: '',
     province: null,
@@ -331,10 +326,11 @@ const selectImage =  async type => {
                           }}
                           value={addresses.province}
                           style={messageError.province && item.province === null ?
-                            pickerSelectStylesError : pickerSelectStyles}
+                            stylesSelectError : stylesSelect}
                           useNativeAndroidPickerStyle={false}
                           textInputProps={{
                             paddingRight: 0,
+                            marginTop: 8,
                             borderWidth: 0,
                             color: item.province === null ? colors.placeholderDate : colors.textInputColor
                           }}
@@ -444,7 +440,7 @@ const selectImage =  async type => {
         <ActionSheet
           ref={pickerRef}
           title={i18n.t('pickerImageOptions.title')}
-          options={options}
+          options={optionsPicker}
           tintColor={colors.lightPrimary}
           cancelButtonIndex={2}
           destructiveButtonIndex={2}
@@ -454,67 +450,5 @@ const selectImage =  async type => {
     </>
   );
 }
-
-const pickerSelectStyles = StyleSheet.create({
-  inputIOS: {
-    fontSize: 14,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    color: colors.black,
-    paddingRight: 30,
-    borderColor: colors.colorDisabled,
-    borderWidth: 1,
-    height: 32,
-    marginTop: 10,
-    alignSelf: 'flex-end'
-  },
-  inputAndroid: {
-    fontSize: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    color: colors.black,
-    paddingRight: 30,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    height: 32,
-    borderColor: colors.colorDisabled,
-    borderWidth: 1,
-    marginTop: 10,
-    alignSelf: 'flex-end'
-  },
-});
-
-const pickerSelectStylesError = StyleSheet.create({
-  inputIOS: {
-    fontSize: 14,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    color: colors.black,
-    paddingRight: 30,
-    borderColor: colors.red,
-    borderWidth: 1,
-    height: 32,
-    marginTop: 10,
-    alignSelf: 'flex-end'
-  },
-  inputAndroid: {
-    fontSize: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    color: colors.black,
-    paddingRight: 30,
-    backgroundColor: colors.white,
-    borderRadius: 4,
-    height: 32,
-    borderColor: colors.red,
-    borderWidth: 1,
-    marginTop: 10,
-    alignSelf: 'flex-end'
-  },
-});
 
 export default RegisterActivityField;

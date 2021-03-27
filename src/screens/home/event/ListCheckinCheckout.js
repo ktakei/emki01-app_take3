@@ -8,7 +8,7 @@ import LoadingComponent from '../../../components/LoadingComponent';
 import i18n from '../../../translations';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 import { VerticalContainer } from '../../../styles/styledComponent';
-import { TabBar } from '../../../components/TabBar';
+import TabBar from '../../../components/TabBar';
 
 export default function ListCheckinCheckout ({ navigation}) {
 

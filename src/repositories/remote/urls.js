@@ -20,6 +20,7 @@ const urls = {
   FCM_PUSH: `${API_URL}/fcm-push`,
   COMMENTS_EVENT: `${API_URL}/comments/event`,
   DOMAIN_IMG: `${configs.HOST}/storage/images`,
+  ME: `${API_URL}/auth/user`,
 };
 
 export default urls;

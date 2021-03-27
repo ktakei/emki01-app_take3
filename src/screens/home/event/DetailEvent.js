@@ -42,7 +42,7 @@ import LoadingComponent from '../../../components/LoadingComponent';
 import calculateDistance from '../../../utils/map';
 import configs, { appEnv } from '../../../constants/configs';
 import { detail } from '../../../repositories/remote/service/notice';
-import { TabBar } from '../../../components/TabBar';
+import TabBar from '../../../components/TabBar';
 import RatingEvent from './RatingEvent';
 import IconDirection from '../../../../assets/images/icons/iconDirection';
 

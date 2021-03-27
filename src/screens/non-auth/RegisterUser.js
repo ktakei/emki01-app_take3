@@ -132,6 +132,7 @@ function RegisterUser () {
                   error={validationErrors.mailAddress}
                   removeText={() => setMailAddress('')}
                   textAlign='right'
+                  keyboardType="email-address"
                 />
               </View>
             </View>
@@ -161,7 +162,7 @@ function RegisterUser () {
                   error={validationErrors.password}
                   removeText={() => setPassword('')}
                   textAlign='right'
-                  secureTextEntry
+                  // secureTextEntry
                 />
               </View>
             </View>
@@ -192,7 +193,7 @@ function RegisterUser () {
                   error={validationErrors.confirmPassword ? validationErrors.confirmPassword : messageError}
                   removeText={() => setConfirmPassword('')}
                   textAlign='right'
-                  secureTextEntry
+                  // secureTextEntry
                 />
               </View>
             </View>

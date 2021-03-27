@@ -9,7 +9,7 @@ import Event from './event/Event';
 import { bookingList } from '../../repositories/remote/service/event';
 import { detail } from '../../repositories/remote/service/notice';
 import renderEmptyComponent from '../../components/renderEmptyComponent';
-import { TabBar } from '../../components/TabBar';
+import TabBar from '../../components/TabBar';
 
 export default function BookingEvents({ route, navigation }) {
   const [loading, setLoading] = useState(false);

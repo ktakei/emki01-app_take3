@@ -21,5 +21,11 @@ configs.IMAGE_PICKER_OPTIONS = {
   maxHeight: 1000,
 };
 
-export {appEnv};
+const optionsPicker = [
+  i18n.t('pickerImageOptions.takePhotoButtonTitle'),
+  i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
+  i18n.t('pickerImageOptions.cancelButtonTitle'),
+];
+
+export {appEnv, optionsPicker};
 export default configs;

@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
   checkboxContainer: {
     backgroundColor: colors.white,
     padding: 10,
+    paddingTop: 0,
   },
 
   wrapperItemInformation: {

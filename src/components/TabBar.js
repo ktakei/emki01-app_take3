@@ -1,16 +1,15 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
-
 import { colors } from '../styles';
 
-export function TabBar({routes, setIndex, currentIndex}) {
+export default function TabBar({routes, setIndex, currentIndex}) {
   return (
     <View style={styles.container}>
       {routes.map((button, i) => (
         <TouchableOpacity
-          key={Math.random()}
           style={[styles.button, i === currentIndex && styles.buttonHighlight]}
           onPress={() => setIndex(i)}
+          activeOpacity={0.8}
         >
           <Text style={i === currentIndex ? {color: colors.white} : {color: colors.labelColorGrey}}>{button.title}</Text>
         </TouchableOpacity>
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     paddingVertical: 12,
-    shadowColor: "#000",
+    shadowColor: colors.black,
     shadowOffset: {
       width: 0,
       height: 1,

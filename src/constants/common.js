@@ -60,7 +60,19 @@ const numberOfHouseholds = [
   { label: i18n.t('registerUserInformation.threePersons'), value: 3 },
   { label: i18n.t('registerUserInformation.fourPeople'), value: 4 },
   { label: i18n.t('registerUserInformation.fiveOrMore'), value: 5 },
-]
+];
+
+
+const tax = [
+  {
+    label: i18n.t('registerItem.taxIncluded'),
+    value: 0
+  },
+  {
+    label: i18n.t('registerItem.taxation'),
+    value: 1
+  }
+];
 
 const common = {
   individualOrCorporation,
@@ -68,7 +80,8 @@ const common = {
   annualIncomeInformation,
   genderData,
   yourIdentityData,
-  numberOfHouseholds
+  numberOfHouseholds,
+  tax,
 };
 
 export default common;
