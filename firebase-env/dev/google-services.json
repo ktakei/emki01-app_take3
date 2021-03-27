@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "145682293672",
+    "firebase_url": "https://kitchencar-e45f8-default-rtdb.firebaseio.com",
+    "project_id": "kitchencar-e45f8",
+    "storage_bucket": "kitchencar-e45f8.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145682293672:android:34ca02ea996666853d739d",
+        "android_client_info": {
+          "package_name": "com.emki01appuser"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "145682293672-ptj7146a5smrgn1u35qdfdku7stuaql6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcWkZhjdBU8bLBYsK6g_WhavY_-zBnPYU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "145682293672-ptj7146a5smrgn1u35qdfdku7stuaql6.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "145682293672-3d377i5ledpe13e9s9npkt9b03s6sjh0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.eworks.location-management"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

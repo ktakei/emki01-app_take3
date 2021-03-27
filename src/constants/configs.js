@@ -4,7 +4,6 @@ const appEnv = 'dev';
 
 const configs = {};
 configs.HOST = appEnv === 'prod' ? 'https://admin.syuttenba-kitchencar.com' : 'https://emki.ml';
-configs.FIREBASE_PROD_HOST = 'https://prod-kitchencar.firebaseio.com';
 configs.MAX_DISTANCE_CHECKIN = 200 // meters;
 
 configs.IMAGE_PICKER_OPTIONS = {

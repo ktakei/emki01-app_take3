@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View, LayoutAnimation, Text, StyleSheet } from 'react-native';
-import database, { firebase } from '@react-native-firebase/database';
+import database  from '@react-native-firebase/database';
 import { useSelector } from 'react-redux';
 import LoadingComponent from '../../components/LoadingComponent';
 import ChatItem from './ChatItem';
 import i18n from '../../translations';
 import { colors } from '../../styles';
-import configs, { appEnv } from '../../constants/configs';
 
-const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
+const databaseInstance = database();
 
 export default function Chat() {
   const [channels, setChannels] = useState([]);
