@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   wrapperButton: {
     justifyContent: 'center',
     flexDirection: 'row',
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     paddingBottom: 20,
   },
   wrapperSteps: {

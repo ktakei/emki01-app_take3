@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   buttonHighlight: {
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     borderRadius: 40
   }
 });

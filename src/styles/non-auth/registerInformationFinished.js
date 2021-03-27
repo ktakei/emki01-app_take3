@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     marginBottom: 25
   },
   wrapperMessage: {
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     marginTop: 40,
   },
   wrapperItemContainer: {

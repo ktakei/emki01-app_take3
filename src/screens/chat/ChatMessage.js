@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Bubble, GiftedChat, LoadEarlier, Send, Time, Message, SystemMessage, Day } from 'react-native-gifted-chat';
 import { useSelector } from 'react-redux';
-import database, { firebase } from '@react-native-firebase/database';
+import database  from '@react-native-firebase/database';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { v4 as uuidV4 } from 'uuid';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -10,7 +10,7 @@ import i18n from '../../translations';
 import 'dayjs/locale/ja';
 import { colors } from '../../styles';
 import LoadingComponent from '../../components/LoadingComponent';
-import configs, { appEnv } from '../../constants/configs';
+import configs  from '../../constants/configs';
 import { pushNotify } from '../../repositories/remote/service/chat';
 import IconTakePhoto from '../../../assets/images/icons/iconTakePhoto';
 import IconMedia from '../../../assets/images/icons/iconMedia';
@@ -20,7 +20,7 @@ const authService = require('../../repositories/remote/service/authService');
 
 // const PAGINATE = 1000;
 
-const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
+const databaseInstance = database();
 
 export default function ChatMessage({ route, navigation }) {
   const [messages, setMessages] = useState([]);

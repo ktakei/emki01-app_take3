@@ -18,7 +18,6 @@ const colors = {
   black: '#000000',
   green: '#6DD0A3',
   lightBlue: 'rgba(63, 81, 181, 1)',
-  yellow: '#FDD03A',
   darkYellow: '#deb304',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
@@ -30,7 +29,7 @@ const colors = {
   borderColor: '#BBBBBB',
   orange: '#EA6606',
 
-  yellowColor: '#FDD03A',
+  yellowColor: '#FABB10',
   lightYellow: '#F0EDE2',
   lightPrimary: '#1c8fd8',
   colorDisabled: '#DDDDDD',
@@ -42,7 +41,6 @@ const colors = {
   darkGrey: '#202020',
   labelColorGrey: '#878787',
   danger: '#F4493B',
-  yellowGold: '#FABB10',
 };
 
 export default colors;

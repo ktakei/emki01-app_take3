@@ -3,16 +3,15 @@ import { Platform, StatusBar } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import database, { firebase } from '@react-native-firebase/database';
+import database  from '@react-native-firebase/database';
 import { colors } from '../styles';
 
 import tabNavigationData from './tabNavigationData';
 import { updateUnreadMessage } from '../store/actions/messageCountAction';
-import configs, { appEnv } from '../constants/configs';
 
 const Tab = createBottomTabNavigator();
 
-const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
+const databaseInstance = database();
 
 export default function BottomTabs() {
   const user = useSelector((state) => state.authReducer.user);
@@ -59,7 +58,7 @@ export default function BottomTabs() {
             fontSize: 12,
             marginBottom: Platform.OS === 'ios' ? 8 : 5,
           },
-          activeTintColor: colors.yellow,
+          activeTintColor: colors.yellowColor,
         }}
       >
         {tabNavigationData.map((item, idx) => (

@@ -22,7 +22,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import GetLocation from 'react-native-get-location';
 import { v4 as uuidV4 } from 'uuid';
 import { useSelector } from 'react-redux';
-import database, { firebase } from '@react-native-firebase/database';
+import database  from '@react-native-firebase/database';
 import StarRating from 'react-native-star-rating';
 import { SceneMap, TabView } from 'react-native-tab-view';
 import colors from '../../../styles/colors';
@@ -38,15 +38,15 @@ import {
   checkout,
 } from '../../../repositories/remote/service/event';
 import DefaultEvent from '../../../../assets/images/events/default_events.jpg';
-import LoadingComponent from '../../../components/LoadingComponent';
+// import LoadingComponent from '../../../components/LoadingComponent';
 import calculateDistance from '../../../utils/map';
-import configs, { appEnv } from '../../../constants/configs';
+import configs  from '../../../constants/configs';
 import { detail } from '../../../repositories/remote/service/notice';
 import TabBar from '../../../components/TabBar';
 import RatingEvent from './RatingEvent';
 import IconDirection from '../../../../assets/images/icons/iconDirection';
 
-const databaseInstance = appEnv === 'prod' ? firebase.app().database(configs.FIREBASE_PROD_HOST) : database();
+const databaseInstance = database();
 
 const servicesText = [
   i18n.t('home.electrical'),
