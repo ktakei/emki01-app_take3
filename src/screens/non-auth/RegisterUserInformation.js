@@ -52,7 +52,6 @@ const RegisterUserInformation = ({ navigation }) => {
   const [landlineNumber, setLandlineNumber] = useState('');
   const [selectCompany, setSelectCompany] = useState(null);
 
-  const [worksHomepage, setWorksHomepage] = useState(false);
   const [sns, setSns] = useState(false);
   const [signboard, setSignboard] = useState(false);
   const [acquaintances, setAcquaintances] = useState(false);
@@ -214,7 +213,7 @@ const RegisterUserInformation = ({ navigation }) => {
           let info = {
             open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
             store_description: storeDesc,
-            type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+            type_know: [sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
             pro_product: prProduct,
             user_type: selectIndividual,
@@ -247,7 +246,7 @@ const RegisterUserInformation = ({ navigation }) => {
           let info = {
             open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
             store_description: storeDesc,
-            type_know: [worksHomepage, sns, signboard, acquaintances, relationship, other],
+            type_know: [sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
             pro_product: prProduct,
             user_type: selectIndividual,
@@ -879,18 +878,6 @@ const RegisterUserInformation = ({ navigation }) => {
       </HorizontalContainer>
 
       <View style={styles.checkboxContainer}>
-        <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
-          <CheckBox
-            onClick={() => setWorksHomepage(!worksHomepage)}
-            isChecked={worksHomepage}
-            checkBoxColor={colors.blurYellow}
-            checkedCheckBoxColor={colors.yellowColor}
-          />
-          <TextWrapper fontSize="14" marginTop="4">
-            {i18n.t('registerUserInformation.EWorksHomepage')}
-          </TextWrapper>
-        </HorizontalContainer>
-
         <View style={styles.col_1_row}>
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
