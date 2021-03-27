@@ -47,11 +47,11 @@ const mainNavigatorStyle = StyleSheet.create({
     height: 55,
   },
   topSafeArea: {
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     flex: 0,
   },
   bottomSafeArea: {
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     flex: 1,
   },
   versionStyle: {

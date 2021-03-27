@@ -182,7 +182,7 @@ function HomePage ({navigation}) {
       >
         <Feather name="search" size={30} color={colors.white} />
       </TouchableOpacity>
-      <View style={{backgroundColor: colors.yellow}}>
+      <View style={{backgroundColor: colors.yellowColor}}>
         <ScrollView horizontal>
           <TouchableOpacity
             style={stylesItem.menuItem}
@@ -299,7 +299,7 @@ const stylesItem = StyleSheet.create({
     zIndex: 2,
     right: 10,
     bottom: 10,
-    backgroundColor: colors.yellow,
+    backgroundColor: colors.yellowColor,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 60,

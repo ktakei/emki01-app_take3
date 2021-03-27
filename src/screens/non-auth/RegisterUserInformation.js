@@ -407,8 +407,8 @@ const RegisterUserInformation = ({ navigation }) => {
                 <RadioForm
                   style={styles.styleRadio}
                   buttonSize={10}
-                  selectedButtonColor={colors.yellow}
-                  selectedLabelColor={colors.yellow}
+                  selectedButtonColor={colors.yellowColor}
+                  selectedLabelColor={colors.yellowColor}
                   labelStyle={styles.labelGender}
                   buttonColor={colors.labelColorGrey}
                   labelColor={colors.labelColorGrey}

@@ -58,7 +58,7 @@ export default function BottomTabs() {
             fontSize: 12,
             marginBottom: Platform.OS === 'ios' ? 8 : 5,
           },
-          activeTintColor: colors.yellow,
+          activeTintColor: colors.yellowColor,
         }}
       >
         {tabNavigationData.map((item, idx) => (

@@ -18,7 +18,6 @@ const colors = {
   black: '#000000',
   green: '#6DD0A3',
   lightBlue: 'rgba(63, 81, 181, 1)',
-  yellow: '#FDD03A',
   darkYellow: '#deb304',
   aquamarineBlue: 'rgba(188, 225, 221, 0.91)',
   colorInput: '#E6E6E6',
