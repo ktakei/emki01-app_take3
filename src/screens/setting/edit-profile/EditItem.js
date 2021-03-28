@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary, prefer-promise-reject-errors, array-callback-return */
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Text,
   View,
@@ -14,28 +14,11 @@ import i18n from '../../../translations';
 import colors from '../../../styles/colors';
 import InputText from '../../../components/TextInput';
 import common from '../../../constants/common';
+import { editDataSteptwoAction } from '../../../store/actions/editProfileActions';
 
-function EditItem ({ route, navigation }) {
-  // step 3
+function EditItem () {
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.editProfileReducer.user);
-
-  const [individual] = useState(user?.info?.user_type);
-
-  const [restaurantBusiness, setRestaurantBusiness] = useState(user?.info?.registration_information[0]);
-  const [meatBusiness, setMeatBusiness] = useState(user?.info?.registration_information[1]);
-  const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(user?.info?.registration_information[2]);
-  const [dairyBusiness, setDairyBusiness] = useState(user?.info?.registration_information[3]);
-  const [coffeeBusiness, setCoffeeBusiness] = useState(user?.info?.registration_information[4]);
-  const [seafoodBusiness, setSeafoodBusiness] = useState(user?.info?.registration_information[5]);
-  const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(user?.info?.registration_information[6]);
-
-  const [selectIdentity, setSelectIdentity] = useState(user?.info?.price_type);
-
-  const [productName, setProductName] = useState(user?.info?.product_name);
-  const [priceFrom, setPriceFrom] = useState(user?.info?.price_from);
-  const [priceTo, setPriceTo] = useState(user?.info?.price_to);
-  const [validationErrors, setValidationErrors] = useState('');
+  const dataSteptwo = useSelector((state) => state.editProfileReducer.dataSteptwo);
 
   return (
     <>
@@ -63,8 +46,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setRestaurantBusiness(!restaurantBusiness)}
-                    isChecked={user?.info?.registration_information[0]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        restaurantBusiness: !dataSteptwo.restaurantBusiness,
+                      },
+                      'restaurantBusiness',
+                    ))}
+                    isChecked={dataSteptwo.restaurantBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.restaurantBusiness')}</TextWrapper>
@@ -74,8 +62,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setMeatBusiness(!meatBusiness)}
-                    isChecked={user?.info?.registration_information[1]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        meatBusiness: !dataSteptwo.meatBusiness,
+                      },
+                      'meatBusiness',
+                    ))}
+                    isChecked={dataSteptwo.meatBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.meatBusiness')}</TextWrapper>
@@ -85,8 +78,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setConfectioneryManufacturing(!confectioneryManufacturing)}
-                    isChecked={user?.info?.registration_information[2]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        confectioneryManufacturing: !dataSteptwo.confectioneryManufacturing,
+                      },
+                      'confectioneryManufacturing',
+                    ))}
+                    isChecked={dataSteptwo.confectioneryManufacturing}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.confectioneryManufacturingIndustry')}</TextWrapper>
@@ -96,8 +94,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setDairyBusiness(!dairyBusiness)}
-                    isChecked={user?.info?.registration_information[3]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        dairyBusiness: !dataSteptwo.dairyBusiness,
+                      },
+                      'dairyBusiness',
+                    ))}
+                    isChecked={dataSteptwo.dairyBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.dairyBusiness')}</TextWrapper>
@@ -107,8 +110,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setCoffeeBusiness(!coffeeBusiness)}
-                    isChecked={user?.info?.registration_information[4]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        coffeeBusiness: !dataSteptwo.coffeeBusiness,
+                      },
+                      'coffeeBusiness',
+                    ))}
+                    isChecked={dataSteptwo.coffeeBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.coffeeBusiness')}</TextWrapper>
@@ -118,8 +126,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setSeafoodBusiness(!seafoodBusiness)}
-                    isChecked={user?.info?.registration_information[5]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        seafoodBusiness: !dataSteptwo.seafoodBusiness,
+                      },
+                      'seafoodBusiness',
+                    ))}
+                    isChecked={dataSteptwo.seafoodBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.seafoodBusiness')}</TextWrapper>
@@ -129,8 +142,13 @@ function EditItem ({ route, navigation }) {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => setFoodstuffsIndustry(!foodstuffsIndustry)}
-                    isChecked={user?.info?.registration_information[6]}
+                    onClick={() => dispatch(editDataSteptwoAction(
+                      {
+                        foodstuffsIndustry: !dataSteptwo.foodstuffsIndustry,
+                      },
+                      'foodstuffsIndustry',
+                    ))}
+                    isChecked={dataSteptwo.foodstuffsIndustry}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
                   <TextWrapper fontSize="14" marginTop="5">{i18n.t('registerItem.foodstuffsIndustry')}</TextWrapper>
@@ -141,10 +159,19 @@ function EditItem ({ route, navigation }) {
                 style={styles.stylesInput}
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
                 placeholderTextColor={colors.placeholderColor}
-                value={user?.info?.product_name}
-                onChangeText={setProductName}
-                error={validationErrors.productName}
-                removeText={() => setProductName('')}
+                value={dataSteptwo.mainProductNames}
+                onChangeText={(text) => dispatch(editDataSteptwoAction(
+                  {
+                    mainProductNames: text,
+                  },
+                  'mainProductNames',
+                ))}
+                removeText={() => dispatch(editDataSteptwoAction(
+                  {
+                    mainProductNames: '',
+                  },
+                  'mainProductNames',
+                ))}
               />
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
@@ -157,8 +184,13 @@ function EditItem ({ route, navigation }) {
                       color={colors.textInputColor}
                       marginLeft="15"
                       width="50"
-                      value={user?.info?.price_from}
-                      onChangeText={setPriceFrom}
+                      value={dataSteptwo.priceFrom}
+                      onChangeText={(text) => dispatch(editDataSteptwoAction(
+                        {
+                          priceFrom: text,
+                        },
+                        'priceFrom',
+                      ))}
                       keyboardType="phone-pad"
                     />
                   </View>
@@ -170,8 +202,13 @@ function EditItem ({ route, navigation }) {
                       color={colors.textInputColor}
                       marginLeft="15"
                       width="50"
-                      value={user?.info?.price_to}
-                      onChangeText={setPriceTo}
+                      value={dataSteptwo.priceTo}
+                      onChangeText={(text) => dispatch(editDataSteptwoAction(
+                        {
+                          priceTo: text,
+                        },
+                        'priceTo',
+                      ))}
                       keyboardType="phone-pad"
                     />
                   </View>
@@ -186,11 +223,16 @@ function EditItem ({ route, navigation }) {
                     buttonColor={colors.labelColorGrey}
                     labelColor={colors.labelColorGrey}
                     radio_props={common.tax}
-                    // initial={parseInt(user?.info?.gender)}
-                    initial={parseInt(user?.info?.price_type)}
+                    initial={dataSteptwo.priceType}
+                    key={dataSteptwo.priceType}
                     formHorizontal
                     labelHorizontal
-                    onPress={(item) => setSelectIdentity(item)}
+                    onPress={(item) => dispatch(editDataSteptwoAction(
+                      {
+                        priceType: item,
+                      },
+                      'priceType',
+                    ))}
                   />
                 </View>
               </View>

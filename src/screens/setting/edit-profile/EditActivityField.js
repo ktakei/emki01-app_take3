@@ -1,20 +1,20 @@
 /* eslint-disable no-nested-ternary, prefer-promise-reject-errors, array-callback-return */
-import React, { useEffect, useState, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   Alert,
-  Keyboard,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import isEmpty from 'lodash/isEmpty';
 import ActionSheet from 'react-native-actionsheet';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scrollview';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import RNPickerSelect from 'react-native-picker-select';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import { registerUserLoadingAction, updateUserData } from '../../../store/actions/createUserActions';
+import { registerUserLoadingAction } from '../../../store/actions/createUserActions';
 import configs, { optionsPicker } from '../../../constants/configs';
 import i18n from '../../../translations';
 import provinces from '../../../constants/provinces';
@@ -23,30 +23,45 @@ import { TextWrapper, VerticalContainer } from '../../../styles/styledComponent'
 import colors from '../../../styles/colors';
 import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import InputText from '../../../components/TextInput';
-import { stylesSelect, stylesSelectError } from "../../non-auth/RegisterUserInformation";
+// import { stylesSelect, stylesSelectError } from "../../non-auth/RegisterUserInformation";
+import { stylesSelect } from "../../non-auth/RegisterUserInformation";
+import { editDataStepThreeAction } from '../../../store/actions/editProfileActions';
 
 const authService = require('../../../repositories/remote/service/authService');
 
-function EditActivityField ({ route, navigation }) {
+function EditActivityField () {
   // step 4
   const pickerRef = useRef();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.editProfileReducer.user);
 
-  const [selectIndividual] = useState(user?.info?.user_type);
-
-  const [addresses, setAddresses] = useState([{
-    zip_code: '',
-    province: null,
-    district: '',
-    images: [],
-    url_Img: [],
-  }]);
-  const [messageError, setMessageError] = useState('');
-  const [district, setDistrict] = useState('');
-  const [zipCode, setZipCode] = useState('');
-  const [province, setProvince] = useState('');
+  const [addresses, setAddresses] = useState({});
+  // const [messageError, setMessageError] = useState('');
+  // const [district, setDistrict] = useState('');
+  // const [zipCode, setZipCode] = useState('');
+  // const [province, setProvince] = useState('');
   const [imageIndex, setImageIndex] = useState('');
+
+  useEffect(() => {
+  if (!isEmpty(user) && !isEmpty(user.address)) {
+    let object = [];
+    Object.entries(user.address).map(([index, address]) => {
+      object = {...object,
+        [index]: {
+          province: address.province,
+          zip_code: address.zip_code,
+          district: address.district,
+          images: {
+            [address.media[0].id]: address.images[0],
+          },
+        }
+      }
+
+    });
+    setAddresses(object)
+    dispatch(editDataStepThreeAction(Object.values(object)));
+  }
+  }, [user]);
 
   const imageResponse = async (response, resolve, reject) => {
     if (response.didCancel) {
@@ -68,7 +83,7 @@ function EditActivityField ({ route, navigation }) {
       launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
     }
   }))
-
+  
   const selectImage =  async type => {
     const data = await pickerImage(type);
     const file = {
@@ -81,11 +96,13 @@ function EditActivityField ({ route, navigation }) {
     const response = await authService.uploadImg({file});
     await dispatch(registerUserLoadingAction(false));
     if (response.status === 200) {
-      const copyAddresses = [...addresses];
+      const copyAddresses = Object.values(addresses);
       const editingAddress = copyAddresses[imageIndex];
-      editingAddress.images.push(response.data.id);
-      editingAddress.url_Img.push(response.data);
+      editingAddress.images = {
+        [response.data.id]: response.url,
+      }
       setAddresses(copyAddresses);
+      dispatch(editDataStepThreeAction(copyAddresses));
     } else {
       Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
     }
@@ -112,8 +129,7 @@ function EditActivityField ({ route, navigation }) {
 
           <View style={styles.wrapperItemContainer}>
             <View style={styles.wrapperMessage}>
-
-              {user?.address?.length > 0 && user?.address?.map((item, index) => (
+              {Object.values(addresses).length > 0 && Object.values(addresses).map((item, index) => (
                 <>
                   <View style={[styles.justifyContent_Between, styles.row, styles.marginBottom_5]}>
                     <TextWrapper marginTop='15' color={colors.lightPrimary} fontSize='16' textAlign='left' fontWeight="bold">
@@ -125,37 +141,32 @@ function EditActivityField ({ route, navigation }) {
                         size={20}
                         style={styles.iconStyle}
                         color={colors.red}
-                        // onPress={() => {
-                        //   const copyAddresses = [...addresses];
-                        //   copyAddresses.splice(index, 1);
-                        //   setAddresses(copyAddresses);
-                        // }}
+                        onPress={() => {
+                          const copyAddresses = Object.values(addresses);
+                          copyAddresses.splice(index, 1);
+                          setAddresses(copyAddresses);
+                          dispatch(editDataStepThreeAction(copyAddresses));
+                        }}
                       />
                     )}
                   </View>
-
-                  {user?.address[index]?.images?.map(image => (
+                  {Object.entries(item.images).map(([indexImg, image]) => (
                     <>
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.attachmentBusinessPermit')}
                         des={i18n.t('certificateUpload.selectBusinessPermit')}
-                        imgUri={`${image}`}
-                        // handleRemoveImage={() => {
-                        //   const copyAddresses = [...addresses];
-                        //   const editingAddress = copyAddresses[index];
-                        //   const indexImg = editingAddress.images.indexOf(image);
-                        //   const indexIdImg = editingAddress.images.indexOf(image.id);
-                        //   if (indexImg !== -1 && indexIdImg !== -1) {
-                        //     editingAddress.images.splice(indexImg, 1);
-                        //     editingAddress.images.splice(indexIdImg, 1);
-                        //   }
-                        //   setAddresses(copyAddresses);
-                        // }}
+                        imgUri={image}
+                        handleRemoveImage={() => {
+                          const copyAddresses = Object.values(addresses);
+                          const editingAddress = copyAddresses[index];
+                          delete editingAddress.images[indexImg];
+                          setAddresses(copyAddresses);
+                          dispatch(editDataStepThreeAction(copyAddresses));
+                        }}
                       />
                     </>
                   ))}
-
-                  {user?.address[index]?.images?.length < 1 && (
+                  {Object.values(item.images).length < 1 && (
                     <>
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.attachmentBusinessPermit')}
@@ -164,7 +175,7 @@ function EditActivityField ({ route, navigation }) {
                           await setImageIndex(index);
                           pickerRef.current.show();
                         }}
-                        errorMessage={messageError.messageImageError && item?.images?.length <= 0 ? messageError.messageImageError : null}
+                        // errorMessage={messageError.messageImageError && item?.images?.length <= 0 ? messageError.messageImageError : null}
                       />
                     </>
                   )}
@@ -186,23 +197,25 @@ function EditActivityField ({ route, navigation }) {
                           autoCapitalize="none"
                           value={item.zip_code}
                           keyboardType="phone-pad"
-                          // onChangeText={text => {
-                          //   const copyAddresses = [...addresses];
-                          //   const editingAddress = copyAddresses[index];
-                          //   editingAddress.zip_code = text;
-                          //   setAddresses(copyAddresses);
-                          // }}
-                          // removeText={() => {
-                          //   const copyAddresses = [...addresses];
-                          //   const editingAddress = copyAddresses[index];
-                          //   editingAddress.zip_code = '';
-                          //   setAddresses(copyAddresses);
-                          // }}
+                          onChangeText={text => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.zip_code = text;
+                            setAddresses(copyAddresses);
+                            dispatch(editDataStepThreeAction(copyAddresses));
+                          }}
+                          removeText={() => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.zip_code = '';
+                            setAddresses(copyAddresses);
+                            dispatch(editDataStepThreeAction(copyAddresses));
+                          }}
                           textAlign='right'
-                          borderColor={messageError.zipCode &&
-                          (item.zip_code === '' || item.zip_code.length > 10) ?
-                            colors.red : colors.colorDisabled}
-                          error={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? zipCode : null}
+                          // borderColor={messageError.zipCode &&
+                          // (item.zip_code === '' || item.zip_code.length > 10) ?
+                          //   colors.red : colors.colorDisabled}
+                          // error={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? zipCode : null}
                         />
                       </View>
                     </View>
@@ -225,15 +238,17 @@ function EditActivityField ({ route, navigation }) {
                           }}
                           doneText={i18n.t('common.confirm')}
                           items={provinces}
-                          // onValueChange={(value) => {
-                          //   const copyAddresses = [...addresses];
-                          //   const editingAddress = copyAddresses[index];
-                          //   editingAddress.province = value;
-                          //   setAddresses(copyAddresses);
-                          // }}
-                          // value={addresses.province}
-                          style={messageError.province && item.province === null ?
-                            stylesSelectError: stylesSelect}
+                          onValueChange={(value) => {
+                            const copyAddresses = [...addresses];
+                            const editingAddress = copyAddresses[index];
+                            editingAddress.province = value;
+                            setAddresses(copyAddresses);
+                            dispatch(editDataStepThreeAction(copyAddresses));
+                          }}
+                          value={item.province}
+                          // style={messageError.province && item.province === null ?
+                          //   stylesSelectError: stylesSelect}
+                          style={stylesSelect}
                           useNativeAndroidPickerStyle={false}
                           textInputProps={{
                             paddingRight: 0,
@@ -242,7 +257,7 @@ function EditActivityField ({ route, navigation }) {
                             color: item.province === null ? colors.placeholderDate : colors.textInputColor
                           }}
                         />
-                        {messageError.province && item.province === null ? (
+                        {/* {messageError.province && item.province === null ? (
                           <TextWrapper
                             textAlign='right'
                             marginTop="6"
@@ -253,7 +268,7 @@ function EditActivityField ({ route, navigation }) {
                           >
                             {province}
                           </TextWrapper>
-                        ) : null}
+                        ) : null} */}
                       </View>
                     </View>
                   </>
@@ -279,19 +294,21 @@ function EditActivityField ({ route, navigation }) {
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = text;
                             setAddresses(copyAddresses);
+                            dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           removeText={() => {
                             const copyAddresses = [...addresses];
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = '';
                             setAddresses(copyAddresses);
+                            dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           // removeText={() => setName('')}
                           textAlign='right'
-                          borderColor={messageError.district &&
-                          (item.district === '' || item.district.length > 255) ?
-                            colors.red : colors.colorDisabled}
-                          error={messageError.district && (item.district === '' || item.district.length > 255) ? district : null}
+                          // borderColor={messageError.district &&
+                          // (item.district === '' || item.district.length > 255) ?
+                          //   colors.red : colors.colorDisabled}
+                          // error={messageError.district && (item.district === '' || item.district.length > 255) ? district : null}
                         />
                       </View>
                     </View>
@@ -302,17 +319,17 @@ function EditActivityField ({ route, navigation }) {
               <View style={styles.buttonAddAddress}>
                 <TouchableOpacity
                   activeOpacity={0.8}
-                  // onPress={() => {
-                  //   const copyAddresses = [...addresses];
-                  //   copyAddresses.push({
-                  //     zip_code: '',
-                  //     province: null,
-                  //     district: '',
-                  //     images: [],
-                  //     url_Img: [],
-                  //   });
-                  //   setAddresses(copyAddresses);
-                  // }}
+                  onPress={() => {
+                    const copyAddresses = Object.values(addresses);
+                    copyAddresses.push({
+                      zip_code: '',
+                      province: null,
+                      district: '',
+                      images: {},
+                    });
+                    setAddresses(copyAddresses);
+                    dispatch(editDataStepThreeAction(copyAddresses));
+                  }}
                 >
                   <View style={{ padding: 5, backgroundColor: colors.yellowColor, borderRadius: 50}}>
                     <FontAwesome5

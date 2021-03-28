@@ -43,9 +43,9 @@ export default function EditProfile({ route, navigation }) {
 
   const user = useSelector((state) => state.editProfileReducer.user);
   const isLoading = useSelector((state) => state.editProfileReducer.isLoading);
-
-  console.log(1111, 'user', user);
-
+  const addresses = useSelector((state) => state.editProfileReducer.addresses);
+  const images = useSelector((state) => state.editProfileReducer.images);
+console.log(images, 'images')
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function EditProfile({ route, navigation }) {
   ]);
 
   const onSubmit = async () => {
-    console.log(1, 'onSubmit');
+    // console.log(1, 'onSubmit');
     //
   }
 

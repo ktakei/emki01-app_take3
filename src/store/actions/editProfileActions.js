@@ -25,3 +25,26 @@ export const getAuthUser = (payload) => (dispatch) => {
     dispatch(getAuthUserLoadingAction(false));
   });
 };
+
+export function editDataSteptwoAction(payload, typeData) {
+  return {
+    type: actionTypes.EDIT_DATA_STEP_TWO_PROFILE,
+    payload,
+    typeData,
+  };
+}
+
+export function editDataStepThreeAction(payload) {
+  return {
+    type: actionTypes.EDIT_DATA_STEP_THREE_PROFILE,
+    payload,
+  };
+}
+
+export function editDataStepFourAction(payload, typeData) {
+  return {
+    type: actionTypes.EDIT_DATA_STEP_FOUR_PROFILE,
+    payload,
+    typeData,
+  };
+}

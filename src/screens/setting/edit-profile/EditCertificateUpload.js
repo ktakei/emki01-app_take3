@@ -19,38 +19,109 @@ import colors from '../../../styles/colors';
 import InputText from '../../../components/TextInput';
 import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import urls from '../../../repositories/remote/urls';
+import { editDataStepFourAction } from '../../../store/actions/editProfileActions';
 
 const authService = require('../../../repositories/remote/service/authService');
 
-function EditCertificateUpload ({ route, navigation }) {
+function EditCertificateUpload () {
   // step 5
   const pickerRef = useRef();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.editProfileReducer.user);
 
-  const [individual] = useState(user?.info?.user_type);
-
-  const [attachmentCertificate, setAttachmentCertificate] = useState(user?.images?.attachment_seal_certificate);
-  const [selectRegister, setSelectRegister] = useState(user?.images?.attachment_registry);
-  const [selectVehicleInspection, setSelectVehicleInspection] = useState(user?.images?.attachment_vehicle);
-  const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState(user?.images?.attachment_food_hygiene);
-  const [selectPLInsurance, setSelectPLInsurance] = useState(user?.images?.attachment_insurance);
-  const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState(user?.images?.attachment_face_photo);
-  const [carPhoto, setCarPhoto] = useState(user?.images?.attachment_car_photo);
-  const [Others, setOthers] = useState(user?.images?.attachment_other_photo)
-  const [selectADriverTable, setSelectADriverTable] = useState(user?.images?.attachment_id_front);
-  const [selectADriverBack, setSelectADriverBack] = useState(user?.images?.attachment_id_back);
-  const [selectAnotherEtc, setSelectAnotherEtc] = useState(user?.images?.attachment_id);
-
+// user_type0
+  const [selectADriverTable, setSelectADriverTable] = useState([]);
+  const [selectADriverBack, setSelectADriverBack] = useState([]);
+  const [selectAnotherEtc, setSelectAnotherEtc] = useState([]);
+  const [Others, setOthers] = useState([]);
+  const [selectVehicleInspection, setSelectVehicleInspection] = useState([]);
+  const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState([]);
+  const [selectPLInsurance, setSelectPLInsurance] = useState([]);
+  const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState([]);
+  const [carPhoto, setCarPhoto] = useState([]);
   const [vehicle, setVehicle] = useState(user?.info?.type_car);
   const [bodyNumber, setBodyNumber] = useState(user?.info?.license_plates);
+// user_type1
+  const [attachmentCertificate, setAttachmentCertificate] = useState([]);
+  const [selectRegister, setSelectRegister] = useState([]);
+
 
   const [dataImage, setDataImage] = useState({});
   const [positionImage, setPositionImage] = useState({});
-
   useEffect(() => {
     //
-  }, []);
+    if (!isEmpty(user) && !isEmpty(user.images) && !isEmpty(user.images) && user.info.user_type === 0) {
+    setOthers([...user.images.attachment_other_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_other_photo: [...user.images.attachment_other_photo],
+    }, 'attachment_other_photo'));
+    setSelectADriverTable([...user.images.attachment_id_front]);
+    dispatch(editDataStepFourAction({
+      attachment_id_front: [...user.images.attachment_id_front],
+    }, 'attachment_id_front'));
+    setSelectADriverBack([...user.images.attachment_id_back]);
+    dispatch(editDataStepFourAction({
+      attachment_id_back: [...user.images.attachment_id_back],
+    }, 'attachment_id_back'));
+    setSelectAnotherEtc([...user.images.attachment_id]);
+    dispatch(editDataStepFourAction({
+      attachment_id: [...user.images.attachment_id],
+    }, 'attachment_id'));
+    setSelectVehicleInspection([...user.images.attachment_vehicle]);
+    dispatch(editDataStepFourAction({
+      attachment_vehicle: [...user.images.attachment_vehicle],
+    }, 'attachment_vehicle'));
+    setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
+    dispatch(editDataStepFourAction({
+      attachment_food_hygiene: [...user.images.attachment_food_hygiene],
+    }, 'attachment_food_hygiene'));
+    setSelectPLInsurance([...user.images.attachment_insurance]);
+    dispatch(editDataStepFourAction({
+      attachment_insurance: [...user.images.attachment_insurance],
+    }, 'attachment_insurance'));
+    setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_face_photo: [...user.images.attachment_face_photo],
+    }, 'attachment_face_photo'));
+    setCarPhoto([...user.images.attachment_car_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_car_photo: [...user.images.attachment_car_photo],
+    }, 'attachment_car_photo'));
+  } else if (!isEmpty(user) && !isEmpty(user.images) && !isEmpty(user.images) && user.info.user_type === 1){
+    setOthers([...user.images.attachment_other_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_other_photo: [...user.images.attachment_other_photo],
+    }, 'attachment_other_photo'));
+    setSelectVehicleInspection([...user.images.attachment_vehicle]);
+    dispatch(editDataStepFourAction({
+      attachment_vehicle: [...user.images.attachment_vehicle],
+    }, 'attachment_vehicle'));
+    setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
+    dispatch(editDataStepFourAction({
+      attachment_food_hygiene: [...user.images.attachment_food_hygiene],
+    }, 'attachment_food_hygiene'));
+    setSelectPLInsurance([...user.images.attachment_insurance]);
+    dispatch(editDataStepFourAction({
+      attachment_insurance: [...user.images.attachment_insurance],
+    }, 'attachment_insurance'));
+    setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_face_photo: [...user.images.attachment_face_photo],
+    }, 'attachment_face_photo'));
+    setCarPhoto([...user.images.attachment_car_photo]);
+    dispatch(editDataStepFourAction({
+      attachment_car_photo: [...user.images.attachment_car_photo],
+    }, 'attachment_car_photo'));
+    setAttachmentCertificate([...user.images.attachment_seal_certificate]);
+    dispatch(editDataStepFourAction({
+      attachment_seal_certificate: [...user.images.attachment_seal_certificate],
+    }, 'attachment_seal_certificate'));
+    setSelectRegister([...user.images.attachment_registry]);
+    dispatch(editDataStepFourAction({
+      attachment_registry: [...user.images.attachment_registry],
+    }, 'attachment_registry'));
+  }
+  }, [user]);
 
   const imageResponse = async (response, resolve, reject) => {
     if (response.didCancel) {
@@ -75,10 +146,9 @@ function EditCertificateUpload ({ route, navigation }) {
             delete dataIdImage[positionImage.imageId];
           }
           setDataImage(dataIdImage);
-
           const source = {
-            uri: response.uri,
-            id: uploadImageRes.data.id,
+            // uri: response.uri,
+            data: uploadImageRes.data,
           };
           resolve(source);
         }
@@ -106,7 +176,10 @@ function EditCertificateUpload ({ route, navigation }) {
       setAttachmentCertificate(imageData);
 
     } else {
-      setAttachmentCertificate(attachmentCertificate.concat(data));
+      setAttachmentCertificate([...attachmentCertificate, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_seal_certificate: [...attachmentCertificate, data.data],
+      }, 'attachment_seal_certificate'));
     }
   }
 
@@ -120,7 +193,10 @@ function EditCertificateUpload ({ route, navigation }) {
       setSelectRegister(imageData);
 
     } else {
-      setSelectRegister(selectRegister.concat(data));
+      setSelectRegister([...selectRegister, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_registry: [...selectRegister, data.data],
+      }, 'attachment_registry'));
     }
   }
 
@@ -141,7 +217,6 @@ function EditCertificateUpload ({ route, navigation }) {
       const newVehicle = [...vehicle];
       newVehicle.push("0")
       setVehicle(newVehicle)
-
     }
   }
 
@@ -153,9 +228,11 @@ function EditCertificateUpload ({ route, navigation }) {
       const dataIndex = chooseFoodHygieneOfficer.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
       setChooseFoodHygieneOfficer(imageData);
-
     } else {
-      setChooseFoodHygieneOfficer(chooseFoodHygieneOfficer.concat(data));
+      setChooseFoodHygieneOfficer([...chooseFoodHygieneOfficer, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_food_hygiene: [...chooseFoodHygieneOfficer, data.data],
+      }, 'attachment_food_hygiene'));
     }
   }
 
@@ -169,7 +246,10 @@ function EditCertificateUpload ({ route, navigation }) {
       setSelectPLInsurance(imageData);
 
     } else {
-      setSelectPLInsurance(selectPLInsurance.concat(data));
+      setSelectPLInsurance([...selectPLInsurance, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_insurance: [...selectPLInsurance, data.data],
+      }, 'attachment_insurance'));
     }
   }
 
@@ -183,7 +263,10 @@ function EditCertificateUpload ({ route, navigation }) {
       setFaceOwnerOrSeller(imageData);
 
     } else {
-      setFaceOwnerOrSeller(faceOwnerOrSeller.concat(data));
+      setFaceOwnerOrSeller([...faceOwnerOrSeller, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_face_photo: [...faceOwnerOrSeller, data.data],
+      }, 'attachment_face_photo'));
     }
   }
 
@@ -197,18 +280,27 @@ function EditCertificateUpload ({ route, navigation }) {
       setCarPhoto(imageData);
 
     } else {
-      setCarPhoto(carPhoto.concat(data));
+      setCarPhoto([...carPhoto, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_car_photo: [...carPhoto, data.data],
+      }, 'attachment_car_photo'));
     }
   }
 
   const selectADriverTablePicker =  async type => {
     const data = await pickerImage(type);
-    setSelectADriverTable(data);
+    setSelectADriverTable([...selectADriverTable, data.data]);
+    dispatch(editDataStepFourAction({
+      attachment_id_front: [...selectADriverTable, data.data],
+    }, 'attachment_id_front'));
   }
 
   const selectADriverBackPicker =  async type => {
     const data = await pickerImage(type);
-    setSelectADriverBack(data);
+    setSelectADriverBack([...selectADriverBack, data.data]);
+    dispatch(editDataStepFourAction({
+      attachment_id_back: [...selectADriverBack, data.data],
+    }, 'attachment_id_back'));
   }
 
   const selectAnotherEtcPicker =  async type => {
@@ -218,26 +310,29 @@ function EditCertificateUpload ({ route, navigation }) {
       const dataIndex = selectAnotherEtc.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
       setSelectAnotherEtc(imageData);
-
     } else {
-      setSelectAnotherEtc(selectAnotherEtc.concat(data));
+      setSelectAnotherEtc([...selectAnotherEtc, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_id: [...selectAnotherEtc, data.data],
+      }, 'attachment_id'));
     }
   }
 
   const othersCamera =  async type => {
     const data = await pickerImage(type);
-
     if (positionImage.imageId && data) {
       const imageData = [...Others];
       const dataIndex = Others.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
-      setOthers(imageData);
-
+      setOthers(data);
     } else {
-      setOthers(Others.concat(data));
+      setOthers([...Others, data.data]);
+      dispatch(editDataStepFourAction({
+        attachment_other_photo: [...Others, data.data],
+      }, 'attachment_other_photo'));
     }
   }
-
+  console.log(Others, 'Others')
   return (
     <>
       <KeyboardAwareScrollView
@@ -265,7 +360,7 @@ function EditCertificateUpload ({ route, navigation }) {
                     </TextWrapper>
                   </View>
 
-                  {isEmpty(user?.images?.attachment_id_front) ?
+                  {isEmpty(selectADriverTable) ?
                     (
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
@@ -282,26 +377,23 @@ function EditCertificateUpload ({ route, navigation }) {
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTable')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTableDes')}
-                        onPress={async () => {
-                          await setPositionImage({
-                            position: 'attachment_id_front',
-                            imageId: null,
-                          });
-                          pickerRef.current.show();
-                        }}
-                        // imgUri={selectADriverTable.uri}
-                        imgUri={`${urls.DOMAIN_IMG}/${user?.images?.attachment_id_front[0].filename}.${user?.images?.attachment_id_front[0].extension}`}
+                        imgUri={`${urls.DOMAIN_IMG}/${selectADriverTable[0].filename}.${selectADriverTable[0].extension}`}
                         handleRemoveImage={() => {
-                          // setSelectADriverTable([]);
-                          const data = {...dataImage};
-                          delete data[selectADriverTable.id];
-                          setDataImage(data);
+                          const array = [...selectADriverTable];
+                          const index = array.indexOf(selectADriverTable[0]);
+                          if (index !== -1) {
+                            array.splice(index, 1);
+                            setSelectADriverTable(array);
+                            dispatch(editDataStepFourAction({
+                              attachment_id_front: array,
+                            }, 'attachment_id_front'));
+                          }
                         }}
                       />
                     )
                   }
 
-                  {isEmpty(user?.images?.attachment_id_back) ?
+                  {isEmpty(selectADriverBack) ?
                     (
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
@@ -318,47 +410,41 @@ function EditCertificateUpload ({ route, navigation }) {
                       <SelectImageComponent
                         title={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBack')}
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBackDes')}
-                        onPress={async () => {
-                          await setPositionImage({
-                            position: 'attachment_id_back',
-                            imageId: null,
-                          });
-                          pickerRef.current.show();
-                        }}
-                        // imgUri={selectADriverBack.uri}
-                        imgUri={`${urls.DOMAIN_IMG}/${user?.images?.attachment_id_back[0].filename}.${user?.images?.attachment_id_back[0].extension}`}
+                        imgUri={`${urls.DOMAIN_IMG}/${selectADriverBack[0].filename}.${selectADriverBack[0].extension}`}
                         handleRemoveImage={() => {
-                          // setSelectADriverBack([]);
-                          const data = {...dataImage};
-                          delete data[selectADriverBack.id];
-                          setDataImage(data);
+                          const array = [...selectADriverBack];
+                          const index = array.indexOf(selectADriverBack[0]);
+                          if (index !== -1) {
+                            array.splice(index, 1);
+                            setSelectADriverBack(array);
+                            dispatch(editDataStepFourAction({
+                              attachment_id_back: array,
+                            }, 'attachment_id_back'));
+                          }
                         }}
                       />
                     )
                   }
 
-                  {user?.images?.attachment_id.map((image) => (
+                  {selectAnotherEtc.map((image) => (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
                       des={i18n.t('certificateUpload.pleaseSelectAnotherDocumentDes')}
-                      onPress={async () => {
-                        await setPositionImage({
-                          position: 'attachment_id',
-                          imageId: image.id,
-                        });
-                        pickerRef.current.show();
-                      }}
-                      // imgUri={image.uri}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
-                        // setSelectAnotherEtc(selectAnotherEtc.filter(item => item.id !== image.id));
-                        const data = {...dataImage};
-                        delete data[image.id];
-                        setDataImage(data);
+                        const array = [...selectAnotherEtc];
+                        const index = array.indexOf(image);
+                        if (index !== -1) {
+                          array.splice(index, 1);
+                          setSelectAnotherEtc(array);
+                          dispatch(editDataStepFourAction({
+                            attachment_id: array,
+                          }, 'attachment_id'));
+                        }
                       }}
                     />
                   ))}
-                  {user?.images?.attachment_id.length < 3 && (
+                  {selectAnotherEtc.length < 3 && (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.pleaseSelectAnotherDocument')}
                       des={i18n.t('certificateUpload.pleaseSelectAnotherDocumentDes')}
@@ -382,27 +468,25 @@ function EditCertificateUpload ({ route, navigation }) {
                     </TextWrapper>
                   </View>
 
-                  {user?.images?.attachment_seal_certificate.map(image => (
+                  {attachmentCertificate.map(image => (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentCertificate')}
                       des={i18n.t('certificateUpload.selectCertificate')}
-                      onPress={async () => {
-                        await setPositionImage({
-                          position: 'attachment_seal_certificate',
-                          imageId: image.id,
-                        });
-                        pickerRef.current.show();
-                      }}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
-                        // setAttachmentCertificate(attachmentCertificate.filter(item => item.id !== image.id));
-                        const data = {...dataImage};
-                        delete data[image.id];
-                        setDataImage(data);
+                        const array = [...attachmentCertificate];
+                        const index = array.indexOf(image);
+                        if (index !== -1) {
+                          array.splice(index, 1);
+                          setAttachmentCertificate(array);
+                          dispatch(editDataStepFourAction({
+                            attachment_seal_certificate: array,
+                          }, 'attachment_seal_certificate'));
+                        }
                       }}
                     />
                   ))}
-                  {user?.images?.attachment_seal_certificate.length < 5 && (
+                  {attachmentCertificate.length < 5 && (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentCertificate')}
                       des={i18n.t('certificateUpload.selectCertificate')}
@@ -417,27 +501,25 @@ function EditCertificateUpload ({ route, navigation }) {
                   )}
 
                   {/* 2 */}
-                  {user?.images?.attachment_registry.map(image => (
+                  {selectRegister.map(image => (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentRegister')}
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
-                      onPress={async () => {
-                        await setPositionImage({
-                          position: 'attachment_registry',
-                          imageId: image.id,
-                        });
-                        pickerRef.current.show();
-                      }}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
-                        // setSelectRegister(selectRegister.filter(item => item.id !== image.id));
-                        const data = {...dataImage};
-                        delete data[image.id];
-                        setDataImage(data);
+                        const array = [...selectRegister];
+                        const index = array.indexOf(image);
+                        if (index !== -1) {
+                          array.splice(index, 1);
+                          setSelectRegister(array);
+                          dispatch(editDataStepFourAction({
+                            attachment_registry: array,
+                          }, 'attachment_registry'));
+                        }
                       }}
                     />
                   ))}
-                  {user?.images?.attachment_registry.length < 5 && (
+                  {selectRegister.length < 5 && (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentRegister')}
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
@@ -460,7 +542,7 @@ function EditCertificateUpload ({ route, navigation }) {
                   <TextWrapper color={colors.red}>*</TextWrapper>
                 </TextWrapper>
               </View>
-
+              {/* CHua lamf */}
               {user?.images?.attachment_vehicle.map((image, index) => (
                 <>
                   <View style={[styles.wrapperItem, {paddingRight: 0, marginTop: 0}]}>
@@ -607,27 +689,25 @@ function EditCertificateUpload ({ route, navigation }) {
                 </TextWrapper>
               </View>
 
-              {user?.images?.attachment_food_hygiene.map(image => (
+              {chooseFoodHygieneOfficer.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_food_hygiene',
-                      imageId: image.id,
-                    });
-                    pickerRef.current.show();
-                  }}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
-                    // setChooseFoodHygieneOfficer(chooseFoodHygieneOfficer.filter(item => item.id !== image.id));
-                    const data = {...dataImage};
-                    delete data[image.id];
-                    setDataImage(data);
+                    const array = [...chooseFoodHygieneOfficer];
+                    const index = array.indexOf(image);
+                    if (index !== -1) {
+                      array.splice(index, 1);
+                      setChooseFoodHygieneOfficer(array);
+                      dispatch(editDataStepFourAction({
+                        attachment_food_hygiene: array,
+                      }, 'attachment_food_hygiene'));
+                    }
                   }}
                 />
               ))}
-              {user?.images?.attachment_food_hygiene.length < 5 && (
+              {chooseFoodHygieneOfficer.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
@@ -642,27 +722,25 @@ function EditCertificateUpload ({ route, navigation }) {
               )}
 
               {/* 6 */}
-              {user?.images?.attachment_insurance.map(image => (
+              {selectPLInsurance.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
                   des={i18n.t('certificateUpload.selectPLInsuranceDes')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_insurance',
-                      imageId: image.id,
-                    });
-                    pickerRef.current.show();
-                  }}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
-                    // setSelectPLInsurance(selectPLInsurance.filter(item => item.id !== image.id));
-                    const data = {...dataImage};
-                    delete data[image.id];
-                    setDataImage(data);
+                    const array = [...selectPLInsurance];
+                    const index = array.indexOf(image);
+                    if (index !== -1) {
+                      array.splice(index, 1);
+                      setSelectPLInsurance(array);
+                      dispatch(editDataStepFourAction({
+                        attachment_insurance: array,
+                      }, 'attachment_insurance'));
+                    }
                   }}
                 />
               ))}
-              {user?.images?.attachment_insurance.length < 5 && (
+              {selectPLInsurance.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
@@ -685,27 +763,25 @@ function EditCertificateUpload ({ route, navigation }) {
                 </TextWrapper>
               </View>
 
-              {user?.images?.attachment_face_photo.map(image => (
+              {faceOwnerOrSeller.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_face_photo',
-                      imageId: image.id,
-                    });
-                    pickerRef.current.show();
-                  }}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
-                    // setFaceOwnerOrSeller(faceOwnerOrSeller.filter(item => item.id !== image.id));
-                    const data = {...dataImage};
-                    delete data[image.id];
-                    setDataImage(data);
+                    const array = [...faceOwnerOrSeller];
+                    const index = array.indexOf(image);
+                    if (index !== -1) {
+                      array.splice(index, 1);
+                      setFaceOwnerOrSeller(array);
+                      dispatch(editDataStepFourAction({
+                        attachment_face_photo: array,
+                      }, 'attachment_face_photo'));
+                    }
                   }}
                   footerSelect
                 />
               ))}
-              {user?.images?.attachment_face_photo.length < 5 && (
+              {faceOwnerOrSeller.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
                   onPress={async () => {
@@ -720,27 +796,25 @@ function EditCertificateUpload ({ route, navigation }) {
               )}
 
               {/* 8 */}
-              {user?.images?.attachment_car_photo.map(image => (
+              {carPhoto.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.carPhoto')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_car_photo',
-                      imageId: image.id,
-                    });
-                    pickerRef.current.show();
-                  }}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
-                    // setCarPhoto(carPhoto.filter(item => item.id !== image.id));
-                    const data = {...dataImage};
-                    delete data[image.id];
-                    setDataImage(data);
+                    const array = [...carPhoto];
+                    const index = array.indexOf(image);
+                    if (index !== -1) {
+                      array.splice(index, 1);
+                      setCarPhoto(array);
+                      dispatch(editDataStepFourAction({
+                        attachment_car_photo: array,
+                      }, 'attachment_car_photo'));
+                    }
                   }}
                   footerSelect
                 />
               ))}
-              {user?.images?.attachment_car_photo.length < 5 && (
+              {carPhoto.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.carPhoto')}
                   onPress={async () => {
@@ -755,27 +829,25 @@ function EditCertificateUpload ({ route, navigation }) {
               )}
 
               {/* 9 */}
-              {user?.images?.attachment_other_photo.map(image => (
+              {Others.map(image => (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_other_photo',
-                      imageId: image.id,
-                    });
-                    pickerRef.current.show();
-                  }}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
-                    // setOthers(Others.filter(item => item.id !== image.id));
-                    const data = {...dataImage};
-                    delete data[image.id];
-                    setDataImage(data);
+                    const array = [...Others];
+                    const index = array.indexOf(image);
+                    if (index !== -1) {
+                      array.splice(index, 1);
+                      setOthers(array);
+                      dispatch(editDataStepFourAction({
+                        attachment_other_photo: array,
+                      }, 'attachment_other_photo'));
+                    }
                   }}
                   footerSelect
                 />
               ))}
-              {user?.images?.attachment_other_photo.length < 5 && (
+              {Others.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
                   onPress={async () => {
