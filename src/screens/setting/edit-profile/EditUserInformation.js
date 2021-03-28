@@ -21,6 +21,7 @@ import { HorizontalContainer, TextWrapper, VerticalContainer } from '../../../st
 import companyBusiness from '../../../constants/companyBusiness';
 import { styles, InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import { stylesSelect, stylesSelectError } from '../../non-auth/RegisterUserInformation';
+import { editDataStepOneAction } from '../../../store/actions/editProfileActions';
 
 const currentDate = moment()
   .utcOffset('+08:00')
@@ -29,38 +30,9 @@ const currentDate = moment()
 function EditUserInformation ({ route, navigation }) {
   // step 2
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.editProfileReducer.user);
-
-  const [selectIndividual] = useState(user?.info?.user_type);
+  const dataStepOne = useSelector((state) => state.editProfileReducer.dataStepOne);
 
   const [birthdayVisibility, setBirthdayVisibility] = useState(false);
-  const [name, setName] = useState(user?.name);
-  const [furiName, setFuriName] = useState(user?.info?.furigana);
-  const [phone, setPhone] = useState(user?.phone);
-  const [selectGender, setSelectGender] = useState(user?.info?.gender);
-  const [birthday, setBirthday] = useState(user?.info?.birthday);
-  const [streetAddress, setStreetAddress] = useState(user?.info?.address);
-  const [selectBusiness, setSelectBusiness] = useState(parseInt(user?.info?.occupation));
-
-  const [companyName, setCompanyName] = useState(user?.info?.company_name);
-  const [representativeName, setRepresentativeName] = useState(user?.info?.representative_name);
-  const [representativeFuriName, setRepresentativeFuriName] = useState(user?.info?.representative_name_furigana);
-  const [representativePhone, setRepresentativePhone] = useState(user?.info?.representative_phone_number);
-  const [curator, setCurator] = useState(user?.info?.curator);
-  const [curatorFurigana, setCuratorFurigana] = useState(user?.info?.curator_furigana);
-  const [landlineNumber, setLandlineNumber] = useState(user?.info?.landline_number);
-  const [selectCompany, setSelectCompany] = useState(parseInt(user?.info?.occupation));
-
-  const [sns, setSns] = useState(user?.info?.type_know[1]);
-  const [signboard, setSignboard] = useState(user?.info?.type_know[2]);
-  const [acquaintances, setAcquaintances] = useState(user?.info?.type_know[3]);
-  const [relationship, setRelationship] = useState(user?.info?.type_know[4]);
-  const [other, setOther] = useState(user?.info?.type_know[5]);
-
-  const [openStoreTime, setOpenStoreTime] = useState(null);
-  const [storeDesc, setStoreDesc] = useState(user?.info?.store_description);
-  const [typeKnowOther, setTypeKnowOther] = useState(user?.info?.type_know_other);
-  const [prProduct, setPrProduct] = useState(user?.info?.pro_product);
 
   const [validationErrorsIndividual, setValidationErrorsIndividual] = useState('');
   const [validationErrorsCorporation, setValidationErrorsCorporation] = useState('');
@@ -69,15 +41,16 @@ function EditUserInformation ({ route, navigation }) {
     //
   }, []);
 
-
   const handleConfirmBirthday = (date) => {
     setBirthdayVisibility(false);
-    setBirthday(moment(date).format('YYYY/MM/DD'))
+    dispatch(editDataStepOneAction({
+      birthday: moment(date).format('YYYY/MM/DD'),
+    }, 'birthday'))
   };
 
   const renderInformationRegister = () => (
     <>
-      {user?.info?.user_type === 0 ? (
+      {dataStepOne.selectInformation === 0 ? (
         <>
           <>
             <View style={styles.viewItem}>
@@ -94,10 +67,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.name}
-                  onChangeText={setName}
+                  value={dataStepOne.name}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    name: text
+                  }, 'name'))}
                   error={validationErrorsIndividual.name}
-                  removeText={() => setName('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    name: ''
+                  }, 'name'))}
                   textAlign='right'
                 />
               </View>
@@ -119,10 +96,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.furigana}
-                  onChangeText={setFuriName}
+                  value={dataStepOne.frigana}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    frigana: text
+                  }, 'furigana'))}
                   error={validationErrorsIndividual.furiName}
-                  removeText={() => setFuriName('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    frigana: ''
+                  }, 'furigana'))}
                   textAlign='right'
                 />
               </View>
@@ -140,7 +121,7 @@ function EditUserInformation ({ route, navigation }) {
 
               <View style={styles.col_3_center}>
                 <Text style={styles.textEmail}>
-                  {user?.email}
+                  {dataStepOne.email}
                 </Text>
               </View>
             </View>
@@ -161,11 +142,15 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.phone}
+                  value={dataStepOne.phoneNumber}
                   keyboardType="phone-pad"
-                  onChangeText={setPhone}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    phoneNumber: text
+                  }, 'phone'))}
                   error={validationErrorsIndividual.phone}
-                  removeText={() => setPhone('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    phoneNumber: ''
+                  }, 'phone'))}
                   textAlign='right'
                 />
               </View>
@@ -191,10 +176,12 @@ function EditUserInformation ({ route, navigation }) {
                   buttonColor={colors.labelColorGrey}
                   labelColor={colors.labelColorGrey}
                   radio_props={common.genderData}
-                  initial={parseInt(user?.info?.gender)}
+                  initial={parseInt(dataStepOne.gender)}
                   formHorizontal
                   labelHorizontal
-                  onPress={(item) => setSelectGender(item)}
+                  onPress={item => dispatch(editDataStepOneAction({
+                    gender: item
+                  }, 'gender'))}
                 />
               </View>
             </View>
@@ -211,7 +198,7 @@ function EditUserInformation ({ route, navigation }) {
 
               <View style={[styles.viewInput, styles.paddingBottom_0 ]}>
                 <View style={styles.col_1}>
-                  {birthday === null ? (
+                  {dataStepOne.birthday === null ? (
                     <TouchableOpacity
                       style={[styles.placeholderDate, styles.paddingVertical_10]}
                       activeOpacity={0.8}
@@ -224,14 +211,14 @@ function EditUserInformation ({ route, navigation }) {
                   ) : (
                     <View style={styles.viewDate}>
                       <TouchableOpacity activeOpacity={0.8} onPress={() => setBirthdayVisibility(true)}>
-                        <Text style={styles.colorDateText}>{user?.info?.birthday}</Text>
+                        <Text style={styles.colorDateText}>{dataStepOne.birthday}</Text>
                       </TouchableOpacity>
                     </View>
                   )}
                 </View>
 
                 <DateTimePickerModal
-                  date={new Date(birthday)}
+                  date={new Date(dataStepOne.birthday)}
                   maximumDate={new Date()}
                   isVisible={birthdayVisibility}
                   mode="date"
@@ -262,10 +249,13 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.address}
-                  onChangeText={setStreetAddress}
-                  error={validationErrorsIndividual.streetAddress}
-                  removeText={() => setStreetAddress('')}
+                  value={dataStepOne.streetAddress}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    streetAddress: text
+                  }, 'address'))}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    streetAddress: ''
+                  }, 'address'))}
                   textAlign='right'
                 />
               </View>
@@ -289,14 +279,16 @@ function EditUserInformation ({ route, navigation }) {
                   }}
                   doneText={i18n.t('common.confirm')}
                   items={common.mainBusiness}
-                  onValueChange={setSelectBusiness}
-                  value={selectBusiness}
+                  onValueChange={(value) => dispatch(editDataStepOneAction({
+                    mainBusiness: value
+                  }, 'mainBusiness'))}
+                  value={dataStepOne.mainBusiness}
                   style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
                     paddingRight: 0,
                     borderWidth: 0,
-                    color: !selectBusiness === null ? colors.placeholderDate : colors.textInputColor
+                    color: dataStepOne.mainBusiness === null ? colors.placeholderDate : colors.textInputColor
                   }}
                 />
                 {validationErrorsIndividual.selectBusiness ? (
@@ -331,10 +323,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.company_name}
-                  onChangeText={setCompanyName}
+                  value={dataStepOne.companyName}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    companyName: text
+                  }, 'company_name'))}
                   error={validationErrorsCorporation.companyName}
-                  removeText={() => setCompanyName('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    companyName: ''
+                  }, 'company_name'))}
                   textAlign='right'
                 />
               </View>
@@ -356,10 +352,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.representative_name}
-                  onChangeText={setRepresentativeName}
+                  value={dataStepOne.representativeName}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    representativeName: text
+                  }, 'representative_name'))}
                   error={validationErrorsCorporation.representativeName}
-                  removeText={() => setRepresentativeName('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    representativeName: ''
+                  }, 'representative_name'))}
                   textAlign='right'
                 />
               </View>
@@ -381,10 +381,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.representative_name_furigana}
-                  onChangeText={setRepresentativeFuriName}
+                  value={dataStepOne.representativeNameFrigana}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    representativeNameFrigana: text
+                  }, 'representative_name_furigana'))}
                   error={validationErrorsCorporation.representativeFuriName}
-                  removeText={() => setRepresentativeFuriName('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    representativeNameFrigana: ''
+                  }, 'representative_name_furigana'))}
                   textAlign='right'
                 />
               </View>
@@ -406,10 +410,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.address}
-                  onChangeText={setStreetAddress}
+                  value={dataStepOne.streetAddress}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    streetAddress: text
+                  }, 'address'))}
                   error={validationErrorsCorporation.streetAddress}
-                  removeText={() => setStreetAddress('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    streetAddress: ''
+                  }, 'address'))}
                   textAlign='right'
                 />
               </View>
@@ -432,10 +440,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   keyboardType="phone-pad"
-                  value={user?.info?.representative_phone_number}
-                  onChangeText={setRepresentativePhone}
+                  value={dataStepOne.representativePhone}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    representativePhone: text
+                  }, 'representative_phone_number'))}
                   error={validationErrorsCorporation.representativePhone}
-                  removeText={() => setRepresentativePhone('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    representativePhone: ''
+                  }, 'representative_phone_number'))}
                   textAlign='right'
                 />
               </View>
@@ -457,10 +469,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.curator}
-                  onChangeText={setCurator}
+                  value={dataStepOne.personChargeName}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    personChargeName: text
+                  }, 'curator'))}
                   error={validationErrorsCorporation.curator}
-                  removeText={() => setCurator('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    personChargeName: ''
+                  }, 'curator'))}
                   textAlign='right'
                 />
               </View>
@@ -482,10 +498,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholder={i18n.t("searchEvent.pleaseEnter")}
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
-                  value={user?.info?.curator_furigana}
-                  onChangeText={setCuratorFurigana}
+                  value={dataStepOne.personChargeFrigana}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    personChargeFrigana: text
+                  }, 'curator_furigana'))}
                   error={validationErrorsCorporation.curatorFurigana}
-                  removeText={() => setCuratorFurigana('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    personChargeFrigana: ''
+                  }, 'curator_furigana'))}
                   textAlign='right'
                 />
               </View>
@@ -515,10 +535,14 @@ function EditUserInformation ({ route, navigation }) {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   keyboardType="phone-pad"
-                  value={user?.info?.landline_number}
-                  onChangeText={setLandlineNumber}
+                  value={dataStepOne.personChargePhone}
+                  onChangeText={text => dispatch(editDataStepOneAction({
+                    personChargePhone: text
+                  }, 'landline_number'))}
                   error={validationErrorsCorporation.landlineNumber}
-                  removeText={() => setLandlineNumber('')}
+                  removeText={() => dispatch(editDataStepOneAction({
+                    personChargePhone: ''
+                  }, 'landline_number'))}
                   textAlign='right'
                 />
               </View>
@@ -536,7 +560,7 @@ function EditUserInformation ({ route, navigation }) {
 
               <View style={styles.col_3_center}>
                 <Text style={styles.textEmail}>
-                  {user?.email}
+                  {dataStepOne.email}
                 </Text>
               </View>
             </View>
@@ -559,14 +583,16 @@ function EditUserInformation ({ route, navigation }) {
                   }}
                   doneText={i18n.t('common.confirm')}
                   items={companyBusiness}
-                  onValueChange={(value) => setSelectCompany(value)}
-                  value={selectCompany}
+                  onValueChange={(value) => dispatch(editDataStepOneAction({
+                    currentOccupation: value
+                  }, 'currentOccupation'))}
+                  value={dataStepOne.currentOccupation}
                   style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
                     paddingRight: 0,
                     borderWidth: 0,
-                    color: selectCompany === null ? colors.placeholderDate : colors.textInputColor
+                    color: dataStepOne.currentOccupation === null ? colors.placeholderDate : colors.textInputColor
                   }}
                 />
                 {validationErrorsCorporation.selectCompany ? (
@@ -612,12 +638,15 @@ function EditUserInformation ({ route, navigation }) {
               doneText={i18n.t('common.confirm')}
               items={common.annualIncomeInformation}
               style={stylesSelect}
-              onValueChange={setOpenStoreTime}
+              value={dataStepOne.numberJoin}
+              onValueChange={(value) => dispatch(editDataStepOneAction({
+                numberJoin: value
+              }, 'numberJoin'))}
               useNativeAndroidPickerStyle={false}
               textInputProps={{
                 paddingRight: 0,
                 borderWidth: 0,
-                color: openStoreTime === null ? colors.placeholderDate : colors.textInputColor
+                color: dataStepOne.numberJoin === null ? colors.placeholderDate : colors.textInputColor
               }}
             />
           </View>
@@ -638,9 +667,13 @@ function EditUserInformation ({ route, navigation }) {
               placeholder={i18n.t("searchEvent.pleaseEnter")}
               placeholderTextColor={colors.placeholderDate}
               autoCapitalize="none"
-              value={user?.info?.store_description}
-              onChangeText={setStoreDesc}
-              removeText={() => setStoreDesc('')}
+              value={dataStepOne.storeDescription}
+              onChangeText={text => dispatch(editDataStepOneAction({
+                storeDescription: text
+              }, 'store_description'))}
+              removeText={() => dispatch(editDataStepOneAction({
+                storeDescription: ''
+              }, 'store_description'))}
               textAlign='right'
             />
           </View>
@@ -661,8 +694,10 @@ function EditUserInformation ({ route, navigation }) {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => setSns(!sns)}
-                isChecked={user?.info?.type_know[1]}
+                onClick={() => dispatch(editDataStepOneAction({
+                  sns: !dataStepOne.sns
+                }, 'sns'))}
+                isChecked={dataStepOne.sns}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
               />
@@ -674,8 +709,10 @@ function EditUserInformation ({ route, navigation }) {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => setSignboard(!signboard)}
-                isChecked={user?.info?.store_description}
+                onClick={() => dispatch(editDataStepOneAction({
+                  signboard: !dataStepOne.signboard
+                }, 'signboard'))}
+                isChecked={dataStepOne.signboard}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
               />
@@ -690,8 +727,10 @@ function EditUserInformation ({ route, navigation }) {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => setAcquaintances(!acquaintances)}
-                isChecked={user?.info?.type_know[3]}
+                onClick={() => dispatch(editDataStepOneAction({
+                  acquaintances: !dataStepOne.acquaintances
+                }, 'acquaintances'))}
+                isChecked={dataStepOne.acquaintances}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
               />
@@ -703,8 +742,10 @@ function EditUserInformation ({ route, navigation }) {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => setRelationship(!relationship)}
-                isChecked={user?.info?.type_know[4]}
+                onClick={() => dispatch(editDataStepOneAction({
+                  relationship: !dataStepOne.relationship
+                }, 'relationship'))}
+                isChecked={dataStepOne.relationship}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
               />
@@ -718,8 +759,10 @@ function EditUserInformation ({ route, navigation }) {
         <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.white}>
           <View style={styles.other_row}>
             <CheckBox
-              onClick={() => setOther(!other)}
-              isChecked={user?.info?.type_know[5]}
+              onClick={() => dispatch(editDataStepOneAction({
+                other: !dataStepOne.other
+              }, 'other'))}
+              isChecked={dataStepOne.other}
               checkBoxColor={colors.blurYellow}
               checkedCheckBoxColor={colors.yellowColor}
             />
@@ -731,12 +774,14 @@ function EditUserInformation ({ route, navigation }) {
             width="65%"
             marginTop="0"
             fontSize="12"
-            editable={!!other}
-            backgroundColor={other ? colors.white : colors.colorDisabled}
-            onChangeText={setTypeKnowOther}
-            value={user?.info?.type_know_other}
+            editable={dataStepOne.other}
+            backgroundColor={dataStepOne.other ? colors.white : colors.colorDisabled}
+            onChangeText={text => dispatch(editDataStepOneAction({
+              otherInput: text
+            }, 'otherInput'))}
+            value={dataStepOne.otherInput}
             placeholder={i18n.t('registerUserInformation.EntryField')}
-            borderColor={selectIndividual === 0 ?
+            borderColor={dataStepOne.selectInformation === 0 ?
               (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
               (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)
             }
@@ -780,12 +825,16 @@ function EditUserInformation ({ route, navigation }) {
         <InputText
           placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
           placeholderTextColor={colors.placeholderDate}
-          onChangeText={setPrProduct}
-          value={user?.info?.pro_product}
+          onChangeText={text => dispatch(editDataStepOneAction({
+            PRAboutProducts: text
+          }, 'pro_product'))}
+          value={dataStepOne.PRAboutProducts}
           error={validationErrorsIndividual.prProduct || validationErrorsCorporation.prProduct}
           style={[styles.stylesInput, styles.height_150]}
           autoCapitalize="none"
-          removeText={() => setPrProduct('')}
+          removeText={() => dispatch(editDataStepOneAction({
+            PRAboutProducts: ''
+          }, 'pro_product'))}
           multiline
           numberOfLines={10}
         />

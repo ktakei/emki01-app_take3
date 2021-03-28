@@ -48,3 +48,11 @@ export function editDataStepFourAction(payload, typeData) {
     typeData,
   };
 }
+
+export function editDataStepOneAction(payload, typeData) {
+  return {
+    type: actionTypes.EDIT_DATA_PROFILE_STEP_ONE,
+    payload,
+    typeData,
+  };
+}
