@@ -23,9 +23,8 @@ import { TextWrapper, VerticalContainer } from '../../../styles/styledComponent'
 import colors from '../../../styles/colors';
 import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import InputText from '../../../components/TextInput';
-// import { stylesSelect, stylesSelectError } from "../../non-auth/RegisterUserInformation";
 import { stylesSelect } from "../../non-auth/RegisterUserInformation";
-import { editDataStepThreeAction } from '../../../store/actions/editProfileActions';
+import { editDataStepThreeAction, registerAccountErrorAction } from '../../../store/actions/editProfileActions';
 
 const authService = require('../../../repositories/remote/service/authService');
 
@@ -34,12 +33,8 @@ function EditActivityField () {
   const pickerRef = useRef();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.editProfileReducer.user);
-
+  const addressError = useSelector((state) => state.editProfileReducer.errors.address);
   const [addresses, setAddresses] = useState({});
-  // const [messageError, setMessageError] = useState('');
-  // const [district, setDistrict] = useState('');
-  // const [zipCode, setZipCode] = useState('');
-  // const [province, setProvince] = useState('');
   const [imageIndex, setImageIndex] = useState('');
 
   useEffect(() => {
@@ -83,7 +78,6 @@ function EditActivityField () {
       launchImageLibrary(configs.IMAGE_PICKER_OPTIONS, response => imageResponse(response, resolve, reject) )
     }
   }))
-  
   const selectImage =  async type => {
     const data = await pickerImage(type);
     const file = {
@@ -146,6 +140,9 @@ function EditActivityField () {
                           copyAddresses.splice(index, 1);
                           setAddresses(copyAddresses);
                           dispatch(editDataStepThreeAction(copyAddresses));
+                          dispatch(registerAccountErrorAction({
+                            arrError: {}
+                          }));
                         }}
                       />
                     )}
@@ -175,11 +172,13 @@ function EditActivityField () {
                           await setImageIndex(index);
                           pickerRef.current.show();
                         }}
-                        // errorMessage={messageError.messageImageError && item?.images?.length <= 0 ? messageError.messageImageError : null}
+                        errorMessage={
+                          !isEmpty(addressError[index]) && !isEmpty(addressError[index].images) ?
+                          addressError[index].images : null
+                        }
                       />
                     </>
                   )}
-
                   <>
                     <View style={styles.viewItem}>
                       <View style={styles.col_2_start}>
@@ -188,7 +187,6 @@ function EditActivityField () {
                         </Text>
                         <Text style={styles.iconStart}>*</Text>
                       </View>
-
                       <View style={styles.viewInput}>
                         <InputText
                           style={styles.stylesInput}
@@ -198,24 +196,24 @@ function EditActivityField () {
                           value={item.zip_code}
                           keyboardType="phone-pad"
                           onChangeText={text => {
-                            const copyAddresses = [...addresses];
+                            const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.zip_code = text;
                             setAddresses(copyAddresses);
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           removeText={() => {
-                            const copyAddresses = [...addresses];
+                            const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.zip_code = '';
                             setAddresses(copyAddresses);
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           textAlign='right'
-                          // borderColor={messageError.zipCode &&
-                          // (item.zip_code === '' || item.zip_code.length > 10) ?
-                          //   colors.red : colors.colorDisabled}
-                          // error={messageError.zipCode && (item.zip_code === '' || item.zip_code.length > 10) ? zipCode : null}
+                          error={
+                            !isEmpty(addressError[index]) && !isEmpty(addressError[index].zip_code) &&
+                            addressError[index].zip_code
+                          }
                         />
                       </View>
                     </View>
@@ -239,15 +237,13 @@ function EditActivityField () {
                           doneText={i18n.t('common.confirm')}
                           items={provinces}
                           onValueChange={(value) => {
-                            const copyAddresses = [...addresses];
+                            const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.province = value;
                             setAddresses(copyAddresses);
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           value={item.province}
-                          // style={messageError.province && item.province === null ?
-                          //   stylesSelectError: stylesSelect}
                           style={stylesSelect}
                           useNativeAndroidPickerStyle={false}
                           textInputProps={{
@@ -257,7 +253,7 @@ function EditActivityField () {
                             color: item.province === null ? colors.placeholderDate : colors.textInputColor
                           }}
                         />
-                        {/* {messageError.province && item.province === null ? (
+                        {!isEmpty(addressError[index]) && !isEmpty(addressError[index].district) ? (
                           <TextWrapper
                             textAlign='right'
                             marginTop="6"
@@ -266,9 +262,9 @@ function EditActivityField () {
                             marginRight="-5"
                             fontWeight="normal"
                           >
-                            {province}
+                            {addressError[index].province}
                           </TextWrapper>
-                        ) : null} */}
+                        ) : null}
                       </View>
                     </View>
                   </>
@@ -290,25 +286,24 @@ function EditActivityField () {
                           autoCapitalize="none"
                           value={item.district}
                           onChangeText={text => {
-                            const copyAddresses = [...addresses];
+                            const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = text;
                             setAddresses(copyAddresses);
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           removeText={() => {
-                            const copyAddresses = [...addresses];
+                            const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = '';
                             setAddresses(copyAddresses);
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
-                          // removeText={() => setName('')}
+                          error={
+                            !isEmpty(addressError[index]) && !isEmpty(addressError[index].district) &&
+                            addressError[index].district
+                          }
                           textAlign='right'
-                          // borderColor={messageError.district &&
-                          // (item.district === '' || item.district.length > 255) ?
-                          //   colors.red : colors.colorDisabled}
-                          // error={messageError.district && (item.district === '' || item.district.length > 255) ? district : null}
                         />
                       </View>
                     </View>

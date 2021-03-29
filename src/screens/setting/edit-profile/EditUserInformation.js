@@ -1,7 +1,7 @@
+/* eslint-disable radix */
 /* eslint-disable no-nested-ternary, prefer-promise-reject-errors, array-callback-return */
 import React, { useEffect, useState } from 'react';
 import {
-  Keyboard,
   Text,
   TouchableOpacity,
   View,
@@ -23,19 +23,13 @@ import { styles, InputTextElement } from '../../../styles/non-auth/registerUserI
 import { stylesSelect, stylesSelectError } from '../../non-auth/RegisterUserInformation';
 import { editDataStepOneAction } from '../../../store/actions/editProfileActions';
 
-const currentDate = moment()
-  .utcOffset('+08:00')
-  .format('YYYY/MM/DD');
-
-function EditUserInformation ({ route, navigation }) {
+function EditUserInformation () {
   // step 2
   const dispatch = useDispatch();
   const dataStepOne = useSelector((state) => state.editProfileReducer.dataStepOne);
-
+  const validationErrorsIndividual = useSelector((state) => state.editProfileReducer.errors);
+  
   const [birthdayVisibility, setBirthdayVisibility] = useState(false);
-
-  const [validationErrorsIndividual, setValidationErrorsIndividual] = useState('');
-  const [validationErrorsCorporation, setValidationErrorsCorporation] = useState('');
 
   useEffect(() => {
     //
@@ -100,7 +94,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     frigana: text
                   }, 'furigana'))}
-                  error={validationErrorsIndividual.furiName}
+                  error={validationErrorsIndividual.frigana}
                   removeText={() => dispatch(editDataStepOneAction({
                     frigana: ''
                   }, 'furigana'))}
@@ -147,7 +141,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     phoneNumber: text
                   }, 'phone'))}
-                  error={validationErrorsIndividual.phone}
+                  error={validationErrorsIndividual.phoneNumber}
                   removeText={() => dispatch(editDataStepOneAction({
                     phoneNumber: ''
                   }, 'phone'))}
@@ -257,6 +251,7 @@ function EditUserInformation ({ route, navigation }) {
                     streetAddress: ''
                   }, 'address'))}
                   textAlign='right'
+                  error={validationErrorsIndividual.streetAddress}
                 />
               </View>
             </View>
@@ -283,7 +278,7 @@ function EditUserInformation ({ route, navigation }) {
                     mainBusiness: value
                   }, 'mainBusiness'))}
                   value={dataStepOne.mainBusiness}
-                  style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
+                  style={validationErrorsIndividual.currentOccupation ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
                     paddingRight: 0,
@@ -291,7 +286,7 @@ function EditUserInformation ({ route, navigation }) {
                     color: dataStepOne.mainBusiness === null ? colors.placeholderDate : colors.textInputColor
                   }}
                 />
-                {validationErrorsIndividual.selectBusiness ? (
+                {validationErrorsIndividual.currentOccupation ? (
                   <TextWrapper
                     marginTop="6"
                     fontSize="10"
@@ -299,7 +294,7 @@ function EditUserInformation ({ route, navigation }) {
                     textAlign="right"
                     fontWeight="normal"
                   >
-                    {validationErrorsIndividual.selectBusiness}
+                    {validationErrorsIndividual.currentOccupation}
                   </TextWrapper>
                 ) : null}
               </View>
@@ -327,7 +322,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     companyName: text
                   }, 'company_name'))}
-                  error={validationErrorsCorporation.companyName}
+                  error={validationErrorsIndividual.companyName}
                   removeText={() => dispatch(editDataStepOneAction({
                     companyName: ''
                   }, 'company_name'))}
@@ -356,7 +351,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     representativeName: text
                   }, 'representative_name'))}
-                  error={validationErrorsCorporation.representativeName}
+                  error={validationErrorsIndividual.representativeName}
                   removeText={() => dispatch(editDataStepOneAction({
                     representativeName: ''
                   }, 'representative_name'))}
@@ -385,7 +380,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     representativeNameFrigana: text
                   }, 'representative_name_furigana'))}
-                  error={validationErrorsCorporation.representativeFuriName}
+                  error={validationErrorsIndividual.representativeNameFrigana}
                   removeText={() => dispatch(editDataStepOneAction({
                     representativeNameFrigana: ''
                   }, 'representative_name_furigana'))}
@@ -414,7 +409,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     streetAddress: text
                   }, 'address'))}
-                  error={validationErrorsCorporation.streetAddress}
+                  error={validationErrorsIndividual.streetAddress}
                   removeText={() => dispatch(editDataStepOneAction({
                     streetAddress: ''
                   }, 'address'))}
@@ -444,7 +439,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     representativePhone: text
                   }, 'representative_phone_number'))}
-                  error={validationErrorsCorporation.representativePhone}
+                  error={validationErrorsIndividual.representativePhone}
                   removeText={() => dispatch(editDataStepOneAction({
                     representativePhone: ''
                   }, 'representative_phone_number'))}
@@ -473,7 +468,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     personChargeName: text
                   }, 'curator'))}
-                  error={validationErrorsCorporation.curator}
+                  error={validationErrorsIndividual.personChargeName}
                   removeText={() => dispatch(editDataStepOneAction({
                     personChargeName: ''
                   }, 'curator'))}
@@ -502,7 +497,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     personChargeFrigana: text
                   }, 'curator_furigana'))}
-                  error={validationErrorsCorporation.curatorFurigana}
+                  error={validationErrorsIndividual.personChargeFrigana}
                   removeText={() => dispatch(editDataStepOneAction({
                     personChargeFrigana: ''
                   }, 'curator_furigana'))}
@@ -539,7 +534,7 @@ function EditUserInformation ({ route, navigation }) {
                   onChangeText={text => dispatch(editDataStepOneAction({
                     personChargePhone: text
                   }, 'landline_number'))}
-                  error={validationErrorsCorporation.landlineNumber}
+                  error={validationErrorsIndividual.personChargePhone}
                   removeText={() => dispatch(editDataStepOneAction({
                     personChargePhone: ''
                   }, 'landline_number'))}
@@ -587,7 +582,7 @@ function EditUserInformation ({ route, navigation }) {
                     currentOccupation: value
                   }, 'currentOccupation'))}
                   value={dataStepOne.currentOccupation}
-                  style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
+                  style={validationErrorsIndividual.mainBusiness ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
                   textInputProps={{
                     paddingRight: 0,
@@ -595,7 +590,7 @@ function EditUserInformation ({ route, navigation }) {
                     color: dataStepOne.currentOccupation === null ? colors.placeholderDate : colors.textInputColor
                   }}
                 />
-                {validationErrorsCorporation.selectCompany ? (
+                {validationErrorsIndividual.mainBusiness ? (
                   <TextWrapper
                     marginTop="6"
                     fontSize="10"
@@ -603,7 +598,7 @@ function EditUserInformation ({ route, navigation }) {
                     textAlign="right"
                     fontWeight="normal"
                   >
-                    {validationErrorsCorporation.selectCompany}
+                    {validationErrorsIndividual.mainBusiness}
                   </TextWrapper>
                 ) : null}
               </View>
@@ -782,11 +777,23 @@ function EditUserInformation ({ route, navigation }) {
             value={dataStepOne.otherInput}
             placeholder={i18n.t('registerUserInformation.EntryField')}
             borderColor={dataStepOne.selectInformation === 0 ?
-              (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
-              (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)
+              (validationErrorsIndividual.otherInput ? colors.red : colors.colorDisabled) :
+              (validationErrorsIndividual.other ? colors.red : colors.colorDisabled)
             }
           />
         </HorizontalContainer>
+        {validationErrorsIndividual.otherInput ? (
+          <TextWrapper
+            marginTop="6"
+            fontSize="10"
+            color={colors.red}
+            textAlign="right"
+            fontWeight="normal"
+          >
+            {validationErrorsIndividual.otherInput}
+          </TextWrapper>
+        ) : null}
+
         {validationErrorsIndividual.other ? (
           <TextWrapper
             marginTop="6"
@@ -796,18 +803,6 @@ function EditUserInformation ({ route, navigation }) {
             fontWeight="normal"
           >
             {validationErrorsIndividual.other}
-          </TextWrapper>
-        ) : null}
-
-        {validationErrorsCorporation.other ? (
-          <TextWrapper
-            marginTop="6"
-            fontSize="10"
-            color={colors.red}
-            textAlign="right"
-            fontWeight="normal"
-          >
-            {validationErrorsCorporation.other}
           </TextWrapper>
         ) : null}
       </View>
@@ -829,7 +824,7 @@ function EditUserInformation ({ route, navigation }) {
             PRAboutProducts: text
           }, 'pro_product'))}
           value={dataStepOne.PRAboutProducts}
-          error={validationErrorsIndividual.prProduct || validationErrorsCorporation.prProduct}
+          error={validationErrorsIndividual.PRAboutProducts || validationErrorsIndividual.PRAboutProducts}
           style={[styles.stylesInput, styles.height_150]}
           autoCapitalize="none"
           removeText={() => dispatch(editDataStepOneAction({

@@ -56,3 +56,10 @@ export function editDataStepOneAction(payload, typeData) {
     typeData,
   };
 }
+
+export function registerAccountErrorAction(payload) {
+  return {
+    type: actionTypes.REGISTER_ACCOUNT_ERROR,
+    payload,
+  };
+}

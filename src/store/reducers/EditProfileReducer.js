@@ -25,15 +25,15 @@ const initialState = {
     attachment_id: [],
     attachment_id_front: [],
     attachment_id_back: [],
-    // attachment_seal_certificate: [],
-    // attachment_registry: [],
+    attachment_seal_certificate: [],
+    attachment_registry: [],
     attachment_vehicle: [],
-    // attachmentBusiness: [],
     attachment_food_hygiene: [],
     attachment_insurance: [],
     attachment_face_photo: [],
     attachment_car_photo: [],
     attachment_other_photo: [],
+    bodyNumber: [],
   },
   dataStepOne: {
     name: '',
@@ -62,12 +62,41 @@ const initialState = {
     acquaintances: false,
     relationship: false,
     other: false,
-  }
+  },
+  errors: {
+    name: '',
+    frigana: '',
+    phoneNumber: '',
+
+    currentOccupation: '',
+    mainBusiness: '',
+    
+    otherInput: '',
+    streetAddress: '',
+    PRAboutProducts: '',
+
+    address: {
+      0: {
+        province: '',
+        zip_code: '',
+        district: '',
+        images: '',
+      },
+    },
+    companyName: '',
+    representativeName: '',
+    representativeNameFrigana: '',
+    personChargeName: '',
+    personChargeFrigana: '',
+    personChargePhone: '',
+    representativePhone: '',
+    images: {},
+  },
 };
 
 const editProfileReducer = (state = initialState, action) => {
   const { type, payload, isLoading } = action;
-  const {dataSteptwo, images, dataStepOne} = state;
+  const {dataSteptwo, images, dataStepOne, errors} = state;
   switch (type) {
     case actionTypes.AUTH_USER_IS_LOADING:
       return {
@@ -75,7 +104,6 @@ const editProfileReducer = (state = initialState, action) => {
         isLoading,
       };
     case actionTypes.AUTH_USER_IS_LOADING_SUCCESS:
-      console.log(payload.info.birthday, 'payload')
       return {
         ...state,
         user: payload,
@@ -455,125 +483,178 @@ const editProfileReducer = (state = initialState, action) => {
         }
       }
       break;
-      case actionTypes.EDIT_DATA_STEP_THREE_PROFILE:
+    case actionTypes.EDIT_DATA_STEP_THREE_PROFILE:
+      return {
+        ...state,
+        addresses: [...payload]
+      };
+    case actionTypes.EDIT_DATA_STEP_FOUR_PROFILE:
+      if (action.typeData === 'vehicle') {
         return {
           ...state,
-          addresses: [...payload]
-        };
-      case actionTypes.EDIT_DATA_STEP_FOUR_PROFILE:
-        if (action.typeData === 'attachment_other_photo') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_other_photo: payload.attachment_other_photo,
-            },
+          isLoading: false,
+          images: {
+            ...images,
+            vehicle: payload.vehicle,
+          },
+        }
+      };
+      if (action.typeData === 'bodyNumber') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            bodyNumber: payload.bodyNumber,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_other_photo') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_other_photo: payload.attachment_other_photo,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_car_photo') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_car_photo: payload.attachment_car_photo,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_id_front') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_id_front: payload.attachment_id_front,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_id_back') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_id_back: payload.attachment_id_back,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_id') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_id: payload.attachment_id,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_vehicle') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_vehicle: payload.attachment_vehicle,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_food_hygiene') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_food_hygiene: payload.attachment_food_hygiene,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_insurance') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_insurance: payload.attachment_insurance,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_face_photo') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_face_photo: payload.attachment_face_photo,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_seal_certificate') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_seal_certificate: payload.attachment_seal_certificate,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_registry') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_registry: payload.attachment_registry,
+          },
+        }
+      };
+      break;
+    case actionTypes.REGISTER_ACCOUNT_ERROR:
+      return {
+        ...state,
+        errors: {
+          ...errors,
+          name: payload.name,
+          frigana: payload.frigana,
+          phoneNumber: payload.phoneNumber,
+          currentOccupation: payload.currentOccupation,
+          otherInput: payload.otherInput,
+          streetAddress: payload.streetAddress,
+          PRAboutProducts: payload.PRAboutProducts,
+
+          companyName: payload.companyName,
+          representativeName: payload.representativeName,
+          representativeNameFrigana: payload.representativeNameFrigana,
+          personChargeName: payload.personChargeName,
+          personChargeFrigana: payload.personChargeFrigana,
+          personChargePhone: payload.personChargePhone,
+          representativePhone: payload.representativePhone,
+          mainBusiness: payload.mainBusiness,
+
+          address: {
+            ...action.payload.arrError,
+          },
+          images: {
+            ...action.payload.images,
+          },
+          licensePlates: {
+            ...action.payload.licensePlates,
           }
-        };
-        if (action.typeData === 'attachment_car_photo') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_car_photo: payload.attachment_car_photo,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_id_front') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_id_front: payload.attachment_id_front,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_id_back') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_id_back: payload.attachment_id_back,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_id') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_id: payload.attachment_id,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_vehicle') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_vehicle: payload.attachment_vehicle,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_food_hygiene') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_food_hygiene: payload.attachment_food_hygiene,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_insurance') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_insurance: payload.attachment_insurance,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_face_photo') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_face_photo: payload.attachment_face_photo,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_seal_certificate') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_seal_certificate: payload.attachment_seal_certificate,
-            },
-          }
-        };
-        if (action.typeData === 'attachment_registry') {
-          return {
-            ...state,
-            isLoading: false,
-            images: {
-              ...images,
-              attachment_registry: payload.attachment_registry,
-            },
-          }
-        };
-        break;
+        }
+      }
       default:
-      return state;
+    return state;
   }
 };
 
