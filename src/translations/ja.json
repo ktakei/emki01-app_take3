@@ -288,7 +288,8 @@
     "favouriteEvent": {
       "confirmDelete": "「気になるイベント」削除しますか？",
       "deleteSuccess": "イベントが削除しました！"
-    }
+    },
+    "editProfile": "プロファイル変更"
   },
   "searchEvent": {
     "eventSearch": "絞り込み検索",

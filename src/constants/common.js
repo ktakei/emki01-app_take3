@@ -12,24 +12,24 @@ const individualOrCorporation = [
 ];
 
 const mainBusiness = [
-  { label: i18n.t('registerUserInformation.companyEmployees'), value: 1 },
-  { label: i18n.t('registerUserInformation.civilServants'), value: 2 },
-  { label: i18n.t('registerUserInformation.doctorOrAttorney'), value: 3 },
-  { label: i18n.t('registerUserInformation.selfEmployedFreelancers'), value: 4 },
-  { label: i18n.t('registerUserInformation.temporaryEmployees'), value: 5 },
-  { label: i18n.t('registerUserInformation.partTimeWorkers'), value: 6 },
-  { label: i18n.t('registerUserInformation.receivingAPension'), value: 7 },
-  { label: i18n.t('registerUserInformation.Unemployed'), value: 8 },
-  { label: i18n.t('registerUserInformation.ForStudents'), value: 9 },
+  { label: i18n.t('registerUserInformation.companyEmployees'), value: i18n.t('registerUserInformation.companyEmployees') },
+  { label: i18n.t('registerUserInformation.civilServants'), value: i18n.t('registerUserInformation.civilServants') },
+  { label: i18n.t('registerUserInformation.doctorOrAttorney'), value: i18n.t('registerUserInformation.doctorOrAttorney') },
+  { label: i18n.t('registerUserInformation.selfEmployedFreelancers'), value: i18n.t('registerUserInformation.selfEmployedFreelancers') },
+  { label: i18n.t('registerUserInformation.temporaryEmployees'), value: i18n.t('registerUserInformation.temporaryEmployees') },
+  { label: i18n.t('registerUserInformation.partTimeWorkers'), value: i18n.t('registerUserInformation.partTimeWorkers') },
+  { label: i18n.t('registerUserInformation.receivingAPension'), value: i18n.t('registerUserInformation.receivingAPension') },
+  { label: i18n.t('registerUserInformation.Unemployed'), value: i18n.t('registerUserInformation.Unemployed') },
+  { label: i18n.t('registerUserInformation.ForStudents'), value: i18n.t('registerUserInformation.ForStudents') },
 ];
 
 const annualIncomeInformation = [
-  { label: i18n.t('registerUserInformation.noTime'), value: 1 },
-  { label: i18n.t('registerUserInformation.oneTime'), value: 2 },
-  { label: i18n.t('registerUserInformation.twoTime'), value: 3 },
-  { label: i18n.t('registerUserInformation.from3To5Time'), value: 4 },
-  { label: i18n.t('registerUserInformation.from5To10Time'), value: 5 },
-  { label: i18n.t('registerUserInformation.over10Time'), value: 6 },
+  { label: i18n.t('registerUserInformation.noTime'), value: i18n.t('registerUserInformation.noTime') },
+  { label: i18n.t('registerUserInformation.oneTime'), value: i18n.t('registerUserInformation.oneTime') },
+  { label: i18n.t('registerUserInformation.twoTime'), value: i18n.t('registerUserInformation.twoTime') },
+  { label: i18n.t('registerUserInformation.from3To5Time'), value: i18n.t('registerUserInformation.from3To5Time') },
+  { label: i18n.t('registerUserInformation.from5To10Time'), value: i18n.t('registerUserInformation.from5To10Time') },
+  { label: i18n.t('registerUserInformation.over10Time'), value: i18n.t('registerUserInformation.over10Time') },
 ];
 
 const genderData = [
@@ -60,7 +60,19 @@ const numberOfHouseholds = [
   { label: i18n.t('registerUserInformation.threePersons'), value: 3 },
   { label: i18n.t('registerUserInformation.fourPeople'), value: 4 },
   { label: i18n.t('registerUserInformation.fiveOrMore'), value: 5 },
-]
+];
+
+
+const tax = [
+  {
+    label: i18n.t('registerItem.taxIncluded'),
+    value: 0
+  },
+  {
+    label: i18n.t('registerItem.taxation'),
+    value: 1
+  }
+];
 
 const common = {
   individualOrCorporation,
@@ -68,7 +80,8 @@ const common = {
   annualIncomeInformation,
   genderData,
   yourIdentityData,
-  numberOfHouseholds
+  numberOfHouseholds,
+  tax,
 };
 
 export default common;

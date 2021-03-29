@@ -280,7 +280,8 @@
     "favouriteEvent": {
       "confirmDelete": "Do you want remove favourite event?",
       "deleteSuccess": "Delete success!"
-    }
+    },
+    "editProfile": "Edit Profile"
   },
   "searchEvent": {
     "eventSearch": "Event search",

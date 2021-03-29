@@ -25,19 +25,13 @@ import {
   registerUserLoadingAction,
 } from '../../store/actions/createUserActions';
 import LoadingComponent from '../../components/LoadingComponent';
-import configs from '../../constants/configs';
+import configs, { optionsPicker } from '../../constants/configs';
 import delay from '../../utils/delay';
 import InputText from '../../components/TextInput';
 import IconImage from '../../../assets/images/icons/iconImage';
 import IconTakePhotoBig from '../../../assets/images/icons/iconTakePhotoBig';
 
 const authService = require('../../repositories/remote/service/authService');
-
-const options = [
-  i18n.t('pickerImageOptions.takePhotoButtonTitle'),
-  i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
-  i18n.t('pickerImageOptions.cancelButtonTitle'),
-];
 
 const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage}) => (
   <View style={{ flex: 1, backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
@@ -578,7 +572,7 @@ const onSubmit = async () => {
                       }}
                     />
                   ))}
-                  {selectRegister.length < 4 && (
+                  {selectRegister.length < 5 && (
                     <SelectImageComponent
                       title={i18n.t('certificateUpload.attachmentRegister')}
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
@@ -768,7 +762,7 @@ const onSubmit = async () => {
                   }}
                 />
               ))}
-              {chooseFoodHygieneOfficer.length < 3 && (
+              {chooseFoodHygieneOfficer.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.chooseFoodHygieneOfficer')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
@@ -803,7 +797,7 @@ const onSubmit = async () => {
                   }}
                 />
               ))}
-              {selectPLInsurance.length < 3 && (
+              {selectPLInsurance.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
@@ -846,7 +840,7 @@ const onSubmit = async () => {
                   footerSelect
                 />
               ))}
-              {faceOwnerOrSeller.length < 3 && (
+              {faceOwnerOrSeller.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
                   onPress={async () => {
@@ -881,7 +875,7 @@ const onSubmit = async () => {
                   footerSelect
                 />
               ))}
-              {carPhoto.length < 3 && (
+              {carPhoto.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.carPhoto')}
                   onPress={async () => {
@@ -916,7 +910,7 @@ const onSubmit = async () => {
                   footerSelect
                 />
               ))}
-              {Others.length < 3 && (
+              {Others.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
                   onPress={async () => {
@@ -954,7 +948,7 @@ const onSubmit = async () => {
         <ActionSheet
           ref={pickerRef}
           title={i18n.t('pickerImageOptions.title')}
-          options={options}
+          options={optionsPicker}
           tintColor={colors.lightPrimary}
           cancelButtonIndex={2}
           destructiveButtonIndex={2}

@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.borderColorBottom,
     backgroundColor: colors.white,
+    alignItems: 'center',
   },
   text: {
     fontSize: 14,

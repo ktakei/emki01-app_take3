@@ -15,6 +15,7 @@ import Validator from '../../utils/validation';
 import InputText from '../../components/TextInput';
 import delay from '../../utils/delay';
 import LoadingComponent from '../../components/LoadingComponent';
+import common from '../../constants/common';
 
 function RegisterItem({ route, navigation }){
   const dispatch = useDispatch();
@@ -246,16 +247,7 @@ function RegisterItem({ route, navigation }){
                     labelStyle={{ fontSize: 12, marginLeft: -8, marginRight: 10 }}
                     buttonColor={colors.labelColorGrey}
                     labelColor={colors.labelColorGrey}
-                    radio_props={[
-                        {
-                          label: i18n.t('registerItem.taxIncluded'),
-                          value: 0
-                        },
-                        {
-                          label: i18n.t('registerItem.taxation'),
-                          value: 1
-                        }
-                      ]}
+                    radio_props={common.tax}
                     initial={0}
                     formHorizontal
                     labelHorizontal

@@ -1,3 +1,18 @@
+export const ATTACHMENT = {
+  ID_FRONT: 'attachment_id_front',
+  ID_BACK: 'attachment_id_back',
+  ID: 'attachment_id',
+  SEAL_CERTIFICATE: 'attachment_seal_certificate',
+  REGISTRY: 'attachment_registry',
+  VEHICLE: 'attachment_vehicle',
+  BUSINESS: 'attachment_business',
+  FOOD_HYGIENE: 'attachment_food_hygiene',
+  INSURANCE: 'attachment_insurance',
+  FACE_PHOTO: 'attachment_face_photo',
+  CAR_PHOTO: 'attachment_car_photo',
+  OTHER_PHOTO: 'attachment_other_photo',
+};
+
 function isEmail(email) {
   const re = /^[a-z0-9]+(?:[\.\-_][a-z0-9]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
   return re.test(email);
@@ -288,8 +303,108 @@ const isInvalidTotalSales = (text) => {
 
   return error;
 };
+const maxLengthZipCode = (text, limit = 10) => !!(text && text.length <= limit);
+const isInvalidZipCode = text => {
+  let error = '';
+  if (!required(text)) {
+    error = '郵便番号を入力してください。';
+  } else if (!maxLengthZipCode(text)) {
+    error = '郵便番号を正しく入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidProvince = text => {
+  let error = '';
+  if (!required(text)) {
+    error = '都道府県を選択してください。';
+  }
+  return error;
+};
+
+const isInvalidDistrict = text => {
+  let error = '';
+  if (!required(text)) {
+    error = '都市区を入力してください。';
+  } else if (!maxLength(text)) {
+    error = '都市区が255文字以下で入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidImagesAddress = images => {
+  let error = '';
+  if (Object.keys(images).length === 0) {
+    error = '営業許可証 を選択してください。';
+  }
+
+  return error;
+};
+
+const isInvalidImageEdit = (images, typeUser) => {
+  console.log(images, 'images')
+  const errors = {
+    attachment_vehicle: '車検証 を選択してください。',
+    attachment_food_hygiene: '食品衛生責任者 を選択してください。',
+    attachment_face_photo: 'オーナー様・販売者様の顔写真 を選択してください。',
+    attachment_car_photo: '車の写真（キッチンカー写真） を選択してください。',
+    attachment_id: '他の書類（保険証など） を選択してください。',
+    attachment_id_front: '身分証明書（表） を選択してください。',
+    attachment_id_back: '身分証明書（裏） を選択してください。',
+    attachment_seal_certificate: '印鑑証明証を選択してください。',
+    attachment_registry: '登記簿 を選択してください。',
+  };
+  let count = {
+    [ATTACHMENT.VEHICLE]: 0,
+    [ATTACHMENT.FOOD_HYGIENE]: 0,
+    [ATTACHMENT.FACE_PHOTO]: 0,
+    [ATTACHMENT.CAR_PHOTO]: 0,
+  };
+  if (typeUser === 0) {
+    count = {
+      ...count,
+      [ATTACHMENT.ID]: 0,
+      [ATTACHMENT.ID_FRONT]: 0,
+      [ATTACHMENT.ID_BACK]: 0,
+    };
+    delete errors.attachment_seal_certificate;
+    delete errors.attachment_registry;
+  } else {
+    count = {
+      ...count,
+      [ATTACHMENT.SEAL_CERTIFICATE]: 0,
+      [ATTACHMENT.REGISTRY]: 0,
+    };
+    delete errors.attachment_id;
+    delete errors.attachment_id_front;
+    delete errors.attachment_id_back;
+  }
+
+  if (Object.keys(images).length !== 0) {
+    Object.entries(images).forEach(([tag, image]) => {
+      if (Object.values(image).length > 0) {
+        count[tag] += 1;
+      }
+    });
+
+    Object.keys(count).forEach(key => {
+      if (count[key] !== 0) {
+        delete errors[key];
+      }
+    });
+  }
+
+  return errors;
+};
 
 const Validator = {
+  isInvalidImageEdit,
+  isInvalidZipCode,
+  isInvalidProvince,
+  isInvalidDistrict,
+  isInvalidImagesAddress,
   required,
   password,
   email,

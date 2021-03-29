@@ -1,6 +1,6 @@
 import LoginRequest from '../request/auth/LoginRequest';
 import urls from '../urls';
-import { post } from "../network/index";
+import { post, patch, get } from "../network/index";
 import headersConst from "../network/headers";
 
 function login(loginRequest: LoginRequest) {
@@ -56,6 +56,15 @@ const uploadImg = (params) => {
   return post(urls.UPLOAD_IMAGE, params, requestHeaders);
 }
 
+function getProfileOfMe(params) {
+  const requestHeaders = {
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY,
+    [headersConst.ACCEPT]: headersConst.APPLICATION_JSON,
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+  };
+  return get(urls.ME, params, requestHeaders);
+}
+
 module.exports = {
   login,
   resetPassword,
@@ -63,4 +72,5 @@ module.exports = {
   uploadImage,
   registerUser,
   uploadImg,
+  getProfileOfMe,
 };

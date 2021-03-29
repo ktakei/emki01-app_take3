@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.borderColorBottom,
     paddingLeft: 20,
-    paddingBottom: 15,
+    paddingBottom: 20,
     backgroundColor: colors.white,
   },
   userInfo: {

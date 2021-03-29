@@ -116,6 +116,7 @@ const SignInScreen = ({ navigation }) => {
               value={email}
               onChangeText={text => setEmail(text.replace(/\s/g, ''))}
               error={validationErrors.email}
+              keyboardType="email-address"
             />
           </View>
 

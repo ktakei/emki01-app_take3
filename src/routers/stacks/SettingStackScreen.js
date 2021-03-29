@@ -10,6 +10,7 @@ import Inquiries from '../../screens/setting/Inquiries';
 import DetailEvent from '../../screens/home/event/DetailEvent';
 import Notice from '../../screens/setting/notice/Notice';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
+import EditProfile from '../../screens/setting/EditProfile';
 
 const Stack = createStackNavigator();
 
@@ -20,6 +21,7 @@ const tabHiddenRoutes = [
   "DetailEvent",
   "Notice",
   "NoticeDetail",
+  "EditProfile",
 ];
 
 function SettingStackScreen({navigation, route}) {
@@ -92,6 +94,15 @@ function SettingStackScreen({navigation, route}) {
         }}
         name="NoticeDetail"
         component={NoticeDetail}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.editProfile'),
+          headerBackTitleVisible: false,
+        }}
+        name="EditProfile"
+        component={EditProfile}
       />
     </Stack.Navigator>
   );
