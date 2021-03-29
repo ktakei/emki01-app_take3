@@ -378,6 +378,27 @@ export default function DetailEvent({ route, navigation }) {
     );
   };
 
+  const RenderItemCheckbox = () => {
+    let lengthOfService = 0;
+    return(
+      <>
+        {dataEvent?.services && dataEvent.services.map((service, serviceIndex) => {
+          if (service) {
+            lengthOfService += 1;
+            return (
+              <Text>
+                {serviceIndex !== servicesText.length - 1 && lengthOfService !== 1 && '、'}
+                {servicesText[serviceIndex] !== undefined && servicesText[serviceIndex]}
+              </Text>
+            )
+          }
+          return null;
+        })}
+      </>
+    )
+  }
+
+
   const FirstRoute = () => (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.lightYellow}}
@@ -556,17 +577,7 @@ export default function DetailEvent({ route, navigation }) {
               {i18n.t('home.itemsThatCanDeUsedInTheField')}
             </Text>
             <Text style={styles.description}>
-              {dataEvent?.services && dataEvent.services.map((service, serviceIndex) => {
-                if (service) {
-                  return (
-                    <Text>
-                      {serviceIndex !== servicesText.length - 1 && serviceIndex !== 0 && '、'}
-                      {servicesText[serviceIndex] !== undefined && servicesText[serviceIndex]}
-                    </Text>
-                  )
-                }
-                return null;
-              })}
+              <RenderItemCheckbox />
               {dataEvent?.others_service && <Text>、{dataEvent.others_service}</Text>}
             </Text>
           </View>
@@ -701,7 +712,7 @@ export default function DetailEvent({ route, navigation }) {
 
   return (
     <>
-      {/*<LoadingComponent loading={loading} />*/}
+      {/* <LoadingComponent loading={loading} /> */}
       {index === 0 && (
         <View
           style={{
