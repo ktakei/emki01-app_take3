@@ -69,3 +69,11 @@ export function resetStateEditProfile() {
     type: actionTypes.RESET_STATE_EDIT_PROFILE,
   };
 }
+
+export function disableButtonEditAction(bool) {
+  console.log(bool, 'bool')
+  return {
+    type: actionTypes.DISABLE_BUTTON_EDIT_PROFILE,
+    isEnable: bool,
+  };
+}

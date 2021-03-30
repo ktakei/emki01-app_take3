@@ -10,7 +10,12 @@ import EditUserInformation from './edit-profile/EditUserInformation';
 import EditItem from './edit-profile/EditItem';
 import EditActivityField from './edit-profile/EditActivityField';
 import EditCertificateUpload from './edit-profile/EditCertificateUpload';
-import { getAuthUser, registerAccountErrorAction, resetStateEditProfile } from '../../store/actions/editProfileActions';
+import {
+  disableButtonEditAction,
+  getAuthUser,
+  registerAccountErrorAction,
+  resetStateEditProfile,
+} from '../../store/actions/editProfileActions';
 import { styles } from '../../styles/non-auth/registerUserInformation';
 import ButtonComponent from '../../components/ButtonComponent';
 import colors from '../../styles/colors';
@@ -52,6 +57,8 @@ export default function EditProfile({ navigation }) {
   const images = useSelector((state) => state.editProfileReducer.images);
   const dataStepOne = useSelector((state) => state.editProfileReducer.dataStepOne);
   const dataSteptwo = useSelector((state) => state.editProfileReducer.dataSteptwo);
+  const isDisabled = useSelector((state) => state.editProfileReducer.isDisabled);
+
   let onSubmittingIndividual = false;
   let onSubmittingCorporation = false;
   const [
@@ -591,10 +598,10 @@ export default function EditProfile({ navigation }) {
               paddingLeft="120"
               paddingRight="120"
               borderRadius="30"
-              backgroundColor={isLoading ? colors.colorDisabled : colors.yellowColor}
+              backgroundColor={!isDisabled ? colors.colorDisabled : colors.yellowColor}
               title={i18n.t('setting.save')}
               onPress={() => onSubmit()}
-              disabled={isLoading}
+              disabled={!isDisabled}
             />
           </View>
         </View>
