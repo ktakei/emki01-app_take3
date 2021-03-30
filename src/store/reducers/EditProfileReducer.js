@@ -6,6 +6,7 @@ const initialState = {
   isLoading: false,
   messageError: "",
   isSuccess: false,
+  isDisabled: false,
   user: null,
   dataSteptwo: {
     restaurantBusiness: false,
@@ -70,7 +71,7 @@ const initialState = {
 
     currentOccupation: '',
     mainBusiness: '',
-    
+
     otherInput: '',
     streetAddress: '',
     PRAboutProducts: '',
@@ -108,6 +109,7 @@ const editProfileReducer = (state = initialState, action) => {
         ...state,
         user: payload,
         isLoading: false,
+        isDisabled: false,
         isSuccess: true,
         dataSteptwo: {
           ...dataSteptwo,
@@ -653,8 +655,13 @@ const editProfileReducer = (state = initialState, action) => {
           }
         }
       }
+    case actionTypes.DISABLE_BUTTON_EDIT_PROFILE:
+      return {
+        ...state,
+        isDisabled: action.isEnable,
+      };
     case actionTypes.RESET_STATE_EDIT_PROFILE:
-      return initialState;
+    return initialState;
       default:
     return state;
   }

@@ -19,7 +19,11 @@ import colors from '../../../styles/colors';
 import InputText from '../../../components/TextInput';
 import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import urls from '../../../repositories/remote/urls';
-import { editDataStepFourAction, registerAccountErrorAction } from '../../../store/actions/editProfileActions';
+import {
+  disableButtonEditAction,
+  editDataStepFourAction,
+  registerAccountErrorAction,
+} from '../../../store/actions/editProfileActions';
 
 const authService = require('../../../repositories/remote/service/authService');
 
@@ -110,7 +114,7 @@ function EditCertificateUpload () {
     dispatch(editDataStepFourAction({
       attachment_other_photo: [...user.images.attachment_other_photo],
     }, 'attachment_other_photo'));
-    
+
     setSelectVehicleInspection([...user.images.attachment_vehicle]);
     dispatch(editDataStepFourAction({
       attachment_vehicle: [...user.images.attachment_vehicle],
@@ -149,7 +153,7 @@ function EditCertificateUpload () {
     dispatch(editDataStepFourAction({
       attachment_seal_certificate: [...user.images.attachment_seal_certificate],
     }, 'attachment_seal_certificate'));
-    
+
     setSelectRegister([...user.images.attachment_registry]);
     dispatch(editDataStepFourAction({
       attachment_registry: [...user.images.attachment_registry],
@@ -214,6 +218,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         attachment_seal_certificate: [...attachmentCertificate, data.data],
       }, 'attachment_seal_certificate'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -231,6 +236,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         attachment_registry: [...selectRegister, data.data],
       }, 'attachment_registry'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -260,6 +266,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         bodyNumber: newBodyNumber,
       }, 'bodyNumber'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -271,11 +278,13 @@ function EditCertificateUpload () {
       const dataIndex = chooseFoodHygieneOfficer.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
       setChooseFoodHygieneOfficer(imageData);
+
     } else {
       setChooseFoodHygieneOfficer([...chooseFoodHygieneOfficer, data.data]);
       dispatch(editDataStepFourAction({
         attachment_food_hygiene: [...chooseFoodHygieneOfficer, data.data],
       }, 'attachment_food_hygiene'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -293,6 +302,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         attachment_insurance: [...selectPLInsurance, data.data],
       }, 'attachment_insurance'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -310,6 +320,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         attachment_face_photo: [...faceOwnerOrSeller, data.data],
       }, 'attachment_face_photo'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -327,6 +338,7 @@ function EditCertificateUpload () {
       dispatch(editDataStepFourAction({
         attachment_car_photo: [...carPhoto, data.data],
       }, 'attachment_car_photo'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -336,6 +348,7 @@ function EditCertificateUpload () {
     dispatch(editDataStepFourAction({
       attachment_id_front: [...selectADriverTable, data.data],
     }, 'attachment_id_front'));
+    dispatch(disableButtonEditAction(true));
   }
 
   const selectADriverBackPicker =  async type => {
@@ -344,6 +357,7 @@ function EditCertificateUpload () {
     dispatch(editDataStepFourAction({
       attachment_id_back: [...selectADriverBack, data.data],
     }, 'attachment_id_back'));
+    dispatch(disableButtonEditAction(true));
   }
 
   const selectAnotherEtcPicker =  async type => {
@@ -353,11 +367,13 @@ function EditCertificateUpload () {
       const dataIndex = selectAnotherEtc.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
       setSelectAnotherEtc(imageData);
+
     } else {
       setSelectAnotherEtc([...selectAnotherEtc, data.data]);
       dispatch(editDataStepFourAction({
         attachment_id: [...selectAnotherEtc, data.data],
       }, 'attachment_id'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -368,11 +384,13 @@ function EditCertificateUpload () {
       const dataIndex = Others.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
       setOthers(data);
+
     } else {
       setOthers([...Others, data.data]);
       dispatch(editDataStepFourAction({
         attachment_other_photo: [...Others, data.data],
       }, 'attachment_other_photo'));
+      dispatch(disableButtonEditAction(true));
     }
   }
 
@@ -426,6 +444,7 @@ function EditCertificateUpload () {
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseTableDes')}
                         imgUri={`${urls.DOMAIN_IMG}/${selectADriverTable[0].filename}.${selectADriverTable[0].extension}`}
                         handleRemoveImage={() => {
+                          dispatch(disableButtonEditAction(true));
                           const array = [...selectADriverTable];
                           const index = array.indexOf(selectADriverTable[0]);
                           if (index !== -1) {
@@ -466,6 +485,7 @@ function EditCertificateUpload () {
                         des={i18n.t('certificateUpload.pleaseSelectADriverIsLicenseBackDes')}
                         imgUri={`${urls.DOMAIN_IMG}/${selectADriverBack[0].filename}.${selectADriverBack[0].extension}`}
                         handleRemoveImage={() => {
+                          dispatch(disableButtonEditAction(true));
                           const array = [...selectADriverBack];
                           const index = array.indexOf(selectADriverBack[0]);
                           if (index !== -1) {
@@ -489,6 +509,7 @@ function EditCertificateUpload () {
                       des={i18n.t('certificateUpload.pleaseSelectAnotherDocumentDes')}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
+                        dispatch(disableButtonEditAction(true));
                         const array = [...selectAnotherEtc];
                         const index = array.indexOf(image);
                         if (index !== -1) {
@@ -538,6 +559,7 @@ function EditCertificateUpload () {
                       des={i18n.t('certificateUpload.selectCertificate')}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
+                        dispatch(disableButtonEditAction(true));
                         const array = [...attachmentCertificate];
                         const index = array.indexOf(image);
                         if (index !== -1) {
@@ -578,6 +600,7 @@ function EditCertificateUpload () {
                       des={i18n.t('certificateUpload.attachmentRegisterDes')}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
+                        dispatch(disableButtonEditAction(true));
                         const array = [...selectRegister];
                         const index = array.indexOf(image);
                         if (index !== -1) {
@@ -629,6 +652,7 @@ function EditCertificateUpload () {
                       des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
                       imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                       handleRemoveImage={() => {
+                        dispatch(disableButtonEditAction(true));
                         const array = [...selectVehicleInspection];
                         const indexs = array.indexOf(image);
                         if (indexs !== -1) {
@@ -699,6 +723,7 @@ function EditCertificateUpload () {
                           autoCapitalize="none"
                           value={vehicle[index] === '0' ? bodyNumber[index]: ''}
                           onChangeText={text => {
+                            dispatch(disableButtonEditAction(true));
                             const newBodyNumber = [...bodyNumber];
                             newBodyNumber[index] = text
                             setBodyNumber(newBodyNumber)
@@ -708,6 +733,7 @@ function EditCertificateUpload () {
                           }}
                           disabled={vehicle[index] === '0'}
                           removeText={() => {
+                            dispatch(disableButtonEditAction(true));
                             const newBodyNumber = [...bodyNumber];
                             newBodyNumber[index] = '';
                             setBodyNumber(newBodyNumber);
@@ -760,6 +786,7 @@ function EditCertificateUpload () {
                           autoCapitalize="none"
                           value={vehicle[index] === '1' ? bodyNumber[index]: ''}
                           onChangeText={text => {
+                            dispatch(disableButtonEditAction(true));
                             const newBodyNumber = [...bodyNumber];
                             newBodyNumber[index] = text
                             setBodyNumber(newBodyNumber)
@@ -769,6 +796,7 @@ function EditCertificateUpload () {
                           }}
                           disabled={vehicle[index] === '1'}
                           removeText={() => {
+                            dispatch(disableButtonEditAction(true));
                             const newBodyNumber = [...bodyNumber];
                             newBodyNumber[index] = '';
                             setBodyNumber(newBodyNumber);
@@ -821,6 +849,7 @@ function EditCertificateUpload () {
                   des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
+                    dispatch(disableButtonEditAction(true));
                     const array = [...chooseFoodHygieneOfficer];
                     const index = array.indexOf(image);
                     if (index !== -1) {
@@ -861,6 +890,7 @@ function EditCertificateUpload () {
                   des={i18n.t('certificateUpload.selectPLInsuranceDes')}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
+                    dispatch(disableButtonEditAction(true));
                     const array = [...selectPLInsurance];
                     const index = array.indexOf(image);
                     if (index !== -1) {
@@ -908,6 +938,7 @@ function EditCertificateUpload () {
                   title={i18n.t('certificateUpload.faceOwnerOrSeller')}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
+                    dispatch(disableButtonEditAction(true));
                     const array = [...faceOwnerOrSeller];
                     const index = array.indexOf(image);
                     if (index !== -1) {
@@ -948,6 +979,7 @@ function EditCertificateUpload () {
                   title={i18n.t('certificateUpload.carPhoto')}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
+                    dispatch(disableButtonEditAction(true));
                     const array = [...carPhoto];
                     const index = array.indexOf(image);
                     if (index !== -1) {
@@ -988,6 +1020,7 @@ function EditCertificateUpload () {
                   title={i18n.t('certificateUpload.othersUpTo3PhotosCanBeUploaded')}
                   imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
                   handleRemoveImage={() => {
+                    dispatch(disableButtonEditAction(true));
                     const array = [...Others];
                     const index = array.indexOf(image);
                     if (index !== -1) {

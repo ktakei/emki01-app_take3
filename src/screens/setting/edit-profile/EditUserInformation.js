@@ -21,14 +21,14 @@ import { HorizontalContainer, TextWrapper, VerticalContainer } from '../../../st
 import companyBusiness from '../../../constants/companyBusiness';
 import { styles, InputTextElement } from '../../../styles/non-auth/registerUserInformation';
 import { stylesSelect, stylesSelectError } from '../../non-auth/RegisterUserInformation';
-import { editDataStepOneAction } from '../../../store/actions/editProfileActions';
+import { disableButtonEditAction, editDataStepOneAction } from '../../../store/actions/editProfileActions';
 
 function EditUserInformation () {
   // step 2
   const dispatch = useDispatch();
   const dataStepOne = useSelector((state) => state.editProfileReducer.dataStepOne);
   const validationErrorsIndividual = useSelector((state) => state.editProfileReducer.errors);
-  
+
   const [birthdayVisibility, setBirthdayVisibility] = useState(false);
 
   useEffect(() => {
@@ -36,6 +36,7 @@ function EditUserInformation () {
   }, []);
 
   const handleConfirmBirthday = (date) => {
+    dispatch(disableButtonEditAction(true));
     setBirthdayVisibility(false);
     dispatch(editDataStepOneAction({
       birthday: moment(date).format('YYYY/MM/DD'),
@@ -62,13 +63,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.name}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    name: text
-                  }, 'name'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      name: text,
+                    }, 'name'));
+                  }}
                   error={validationErrorsIndividual.name}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    name: ''
-                  }, 'name'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      name: '',
+                    }, 'name'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -91,13 +98,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.frigana}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    frigana: text
-                  }, 'furigana'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      frigana: text,
+                    }, 'furigana'));
+                  }}
                   error={validationErrorsIndividual.frigana}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    frigana: ''
-                  }, 'furigana'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      frigana: '',
+                    }, 'furigana'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -138,13 +151,19 @@ function EditUserInformation () {
                   autoCapitalize="none"
                   value={dataStepOne.phoneNumber}
                   keyboardType="phone-pad"
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    phoneNumber: text
-                  }, 'phone'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      phoneNumber: text,
+                    }, 'phone'));
+                  }}
                   error={validationErrorsIndividual.phoneNumber}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    phoneNumber: ''
-                  }, 'phone'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      phoneNumber: '',
+                    }, 'phone'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -173,9 +192,12 @@ function EditUserInformation () {
                   initial={parseInt(dataStepOne.gender)}
                   formHorizontal
                   labelHorizontal
-                  onPress={item => dispatch(editDataStepOneAction({
-                    gender: item
-                  }, 'gender'))}
+                  onPress={item => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      gender: item,
+                    }, 'gender'));
+                  }}
                 />
               </View>
             </View>
@@ -244,12 +266,18 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.streetAddress}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    streetAddress: text
-                  }, 'address'))}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    streetAddress: ''
-                  }, 'address'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      streetAddress: text,
+                    }, 'address'));
+                  }}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      streetAddress: '',
+                    }, 'address'));
+                  }}
                   textAlign='right'
                   error={validationErrorsIndividual.streetAddress}
                 />
@@ -274,9 +302,12 @@ function EditUserInformation () {
                   }}
                   doneText={i18n.t('common.confirm')}
                   items={common.mainBusiness}
-                  onValueChange={(value) => dispatch(editDataStepOneAction({
-                    mainBusiness: value
-                  }, 'mainBusiness'))}
+                  onValueChange={(value) => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      mainBusiness: value,
+                    }, 'mainBusiness'));
+                  }}
                   value={dataStepOne.mainBusiness}
                   style={validationErrorsIndividual.currentOccupation ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
@@ -319,13 +350,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.companyName}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    companyName: text
-                  }, 'company_name'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      companyName: text,
+                    }, 'company_name'));
+                  }}
                   error={validationErrorsIndividual.companyName}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    companyName: ''
-                  }, 'company_name'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      companyName: '',
+                    }, 'company_name'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -348,13 +385,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.representativeName}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    representativeName: text
-                  }, 'representative_name'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativeName: text,
+                    }, 'representative_name'));
+                  }}
                   error={validationErrorsIndividual.representativeName}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    representativeName: ''
-                  }, 'representative_name'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativeName: '',
+                    }, 'representative_name'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -377,13 +420,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.representativeNameFrigana}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    representativeNameFrigana: text
-                  }, 'representative_name_furigana'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativeNameFrigana: text,
+                    }, 'representative_name_furigana'));
+                  }}
                   error={validationErrorsIndividual.representativeNameFrigana}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    representativeNameFrigana: ''
-                  }, 'representative_name_furigana'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativeNameFrigana: '',
+                    }, 'representative_name_furigana'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -406,13 +455,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.streetAddress}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    streetAddress: text
-                  }, 'address'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      streetAddress: text,
+                    }, 'address'));
+                  }}
                   error={validationErrorsIndividual.streetAddress}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    streetAddress: ''
-                  }, 'address'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      streetAddress: '',
+                    }, 'address'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -436,13 +491,19 @@ function EditUserInformation () {
                   autoCapitalize="none"
                   keyboardType="phone-pad"
                   value={dataStepOne.representativePhone}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    representativePhone: text
-                  }, 'representative_phone_number'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativePhone: text,
+                    }, 'representative_phone_number'));
+                  }}
                   error={validationErrorsIndividual.representativePhone}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    representativePhone: ''
-                  }, 'representative_phone_number'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      representativePhone: '',
+                    }, 'representative_phone_number'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -465,13 +526,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.personChargeName}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    personChargeName: text
-                  }, 'curator'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargeName: text,
+                    }, 'curator'));
+                  }}
                   error={validationErrorsIndividual.personChargeName}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    personChargeName: ''
-                  }, 'curator'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargeName: '',
+                    }, 'curator'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -494,13 +561,19 @@ function EditUserInformation () {
                   placeholderTextColor={colors.placeholderDate}
                   autoCapitalize="none"
                   value={dataStepOne.personChargeFrigana}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    personChargeFrigana: text
-                  }, 'curator_furigana'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargeFrigana: text,
+                    }, 'curator_furigana'));
+                  }}
                   error={validationErrorsIndividual.personChargeFrigana}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    personChargeFrigana: ''
-                  }, 'curator_furigana'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargeFrigana: '',
+                    }, 'curator_furigana'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -531,13 +604,19 @@ function EditUserInformation () {
                   autoCapitalize="none"
                   keyboardType="phone-pad"
                   value={dataStepOne.personChargePhone}
-                  onChangeText={text => dispatch(editDataStepOneAction({
-                    personChargePhone: text
-                  }, 'landline_number'))}
+                  onChangeText={text => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargePhone: text,
+                    }, 'landline_number'));
+                  }}
                   error={validationErrorsIndividual.personChargePhone}
-                  removeText={() => dispatch(editDataStepOneAction({
-                    personChargePhone: ''
-                  }, 'landline_number'))}
+                  removeText={() => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      personChargePhone: '',
+                    }, 'landline_number'));
+                  }}
                   textAlign='right'
                 />
               </View>
@@ -578,9 +657,12 @@ function EditUserInformation () {
                   }}
                   doneText={i18n.t('common.confirm')}
                   items={companyBusiness}
-                  onValueChange={(value) => dispatch(editDataStepOneAction({
-                    currentOccupation: value
-                  }, 'currentOccupation'))}
+                  onValueChange={(value) => {
+                    dispatch(disableButtonEditAction(true));
+                    dispatch(editDataStepOneAction({
+                      currentOccupation: value,
+                    }, 'currentOccupation'));
+                  }}
                   value={dataStepOne.currentOccupation}
                   style={validationErrorsIndividual.mainBusiness ? stylesSelectError : stylesSelect}
                   useNativeAndroidPickerStyle={false}
@@ -634,9 +716,12 @@ function EditUserInformation () {
               items={common.annualIncomeInformation}
               style={stylesSelect}
               value={dataStepOne.numberJoin}
-              onValueChange={(value) => dispatch(editDataStepOneAction({
-                numberJoin: value
-              }, 'numberJoin'))}
+              onValueChange={(value) => {
+                dispatch(disableButtonEditAction(true));
+                dispatch(editDataStepOneAction({
+                  numberJoin: value,
+                }, 'numberJoin'));
+              }}
               useNativeAndroidPickerStyle={false}
               textInputProps={{
                 paddingRight: 0,
@@ -663,12 +748,18 @@ function EditUserInformation () {
               placeholderTextColor={colors.placeholderDate}
               autoCapitalize="none"
               value={dataStepOne.storeDescription}
-              onChangeText={text => dispatch(editDataStepOneAction({
-                storeDescription: text
-              }, 'store_description'))}
-              removeText={() => dispatch(editDataStepOneAction({
-                storeDescription: ''
-              }, 'store_description'))}
+              onChangeText={text => {
+                dispatch(disableButtonEditAction(true));
+                dispatch(editDataStepOneAction({
+                  storeDescription: text,
+                }, 'store_description'));
+              }}
+              removeText={() => {
+                dispatch(disableButtonEditAction(true));
+                dispatch(editDataStepOneAction({
+                  storeDescription: '',
+                }, 'store_description'));
+              }}
               textAlign='right'
             />
           </View>
@@ -689,9 +780,12 @@ function EditUserInformation () {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => dispatch(editDataStepOneAction({
-                  sns: !dataStepOne.sns
-                }, 'sns'))}
+                onClick={() => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataStepOneAction({
+                    sns: !dataStepOne.sns,
+                  }, 'sns'));
+                }}
                 isChecked={dataStepOne.sns}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
@@ -704,9 +798,12 @@ function EditUserInformation () {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => dispatch(editDataStepOneAction({
-                  signboard: !dataStepOne.signboard
-                }, 'signboard'))}
+                onClick={() => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataStepOneAction({
+                    signboard: !dataStepOne.signboard,
+                  }, 'signboard'));
+                }}
                 isChecked={dataStepOne.signboard}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
@@ -722,9 +819,12 @@ function EditUserInformation () {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => dispatch(editDataStepOneAction({
-                  acquaintances: !dataStepOne.acquaintances
-                }, 'acquaintances'))}
+                onClick={() => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataStepOneAction({
+                    acquaintances: !dataStepOne.acquaintances,
+                  }, 'acquaintances'));
+                }}
                 isChecked={dataStepOne.acquaintances}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
@@ -737,9 +837,12 @@ function EditUserInformation () {
           <View style={styles.col_1_row}>
             <HorizontalContainer style={styles.wrapperCheckbox} backgroundColor={colors.white}>
               <CheckBox
-                onClick={() => dispatch(editDataStepOneAction({
-                  relationship: !dataStepOne.relationship
-                }, 'relationship'))}
+                onClick={() => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataStepOneAction({
+                    relationship: !dataStepOne.relationship,
+                  }, 'relationship'));
+                }}
                 isChecked={dataStepOne.relationship}
                 checkBoxColor={colors.blurYellow}
                 checkedCheckBoxColor={colors.yellowColor}
@@ -754,9 +857,12 @@ function EditUserInformation () {
         <HorizontalContainer style={styles.wrapperItemInformation} backgroundColor={colors.white}>
           <View style={styles.other_row}>
             <CheckBox
-              onClick={() => dispatch(editDataStepOneAction({
-                other: !dataStepOne.other
-              }, 'other'))}
+              onClick={() => {
+                dispatch(disableButtonEditAction(true));
+                dispatch(editDataStepOneAction({
+                  other: !dataStepOne.other,
+                }, 'other'));
+              }}
               isChecked={dataStepOne.other}
               checkBoxColor={colors.blurYellow}
               checkedCheckBoxColor={colors.yellowColor}
@@ -771,9 +877,12 @@ function EditUserInformation () {
             fontSize="12"
             editable={dataStepOne.other}
             backgroundColor={dataStepOne.other ? colors.white : colors.colorDisabled}
-            onChangeText={text => dispatch(editDataStepOneAction({
-              otherInput: text
-            }, 'otherInput'))}
+            onChangeText={text => {
+              dispatch(disableButtonEditAction(true));
+              dispatch(editDataStepOneAction({
+                otherInput: text,
+              }, 'otherInput'));
+            }}
             value={dataStepOne.otherInput}
             placeholder={i18n.t('registerUserInformation.EntryField')}
             borderColor={dataStepOne.selectInformation === 0 ?
@@ -820,16 +929,22 @@ function EditUserInformation () {
         <InputText
           placeholder={i18n.t('registerUserInformation.pleaseExplainTheProduct')}
           placeholderTextColor={colors.placeholderDate}
-          onChangeText={text => dispatch(editDataStepOneAction({
-            PRAboutProducts: text
-          }, 'pro_product'))}
+          onChangeText={text => {
+            dispatch(disableButtonEditAction(true));
+            dispatch(editDataStepOneAction({
+              PRAboutProducts: text,
+            }, 'pro_product'));
+          }}
           value={dataStepOne.PRAboutProducts}
           error={validationErrorsIndividual.PRAboutProducts || validationErrorsIndividual.PRAboutProducts}
           style={[styles.stylesInput, styles.height_150]}
           autoCapitalize="none"
-          removeText={() => dispatch(editDataStepOneAction({
-            PRAboutProducts: ''
-          }, 'pro_product'))}
+          removeText={() => {
+            dispatch(disableButtonEditAction(true));
+            dispatch(editDataStepOneAction({
+              PRAboutProducts: '',
+            }, 'pro_product'));
+          }}
           multiline
           numberOfLines={10}
         />

@@ -24,7 +24,11 @@ import colors from '../../../styles/colors';
 import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import InputText from '../../../components/TextInput';
 import { stylesSelect } from "../../non-auth/RegisterUserInformation";
-import { editDataStepThreeAction, registerAccountErrorAction } from '../../../store/actions/editProfileActions';
+import {
+  disableButtonEditAction,
+  editDataStepThreeAction,
+  registerAccountErrorAction,
+} from '../../../store/actions/editProfileActions';
 
 const authService = require('../../../repositories/remote/service/authService');
 
@@ -97,6 +101,7 @@ function EditActivityField () {
       }
       setAddresses(copyAddresses);
       dispatch(editDataStepThreeAction(copyAddresses));
+      dispatch(disableButtonEditAction(true));
     } else {
       Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
     }
@@ -154,6 +159,7 @@ function EditActivityField () {
                         des={i18n.t('certificateUpload.selectBusinessPermit')}
                         imgUri={image}
                         handleRemoveImage={() => {
+                          dispatch(disableButtonEditAction(true));
                           const copyAddresses = Object.values(addresses);
                           const editingAddress = copyAddresses[index];
                           delete editingAddress.images[indexImg];
@@ -196,6 +202,7 @@ function EditActivityField () {
                           value={item.zip_code}
                           keyboardType="phone-pad"
                           onChangeText={text => {
+                            dispatch(disableButtonEditAction(true));
                             const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.zip_code = text;
@@ -203,6 +210,7 @@ function EditActivityField () {
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           removeText={() => {
+                            dispatch(disableButtonEditAction(true));
                             const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.zip_code = '';
@@ -237,6 +245,7 @@ function EditActivityField () {
                           doneText={i18n.t('common.confirm')}
                           items={provinces}
                           onValueChange={(value) => {
+                            dispatch(disableButtonEditAction(true));
                             const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.province = value;
@@ -286,6 +295,7 @@ function EditActivityField () {
                           autoCapitalize="none"
                           value={item.district}
                           onChangeText={text => {
+                            dispatch(disableButtonEditAction(true));
                             const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = text;
@@ -293,6 +303,7 @@ function EditActivityField () {
                             dispatch(editDataStepThreeAction(copyAddresses));
                           }}
                           removeText={() => {
+                            dispatch(disableButtonEditAction(true));
                             const copyAddresses = Object.values(addresses);
                             const editingAddress = copyAddresses[index];
                             editingAddress.district = '';

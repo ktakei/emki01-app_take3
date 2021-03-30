@@ -14,7 +14,7 @@ import i18n from '../../../translations';
 import colors from '../../../styles/colors';
 import InputText from '../../../components/TextInput';
 import common from '../../../constants/common';
-import { editDataSteptwoAction } from '../../../store/actions/editProfileActions';
+import { disableButtonEditAction, editDataSteptwoAction } from '../../../store/actions/editProfileActions';
 
 function EditItem () {
   const dispatch = useDispatch();
@@ -46,12 +46,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        restaurantBusiness: !dataSteptwo.restaurantBusiness,
-                      },
-                      'restaurantBusiness',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { restaurantBusiness: !dataSteptwo.restaurantBusiness },
+                        'restaurantBusiness',
+                      ));
+                    }}
                     isChecked={dataSteptwo.restaurantBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -62,12 +63,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        meatBusiness: !dataSteptwo.meatBusiness,
-                      },
-                      'meatBusiness',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { meatBusiness: !dataSteptwo.meatBusiness },
+                        'meatBusiness',
+                      ));
+                    }}
                     isChecked={dataSteptwo.meatBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -78,12 +80,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        confectioneryManufacturing: !dataSteptwo.confectioneryManufacturing,
-                      },
-                      'confectioneryManufacturing',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { confectioneryManufacturing: !dataSteptwo.confectioneryManufacturing },
+                        'confectioneryManufacturing',
+                      ));
+                    }}
                     isChecked={dataSteptwo.confectioneryManufacturing}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -94,12 +97,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        dairyBusiness: !dataSteptwo.dairyBusiness,
-                      },
-                      'dairyBusiness',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { dairyBusiness: !dataSteptwo.dairyBusiness },
+                        'dairyBusiness',
+                      ));
+                    }}
                     isChecked={dataSteptwo.dairyBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -110,12 +114,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        coffeeBusiness: !dataSteptwo.coffeeBusiness,
-                      },
-                      'coffeeBusiness',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { coffeeBusiness: !dataSteptwo.coffeeBusiness },
+                        'coffeeBusiness',
+                      ));
+                    }}
                     isChecked={dataSteptwo.coffeeBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -126,12 +131,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        seafoodBusiness: !dataSteptwo.seafoodBusiness,
-                      },
-                      'seafoodBusiness',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { seafoodBusiness: !dataSteptwo.seafoodBusiness },
+                        'seafoodBusiness',
+                      ));
+                    }}
                     isChecked={dataSteptwo.seafoodBusiness}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -142,12 +148,13 @@ function EditItem () {
                   <CheckBox
                     style={styles.marginRight_2}
                     checkBoxColor={colors.blurYellow}
-                    onClick={() => dispatch(editDataSteptwoAction(
-                      {
-                        foodstuffsIndustry: !dataSteptwo.foodstuffsIndustry,
-                      },
-                      'foodstuffsIndustry',
-                    ))}
+                    onClick={() => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { foodstuffsIndustry: !dataSteptwo.foodstuffsIndustry },
+                        'foodstuffsIndustry',
+                      ));
+                    }}
                     isChecked={dataSteptwo.foodstuffsIndustry}
                     checkedCheckBoxColor={colors.yellowColor}
                   />
@@ -160,18 +167,20 @@ function EditItem () {
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
                 placeholderTextColor={colors.placeholderColor}
                 value={dataSteptwo.mainProductNames}
-                onChangeText={(text) => dispatch(editDataSteptwoAction(
-                  {
-                    mainProductNames: text,
-                  },
-                  'mainProductNames',
-                ))}
-                removeText={() => dispatch(editDataSteptwoAction(
-                  {
-                    mainProductNames: '',
-                  },
-                  'mainProductNames',
-                ))}
+                onChangeText={(text) => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataSteptwoAction(
+                    { mainProductNames: text },
+                    'mainProductNames',
+                  ));
+                }}
+                removeText={() => {
+                  dispatch(disableButtonEditAction(true));
+                  dispatch(editDataSteptwoAction(
+                    { mainProductNames: '' },
+                    'mainProductNames',
+                  ));
+                }}
               />
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
@@ -185,12 +194,13 @@ function EditItem () {
                       marginLeft="15"
                       width="50"
                       value={dataSteptwo.priceFrom}
-                      onChangeText={(text) => dispatch(editDataSteptwoAction(
-                        {
-                          priceFrom: text,
-                        },
-                        'priceFrom',
-                      ))}
+                      onChangeText={(text) => {
+                        dispatch(disableButtonEditAction(true));
+                        dispatch(editDataSteptwoAction(
+                          { priceFrom: text },
+                          'priceFrom',
+                        ));
+                      }}
                       keyboardType="phone-pad"
                     />
                   </View>
@@ -203,12 +213,13 @@ function EditItem () {
                       marginLeft="15"
                       width="50"
                       value={dataSteptwo.priceTo}
-                      onChangeText={(text) => dispatch(editDataSteptwoAction(
-                        {
-                          priceTo: text,
-                        },
-                        'priceTo',
-                      ))}
+                      onChangeText={(text) => {
+                        dispatch(disableButtonEditAction(true));
+                        dispatch(editDataSteptwoAction(
+                          { priceTo: text },
+                          'priceTo',
+                        ));
+                      }}
                       keyboardType="phone-pad"
                     />
                   </View>
@@ -227,12 +238,13 @@ function EditItem () {
                     key={dataSteptwo.priceType}
                     formHorizontal
                     labelHorizontal
-                    onPress={(item) => dispatch(editDataSteptwoAction(
-                      {
-                        priceType: item,
-                      },
-                      'priceType',
-                    ))}
+                    onPress={(item) => {
+                      dispatch(disableButtonEditAction(true));
+                      dispatch(editDataSteptwoAction(
+                        { priceType: item },
+                        'priceType',
+                      ));
+                    }}
                   />
                 </View>
               </View>
