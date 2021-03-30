@@ -22,6 +22,7 @@ import colors from '../../styles/colors';
 import LoadingComponent from '../../components/LoadingComponent';
 import validator, { ATTACHMENT } from '../../utils/validation';
 import { editProfile } from '../../repositories/remote/service/editProfile';
+import i18n from '../../translations';
 
 const Route1 = () => (
   <View style={{ flex: 1 }}>
@@ -598,7 +599,7 @@ export default function EditProfile({ navigation }) {
               paddingRight="120"
               borderRadius="30"
               backgroundColor={isLoading || !isDisabled ? colors.colorDisabled : colors.yellowColor}
-              title="保存"
+              title={i18n.t('setting.save')}
               onPress={() => onSubmit()}
               disabled={isLoading || !isDisabled}
             />
