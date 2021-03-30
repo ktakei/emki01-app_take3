@@ -17,6 +17,7 @@ import colors from '../../styles/colors';
 import LoadingComponent from '../../components/LoadingComponent';
 import validator, { ATTACHMENT } from '../../utils/validation';
 import { editProfile } from '../../repositories/remote/service/editProfile';
+import i18n from '../../translations';
 
 const Route1 = () => (
   <View style={{ flex: 1 }}>
@@ -154,7 +155,7 @@ export default function EditProfile({ navigation }) {
     let objectLicenseError = {};
     const imageError = validator.isInvalidImageEdit(images, user.info.user_type);
     if (
-      Object.keys(imageError).length !== 0 
+      Object.keys(imageError).length !== 0
       || messageErrorInputLicensePlates
     ) {
       objectImageError = {
@@ -276,7 +277,7 @@ export default function EditProfile({ navigation }) {
     let objectLicenseError = {};
     const imageError = validator.isInvalidImageEdit(images, user.info.user_type);
     if (
-      Object.keys(imageError).length !== 0 
+      Object.keys(imageError).length !== 0
       || messageErrorInputLicensePlates
     ) {
       objectImageError = {
@@ -343,7 +344,7 @@ export default function EditProfile({ navigation }) {
       }
     });
     let errorOtherInput;
-  
+
     if (dataStepOne.other) {
       errorOtherInput = validator.isInvalidOther(dataStepOne.otherInput);
     }
@@ -404,7 +405,7 @@ export default function EditProfile({ navigation }) {
         streetAddress: errorStreetAddress,
       }
       isError = true;
-    } 
+    }
     objectError = {
       ...objectError,
       arrError,
@@ -591,7 +592,7 @@ export default function EditProfile({ navigation }) {
               paddingRight="120"
               borderRadius="30"
               backgroundColor={isLoading ? colors.colorDisabled : colors.yellowColor}
-              title="更新"
+              title={i18n.t('setting.save')}
               onPress={() => onSubmit()}
               disabled={isLoading}
             />
