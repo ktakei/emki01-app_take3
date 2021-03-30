@@ -42,7 +42,7 @@ const Route4 = () => (
   </View>
 );
 
-export default function EditProfile() {
+export default function EditProfile({ navigation }) {
   const dispatch = useDispatch();
 
   const user = useSelector((state) => state.editProfileReducer.user);
@@ -538,7 +538,9 @@ export default function EditProfile() {
   const editUser = async (data, id) => {
     const response = await editProfile(id, data);
     if (response.status === 200) {
-      Alert.alert('プロフィールが変更できました');
+      Alert.alert('', 'プロフィールが変更できました', [
+        { text: "OK", onPress: () => navigation.navigate('Setting')}
+      ]);
     } else {
       Alert.alert('プロフィールが変更できません');
     }
