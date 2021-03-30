@@ -103,13 +103,13 @@ const editProfileReducer = (state = initialState, action) => {
       return {
         ...state,
         isLoading,
+        isDisabled: false,
       };
     case actionTypes.AUTH_USER_IS_LOADING_SUCCESS:
       return {
         ...state,
         user: payload,
         isLoading: false,
-        isDisabled: false,
         isSuccess: true,
         dataSteptwo: {
           ...dataSteptwo,
