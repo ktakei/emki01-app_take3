@@ -653,6 +653,8 @@ const editProfileReducer = (state = initialState, action) => {
           }
         }
       }
+    case actionTypes.RESET_STATE_EDIT_PROFILE:
+      return initialState;
       default:
     return state;
   }

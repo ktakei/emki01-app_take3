@@ -63,3 +63,9 @@ export function registerAccountErrorAction(payload) {
     payload,
   };
 }
+
+export function resetStateEditProfile() {
+  return {
+    type: actionTypes.RESET_STATE_EDIT_PROFILE,
+  };
+}

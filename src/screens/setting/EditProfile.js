@@ -10,13 +10,13 @@ import EditUserInformation from './edit-profile/EditUserInformation';
 import EditItem from './edit-profile/EditItem';
 import EditActivityField from './edit-profile/EditActivityField';
 import EditCertificateUpload from './edit-profile/EditCertificateUpload';
-import { getAuthUser, registerAccountErrorAction } from '../../store/actions/editProfileActions';
+import { getAuthUser, registerAccountErrorAction, resetStateEditProfile } from '../../store/actions/editProfileActions';
 import { styles } from '../../styles/non-auth/registerUserInformation';
 import ButtonComponent from '../../components/ButtonComponent';
 import colors from '../../styles/colors';
 import LoadingComponent from '../../components/LoadingComponent';
 import validator, { ATTACHMENT } from '../../utils/validation';
-import { editProfile } from '../../repositories/remote/service/editProfile'
+import { editProfile } from '../../repositories/remote/service/editProfile';
 
 const Route1 = () => (
   <View style={{ flex: 1 }}>
@@ -79,6 +79,13 @@ export default function EditProfile({ navigation }) {
   useEffect(() => {
     dispatch(getAuthUser());
   }, []);
+
+  useEffect(
+    () => () => {
+      dispatch(resetStateEditProfile());
+    },
+    [],
+  );
 
   let imageIndividual = {};
   let imageCorporation = {};
