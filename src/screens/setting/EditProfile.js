@@ -598,7 +598,7 @@ export default function EditProfile({ navigation }) {
               paddingRight="120"
               borderRadius="30"
               backgroundColor={isLoading || !isDisabled ? colors.colorDisabled : colors.yellowColor}
-              title="更新"
+              title="保存"
               onPress={() => onSubmit()}
               disabled={isLoading || !isDisabled}
             />

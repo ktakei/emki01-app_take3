@@ -46,7 +46,7 @@ const initialState = {
     selectInformation: '',
     phoneNumber: '',
     gender: '0',
-    numberJoin: 0,
+    numberJoin: '',
     streetAddress: '',
     companyName: '',
     representativeName: '',

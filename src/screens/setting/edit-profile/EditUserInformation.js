@@ -717,10 +717,10 @@ function EditUserInformation () {
               style={stylesSelect}
               value={dataStepOne.numberJoin}
               onValueChange={(value) => {
-                dispatch(disableButtonEditAction(true));
                 dispatch(editDataStepOneAction({
                   numberJoin: value,
-                }, 'numberJoin'));
+                }, 'numberJoin'))
+                // disableButtonEditAction(true)
               }}
               useNativeAndroidPickerStyle={false}
               textInputProps={{
