@@ -279,7 +279,7 @@ const isInvalidOther = (text) => {
 
 const isInvalidPrProduct = (text) => {
   let error = '';
-  if (!maxLength(text)) {
+  if (text && text.length > 255) {
     error = '販売商品が255文字以下で入力してください。';
   }
 
