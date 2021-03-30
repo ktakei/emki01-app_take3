@@ -720,7 +720,7 @@ function EditUserInformation () {
                 dispatch(editDataStepOneAction({
                   numberJoin: value,
                 }, 'numberJoin'))
-                // disableButtonEditAction(true)
+                dispatch(disableButtonEditAction(true))
               }}
               useNativeAndroidPickerStyle={false}
               textInputProps={{

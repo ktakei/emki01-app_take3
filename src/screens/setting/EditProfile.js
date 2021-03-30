@@ -598,10 +598,10 @@ export default function EditProfile({ navigation }) {
               paddingLeft="120"
               paddingRight="120"
               borderRadius="30"
-              backgroundColor={isLoading || !isDisabled ? colors.colorDisabled : colors.yellowColor}
+              backgroundColor={!isDisabled ? colors.colorDisabled : colors.yellowColor}
               title={i18n.t('setting.save')}
               onPress={() => onSubmit()}
-              disabled={isLoading || !isDisabled}
+              disabled={!isDisabled}
             />
           </View>
         </View>
