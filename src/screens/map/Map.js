@@ -73,7 +73,7 @@ export default function Map({navigation}) {
         />
       </View>
       <View style={styles.mapContainer}>
-        {events?.map && latitude && longitude && (
+        {latitude && longitude && (
           <MapView
             style={styles.mapStyle}
             region={{
@@ -89,7 +89,7 @@ export default function Map({navigation}) {
               coordinate={{latitude, longitude}}
               pinColor={colors.darkYellow}
             />
-            {events.map((item, index) => (
+            {events && events.length > 0 && events.map((item, index) => (
               <Marker
                 key={item.id.toString()}
                 zIndex={events.length - index + 1}
