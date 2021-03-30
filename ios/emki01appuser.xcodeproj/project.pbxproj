@@ -613,7 +613,7 @@
 				CODE_SIGN_ENTITLEMENTS = "emki01appuser/出店場.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 17;
 				DEAD_CODE_STRIPPING = NO;
 				DEVELOPMENT_TEAM = 82G2JW4UD7;
 				HEADER_SEARCH_PATHS = (
@@ -647,7 +647,7 @@
 				CODE_SIGN_ENTITLEMENTS = "emki01appuser/出店場.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 17;
 				DEVELOPMENT_TEAM = 82G2JW4UD7;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",

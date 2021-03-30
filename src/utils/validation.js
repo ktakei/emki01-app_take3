@@ -355,7 +355,7 @@ const isInvalidImageEdit = (images, typeUser) => {
     attachment_id_back: '身分証明書（裏） を選択してください。',
     attachment_seal_certificate: '印鑑証明証を選択してください。',
     attachment_registry: '登記簿 を選択してください。',
-    attachment_insurance: 'PL保険を選択してください を選択してください。'
+    attachment_insurance: 'PL保険を選択してください。'
   };
   let count = {
     [ATTACHMENT.VEHICLE]: 0,

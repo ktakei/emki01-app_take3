@@ -51,7 +51,7 @@ function EditActivityField () {
           zip_code: address.zip_code,
           district: address.district,
           images: {
-            [address.media[0].id]: address.images[0],
+            [address?.media[0]?.id]: address?.images[0],
           },
         }
       }
@@ -97,7 +97,7 @@ function EditActivityField () {
       const copyAddresses = Object.values(addresses);
       const editingAddress = copyAddresses[imageIndex];
       editingAddress.images = {
-        [response.data.id]: response.url,
+        [response?.data?.id]: response?.url,
       }
       setAddresses(copyAddresses);
       dispatch(editDataStepThreeAction(copyAddresses));
