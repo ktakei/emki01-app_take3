@@ -203,6 +203,14 @@ function HomePage ({navigation}) {
           <TouchableOpacity
             style={stylesItem.menuItem}
             onPress={() => {
+              navigation.navigate("ListRankingEvent");
+            }}
+          >
+            <Text>{i18n.t("home.ranking")}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={stylesItem.menuItem}
+            onPress={() => {
               navigation.navigate("BookingEvents");
             }}
           >
