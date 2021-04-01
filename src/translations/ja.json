@@ -323,7 +323,8 @@
     "pleaseEnter": "入力してください",
     "resetConditions": "条件をリセット",
     "searchByThisCondition": "この条件で検索",
-    "pleaseSelectADateAndTime": "日時を選択してください"
+    "pleaseSelectADateAndTime": "日時を選択してください",
+    "inSession": "開催中"
   },
   "chat": {
     "channelCreated": "会話が始まる",
