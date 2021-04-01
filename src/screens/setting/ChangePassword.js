@@ -6,11 +6,13 @@ import InputText from '../../components/TextInput';
 import ButtonComponent from '../../components/ButtonComponent';
 import Validator from '../../utils/validation';
 import { changePassword } from '../../repositories/remote/service/editProfile';
+import LoadingComponent from '../../components/LoadingComponent';
 
 export default function ChangePassword({navigation}) {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [newPasswordConfirmation, setNewPasswordConfirmation] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
   let onSubmitting = false;
 
@@ -20,6 +22,7 @@ export default function ChangePassword({navigation}) {
       setNewPassword('');
       setNewPasswordConfirmation('');
       setValidationErrors({});
+      setIsLoading(false);
     },
     [],
   );
@@ -59,13 +62,14 @@ export default function ChangePassword({navigation}) {
     }
     onSubmitting = true;
     if (!isInvalid()) {
+      setIsLoading(true);
       const data = {
         current_password: currentPassword,
         new_password: newPassword,
         new_password_confirmation: newPasswordConfirmation,
       };
       const response = await changePassword(data);
-      console.log(response, 'response')
+      setIsLoading(false);
       if(response.status === 200) {
         Alert.alert('', 'パスワードが変更しました！', [
           { text: "OK", onPress: () => navigation.navigate('Setting') }
@@ -81,6 +85,7 @@ export default function ChangePassword({navigation}) {
 
   return (
     <ScrollView style={{ backgroundColor: colors.lightYellow }}>
+      <LoadingComponent loading={isLoading} />
       <View style={styles.inputContainer}>
         <View style={styles.row}>
           <Text style={styles.textEmail}>
