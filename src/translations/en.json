@@ -281,7 +281,13 @@
       "confirmDelete": "Do you want remove favourite event?",
       "deleteSuccess": "Delete success!"
     },
-    "editProfile": "Edit Profile"
+    "editProfile": "Edit Profile",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "reenterPassword": "Reenter password",
+    "pleaseEnterThePasswordInEnglishCharactersFrom8To15Characters": "Please enter the password in English characters from 8 to 15 characters.",
+    "change": "change"
   },
   "searchEvent": {
     "eventSearch": "Event search",
