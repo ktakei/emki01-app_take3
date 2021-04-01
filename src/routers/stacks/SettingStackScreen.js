@@ -11,6 +11,7 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 import Notice from '../../screens/setting/notice/Notice';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
 import EditProfile from '../../screens/setting/EditProfile';
+import ChangePassword from '../../screens/setting/ChangePassword';
 
 const Stack = createStackNavigator();
 
@@ -22,6 +23,7 @@ const tabHiddenRoutes = [
   "Notice",
   "NoticeDetail",
   "EditProfile",
+  "ChangePassword",
 ];
 
 function SettingStackScreen({navigation, route}) {
@@ -103,6 +105,15 @@ function SettingStackScreen({navigation, route}) {
         }}
         name="EditProfile"
         component={EditProfile}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('setting.changePassword'),
+          headerBackTitleVisible: false,
+        }}
+        name="ChangePassword"
+        component={ChangePassword}
       />
     </Stack.Navigator>
   );

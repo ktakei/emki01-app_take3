@@ -290,7 +290,13 @@
       "deleteSuccess": "イベントが削除しました！"
     },
     "editProfile": "プロファイル変更",
-    "save": "保存"
+    "save": "保存",
+    "changePassword": "パスワード変更",
+    "currentPassword": "現在のパスワード",
+    "newPassword": "新しいパスワード",
+    "reenterPassword": "パスワード再入力",
+    "pleaseEnterThePasswordInEnglishCharactersFrom8To15Characters": "パスワードは８文字以上15文字以下、英文字で入力してください。",
+    "change": "変更"
   },
   "searchEvent": {
     "eventSearch": "絞り込み検索",

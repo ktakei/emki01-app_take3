@@ -128,6 +128,10 @@ export default function Setting({navigation}) {
             </View>
           )}
         />
+        <SettingItem
+          title={i18n.t('setting.changePassword')}
+          onPress={async () => navigation.navigate('ChangePassword')}
+        />
         <View style={{marginBottom: 20}}>
           {topSettingData.map(item => (
             <SettingItem
