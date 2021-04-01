@@ -31,6 +31,8 @@ const checkout = data => post(`${urls.EVENTS}/checkout`, data, {"Content-Type": 
 
 const registerSales = params => post(`${urls.EVENTS}/register-sales`, params, {"Content-Type": 'application/json'});
 
+const listRankingEvent = params => get(`${urls.EVENTS}-rankings`, params, {"Content-Type": 'application/json'});
+
 export {
   getList,
   addFavourite,
@@ -47,4 +49,5 @@ export {
   checkout,
   registerSales,
   seenEvents,
+  listRankingEvent,
 };

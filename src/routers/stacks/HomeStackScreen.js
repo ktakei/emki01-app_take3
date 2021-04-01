@@ -7,6 +7,7 @@ import DetailEvent from '../../screens/home/event/DetailEvent';
 import SearchEvent from '../../screens/home/event/SearchEvent';
 import { headerOptions } from '../../styles/common';
 import BookingEvents from '../../screens/home/BookingEvents';
+import ListRankingEvent from '../../screens/home/ListRankingEvent';
 import NoticeEvent from '../../screens/home/notice-event/NoticeEvent';
 import FavouriteEvents from '../../screens/home/event/FavouriteEvents';
 import NoticeDetail from '../../screens/setting/notice/NoticeDetail';
@@ -34,6 +35,7 @@ const tabHiddenRoutes = [
   "CancelEvent",
   "ListSeenEvents",
   "DataSearchEvent",
+  "ListRankingEvent",
 ];
 
 function HomeStackScreen({ route, navigation }) {
@@ -170,6 +172,15 @@ function HomeStackScreen({ route, navigation }) {
         }}
         name="CancelEvent"
         component={CancelEvent}
+      />
+      <Stack.Screen
+        options={{
+          ...headerOptions,
+          title: i18n.t('home.popularEventRanking'),
+          headerBackTitleVisible: false,
+        }}
+        name="ListRankingEvent"
+        component={ListRankingEvent}
       />
     </Stack.Navigator>
   );

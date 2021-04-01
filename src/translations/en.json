@@ -233,7 +233,9 @@
     "newArrival": "New arrival",
     "eventSearchResults": "Event search results",
     "listCheckinCheckout": "List check in check out",
-    "cancelEvent": "Cancel event"
+    "cancelEvent": "Cancel event",
+    "ranking": "Ranking",
+    "popularEventRanking": "Popular event ranking"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "I deleted this account and it is no longer available.",

@@ -241,7 +241,9 @@
     "newArrival": "新着",
     "eventSearchResults": "イベント検索結果",
     "listCheckinCheckout": "参加予定",
-    "cancelEvent": "キャンセル済み"
+    "cancelEvent": "キャンセル済み",
+    "ranking": "ランキング",
+    "popularEventRanking": "人気イベントランキング"
   },
   "copyRight": "Copyright © 2020 E-works All rights reserved.",
   "accountIsDelete": "このアカウントを削除したため、利用できなくなりました。",
