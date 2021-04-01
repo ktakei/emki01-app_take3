@@ -400,6 +400,42 @@ const isInvalidImageEdit = (images, typeUser) => {
   return errors;
 };
 
+const isInvalidCurrentPassword = pass => {
+  let error = '';
+
+  if (!required(pass)) {
+    error = '現在のパスワードを入力してください。';
+  } else if (!password(pass)) {
+    error = '8文字以上15文字以下で入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidNewPassword = pass => {
+  let error = '';
+
+  if (!required(pass)) {
+    error = 'パスワードを入力してください。';
+  } else if (!password(pass)) {
+    error = '正しいパスワードの形式で入力してください。';
+  }
+
+  return error;
+};
+
+const isInvalidNewPasswordConfirmation = (pass, passConfirm) => {
+  let error = '';
+
+  if (!required(passConfirm)) {
+    error = 'パスワードを入力してください。';
+  } else if (pass !== passConfirm) {
+    error = 'パスワードが一致しません。';
+  }
+
+  return error;
+};
+
 const Validator = {
   isInvalidImageEdit,
   isInvalidZipCode,
@@ -437,6 +473,9 @@ const Validator = {
   isInvalidPrProduct,
   isInvalidPrProductName,
   isInvalidTotalSales,
+  isInvalidCurrentPassword,
+  isInvalidNewPassword,
+  isInvalidNewPasswordConfirmation,
 };
 
 export default Validator;

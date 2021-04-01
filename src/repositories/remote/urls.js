@@ -22,6 +22,7 @@ const urls = {
   DOMAIN_IMG: `${configs.HOST}/storage/images`,
   ME: `${API_URL}/auth/user`,
   EDIT_USER: `${API_URL}/users`,
+  CHANGE_PASSWORD: `${API_URL}/auth/change-password`,
 };
 
 export default urls;
