@@ -42,7 +42,7 @@ export default function Event ({event, navigation, canRemove, hideIcon, onTapHea
             <View style={styles.tagContainer}>
               <IconTagEvent />
             </View>
-            <Text style={styles.tagText}>{i18n.t("searchEvent.reserved")}</Text>
+            <Text style={styles.tagText}>{i18n.t("searchEvent.inSession")}</Text>
           </>
         )}
         <Card.Cover source={event.images.length > 0 ? {uri: event.images[0]} : DefaultEvent} style={{height: Dimensions.get('window').width * 0.32}} />
