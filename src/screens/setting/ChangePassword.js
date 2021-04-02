@@ -99,7 +99,7 @@ export default function ChangePassword({navigation}) {
           onChangeText={(text) => setCurrentPassword(text.replace(/\s/g, ''))}
           returnKeyType="done"
           autoCapitalize="none"
-          placeholder="例：12345667@8900.com"
+          placeholder="例：1234567890"
           placeholderTextColor={colors.placeholderColor}
           value={currentPassword}
           keyboardType="email-address"
