@@ -371,9 +371,9 @@ const onSubmit = async () => {
         selectVehicleInspection.forEach(item => {
           if (item.image) {
             dataLicensePlates[item.image.id] = {
-              "license_plate": item.license_plate,
-              "id_image_extra": item.image_extra?.id ? item.image_extra.id.toString() : '',
-              "license_plate_extra": item.license_plate_extra
+              "license_plate": item.license_plate ? item.license_plate : null,
+              "id_image_extra": item.image_extra?.id ? item.image_extra.id.toString() : null,
+              "license_plate_extra": item.license_plate_extra ? item.license_plate_extra : null
             }
           }
         })
