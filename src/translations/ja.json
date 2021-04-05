@@ -209,7 +209,11 @@
     "othersUpTo3PhotosCanBeUploaded": "その他（キッチンカー写真）",
     "bodyNumber": "車体のナンバー（ナンバープレート番号）",
     "otherRequiredDocuments": "その他必要書類",
-    "profileImage": "プロフィール用画像"
+    "profileImage": "プロフィール用画像",
+    "attachmentOfMainVehicleVerification": "本体車両車検証の添付",
+    "attachmentOfTowingVehicleVerification": "牽引車両車検証の添付",
+    "ifYouAlsoHaveATowingVehicle": "牽引車両もお持ちの方は",
+    "pleaseRegisterHereAsWell": "こちらも登録してください"
   },
   "pickerImageOptions": {
     "title": "写真を選択",

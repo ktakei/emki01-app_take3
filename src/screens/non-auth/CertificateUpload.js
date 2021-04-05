@@ -30,10 +30,11 @@ import delay from '../../utils/delay';
 import InputText from '../../components/TextInput';
 import IconImage from '../../../assets/images/icons/iconImage';
 import IconTakePhotoBig from '../../../assets/images/icons/iconTakePhotoBig';
+import IconTakePhotoSquare from '../../../assets/images/icons/iconTakePhotoSquare';
 
 const authService = require('../../repositories/remote/service/authService');
 
-const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage}) => (
+const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, footerSelect, noRequired, errorMessage, squarePhoto, isVehicleExtra}) => (
   <View style={{ flex: 1, backgroundColor: colors.white, borderWidth: errorMessage ? 1 : 0, borderColor: colors.borderColorBottom }}>
     <View
       style={[styles.selectItemContainer, {
@@ -46,12 +47,12 @@ const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, f
         <View style={styles.wrapperItem}>
           <TouchableOpacity activeOpacity={0.8} onPress={onPress}>
             <Image
-              style={[styles.imageStyle, footerSelect && styles.imageFooterStyle]}
+              style={[styles.imageStyle, footerSelect && styles.imageFooterStyle, squarePhoto && styles.imageSquareStyle]}
               source={{uri: imgUri}}
             />
           </TouchableOpacity>
           <Icon
-            style={[styles.iconDelete, footerSelect && {left: 50}]}
+            style={[styles.iconDelete, footerSelect && {left: 50}, squarePhoto && {left: 72}]}
             name="times"
             size={20}
             color={colors.colorDisabled}
@@ -60,12 +61,25 @@ const SelectImageComponent = ({title, des, onPress, imgUri, handleRemoveImage, f
         </View>
       ) : (
         <TouchableOpacity style={{ paddingRight: 10 }} onPress={onPress}>
-          {footerSelect ? <IconTakePhotoBig /> : <IconImage />}
+          {footerSelect ?
+            <IconTakePhotoBig />
+            :
+            <>
+              {squarePhoto ? <IconTakePhotoSquare /> : <IconImage />}
+            </>
+          }
         </TouchableOpacity>
       )}
       <View style={{ justifyContent: 'center' }}>
         <Text>{ title }{ !noRequired && <Text style={{ color: colors.red }}> *</Text> }</Text>
-        { !footerSelect && <Text style={styles.textDes}>{ des }</Text> }
+        { !isVehicleExtra && !footerSelect && <Text style={styles.textDes}>{ des }</Text> }
+        { isVehicleExtra
+          &&
+          <>
+            <Text style={[styles.textDes, {color: colors.danger}]}>{i18n.t('certificateUpload.ifYouAlsoHaveATowingVehicle')}</Text>
+            <Text style={[styles.textDes, {color: colors.danger}]}>{i18n.t('certificateUpload.pleaseRegisterHereAsWell')}</Text>
+          </>
+        }
       </View>
     </View>
     {errorMessage ? (
@@ -91,7 +105,7 @@ function CertificateUpload({ route }){
 
   const [attachmentCertificate, setAttachmentCertificate] = useState([]);
   const [selectRegister, setSelectRegister] = useState([]);
-  const [selectVehicleInspection, setSelectVehicleInspection] = useState([]);
+  const [selectVehicleInspection, setSelectVehicleInspection] = useState([[]]);
   const [chooseFoodHygieneOfficer, setChooseFoodHygieneOfficer] = useState([]);
   const [selectPLInsurance, setSelectPLInsurance] = useState([]);
 
@@ -106,36 +120,27 @@ function CertificateUpload({ route }){
 
   const [canNext, setCanNext] = useState(false);
 
-  const [valueInput, setAValueInput] = useState(false);
-  const [vehicle, setVehicle] = useState([]);
-  const [bodyNumber, setBodyNumber] = useState([]);
-
   const [individual] = useState(route.params.selectIndividual);
   const [positionImage, setPositionImage] = useState({});
 
   useEffect(() => {
-    if (bodyNumber.length > 0) {
-      // eslint-disable-next-line array-callback-return
-      bodyNumber.map((value) => {
-        if (value !== '') {
-          setAValueInput(true);
-        } else {
-          setAValueInput(false);
-        }
-      })
-    }
-  }, [bodyNumber, valueInput]);
-
-  useEffect(() => {
     if (((selectADriverTable !== '' && selectADriverBack !== '' && selectAnotherEtc.length > 0)
       || (attachmentCertificate.length > 0 && selectRegister.length > 0))
-      && selectVehicleInspection.length > 0
+      && selectVehicleInspection.length > 1
       && chooseFoodHygieneOfficer.length > 0
       && faceOwnerOrSeller.length > 0
       && carPhoto.length > 0
-      && valueInput
     ) {
       setCanNext(true);
+      selectVehicleInspection.forEach((item, index) => {
+        if (
+          (!item.image || !item.license_plate || (item.image_extra && !item.license_plate_extra) || (!item.image_extra && item.license_plate_extra))
+          && !(index === selectVehicleInspection.length - 1 && !item.image && !item.license_plate && !item.image_extra && !item.license_plate_extra)
+        ) {
+          setCanNext(false);
+          return true;
+        }
+      })
     } else {
       setCanNext(false);
     }
@@ -151,8 +156,6 @@ function CertificateUpload({ route }){
     carPhoto,
     selectPLInsurance,
     Others,
-    bodyNumber,
-    valueInput,
   ]);
 
   const imageResponse = async (response, resolve, reject) => {
@@ -232,19 +235,28 @@ const selectVehicleInspectionPicker =  async type => {
 
   if (positionImage.imageId && data) {
     const imageData = [...selectVehicleInspection];
-    const dataIndex = selectVehicleInspection.findIndex(item => item.id === positionImage.imageId);
-    imageData[dataIndex] = data;
+    const dataIndex = selectVehicleInspection.findIndex(item => item.image.id === positionImage.imageId);
+    imageData[dataIndex].image = data;
     setSelectVehicleInspection(imageData);
-
   } else {
-    setSelectVehicleInspection(selectVehicleInspection.concat(data));
-    const newBodyNumber = [...bodyNumber];
-    newBodyNumber.push('')
-    setBodyNumber(newBodyNumber)
-    const newVehicle = [...vehicle];
-    newVehicle.push("0")
-    setVehicle(newVehicle)
+    let newSelectVehicleInspection = [...selectVehicleInspection];
+    newSelectVehicleInspection[selectVehicleInspection.length - 1].image = data;
+    setSelectVehicleInspection(newSelectVehicleInspection.concat([[]]));
+  }
+}
 
+const selectVehicleInspectionExtraPicker = async type => {
+  const data = await pickerImage(type);
+
+  if (positionImage.imageId && data) {
+    const imageData = [...selectVehicleInspection];
+    const dataIndex = selectVehicleInspection.findIndex(item => item.image_extra.id === positionImage.imageId);
+    imageData[dataIndex].image_extra = data;
+    setSelectVehicleInspection(imageData);
+  } else {
+    let newSelectVehicleInspection = [...selectVehicleInspection];
+    newSelectVehicleInspection[positionImage.index].image_extra = data;
+    setSelectVehicleInspection(newSelectVehicleInspection);
   }
 }
 
@@ -355,13 +367,22 @@ const onSubmit = async () => {
         await delay(1000);
         dispatch(updateImageData(dataImage));
         userData.images = dataImage;
-        userData.info.license_plates = bodyNumber;
-        userData.info.type_car = vehicle;
+        let dataLicensePlates = {};
+        selectVehicleInspection.forEach(item => {
+          if (item.image) {
+            dataLicensePlates[item.image.id] = {
+              "license_plate": item.license_plate ? item.license_plate : null,
+              "id_image_extra": item.image_extra?.id ? item.image_extra.id.toString() : null,
+              "license_plate_extra": item.license_plate_extra ? item.license_plate_extra : null
+            }
+          }
+        })
+        userData.info.license_plates = dataLicensePlates;
         dispatch(asyncRegisterUserAction(userData))
         await dispatch(registerUserLoadingAction(false));
       }
     }],
-    { cancelable: false }
+  { cancelable: false }
   )
 }
 
@@ -595,142 +616,119 @@ const onSubmit = async () => {
                   <TextWrapper color={colors.red}>*</TextWrapper>
                 </TextWrapper>
               </View>
-
-              {selectVehicleInspection.map((image, index) => (
+              {selectVehicleInspection.length < 5 && selectVehicleInspection.map((item, index) => (
                 <>
-                  <View style={[styles.wrapperItem, {paddingRight: 0, marginTop: 0}]}>
-                    <SelectImageComponent
-                      title={i18n.t('certificateUpload.attachmentVehicleVerification')}
-                      des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                      onPress={async () => {
-                        await setPositionImage({
-                          position: 'attachment_vehicle',
-                          imageId: image.id,
-                        });
-                        pickerRef.current.show();
-                      }}
-                      imgUri={image.uri}
-                      handleRemoveImage={() => {
-                        setSelectVehicleInspection(selectVehicleInspection.filter(item => item.id !== image.id));
-                        const data = {...dataImage};
-                        delete data[image.id];
-                        bodyNumber.splice(index, 1);
-                        vehicle.splice(index, 1);
-                        setVehicle([...vehicle]);
-                        setBodyNumber([...bodyNumber]);
-                        setDataImage(data);
-                      }}
-                    />
+                  <SelectImageComponent
+                    title={i18n.t('certificateUpload.attachmentOfMainVehicleVerification')}
+                    des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                    onPress={async () => {
+                      await setPositionImage({
+                        position: 'attachment_vehicle',
+                        imageId: item.image?.id ? item.image.id : null,
+                      });
+                      pickerRef.current.show();
+                    }}
+                    imgUri={item.image?.uri && item.image.uri}
+                    squarePhoto
+                    handleRemoveImage={() => {
+                      const imageData = {...dataImage};
+                      delete imageData[item.image.id];
+                      if (item.image_extra) {
+                        delete imageData[item.image_extra.id];
+                      }
+                      setDataImage(imageData);
+                      setSelectVehicleInspection(selectVehicleInspection.filter(data => !data.image || data.image.id !== item.image.id));
+                    }}
+                  />
+
+                  <View style={styles.viewItem}>
+                    <View style={styles.col_2_start}>
+                      <Text style={styles.textTitle}>
+                        {i18n.t('registerUserInformation.bodyVehicle')}
+                      </Text>
+                      <Text style={styles.iconStart}>*</Text>
+                    </View>
+
+                    <View style={styles.viewInput}>
+                      <InputText
+                        style={styles.stylesInput}
+                        placeholder={i18n.t("searchEvent.pleaseEnter")}
+                        placeholderTextColor={colors.placeholderDate}
+                        autoCapitalize="none"
+                        value={item.license_plate ? item.license_plate : ''}
+                        onChangeText={text => {
+                          let data = [...selectVehicleInspection];
+                          data[index].license_plate = text;
+                          setSelectVehicleInspection(data);
+                        }}
+                        // error={validationErrorsIndividual.name}
+                        removeText={() => {
+                          let data = [...selectVehicleInspection];
+                          data[index].license_plate = '';
+                          setSelectVehicleInspection(data);
+                        }}
+                        textAlign='right'
+                      />
+                    </View>
                   </View>
 
-                  <View style={styles.col_2}>
-                    <TouchableOpacity
-                      style={[styles.viewRadio]}
-                      onPress={() => {
-                        const newVehicle = [...vehicle];
-                        newVehicle[index] = '0'
-                        setVehicle(newVehicle);
-                        const newBodyNumber = [...bodyNumber];
-                        newBodyNumber[index] = '';
-                        setBodyNumber(newBodyNumber);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[styles.radioForm, {
-                          borderColor: colors.black
-                        }]}
-                      >
-                        {vehicle[index] === '0' ? ( <View style={styles.checked} /> ) : null}
-                      </View>
-                      <Text style={{color: colors.black}}>
-                        {i18n.t('registerUserInformation.bodyVehicle')}
-                        <TextWrapper color={colors.red}> *</TextWrapper>
-                      </Text>
-                      <View style={styles.viewInput}>
-                        <InputText
-                          style={styles.stylesInput}
-                          placeholder={i18n.t("searchEvent.pleaseEnter")}
-                          placeholderTextColor={colors.placeholderDate}
-                          autoCapitalize="none"
-                          value={vehicle[index] === '0' ? bodyNumber[index]: ''}
-                          onChangeText={text => {
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = text
-                            setBodyNumber(newBodyNumber)
-                          }}
-                          disabled={vehicle[index] === '0'}
-                          removeText={() => {
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = '';
-                            setBodyNumber(newBodyNumber);
-                          }}
-                          textAlign='right'
-                        />
-                      </View>
-                    </TouchableOpacity>
+                  <SelectImageComponent
+                    title={i18n.t('certificateUpload.attachmentOfTowingVehicleVerification')}
+                    // des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                    onPress={async () => {
+                      await setPositionImage({
+                        position: 'attachment_vehicle_extra',
+                        imageId: item.image_extra?.id ? item.image_extra.id : null,
+                        index,
+                      });
+                      pickerRef.current.show();
+                    }}
+                    squarePhoto
+                    isVehicleExtra
+                    imgUri={item.image_extra?.uri && item.image_extra.uri}
+                    handleRemoveImage={() => {
+                      const imageData = {...dataImage};
+                      delete imageData[item.image_extra.id];
+                      setDataImage(imageData);
 
-                    <TouchableOpacity
-                      style={[styles.viewRadio]}
-                      onPress={() => {
-                        const newVehicle = [...vehicle];
-                        newVehicle[index] = '1';
-                        setVehicle(newVehicle);
-                        const newBodyNumber = [...bodyNumber];
-                        newBodyNumber[index] = '';
-                        setBodyNumber(newBodyNumber);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[styles.radioForm, {
-                          borderColor: colors.black
-                        }]}
-                      >
-                        {vehicle[index] === '1' ? ( <View style={styles.checked} /> ) : null}
-                      </View>
-                      <Text style={{color: colors.black}}>
+                      const data = [...selectVehicleInspection];
+                      data[index].image_extra = null;
+                      setSelectVehicleInspection(data);
+                    }}
+                    noRequired
+                  />
+
+                  <View style={styles.viewItem}>
+                    <View style={styles.col_2_start}>
+                      <Text style={styles.textTitle}>
                         {i18n.t('registerUserInformation.towingVehicle')}
-                        <TextWrapper color={colors.red}> *</TextWrapper>
                       </Text>
-                      <View style={styles.viewInput}>
-                        <InputText
-                          style={styles.stylesInput}
-                          placeholder={i18n.t("searchEvent.pleaseEnter")}
-                          placeholderTextColor={colors.placeholderDate}
-                          autoCapitalize="none"
-                          value={vehicle[index] === '1' ? bodyNumber[index]: ''}
-                          onChangeText={text => {
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = text
-                            setBodyNumber(newBodyNumber)
-                          }}
-                          disabled={vehicle[index] === '1'}
-                          removeText={() => {
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = '';
-                            setBodyNumber(newBodyNumber);
-                          }}
-                          textAlign='right'
-                        />
-                      </View>
-                    </TouchableOpacity>
+                    </View>
+
+                    <View style={styles.viewInput}>
+                      <InputText
+                        style={styles.stylesInput}
+                        placeholder={i18n.t("searchEvent.pleaseEnter")}
+                        placeholderTextColor={colors.placeholderDate}
+                        autoCapitalize="none"
+                        value={item.license_plate_extra ? item.license_plate_extra : ''}
+                        onChangeText={text => {
+                          let data = [...selectVehicleInspection];
+                          data[index].license_plate_extra = text;
+                          setSelectVehicleInspection(data);
+                        }}
+                        // error={validationErrorsIndividual.name}
+                        removeText={() => {
+                          let data = [...selectVehicleInspection];
+                          data[index].license_plate_extra = '';
+                          setSelectVehicleInspection(data);
+                        }}
+                        textAlign='right'
+                      />
+                    </View>
                   </View>
                 </>
               ))}
-              {selectVehicleInspection.length < 5 && (
-                <SelectImageComponent
-                  title={i18n.t('certificateUpload.attachmentVehicleVerification')}
-                  des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_vehicle',
-                      imageId: null,
-                    });
-                    pickerRef.current.show();
-                  }}
-                />
-              )}
 
               {/* 4 */}
 
@@ -961,6 +959,9 @@ const onSubmit = async () => {
             }
             if (positionImage.position === 'attachment_vehicle') {
               selectVehicleInspectionPicker(index);
+            }
+            if (positionImage.position === 'attachment_vehicle_extra') {
+              selectVehicleInspectionExtraPicker(index);
             }
             if (positionImage.position === 'attachment_food_hygiene') {
               chooseFoodHygieneOfficerPicker(index);
