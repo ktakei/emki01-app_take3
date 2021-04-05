@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   },
   viewInput: {
     flex: 3,
-    paddingHorizontal: 10,
+    // paddingHorizontal: 10,
     paddingBottom: 5,
     marginTop: -5,
   },
@@ -161,6 +161,34 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     marginBottom: 4,
   },
+  viewItem: {
+    flexDirection: 'row',
+    height: 'auto',
+    backgroundColor: colors.white,
+    justifyContent: 'space-between',
+    borderBottomWidth: 0.5,
+    borderColor: colors.borderColorBottom,
+  },
+  col_2_start: {
+    flex: 2,
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  textTitle: {
+    paddingLeft: 10,
+    fontSize: 13,
+    color: colors.darkGrey,
+  },
+  iconStart: {
+    fontWeight: 'bold',
+    fontSize: 14,
+    color: colors.red,
+  },
+  imageSquareStyle: {
+    width: 80,
+    height: 80,
+  }
 });
 
 export default styles;
