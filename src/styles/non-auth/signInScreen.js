@@ -23,7 +23,7 @@ const signInScreen = StyleSheet.create({
     width: Platform.OS === 'ios' ? 180 : 200,
     height: Platform.OS === 'ios' ? 180 : 200,
     marginVertical: 10,
-    borderRadius:  Platform.OS === 'ios' ? 5 : 50,
+    borderRadius:  Platform.OS === 'ios' ? 5 : 200,
     marginTop: 40,
     alignSelf: 'center',
   },
