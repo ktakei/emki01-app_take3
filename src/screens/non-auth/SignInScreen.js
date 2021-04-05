@@ -6,6 +6,7 @@ import {
   StatusBar,
   TouchableOpacity,
   Keyboard,
+  Platform,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scrollview';
@@ -20,6 +21,9 @@ import Validator from '../../utils/validation';
 import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
 import { navigate } from '../../store/actions/navigationActions';
+
+const logoIos = require('../../../assets/images/logo.png');
+const logoAndroid = require('../../../assets/images/logo-android.png');
 
 const SignInScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -90,7 +94,7 @@ const SignInScreen = ({ navigation }) => {
         <View style={signInScreen.col_1}>
           <Image
             style={signInScreen.logoImage}
-            source={require('../../../assets/images/logo.png')}
+            source={Platform.OS === 'ios' ? logoIos : logoAndroid}
             resizeMode="contain"
           />
 

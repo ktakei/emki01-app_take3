@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import colors from '../colors';
 
 const signInScreen = StyleSheet.create({
@@ -20,10 +20,10 @@ const signInScreen = StyleSheet.create({
   },
 
   logoImage: {
-    width: 180,
-    height: 180,
+    width: Platform.OS === 'ios' ? 180 : 200,
+    height: Platform.OS === 'ios' ? 180 : 200,
     marginVertical: 10,
-    borderRadius: 5,
+    borderRadius:  Platform.OS === 'ios' ? 5 : 50,
     marginTop: 40,
     alignSelf: 'center',
   },
