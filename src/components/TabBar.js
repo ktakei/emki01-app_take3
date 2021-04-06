@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity, Text, View } from 'react-native';
 import { colors } from '../styles';
 
-export default function TabBar({routes, setIndex, currentIndex}) {
+export default function TabBar({routes, setIndex, currentIndex, activeTabOneError, activeTabTwoError, activeTabThreeError}) {
   return (
     <View style={styles.container}>
       {routes.map((button, i) => (
@@ -11,7 +11,10 @@ export default function TabBar({routes, setIndex, currentIndex}) {
           onPress={() => setIndex(i)}
           activeOpacity={0.8}
         >
-          <Text style={i === currentIndex ? {color: colors.white} : {color: colors.labelColorGrey}}>{button.title}</Text>
+          {currentIndex === 0  && <Text style={i === currentIndex ? {color: !activeTabOneError ? colors.white : 'red'} : {color: colors.labelColorGrey}}>{button.title}</Text>}
+          {currentIndex === 1  && <Text style={i === currentIndex ? {color: colors.white} : {color: colors.labelColorGrey}}>{button.title}</Text>}
+          {currentIndex === 2 && <Text style={i === currentIndex ? {color: !activeTabTwoError ? colors.white : 'red'} : {color: colors.labelColorGrey}}>{button.title}</Text>}
+          {currentIndex === 3 && <Text style={i === currentIndex ? {color: !activeTabThreeError ? colors.white : 'red'} : {color: colors.labelColorGrey}}>{button.title}</Text>}
         </TouchableOpacity>
       ))}
     </View>
