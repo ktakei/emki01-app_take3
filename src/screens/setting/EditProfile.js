@@ -67,6 +67,21 @@ export default function EditProfile({ navigation }) {
     setmessageErrorInputLicensePlates,
   ] = React.useState(false);
 
+  const [
+    activeTabOneError,
+    setcAtiveTabOneError,
+  ] = React.useState(false);
+
+  const [
+    activeTabTwoError,
+    setcAtiveTabTwoError,
+  ] = React.useState(false);
+
+  const [
+    activeTabThreeError,
+    setcAtiveTabThreeError,
+  ] = React.useState(false);
+
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -172,6 +187,9 @@ export default function EditProfile({ navigation }) {
         ...objectImageError,
         images: { ...imageError },
       }
+      routes[3].title = '証明書*';
+      setcAtiveTabThreeError(true);
+      setIndex(3);
       isError = true;
       Object.entries(images.bodyNumber).map(value => {
         if (value[1] === '') {
@@ -184,6 +202,9 @@ export default function EditProfile({ navigation }) {
             ...objectLicenseError,
             licensePlates: { ...objectMessageError },
           }
+          routes[3].title = '証明書*';
+          setcAtiveTabThreeError(true);
+          setIndex(3);
           isError = true;
         } else {
           objectMessageError = { ...objectMessageError, [value[0]]: '' };
@@ -201,10 +222,13 @@ export default function EditProfile({ navigation }) {
           licensePlates: { ...objectMessageError },
         }
       });
+      routes[3].title = '証明書';
+      setcAtiveTabThreeError(false);
     }
     let arrError = {};
     let objectInfoError = {};
     let objectError = {};
+    let flag = false;
     Object.keys(addresses).map(key => {
       const errorZipCode = validator.isInvalidZipCode(
         addresses[key].zip_code,
@@ -219,6 +243,7 @@ export default function EditProfile({ navigation }) {
         addresses[key].images,
       );
       if (errorZipCode || errorProvince || errorDistrict || errorImages) {
+        flag = true;
         arrError = {
           ...arrError,
           [key]: {
@@ -228,9 +253,17 @@ export default function EditProfile({ navigation }) {
             images: errorImages,
           },
         };
+        setIndex(2);
         isError = true;
       }
     });
+    if (flag) {
+      setcAtiveTabTwoError(flag);
+      routes[2].title = '活動場*';
+    } else {
+      setcAtiveTabTwoError(flag);
+      routes[2].title = '活動場';
+    }
     let errorOtherInput;
 
     // infor
@@ -267,7 +300,13 @@ export default function EditProfile({ navigation }) {
         otherInput: errorOtherInput,
         PRAboutProducts: errorPrProduct
       }
+      setcAtiveTabOneError(true)
+      routes[0].title = '基本情報*';
+      setIndex(0)
       isError = true;
+    } else {
+      setcAtiveTabOneError(false);
+      routes[0].title = '基本情報';
     }
     objectError = {
       ...objectError,
@@ -294,6 +333,9 @@ export default function EditProfile({ navigation }) {
         ...objectImageError,
         images: { ...imageError },
       }
+      routes[3].title = '証明書*';
+      setcAtiveTabThreeError(true);
+      setIndex(3)
       isError = true;
       Object.entries(images.bodyNumber).map(value => {
         if (value[1] === '') {
@@ -306,6 +348,9 @@ export default function EditProfile({ navigation }) {
             ...objectLicenseError,
             licensePlates: { ...objectMessageError },
           }
+          routes[3].title = '証明書*';
+          setcAtiveTabThreeError(true);
+          setIndex(3)
           isError = true;
         } else {
           objectMessageError = { ...objectMessageError, [value[0]]: '' };
@@ -323,10 +368,13 @@ export default function EditProfile({ navigation }) {
           licensePlates: { ...objectMessageError },
         }
       });
+      routes[3].title = '証明書';
+      setcAtiveTabThreeError(false);
     }
     let arrError = {};
     let objectInfoError = {};
     let objectError = {};
+    let flag = false;
     Object.keys(addresses).map(key => {
       const errorZipCode = validator.isInvalidZipCode(
         addresses[key].zip_code,
@@ -341,6 +389,7 @@ export default function EditProfile({ navigation }) {
         addresses[key].images,
       );
       if (errorZipCode || errorProvince || errorDistrict || errorImages) {
+        flag = true;
         arrError = {
           ...arrError,
           [key]: {
@@ -350,9 +399,18 @@ export default function EditProfile({ navigation }) {
             images: errorImages,
           },
         };
+        setIndex(2)
         isError = true;
       }
     });
+    if (flag) {
+      setcAtiveTabTwoError(flag);
+      routes[2].title = '活動場*';
+    } else {
+      setcAtiveTabTwoError(flag);
+      routes[2].title = '活動場';
+    }
+
     let errorOtherInput;
 
     if (dataStepOne.other) {
@@ -414,7 +472,13 @@ export default function EditProfile({ navigation }) {
         PRAboutProducts: isInvalidPrProduct,
         streetAddress: errorStreetAddress,
       }
+      setcAtiveTabOneError(true)
+      routes[0].title = '基本情報*';
+      setIndex(0)
       isError = true;
+    } else {
+      setcAtiveTabOneError(false);
+      routes[0].title = '基本情報';
     }
     objectError = {
       ...objectError,
@@ -448,6 +512,9 @@ export default function EditProfile({ navigation }) {
       }
       onSubmittingCorporation = true;
       if (!invalidCorprate()) {
+        setcAtiveTabThreeError(false);
+        setcAtiveTabTwoError(false);
+        setcAtiveTabOneError(false);
         const dataCorporation = {
           info: {
             type_know: [dataStepOne.sns,
@@ -509,6 +576,9 @@ export default function EditProfile({ navigation }) {
       }
       onSubmittingIndividual = true;
     if (!invalidIndividual()) {
+      setcAtiveTabThreeError(false);
+      setcAtiveTabTwoError(false);
+      setcAtiveTabOneError(false);
       const dataIndividual = {
         name: dataStepOne.name,
         phone: dataStepOne.phoneNumber,
@@ -588,6 +658,9 @@ export default function EditProfile({ navigation }) {
         routes={routes}
         setIndex={setIndex}
         currentIndex={index}
+        activeTabOneError={activeTabOneError}
+        activeTabTwoError={activeTabTwoError}
+        activeTabThreeError={activeTabThreeError}
       />
     </>
   );

@@ -333,5 +333,6 @@
   "TotalSales": "Total sales",
   "messSalesRegistrationComplete" : "Sales registration is complete.",
   "PleaseEnterTotalSales" : "Please enter the total sales.",
-  "registerSales" : "Register sales"
+  "registerSales" : "Register sales",
+  "searchThisArea" : "Search this area"
 }

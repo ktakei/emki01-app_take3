@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   viewInput: {
-    flex: 3,
+    flex: 2,
     // paddingHorizontal: 10,
     paddingBottom: 5,
     marginTop: -5,
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   },
   textTitle: {
     paddingLeft: 10,
-    fontSize: 13,
+    fontSize: 12,
     color: colors.darkGrey,
   },
   iconStart: {
