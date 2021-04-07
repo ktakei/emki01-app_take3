@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, Image, Text } from 'react-native';
+import { StyleSheet, View, Image, Text, TouchableOpacity } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import MapView, { PROVIDER_GOOGLE, Marker, Callout } from 'react-native-maps';
 import GetLocation from 'react-native-get-location';
@@ -15,6 +15,9 @@ export default function Map({navigation}) {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
+
+  const [newLatitudeDelta, setNewLatitudeDelta] = useState(0.0052);
+  const [newLongitudeDelta, setNewLongitudeDelta] = useState(0.0052);
 
   useEffect(() => {
     GetLocation.getCurrentPosition({
@@ -42,6 +45,10 @@ export default function Map({navigation}) {
     } finally {
       await setLoading(false);
     }
+  }
+
+  const searchNewRegion = async () => {
+    await search(latitude, longitude);
   }
 
   return (
@@ -72,6 +79,17 @@ export default function Map({navigation}) {
           }}
         />
       </View>
+      <View style={styles.searchBtnContainer}>
+        <TouchableOpacity
+          style={styles.buttonSearch}
+          activeOpacity={0.8}
+          onPress={searchNewRegion}
+        >
+          <Text style={styles.textRegion}>
+            {i18n.t('searchThisArea')}
+          </Text>
+        </TouchableOpacity>
+      </View>
       <View style={styles.mapContainer}>
         {latitude && longitude && (
           <MapView
@@ -79,11 +97,17 @@ export default function Map({navigation}) {
             region={{
               latitude,
               longitude,
-              latitudeDelta: 0.0052,
-              longitudeDelta: 0.0052,
+              latitudeDelta: newLatitudeDelta,
+              longitudeDelta: newLongitudeDelta,
             }}
             provider={PROVIDER_GOOGLE}
             onPress={() => inputRef.current?.blur()}
+            onRegionChangeComplete={async (region) => {
+              setNewLatitudeDelta(region.latitudeDelta);
+              setNewLongitudeDelta(region.longitudeDelta);
+              setLatitude(region.latitude);
+              setLongitude(region.longitude);
+            }}
           >
             <Marker
               coordinate={{latitude, longitude}}
@@ -127,8 +151,16 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'absolute',
     top: 0,
-    zIndex: 2,
+    zIndex: 3,
     width: '100%'
+  },
+  searchBtnContainer: {
+    padding: 10,
+    flex: 1,
+    position: 'absolute',
+    top: 60,
+    zIndex: 2,
+    alignSelf: 'center',
   },
   mapContainer: {
     flex: 1,
@@ -143,5 +175,17 @@ const styles = StyleSheet.create({
   eventImage: {
     width: 50,
     height: 50,
+  },
+  buttonSearch: {
+    backgroundColor: colors.yellowColor,
+    height: 30,
+    borderRadius: 20,
+    justifyContent: 'center',
+  },
+  textRegion: {
+    paddingHorizontal: 15,
+    color: colors.white,
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 });
