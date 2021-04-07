@@ -22,6 +22,7 @@ const initialState = {
     priceType: 0,
   },
   addresses: [],
+  attachmentVehicle: [],
   images: {
     attachment_id: [],
     attachment_id_front: [],
@@ -34,6 +35,7 @@ const initialState = {
     attachment_face_photo: [],
     attachment_car_photo: [],
     attachment_other_photo: [],
+    attachment_vehicle_extra: [],
     bodyNumber: [],
   },
   dataStepOne: {
@@ -501,6 +503,13 @@ const editProfileReducer = (state = initialState, action) => {
           },
         }
       };
+      if (action.typeData === 'select_vehicle_inspection') {
+        return {
+          ...state,
+          isLoading: false,
+          attachmentVehicle: payload.select_vehicle_inspection
+        }
+      };
       if (action.typeData === 'bodyNumber') {
         return {
           ...state,
@@ -568,6 +577,16 @@ const editProfileReducer = (state = initialState, action) => {
           images: {
             ...images,
             attachment_vehicle: payload.attachment_vehicle,
+          },
+        }
+      };
+      if (action.typeData === 'attachment_vehicle_extra') {
+        return {
+          ...state,
+          isLoading: false,
+          images: {
+            ...images,
+            attachment_vehicle_extra: payload.attachment_vehicle_extra,
           },
         }
       };

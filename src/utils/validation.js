@@ -5,6 +5,7 @@ export const ATTACHMENT = {
   SEAL_CERTIFICATE: 'attachment_seal_certificate',
   REGISTRY: 'attachment_registry',
   VEHICLE: 'attachment_vehicle',
+  VEHICLE_EXTRA: 'attachment_vehicle_extra',
   BUSINESS: 'attachment_business',
   FOOD_HYGIENE: 'attachment_food_hygiene',
   INSURANCE: 'attachment_insurance',
@@ -343,10 +344,9 @@ const isInvalidImagesAddress = images => {
   return error;
 };
 
-const isInvalidImageEdit = (images, typeUser) => {
-  console.log(images, 'images')
+const isInvalidImageEdit = (images, typeUser, attachmentVehicle) => {
   const errors = {
-    attachment_vehicle: '車検証 を選択してください。',
+    // attachment_vehicle: '車検証 を選択してください。',
     attachment_food_hygiene: '食品衛生責任者 を選択してください。',
     attachment_face_photo: 'オーナー様・販売者様の顔写真 を選択してください。',
     attachment_car_photo: '車の写真（キッチンカー写真） を選択してください。',
@@ -397,6 +397,34 @@ const isInvalidImageEdit = (images, typeUser) => {
     });
   }
 
+  let errorVehicle = [];
+  let isErrorVehicle = false;
+
+  attachmentVehicle.forEach((item, index) => {
+    let errorVehicleCurrent = [];
+    if (index === 0 || !(index === attachmentVehicle.length - 1 && !item.image && !item.license_plate && !item.image_extra && !item.license_plate_extra)) {
+      if (!item.image) {
+        errorVehicleCurrent.image = '本体車両車検証を選択してください。';
+        isErrorVehicle = true;
+      }
+      if (!item.license_plate) {
+        errorVehicleCurrent.license_plate = '本体車両ナンバーを入力してください。';
+        isErrorVehicle = true;
+      }
+      if (!item.image_extra && item.license_plate_extra) {
+        errorVehicleCurrent.image_extra = '牽引車両車検証を選択してください。';
+        isErrorVehicle = true;
+      }
+      if (item.image_extra && !item.license_plate_extra) {
+        errorVehicleCurrent.license_plate_extra = '牽引車両ナンバーを入力してください。';
+        isErrorVehicle = true;
+      }
+    }
+    errorVehicle.push(errorVehicleCurrent);
+  });
+  if (isErrorVehicle) {
+    errors['attachment_vehicle'] = errorVehicle;
+  }
   return errors;
 };
 
