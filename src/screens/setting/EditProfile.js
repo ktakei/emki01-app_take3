@@ -58,6 +58,7 @@ export default function EditProfile({ navigation }) {
   const dataStepOne = useSelector((state) => state.editProfileReducer.dataStepOne);
   const dataSteptwo = useSelector((state) => state.editProfileReducer.dataSteptwo);
   const isDisabled = useSelector((state) => state.editProfileReducer.isDisabled);
+  const attachmentVehicle = useSelector((state) => state.editProfileReducer.attachmentVehicle);
 
   let onSubmittingIndividual = false;
   let onSubmittingCorporation = false;
@@ -123,7 +124,8 @@ export default function EditProfile({ navigation }) {
         key[0] === ATTACHMENT.INSURANCE ||
         key[0] === ATTACHMENT.FACE_PHOTO ||
         key[0] === ATTACHMENT.OTHER_PHOTO ||
-        key[0] === ATTACHMENT.CAR_PHOTO
+        key[0] === ATTACHMENT.CAR_PHOTO ||
+        key[0] === ATTACHMENT.VEHICLE_EXTRA
       ) {
        key[1].map((val) => {
           imageCorporation = {
@@ -143,7 +145,8 @@ export default function EditProfile({ navigation }) {
         key[0] === ATTACHMENT.INSURANCE ||
         key[0] === ATTACHMENT.FACE_PHOTO ||
         key[0] === ATTACHMENT.OTHER_PHOTO ||
-        key[0] === ATTACHMENT.CAR_PHOTO
+        key[0] === ATTACHMENT.CAR_PHOTO ||
+        key[0] === ATTACHMENT.VEHICLE_EXTRA
       ) {
         (key[1]).map((val) => {
           imageIndividual = {
@@ -175,7 +178,7 @@ export default function EditProfile({ navigation }) {
     let isError = false;
     let objectImageError = {};
     let objectLicenseError = {};
-    const imageError = validator.isInvalidImageEdit(images, user.info.user_type);
+    const imageError = validator.isInvalidImageEdit(images, user.info.user_type, attachmentVehicle);
     if (
       Object.keys(imageError).length !== 0
       || messageErrorInputLicensePlates
@@ -321,7 +324,7 @@ export default function EditProfile({ navigation }) {
     let isError = false;
     let objectImageError = {};
     let objectLicenseError = {};
-    const imageError = validator.isInvalidImageEdit(images, user.info.user_type);
+    const imageError = validator.isInvalidImageEdit(images, user.info.user_type, attachmentVehicle);
     if (
       Object.keys(imageError).length !== 0
       || messageErrorInputLicensePlates
@@ -490,6 +493,18 @@ export default function EditProfile({ navigation }) {
   }
 
   const onSubmit = async () => {
+    //
+    let dataLicensePlates = {};
+    attachmentVehicle.forEach(item => {
+      if (item.image) {
+        dataLicensePlates[item.image.id] = {
+          "license_plate": item.license_plate ? item.license_plate : null,
+          "id_image_extra": item.image_extra?.id ? item.image_extra.id.toString() : null,
+          "license_plate_extra": item.license_plate_extra ? item.license_plate_extra : null
+        }
+      }
+    })
+
     if (user?.info?.user_type === 1) {
       Keyboard.dismiss();
       if (onSubmittingCorporation) {
@@ -516,8 +531,8 @@ export default function EditProfile({ navigation }) {
             occupation: dataStepOne.currentOccupation,
             pro_product: dataStepOne.PRAboutProducts,
             type_know_other: dataStepOne.other ? dataStepOne.otherInput : '',
-            type_car: [...images.vehicle],
-            license_plates: [...images.bodyNumber],
+            // type_car: [...images.vehicle],
+            license_plates: dataLicensePlates,
             address: dataStepOne.streetAddress,
             representative_phone_number: dataStepOne.representativePhone,
             curator_furigana: dataStepOne.personChargeFrigana,
@@ -584,8 +599,8 @@ export default function EditProfile({ navigation }) {
           birthday: moment(dataStepOne.birthday).format('YYYY-MM-DD'),
           pro_product: dataStepOne.PRAboutProducts,
           type_know_other: dataStepOne.other ? dataStepOne.otherInput : '',
-          type_car: [...images.vehicle],
-          license_plates: [...images.bodyNumber],
+          // type_car: [...images.vehicle],
+          license_plates: dataLicensePlates,
           registration_information: [
             dataSteptwo.restaurantBusiness,
             dataSteptwo.meatBusiness,

@@ -34,6 +34,7 @@ function EditCertificateUpload () {
   const user = useSelector((state) => state.editProfileReducer.user);
   const imageError = useSelector((state) => state.editProfileReducer.errors.images);
   const licensePlates = useSelector((state) => state.editProfileReducer.errors.licensePlates);
+  const images = useSelector((state) => state.editProfileReducer.images);
 
 // user_type0
   const [selectADriverTable, setSelectADriverTable] = useState([]);
@@ -45,8 +46,7 @@ function EditCertificateUpload () {
   const [selectPLInsurance, setSelectPLInsurance] = useState([]);
   const [faceOwnerOrSeller, setFaceOwnerOrSeller] = useState([]);
   const [carPhoto, setCarPhoto] = useState([]);
-  const [vehicle, setVehicle] = useState([]);
-  const [bodyNumber, setBodyNumber] = useState([]);
+
 // user_type1
   const [attachmentCertificate, setAttachmentCertificate] = useState([]);
   const [selectRegister, setSelectRegister] = useState([]);
@@ -54,112 +54,130 @@ function EditCertificateUpload () {
   const [dataImage, setDataImage] = useState({});
   const [positionImage, setPositionImage] = useState({});
   useEffect(() => {
-    if (!isEmpty(user) && !isEmpty(user.images) && !isEmpty(user.images) && user.info.user_type === 0) {
-    setOthers([...user.images.attachment_other_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_other_photo: [...user.images.attachment_other_photo],
-    }, 'attachment_other_photo'));
+    if (!isEmpty(user) && !isEmpty(user.images) && !isEmpty(user.images)) {
+      let dataVehicle = [];
+      user.images.attachment_vehicle.forEach(item => {
+        dataVehicle.push({
+          image: {
+            uri: `${urls.DOMAIN_IMG}/${item.filename}.${item.extension}`,
+            id: item.id
+          },
+          image_extra: item.image_extra ? {
+            uri: `${urls.DOMAIN_IMG}/${item.image_extra.filename}.${item.image_extra.extension}`,
+            id: item.image_extra.id
+          } : null,
+          license_plate: item.license_plate,
+          license_plate_extra: item.license_plate_extra
+        });
+      });
+      dataVehicle.push([]);
 
-    setSelectADriverTable([...user.images.attachment_id_front]);
-    dispatch(editDataStepFourAction({
-      attachment_id_front: [...user.images.attachment_id_front],
-    }, 'attachment_id_front'));
+      setSelectVehicleInspection(dataVehicle);
 
-    setSelectADriverBack([...user.images.attachment_id_back]);
-    dispatch(editDataStepFourAction({
-      attachment_id_back: [...user.images.attachment_id_back],
-    }, 'attachment_id_back'));
+      dispatch(editDataStepFourAction({
+        select_vehicle_inspection: dataVehicle,
+      }, 'select_vehicle_inspection'));
 
-    setSelectAnotherEtc([...user.images.attachment_id]);
-    dispatch(editDataStepFourAction({
-      attachment_id: [...user.images.attachment_id],
-    }, 'attachment_id'));
+      dispatch(editDataStepFourAction({
+        attachment_vehicle: [...user.images.attachment_vehicle],
+      }, 'attachment_vehicle'));
 
-    setSelectVehicleInspection([...user.images.attachment_vehicle]);
-    dispatch(editDataStepFourAction({
-      attachment_vehicle: [...user.images.attachment_vehicle],
-    }, 'attachment_vehicle'));
+      let dataVehicleExtra = []
+      user.images.attachment_vehicle.forEach(item => {
+        if (item.image_extra) {
+          dataVehicleExtra.push(item.image_extra);
+        }
+      });
 
-    setVehicle([...user.info.type_car]);
-    setBodyNumber([...user.info.license_plates]);
-    dispatch(editDataStepFourAction({
-      vehicle: [...user.info.type_car],
-    }, 'vehicle'));
-    dispatch(editDataStepFourAction({
-      bodyNumber: [...user.info.license_plates],
-    }, 'bodyNumber'));
+      dispatch(editDataStepFourAction({
+        attachment_vehicle_extra: dataVehicleExtra,
+      }, 'attachment_vehicle_extra'));
 
-    setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
-    dispatch(editDataStepFourAction({
-      attachment_food_hygiene: [...user.images.attachment_food_hygiene],
-    }, 'attachment_food_hygiene'));
+      if (user.info.user_type === 0) {
+        setOthers([...user.images.attachment_other_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_other_photo: [...user.images.attachment_other_photo],
+        }, 'attachment_other_photo'));
 
-    setSelectPLInsurance([...user.images.attachment_insurance]);
-    dispatch(editDataStepFourAction({
-      attachment_insurance: [...user.images.attachment_insurance],
-    }, 'attachment_insurance'));
+        setSelectADriverTable([...user.images.attachment_id_front]);
+        dispatch(editDataStepFourAction({
+          attachment_id_front: [...user.images.attachment_id_front],
+        }, 'attachment_id_front'));
 
-    setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_face_photo: [...user.images.attachment_face_photo],
-    }, 'attachment_face_photo'));
+        setSelectADriverBack([...user.images.attachment_id_back]);
+        dispatch(editDataStepFourAction({
+          attachment_id_back: [...user.images.attachment_id_back],
+        }, 'attachment_id_back'));
 
-    setCarPhoto([...user.images.attachment_car_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_car_photo: [...user.images.attachment_car_photo],
-    }, 'attachment_car_photo'));
+        setSelectAnotherEtc([...user.images.attachment_id]);
+        dispatch(editDataStepFourAction({
+          attachment_id: [...user.images.attachment_id],
+        }, 'attachment_id'));
 
-  } else if (!isEmpty(user) && !isEmpty(user.images) && !isEmpty(user.images) && user.info.user_type === 1){
-    setOthers([...user.images.attachment_other_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_other_photo: [...user.images.attachment_other_photo],
-    }, 'attachment_other_photo'));
+        setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
+        dispatch(editDataStepFourAction({
+          attachment_food_hygiene: [...user.images.attachment_food_hygiene],
+        }, 'attachment_food_hygiene'));
 
-    setSelectVehicleInspection([...user.images.attachment_vehicle]);
-    dispatch(editDataStepFourAction({
-      attachment_vehicle: [...user.images.attachment_vehicle],
-    }, 'attachment_vehicle'));
+        setSelectPLInsurance([...user.images.attachment_insurance]);
+        dispatch(editDataStepFourAction({
+          attachment_insurance: [...user.images.attachment_insurance],
+        }, 'attachment_insurance'));
 
-    setVehicle([...user.info.type_car]);
-    setBodyNumber([...user.info.license_plates]);
-    dispatch(editDataStepFourAction({
-      vehicle: [...user.info.type_car],
-    }, 'vehicle'));
-    dispatch(editDataStepFourAction({
-      bodyNumber: [...user.info.license_plates],
-    }, 'bodyNumber'));
+        setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_face_photo: [...user.images.attachment_face_photo],
+        }, 'attachment_face_photo'));
 
-    setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
-    dispatch(editDataStepFourAction({
-      attachment_food_hygiene: [...user.images.attachment_food_hygiene],
-    }, 'attachment_food_hygiene'));
+        setCarPhoto([...user.images.attachment_car_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_car_photo: [...user.images.attachment_car_photo],
+        }, 'attachment_car_photo'));
 
-    setSelectPLInsurance([...user.images.attachment_insurance]);
-    dispatch(editDataStepFourAction({
-      attachment_insurance: [...user.images.attachment_insurance],
-    }, 'attachment_insurance'));
+      } else if (user.info.user_type === 1){
+        setOthers([...user.images.attachment_other_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_other_photo: [...user.images.attachment_other_photo],
+        }, 'attachment_other_photo'));
 
-    setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_face_photo: [...user.images.attachment_face_photo],
-    }, 'attachment_face_photo'));
+        setChooseFoodHygieneOfficer([...user.images.attachment_food_hygiene]);
+        dispatch(editDataStepFourAction({
+          attachment_food_hygiene: [...user.images.attachment_food_hygiene],
+        }, 'attachment_food_hygiene'));
 
-    setCarPhoto([...user.images.attachment_car_photo]);
-    dispatch(editDataStepFourAction({
-      attachment_car_photo: [...user.images.attachment_car_photo],
-    }, 'attachment_car_photo'));
+        setSelectPLInsurance([...user.images.attachment_insurance]);
+        dispatch(editDataStepFourAction({
+          attachment_insurance: [...user.images.attachment_insurance],
+        }, 'attachment_insurance'));
 
-    setAttachmentCertificate([...user.images.attachment_seal_certificate]);
-    dispatch(editDataStepFourAction({
-      attachment_seal_certificate: [...user.images.attachment_seal_certificate],
-    }, 'attachment_seal_certificate'));
+        setFaceOwnerOrSeller([...user.images.attachment_face_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_face_photo: [...user.images.attachment_face_photo],
+        }, 'attachment_face_photo'));
 
-    setSelectRegister([...user.images.attachment_registry]);
-    dispatch(editDataStepFourAction({
-      attachment_registry: [...user.images.attachment_registry],
-    }, 'attachment_registry'));
-  }
+        setCarPhoto([...user.images.attachment_car_photo]);
+        dispatch(editDataStepFourAction({
+          attachment_car_photo: [...user.images.attachment_car_photo],
+        }, 'attachment_car_photo'));
+
+        setAttachmentCertificate([...user.images.attachment_seal_certificate]);
+        dispatch(editDataStepFourAction({
+          attachment_seal_certificate: [...user.images.attachment_seal_certificate],
+        }, 'attachment_seal_certificate'));
+
+        setSelectRegister([...user.images.attachment_registry]);
+        dispatch(editDataStepFourAction({
+          attachment_registry: [...user.images.attachment_registry],
+        }, 'attachment_registry'));
+      }
+    }
   }, [user]);
+
+  useEffect(() => {
+    dispatch(editDataStepFourAction({
+      select_vehicle_inspection: selectVehicleInspection,
+    }, 'select_vehicle_inspection'));
+  }, [selectVehicleInspection]);
 
   const imageResponse = async (response, resolve, reject) => {
     if (response.didCancel) {
@@ -244,30 +262,57 @@ function EditCertificateUpload () {
     const data = await pickerImage(type);
 
     if (positionImage.imageId && data) {
-      const imageData = [...selectVehicleInspection];
-      const dataIndex = selectVehicleInspection.findIndex(item => item.id === positionImage.imageId);
-      imageData[dataIndex] = data;
-      setSelectVehicleInspection(imageData);
-
-    } else {
-      setSelectVehicleInspection([...selectVehicleInspection, data.data]);
-      const newBodyNumber = [...bodyNumber];
-      newBodyNumber.push('')
-      setBodyNumber(newBodyNumber)
-      const newVehicle = [...vehicle];
-      newVehicle.push("0")
-      setVehicle(newVehicle)
+      const selectVehicleInspectionData = [...selectVehicleInspection];
+      const dataIndex = selectVehicleInspection.findIndex(item => item.image.id === positionImage.imageId);
+      selectVehicleInspectionData[dataIndex].image = {
+        uri: `${urls.DOMAIN_IMG}/${data.data.filename}.${data.data.extension}`,
+        id: data.data.id
+      };
+      setSelectVehicleInspection(selectVehicleInspectionData);
       dispatch(editDataStepFourAction({
-        attachment_vehicle: [...selectVehicleInspection, data.data],
+        attachment_vehicle: [...images.attachment_vehicle.filter(item => item.id !== positionImage.imageId), data.data],
       }, 'attachment_vehicle'));
+    } else {
+      let newSelectVehicleInspection = [...selectVehicleInspection];
+      newSelectVehicleInspection[selectVehicleInspection.length - 1].image = {
+        uri: `${urls.DOMAIN_IMG}/${data.data.filename}.${data.data.extension}`,
+        id: data.data.id
+      };
+      setSelectVehicleInspection(newSelectVehicleInspection.concat([[]]));
+
       dispatch(editDataStepFourAction({
-        vehicle: newVehicle,
-      }, 'vehicle'));
-      dispatch(editDataStepFourAction({
-        bodyNumber: newBodyNumber,
-      }, 'bodyNumber'));
-      dispatch(disableButtonEditAction(true));
+        attachment_vehicle: [...images.attachment_vehicle, data.data],
+      }, 'attachment_vehicle'));
     }
+    dispatch(disableButtonEditAction(true));
+  }
+
+  const selectVehicleInspectionExtraPicker = async type => {
+    const data = await pickerImage(type);
+
+    if (positionImage.imageId && data) {
+      const selectVehicleInspectionData = [...selectVehicleInspection];
+      const dataIndex = selectVehicleInspection.findIndex(item => item.image_extra.id === positionImage.imageId);
+      selectVehicleInspectionData[dataIndex].image_extra = {
+        uri: `${urls.DOMAIN_IMG}/${data.data.filename}.${data.data.extension}`,
+        id: data.data.id
+      };
+      setSelectVehicleInspection(selectVehicleInspectionData);
+      dispatch(editDataStepFourAction({
+        attachment_vehicle_extra: [...images.attachment_vehicle_extra.filter(item => item.id !== positionImage.imageId), data.data],
+      }, 'attachment_vehicle_extra'));
+    } else {
+      let newSelectVehicleInspection = [...selectVehicleInspection];
+      newSelectVehicleInspection[positionImage.index].image_extra = {
+        uri: `${urls.DOMAIN_IMG}/${data.data.filename}.${data.data.extension}`,
+        id: data.data.id
+      };
+      setSelectVehicleInspection(newSelectVehicleInspection);
+      dispatch(editDataStepFourAction({
+        attachment_vehicle_extra: [...images.attachment_vehicle_extra, data.data],
+      }, 'attachment_vehicle_extra'));
+    }
+    dispatch(disableButtonEditAction(true));
   }
 
   const chooseFoodHygieneOfficerPicker =  async type => {
@@ -331,10 +376,10 @@ function EditCertificateUpload () {
       const imageData = [...carPhoto];
       const dataIndex = carPhoto.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
-      setCarPhoto(imageData);
+      // setCarPhoto(imageData);
 
     } else {
-      setCarPhoto([...carPhoto, data.data]);
+      // setCarPhoto([...carPhoto, data.data]);
       dispatch(editDataStepFourAction({
         attachment_car_photo: [...carPhoto, data.data],
       }, 'attachment_car_photo'));
@@ -643,195 +688,141 @@ function EditCertificateUpload () {
                   <TextWrapper color={colors.red}>*</TextWrapper>
                 </TextWrapper>
               </View>
-              {/* CHua lamf */}
-              {selectVehicleInspection.map((image, index) => (
+              {selectVehicleInspection.map((item, index) => (
                 <>
-                  <View style={[styles.wrapperItem, {paddingRight: 0, marginTop: 0}]}>
-                    <SelectImageComponent
-                      title={i18n.t('certificateUpload.attachmentVehicleVerification')}
-                      des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                      imgUri={`${urls.DOMAIN_IMG}/${image.filename}.${image.extension}`}
-                      handleRemoveImage={() => {
-                        dispatch(disableButtonEditAction(true));
-                        const array = [...selectVehicleInspection];
-                        const indexs = array.indexOf(image);
-                        if (indexs !== -1) {
-                          array.splice(indexs, 1);
-                          bodyNumber.splice(index, 1);
-                          vehicle.splice(index, 1);
-                          setVehicle([...vehicle]);
-                          setBodyNumber([...bodyNumber]);
-                          setSelectVehicleInspection(array);
+                  {index <= 4 &&
+                    <>
+                      <SelectImageComponent
+                        title={i18n.t('certificateUpload.attachmentOfMainVehicleVerification')}
+                        des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_vehicle',
+                            imageId: item.image?.id ? item.image.id : null,
+                          });
+                          pickerRef.current.show();
+                        }}
+                        imgUri={item.image?.uri && item.image.uri}
+                        squarePhoto
+                        handleRemoveImage={() => {
+                          dispatch(disableButtonEditAction(true));
+                          const imageData = {...dataImage};
+                          delete imageData[item.image.id];
+                          if (item.image_extra) {
+                            delete imageData[item.image_extra.id];
+                          }
                           dispatch(editDataStepFourAction({
-                            attachment_vehicle: array,
+                            attachment_vehicle: [...images.attachment_vehicle.filter(image => image.id !== item.image.id)],
                           }, 'attachment_vehicle'));
-                          dispatch(editDataStepFourAction({
-                            vehicle: [...vehicle],
-                          }, 'vehicle'));
-                          dispatch(editDataStepFourAction({
-                            bodyNumber: [...bodyNumber],
-                          }, 'bodyNumber'));
-                        }
-                        dispatch(registerAccountErrorAction({
-                          images: {},
-                        }));
-                        dispatch(registerAccountErrorAction({
-                          licensePlates: {}
-                        }));
-                      }}
-                    />
-                  </View>
+                          if (item.image_extra) {
+                            dispatch(editDataStepFourAction({
+                              attachment_vehicle_extra: [...images.attachment_vehicle_extra.filter(image => image.id !== item.image_extra.id)],
+                            }, 'attachment_vehicle_extra'));
+                          }
+                          setDataImage(imageData);
+                          setSelectVehicleInspection(selectVehicleInspection.filter(data => !data.image || data.image.id !== item.image.id));
+                        }}
+                        errorMessage={imageError.attachment_vehicle && imageError.attachment_vehicle[index].image}
+                      />
 
-                  <View style={styles.col_2}>
-                    <TouchableOpacity
-                      style={[styles.viewRadio]}
-                      onPress={() => {
-                        const newVehicle = [...vehicle];
-                        newVehicle[index] = '0'
-                        setVehicle(newVehicle);
-                        const newBodyNumber = [...bodyNumber];
-                        newBodyNumber[index] = '';
-                        setBodyNumber(newBodyNumber);
-                        dispatch(editDataStepFourAction({
-                          vehicle: newVehicle,
-                        }, 'vehicle'));
-                        dispatch(editDataStepFourAction({
-                          bodyNumber: newBodyNumber,
-                        }, 'bodyNumber'));
-                        dispatch(registerAccountErrorAction({
-                          licensePlates: {}
-                        }));
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[styles.radioForm, {
-                          borderColor: colors.black
-                        }]}
-                      >
-                        {vehicle[index] === '0' ? ( <View style={styles.checked} /> ) : null}
+                      <View style={styles.viewItem}>
+                        <View style={styles.col_2_start}>
+                          <Text style={styles.textTitle}>
+                            {i18n.t('registerUserInformation.bodyVehicle')}
+                          </Text>
+                          <Text style={styles.iconStart}>*</Text>
+                        </View>
+
+                        <View style={styles.viewInput}>
+                          <InputText
+                            style={styles.stylesInput}
+                            placeholder={i18n.t("searchEvent.pleaseEnter")}
+                            placeholderTextColor={colors.placeholderDate}
+                            autoCapitalize="none"
+                            value={item.license_plate ? item.license_plate : ''}
+                            onChangeText={text => {
+                              dispatch(disableButtonEditAction(true));
+                              let data = [...selectVehicleInspection];
+                              data[index].license_plate = text;
+                              setSelectVehicleInspection(data);
+                            }}
+                            error={imageError.attachment_vehicle && imageError.attachment_vehicle[index].license_plate}
+                            removeText={() => {
+                              dispatch(disableButtonEditAction(true));
+                              let data = [...selectVehicleInspection];
+                              data[index].license_plate = '';
+                              setSelectVehicleInspection(data);
+                            }}
+                            textAlign='right'
+                          />
+                        </View>
                       </View>
-                      <Text style={{color: colors.black}}>
-                        {i18n.t('registerUserInformation.bodyVehicle')}
-                        <TextWrapper color={colors.red}> *</TextWrapper>
-                      </Text>
-                      <View style={styles.viewInput}>
-                        <InputText
-                          style={styles.stylesInput}
-                          placeholder={i18n.t("searchEvent.pleaseEnter")}
-                          placeholderTextColor={colors.placeholderDate}
-                          autoCapitalize="none"
-                          value={vehicle[index] === '0' ? bodyNumber[index]: ''}
-                          onChangeText={text => {
-                            dispatch(disableButtonEditAction(true));
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = text
-                            setBodyNumber(newBodyNumber)
-                            dispatch(editDataStepFourAction({
-                              bodyNumber: newBodyNumber,
-                            }, 'bodyNumber'));
-                          }}
-                          disabled={vehicle[index] === '0'}
-                          removeText={() => {
-                            dispatch(disableButtonEditAction(true));
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = '';
-                            setBodyNumber(newBodyNumber);
-                            dispatch(editDataStepFourAction({
-                              bodyNumber: newBodyNumber,
-                            }, 'bodyNumber'));
-                          }}
-                          textAlign='right'
-                          error={vehicle[index] === '0' && !isEmpty(licensePlates) && licensePlates[index]}
-                        />
+
+                      <SelectImageComponent
+                        title={i18n.t('certificateUpload.attachmentOfTowingVehicleVerification')}
+                        // des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
+                        onPress={async () => {
+                          await setPositionImage({
+                            position: 'attachment_vehicle_extra',
+                            imageId: item.image_extra?.id ? item.image_extra.id : null,
+                            index,
+                          });
+                          pickerRef.current.show();
+                        }}
+                        squarePhoto
+                        isVehicleExtra
+                        imgUri={item.image_extra?.uri && item.image_extra.uri}
+                        handleRemoveImage={() => {
+                          dispatch(disableButtonEditAction(true));
+                          const imageData = {...dataImage};
+                          delete imageData[item.image_extra.id];
+                          setDataImage(imageData);
+                          dispatch(editDataStepFourAction({
+                            attachment_vehicle_extra: [...images.attachment_vehicle_extra.filter(image => image.id !== item.image_extra.id)],
+                          }, 'attachment_vehicle_extra'));
+                          const data = [...selectVehicleInspection];
+                          data[index].image_extra = null;
+                          setSelectVehicleInspection(data);
+                        }}
+                        noRequired
+                        errorMessage={imageError.attachment_vehicle && imageError.attachment_vehicle[index].image_extra}
+                      />
+
+                      <View style={styles.viewItem}>
+                        <View style={styles.col_2_start}>
+                          <Text style={styles.textTitle}>
+                            {i18n.t('registerUserInformation.towingVehicle')}
+                          </Text>
+                        </View>
+
+                        <View style={styles.viewInput}>
+                          <InputText
+                            style={styles.stylesInput}
+                            placeholder={i18n.t("searchEvent.pleaseEnter")}
+                            placeholderTextColor={colors.placeholderDate}
+                            autoCapitalize="none"
+                            value={item.license_plate_extra ? item.license_plate_extra : ''}
+                            onChangeText={text => {
+                              dispatch(disableButtonEditAction(true));
+                              let data = [...selectVehicleInspection];
+                              data[index].license_plate_extra = text;
+                              setSelectVehicleInspection(data);
+                            }}
+                            error={imageError.attachment_vehicle && imageError.attachment_vehicle[index].license_plate_extra}
+                            removeText={() => {
+                              dispatch(disableButtonEditAction(true));
+                              let data = [...selectVehicleInspection];
+                              data[index].license_plate_extra = '';
+                              setSelectVehicleInspection(data);
+                            }}
+                            textAlign='right'
+                          />
+                        </View>
                       </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.viewRadio]}
-                      onPress={() => {
-                        const newVehicle = [...vehicle];
-                        newVehicle[index] = '1';
-                        setVehicle(newVehicle);
-                        const newBodyNumber = [...bodyNumber];
-                        newBodyNumber[index] = '';
-                        setBodyNumber(newBodyNumber);
-                        dispatch(editDataStepFourAction({
-                          vehicle: newVehicle,
-                        }, 'vehicle'));
-                        dispatch(editDataStepFourAction({
-                          bodyNumber: newBodyNumber,
-                        }, 'bodyNumber'));
-                        dispatch(registerAccountErrorAction({
-                          licensePlates: {}
-                        }));
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[styles.radioForm, {
-                          borderColor: colors.black
-                        }]}
-                      >
-                        {vehicle[index] === '1' ? ( <View style={styles.checked} /> ) : null}
-                      </View>
-                      <Text style={{color: colors.black}}>
-                        {i18n.t('registerUserInformation.towingVehicle')}
-                        <TextWrapper color={colors.red}> *</TextWrapper>
-                      </Text>
-                      <View style={styles.viewInput}>
-                        <InputText
-                          style={styles.stylesInput}
-                          placeholder={i18n.t("searchEvent.pleaseEnter")}
-                          placeholderTextColor={colors.placeholderDate}
-                          autoCapitalize="none"
-                          value={vehicle[index] === '1' ? bodyNumber[index]: ''}
-                          onChangeText={text => {
-                            dispatch(disableButtonEditAction(true));
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = text
-                            setBodyNumber(newBodyNumber)
-                            dispatch(editDataStepFourAction({
-                              bodyNumber: newBodyNumber,
-                            }, 'bodyNumber'));
-                          }}
-                          disabled={vehicle[index] === '1'}
-                          removeText={() => {
-                            dispatch(disableButtonEditAction(true));
-                            const newBodyNumber = [...bodyNumber];
-                            newBodyNumber[index] = '';
-                            setBodyNumber(newBodyNumber);
-                            dispatch(editDataStepFourAction({
-                              bodyNumber: newBodyNumber,
-                            }, 'bodyNumber'));
-                          }}
-                          textAlign='right'
-                          error={vehicle[index] === '1' && !isEmpty(licensePlates) && licensePlates[index]}
-                        />
-                      </View>
-                    </TouchableOpacity>
-                  </View>
+                    </>
+                  }
                 </>
               ))}
-              {selectVehicleInspection.length < 5 && (
-                <SelectImageComponent
-                  title={i18n.t('certificateUpload.attachmentVehicleVerification')}
-                  des={i18n.t('certificateUpload.pleaseSelectCarVerification')}
-                  onPress={async () => {
-                    await setPositionImage({
-                      position: 'attachment_vehicle',
-                      imageId: null,
-                    });
-                    pickerRef.current.show();
-                    dispatch(registerAccountErrorAction({
-                      images: {},
-                    }));
-                    dispatch(registerAccountErrorAction({
-                      licensePlates: {}
-                    }));
-                  }}
-                  errorMessage={!isEmpty(imageError) && imageError.attachment_vehicle}
-                />
-              )}
 
               {/* 4 */}
 
@@ -1076,6 +1067,9 @@ function EditCertificateUpload () {
             }
             if (positionImage.position === 'attachment_vehicle') {
               selectVehicleInspectionPicker(index);
+            }
+            if (positionImage.position === 'attachment_vehicle_extra') {
+              selectVehicleInspectionExtraPicker(index);
             }
             if (positionImage.position === 'attachment_food_hygiene') {
               chooseFoodHygieneOfficerPicker(index);
