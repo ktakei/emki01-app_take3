@@ -16,8 +16,8 @@ export default function Map({navigation}) {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
 
-  const [newLatitudeDelta, setNewLatitudeDelta] = useState(0.0052);
-  const [newLongitudeDelta, setNewLongitudeDelta] = useState(0.0052);
+  const [latitudeDelta, setLatitudeDelta] = useState(0.0052);
+  const [longitudeDelta, setLongitudeDelta] = useState(0.0052);
 
   useEffect(() => {
     GetLocation.getCurrentPosition({
@@ -45,10 +45,6 @@ export default function Map({navigation}) {
     } finally {
       await setLoading(false);
     }
-  }
-
-  const searchNewRegion = async () => {
-    await search(latitude, longitude);
   }
 
   return (
@@ -83,7 +79,7 @@ export default function Map({navigation}) {
         <TouchableOpacity
           style={styles.buttonSearch}
           activeOpacity={0.8}
-          onPress={searchNewRegion}
+          onPress={() => search(latitude, longitude)}
         >
           <Text style={styles.textRegion}>
             {i18n.t('searchThisArea')}
@@ -97,14 +93,14 @@ export default function Map({navigation}) {
             region={{
               latitude,
               longitude,
-              latitudeDelta: newLatitudeDelta,
-              longitudeDelta: newLongitudeDelta,
+              latitudeDelta,
+              longitudeDelta,
             }}
             provider={PROVIDER_GOOGLE}
             onPress={() => inputRef.current?.blur()}
             onRegionChangeComplete={async (region) => {
-              setNewLatitudeDelta(region.latitudeDelta);
-              setNewLongitudeDelta(region.longitudeDelta);
+              setLatitudeDelta(region.latitudeDelta);
+              setLongitudeDelta(region.longitudeDelta);
               setLatitude(region.latitude);
               setLongitude(region.longitude);
             }}
