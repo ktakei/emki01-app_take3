@@ -900,7 +900,7 @@ function EditCertificateUpload () {
               {selectPLInsurance.length < 5 && (
                 <SelectImageComponent
                   title={i18n.t('certificateUpload.selectPLInsurance')}
-                  des={i18n.t('certificateUpload.chooseFoodHygieneOfficerDes')}
+                  des={i18n.t('certificateUpload.selectPLInsuranceDes')}
                   onPress={async () => {
                     await setPositionImage({
                       position: 'attachment_insurance',
