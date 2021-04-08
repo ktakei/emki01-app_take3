@@ -216,7 +216,7 @@
     "pleaseRegisterHereAsWell": "こちらも登録してください"
   },
   "pickerImageOptions": {
-    "title": "写真を選択",
+    "title": "※ 撮影にはカメラへのアクセス権限が必要ですので、撮影の前に端末の設定をご確認ください。",
     "cancelButtonTitle": "戻る",
     "takePhotoButtonTitle": "撮影",
     "chooseFromLibraryButtonTitle": "アルバムから選択"
