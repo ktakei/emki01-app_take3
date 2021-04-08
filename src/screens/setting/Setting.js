@@ -9,13 +9,15 @@ import AsyncStorage from '@react-native-community/async-storage';
 import StarRating from 'react-native-star-rating';
 import colors from '../../styles/colors';
 import i18n from '../../translations';
-import { asyncLogoutAction, loginLoadingAction } from '../../store/actions/authAction';
+import { asyncLogoutAction, loginLoadingAction, loginSuccessAction } from '../../store/actions/authAction';
 import SettingItem from './SettingItem';
 import styles from '../../styles/setting/setting';
 import { countNoticeAdmin } from '../../repositories/remote/service/notice';
 import { TextWrapper } from '../../styles/styledComponent';
 import LoadingComponent from '../../components/LoadingComponent';
 import DefaultAvatar from '../../../assets/images/default-avatar.png';
+
+const authService = require('../../repositories/remote/service/authService');
 
 export default function Setting({navigation}) {
   const [notice, setNotice] = useState(0);
@@ -32,6 +34,14 @@ export default function Setting({navigation}) {
   }, [notice]);
 
   useEffect(() => {
+    navigation.addListener('focus', () => {
+      authService.getProfileOfMe().then((res) => {
+        if (res.data) {
+          console.log('res.data', res.data);
+          dispatch(loginSuccessAction(res.data));
+        }
+      });
+    })
     countNoticeAdmin().then(res => {
       if (res.status === 200) {
         setNotice(res.data.count);
