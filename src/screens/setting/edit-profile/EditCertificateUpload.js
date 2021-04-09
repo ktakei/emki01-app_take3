@@ -21,7 +21,7 @@ import { SelectImageComponent } from '../../non-auth/CertificateUpload';
 import urls from '../../../repositories/remote/urls';
 import {
   disableButtonEditAction,
-  editDataStepFourAction,
+  editDataStepFourAction, getAuthUserLoadingAction,
   registerAccountErrorAction,
 } from '../../../store/actions/editProfileActions';
 
@@ -180,12 +180,16 @@ function EditCertificateUpload () {
   }, [selectVehicleInspection]);
 
   const imageResponse = async (response, resolve, reject) => {
+    await dispatch(getAuthUserLoadingAction(true));
     if (response.didCancel) {
       reject('User cancelled image picker');
+      dispatch(getAuthUserLoadingAction(false));
     } else if (response.error) {
       reject('ImagePicker Error: ', response.error);
+      dispatch(getAuthUserLoadingAction(false));
     } else if (response.camera) {
       reject('User tapped custom button: ', response.camera);
+      dispatch(getAuthUserLoadingAction(false));
     } else {
       const file = {
         name: response.fileName || Math.random().toString(36).substring(7),
@@ -208,8 +212,10 @@ function EditCertificateUpload () {
           };
           resolve(source);
         }
+        dispatch(getAuthUserLoadingAction(false));
       } else {
         Alert.alert(i18n.t('registerUser.iCanNotUploadAnImage'));
+        dispatch(getAuthUserLoadingAction(false));
       }
     }
   }
