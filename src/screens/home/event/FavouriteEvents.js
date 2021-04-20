@@ -1,46 +1,36 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, RefreshControl, Alert } from 'react-native';
-import AsyncStorage from '@react-native-community/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import { FlatList, RefreshControl, Alert, ActivityIndicator } from 'react-native';
 import { VerticalContainer } from '../../../styles/styledComponent';
 import Event from './Event';
 import i18n from '../../../translations';
 import { getListFavourite, removeFavourite } from '../../../repositories/remote/service/event';
 import renderEmptyComponent from '../../../components/renderEmptyComponent';
 import { colors } from '../../../styles';
+import LoadingComponent from '../../../components/LoadingComponent';
 
 export default function FavouriteEvents({ navigation }) {
+  let onEndReachedCalledDuringMomentum = true;
+  const [isLoading, setIsLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [refreshing] = useState(false);
   const [events, setEvents] = useState([]);
-
-  useFocusEffect(
-    useCallback(() => {
-      checkReload();
-
-      async function checkReload() {
-        const shouldReload = JSON.parse(await AsyncStorage.getItem('shouldReloadListEvent'));
-        if (shouldReload) {
-          getEvents().then(data => {
-            setEvents(data);
-          });
-          await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(false));
-        }
-      }
-    }, [])
-  );
+  const [canLoadMore, setCanLoadMore] = useState(true);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
-    getEvents().then(data => {
-      setEvents(data);
-    });
-  }, []);
+    navigation.addListener('focus', () => {
+      getEvents().then(data => setEvents(data));
+  })
+  },[]);
 
-  const getEvents = async () => {
+  const getEvents = async (currentPage = 1) => {
     await setLoading(true);
     try {
-      const response = await getListFavourite();
-      return response.data;
+      const response = await getListFavourite({page: currentPage});
+      if (response.data.current_page === response.data.last_page) {
+        setCanLoadMore(false);
+      }
+      return response.data.data;
     } catch (e) {
       return [];
     } finally {
@@ -58,18 +48,17 @@ export default function FavouriteEvents({ navigation }) {
       {
         text: i18n.t('common.yes'),
         onPress: async () => {
-          await setLoading(true);
+          await setIsLoading(true);
           try {
             const response = await removeFavourite({events: [item.id]});
             if (response.status === 200) {
-              const index = events.findIndex(event => event.id === item.id);
-              const copyEvents = [...events];
-              copyEvents.splice(index, 1);
-              setEvents(copyEvents);
-              await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(true));
               Alert.alert(null, i18n.t('setting.favouriteEvent.deleteSuccess'), [
-                { text: "OK", onPress: () => setLoading(false)}
+                { text: "OK", onPress: () => setIsLoading(false)}
               ]);
+              setPage(1);
+              setCanLoadMore(true);
+              const newEvents = await getEvents(1);
+              setEvents(newEvents);
             }
           } catch (e) {
             console.log(e);
@@ -79,13 +68,24 @@ export default function FavouriteEvents({ navigation }) {
     ]);
   };
 
+  const onLoadMore = async () => {
+    if (canLoadMore) {
+      const newEvents = await getEvents(page + 1);
+      setEvents([...events, ...newEvents]);
+      setPage(oldPage => oldPage + 1);
+    }
+  };
+
   const onRefresh = async () => {
-    const newEvents = await getEvents();
+    setPage(1);
+    setCanLoadMore(true);
+    const newEvents = await getEvents(1);
     setEvents(newEvents);
   };
 
   return (
-    <VerticalContainer backgroundColor={colors.lightYellow} >
+    <VerticalContainer backgroundColor={colors.lightYellow}>
+      <LoadingComponent loading={isLoading} />
       <FlatList
         data={events}
         style={{paddingTop: 15}}
@@ -99,6 +99,19 @@ export default function FavouriteEvents({ navigation }) {
         )}
         keyExtractor={item => item.id.toString()}
         ListEmptyComponent={renderEmptyComponent}
+        onEndReachedThreshold={0.3}
+        onEndReached={() => {
+          if (!onEndReachedCalledDuringMomentum) {
+            onLoadMore();
+            onEndReachedCalledDuringMomentum = true;
+          }
+        }}
+        onMomentumScrollBegin={() => {
+          onEndReachedCalledDuringMomentum = false;
+        }}
+        ListFooterComponent={() =>
+          loading && <ActivityIndicator style={{paddingVertical: 20}} />
+        }
         refreshControl={(
           <RefreshControl
             refreshing={refreshing}
