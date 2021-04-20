@@ -3,7 +3,7 @@ import urls from '../urls';
 
 const getList = (params) => get(urls.EVENTS, params);
 
-const getListFavourite = () => get(urls.LIST_FAVOURITE_EVENT);
+const getListFavourite = (params) => get(urls.LIST_FAVOURITE_EVENT, params);
 
 const addFavourite = data => post(urls.ADD_FAVOURITE_EVENT, data, {"Content-Type": 'application/json'});
 
