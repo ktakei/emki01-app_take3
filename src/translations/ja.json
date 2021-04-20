@@ -333,7 +333,7 @@
     "inSession": "開催中"
   },
   "chat": {
-    "channelCreated": "会話が始まる",
+    "channelCreated": "コンタクトを追加しました。",
     "loadMore": "さらに表示",
     "noChannel": "該当データがありません",
     "messageNotify": "1件のメッセージ",
