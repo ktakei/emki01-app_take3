@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary */
-import React, { useEffect, useState, useLayoutEffect } from 'react';
+import React, { useEffect, useState, useLayoutEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -58,12 +58,13 @@ const servicesText = [
 
 export default function DetailEvent({ route, navigation }) {
   const [dataEvent, setDataEvent] = useState(null);
+  const [isFavourite, setIsFavourite] = useState(false);
   const [openVisible, setOpenVisible] = useState(false);
   const [openChecked, setOpenChecked] = useState(false);
   const [canShowCheckIn, setCanShowCheckIn] = useState(false);
   const [openTransparent, setOpenTransparent] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [, setLoading] = useState(false);
   const user = useSelector((state) => state.authReducer.user);
   const [index, setIndex] = useState(0);
   const [routes] = useState([
@@ -77,12 +78,12 @@ export default function DetailEvent({ route, navigation }) {
         <View style={styles.row}>
           <TouchableOpacity
             style={styles.paddingRight_8}
-            onPress={() => onTapHeart( dataEvent )}
+            onPress={() => onTapHeart()}
           >
             <FontAwesome
-              name={dataEvent?.isFavourite && dataEvent.isFavourite ? "heart" : "heart-o"}
+              name={isFavourite ? "heart" : "heart-o"}
               size={25}
-              color={dataEvent?.isFavourite && dataEvent.isFavourite ? colors.danger : colors.white}
+              color={isFavourite ? colors.danger : colors.white}
             />
           </TouchableOpacity>
           {dataEvent?.myBooking?.pivot?.status === 1 && (
@@ -153,7 +154,7 @@ export default function DetailEvent({ route, navigation }) {
         </View>
       ),
     });
-  }, [navigation, route, dataEvent?.isFavourite, menuVisible]);
+  }, [navigation, route, isFavourite, menuVisible, dataEvent]);
 
   // useEffect(() => {
   //   eventDetail();
@@ -195,6 +196,7 @@ export default function DetailEvent({ route, navigation }) {
         const event = response.data;
         setCanShowCheckIn(event?.myBooking?.pivot?.status === 1 && event?.myBooking?.pivot?.participate === 0);
         setDataEvent(event);
+        setIsFavourite(event.isFavourite);
       }
     } catch (e) {
       console.log('Error', e)
@@ -203,16 +205,14 @@ export default function DetailEvent({ route, navigation }) {
     }
   }
 
-  const onTapHeart = async (item) => {
+  const onTapHeart = async () => {
     await setLoading(true);
     try {
-      const data = { "events": [item.id] };
-      const response = dataEvent?.isFavourite && dataEvent.isFavourite ?
+      const data = { "events": [dataEvent.id] };
+      const response = isFavourite ?
         await removeFavourite(data) : await addFavourite(data);
       if (response.status === 200) {
-        const copyEvents = {...dataEvent};
-        copyEvents.isFavourite = !dataEvent.isFavourite;
-        setDataEvent(copyEvents);
+        setIsFavourite(!isFavourite);
         await AsyncStorage.setItem('shouldReloadListEvent', JSON.stringify(true));
       }
     } catch (e) {
@@ -386,7 +386,7 @@ export default function DetailEvent({ route, navigation }) {
           if (service) {
             lengthOfService += 1;
             return (
-              <Text>
+              <Text key={service.toString()}>
                 {serviceIndex !== servicesText.length - 1 && lengthOfService !== 1 && '、'}
                 {servicesText[serviceIndex] !== undefined && servicesText[serviceIndex]}
               </Text>
@@ -399,7 +399,7 @@ export default function DetailEvent({ route, navigation }) {
   }
 
 
-  const FirstRoute = () => (
+  const FirstRoute = useCallback(() => (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.lightYellow}}
       showsVerticalScrollIndicator={false}
@@ -689,7 +689,7 @@ export default function DetailEvent({ route, navigation }) {
         </View>
       </Modal>
     </ScrollView>
-  );
+  ), [dataEvent]);
 
   const SecondRoute = () => (
     <View style={{ flex: 1 }}>
