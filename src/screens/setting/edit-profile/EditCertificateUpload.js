@@ -382,10 +382,10 @@ function EditCertificateUpload () {
       const imageData = [...carPhoto];
       const dataIndex = carPhoto.findIndex(item => item.id === positionImage.imageId);
       imageData[dataIndex] = data;
-      // setCarPhoto(imageData);
+      setCarPhoto(imageData);
 
     } else {
-      // setCarPhoto([...carPhoto, data.data]);
+      setCarPhoto([...carPhoto, data.data]);
       dispatch(editDataStepFourAction({
         attachment_car_photo: [...carPhoto, data.data],
       }, 'attachment_car_photo'));
