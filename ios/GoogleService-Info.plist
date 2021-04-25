@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>145682293672-grm9vv7q4opnfg3u1bludttb3gf787uo.apps.googleusercontent.com</string>
+	<string>380064212676-er8hi0mo8esgv94omvqj07pov6b8lan7.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.145682293672-grm9vv7q4opnfg3u1bludttb3gf787uo</string>
+	<string>com.googleusercontent.apps.380064212676-er8hi0mo8esgv94omvqj07pov6b8lan7</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDL1Gq38fYnMzdzqlwLbR4hxapGZXkUj78</string>
+	<string>AIzaSyCMWeiZ9uj20_J5lrS_zEMa4EcSltth6ss</string>
 	<key>GCM_SENDER_ID</key>
-	<string>145682293672</string>
+	<string>380064212676</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.eworks.kitchencar</string>
 	<key>PROJECT_ID</key>
-	<string>kitchencar-e45f8</string>
+	<string>kitchen-car-product</string>
 	<key>STORAGE_BUCKET</key>
-	<string>kitchencar-e45f8.appspot.com</string>
+	<string>kitchen-car-product.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,8 +29,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:145682293672:ios:167bcbc2427630443d739d</string>
+	<string>1:380064212676:ios:1a59981e810677595bcb91</string>
 	<key>DATABASE_URL</key>
-	<string>https://kitchencar-e45f8-default-rtdb.firebaseio.com</string>
+	<string>https://kitchen-car-product-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>
