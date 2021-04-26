@@ -1,6 +1,6 @@
 import i18n from '../translations';
 
-const appEnv = 'dev';
+const appEnv = 'prod';
 
 const configs = {};
 configs.HOST = appEnv === 'prod' ? 'https://admin.syuttenba-kitchencar.com' : 'https://emki.ml';
