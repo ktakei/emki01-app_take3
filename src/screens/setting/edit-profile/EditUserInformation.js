@@ -715,7 +715,7 @@ function EditUserInformation () {
               doneText={i18n.t('common.confirm')}
               items={common.annualIncomeInformation}
               style={stylesSelect}
-              value={dataStepOne.numberJoin}
+              value={dataStepOne.numberJoin === null ? '' : dataStepOne.numberJoin}
               onValueChange={(value) => {
                 dispatch(editDataStepOneAction({
                   numberJoin: value,
@@ -747,7 +747,7 @@ function EditUserInformation () {
               placeholder={i18n.t("searchEvent.pleaseEnter")}
               placeholderTextColor={colors.placeholderDate}
               autoCapitalize="none"
-              value={dataStepOne.storeDescription}
+              value={dataStepOne.storeDescription === null ? '' : dataStepOne.storeDescription}
               onChangeText={text => {
                 dispatch(disableButtonEditAction(true));
                 dispatch(editDataStepOneAction({
@@ -935,7 +935,7 @@ function EditUserInformation () {
               PRAboutProducts: text,
             }, 'pro_product'));
           }}
-          value={dataStepOne.PRAboutProducts}
+          value={dataStepOne.PRAboutProducts === null ? '' : dataStepOne.PRAboutProducts}
           error={validationErrorsIndividual.PRAboutProducts || validationErrorsIndividual.PRAboutProducts}
           style={[styles.stylesInput, styles.height_150]}
           autoCapitalize="none"
