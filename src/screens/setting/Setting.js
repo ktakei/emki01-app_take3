@@ -37,7 +37,7 @@ export default function Setting({navigation}) {
     navigation.addListener('focus', () => {
       authService.getProfileOfMe().then((res) => {
         if (res.data) {
-          console.log('res.data', res.data);
+          // console.log('res.data', res.data);
           dispatch(loginSuccessAction(res.data));
         }
       });
