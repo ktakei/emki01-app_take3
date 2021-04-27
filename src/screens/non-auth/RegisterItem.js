@@ -22,13 +22,13 @@ function RegisterItem({ route, navigation }){
   const isLoading = useSelector((state) => state.createUser.isLoading);
   const userData = useSelector((state) => state.createUser.userData);
 
-  const [restaurantBusiness, setRestaurantBusiness] = useState(false);
-  const [meatBusiness, setMeatBusiness] = useState(false);
-  const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(false);
-  const [dairyBusiness, setDairyBusiness] = useState(false);
-  const [coffeeBusiness, setCoffeeBusiness] = useState(false);
-  const [seafoodBusiness, setSeafoodBusiness] = useState(false);
-  const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);
+  const [restaurantBusiness, setRestaurantBusiness] = useState(false); // 0
+  const [meatBusiness, setMeatBusiness] = useState(false); // 1
+  const [confectioneryManufacturing, setConfectioneryManufacturing] = useState(false);  // 2
+  const [dairyBusiness, setDairyBusiness] = useState(false);  // 3
+  const [coffeeBusiness, setCoffeeBusiness] = useState(false);  // 4
+  const [seafoodBusiness, setSeafoodBusiness] = useState(false);  // 5
+  const [foodstuffsIndustry, setFoodstuffsIndustry] = useState(false);  // 6
 
   const [selectIdentity, setSelectIdentity] = useState(0);
   const [individual] = useState(route.params.selectIndividual);
@@ -66,13 +66,13 @@ function RegisterItem({ route, navigation }){
       onSubmitting = true;
       if (!isInvalid()) {
         userData.info.registration_information = [
-          restaurantBusiness,
-          confectioneryManufacturing,
-          coffeeBusiness,
-          foodstuffsIndustry,
-          meatBusiness,
-          dairyBusiness,
-          seafoodBusiness,
+          restaurantBusiness, // 0
+          meatBusiness, // 1
+          confectioneryManufacturing, // 2
+          dairyBusiness, // 3
+          coffeeBusiness, // 4
+          seafoodBusiness, // 5
+          foodstuffsIndustry, // 6
         ];
         userData.info.product_name = productName;
         userData.info.price_from = priceFrom;
