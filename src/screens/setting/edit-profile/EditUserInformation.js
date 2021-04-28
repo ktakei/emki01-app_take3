@@ -776,7 +776,7 @@ function EditUserInformation () {
               placeholder={i18n.t("searchEvent.pleaseEnter")}
               placeholderTextColor={colors.placeholderDate}
               autoCapitalize="none"
-              value={dataStepOne.storeDescription}
+              value={dataStepOne.storeDescription === null ? '' : dataStepOne.storeDescription}
               onChangeText={text => {
                 dispatch(disableButtonEditAction(true));
                 dispatch(editDataStepOneAction({
@@ -964,7 +964,7 @@ function EditUserInformation () {
               PRAboutProducts: text,
             }, 'pro_product'));
           }}
-          value={dataStepOne.PRAboutProducts}
+          value={dataStepOne.PRAboutProducts === null ? '' : dataStepOne.PRAboutProducts}
           error={validationErrorsIndividual.PRAboutProducts || validationErrorsIndividual.PRAboutProducts}
           style={[styles.stylesInput, styles.height_150]}
           autoCapitalize="none"

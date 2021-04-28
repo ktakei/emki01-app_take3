@@ -166,7 +166,7 @@ function EditItem () {
                 style={styles.stylesInput}
                 placeholder={i18n.t('registerItem.pleaseEnterHere')}
                 placeholderTextColor={colors.placeholderColor}
-                value={dataSteptwo.mainProductNames}
+                value={dataSteptwo.mainProductNames === null ? '' : dataSteptwo.mainProductNames}
                 onChangeText={(text) => {
                   dispatch(disableButtonEditAction(true));
                   dispatch(editDataSteptwoAction(
