@@ -191,7 +191,7 @@ function EditCertificateUpload () {
     } else if (response.camera) {
       reject('User tapped custom button: ', response.camera);
       dispatch(getAuthUserLoadingAction(false));
-    } else if (response.fileSize > 10485760) {
+    } else if (response.fileSize > configs.TEN_MEGABYTE) {
       Alert.alert("画像を10Mb以下でアップロードしてください。")
       dispatch(getAuthUserLoadingAction(false));
     } else {

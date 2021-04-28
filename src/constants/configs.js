@@ -20,6 +20,8 @@ configs.IMAGE_PICKER_OPTIONS = {
   quality: 1,
 };
 
+configs.TEN_MEGABYTE = 10 * 1024 * 1024;
+
 const optionsPicker = [
   i18n.t('pickerImageOptions.takePhotoButtonTitle'),
   i18n.t('pickerImageOptions.chooseFromLibraryButtonTitle'),
