@@ -2,7 +2,7 @@ import React from 'react';
 import StepIndicator from 'react-native-step-indicator';
 import Colors from "../colors";
 
-const labels = ["アカウント情報","基本情報","販売品","活動場","証明書"];
+const labels = ["アカウント\n情報","基本情報","販売品","活動場","証明書"];
 
 const customStyles = {
   stepIndicatorSize: 25,
