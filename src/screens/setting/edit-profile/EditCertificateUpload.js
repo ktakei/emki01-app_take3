@@ -1,3 +1,4 @@
+/* eslint-disable no-alert */
 /* eslint-disable no-nested-ternary, prefer-promise-reject-errors, array-callback-return */
 import React, { useEffect, useState, useRef } from 'react';
 import {
@@ -189,6 +190,10 @@ function EditCertificateUpload () {
       dispatch(getAuthUserLoadingAction(false));
     } else if (response.camera) {
       reject('User tapped custom button: ', response.camera);
+      dispatch(getAuthUserLoadingAction(false));
+    // Cơm đã
+    } else if (response.fileSize > 10485760) {
+      Alert.alert("画像を10Mb以下でアップロードしてください。")
       dispatch(getAuthUserLoadingAction(false));
     } else {
       const file = {
