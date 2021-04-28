@@ -16,8 +16,8 @@ configs.IMAGE_PICKER_OPTIONS = {
     path: 'images',
     privateDirectory: true,
   },
-  maxWidth: 1000,
-  maxHeight: 1000,
+  includeBase64: false,
+  quality: 1,
 };
 
 const optionsPicker = [

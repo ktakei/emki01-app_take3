@@ -62,6 +62,8 @@ function RegisterActivityField({ route, navigation }){
       reject('ImagePicker Error: ', response.error);
     } else if (response.camera) {
       reject('User tapped custom button: ', response.camera);
+    } else if (response.fileSize > 10485760) {
+      Alert.alert("画像を10Mb以下でアップロードしてください。")
     } else {
       resolve(response);
     }
