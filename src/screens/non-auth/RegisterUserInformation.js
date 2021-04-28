@@ -211,7 +211,7 @@ const RegisterUserInformation = ({ navigation }) => {
         onSubmittingIndividual = true;
         if (!isInvalidIndividual()) {
           let info = {
-            open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
+            open_store_times: openStoreTime,
             store_description: storeDesc,
             type_know: [sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
@@ -244,7 +244,7 @@ const RegisterUserInformation = ({ navigation }) => {
         onSubmittingCorporation = true;
         if (!isInvalidCorporation()) {
           let info = {
-            open_store_times: openStoreTime === null ? null : common.annualIncomeInformation.find(item => item.value === openStoreTime)?.label,
+            open_store_times: openStoreTime,
             store_description: storeDesc,
             type_know: [sns, signboard, acquaintances, relationship, other],
             type_know_other: typeKnowOther,
@@ -508,18 +508,28 @@ const RegisterUserInformation = ({ navigation }) => {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
-                  doneText={i18n.t('common.confirm')}
-                  items={common.mainBusiness}
                   onValueChange={setSelectBusiness}
-                  value={selectBusiness}
-                  style={validationErrorsIndividual.selectBusiness ? stylesSelectError : stylesSelect}
-                  useNativeAndroidPickerStyle={false}
-                  textInputProps={{
-                    paddingRight: 0,
-                    borderWidth: 0,
-                    color: selectBusiness === null ? colors.placeholderDate : colors.textInputColor
+                  items={common.mainBusiness}
+                  touchableWrapperProps={{
+                    accessible: true,
+                    accessibilityLabel: 'Favorite sport',
+                    accessibilityHint: 'Double tap to select an option.',
+                    accessibilityRole: "combobox",
                   }}
-                />
+                >
+                  {selectBusiness === null ? (
+                    <View style={styles.viewDate}>
+                      <Text style={styles.placeholderDateText}>
+                        {i18n.t("registerUserInformation.pleaseSelect")}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{selectBusiness}</Text>
+                    </View>
+                  )}
+                </RNPickerSelect>
+
                 {validationErrorsIndividual.selectBusiness ? (
                   <TextWrapper
                     marginTop="6"
@@ -778,18 +788,27 @@ const RegisterUserInformation = ({ navigation }) => {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
-                  doneText={i18n.t('common.confirm')}
-                  items={companyBusiness}
                   onValueChange={(value) => setSelectCompany(value)}
-                  value={selectCompany}
-                  style={validationErrorsCorporation.selectCompany ? stylesSelectError : stylesSelect}
-                  useNativeAndroidPickerStyle={false}
-                  textInputProps={{
-                    paddingRight: 0,
-                    borderWidth: 0,
-                    color: selectCompany === null ? colors.placeholderDate : colors.textInputColor
+                  items={companyBusiness}
+                  touchableWrapperProps={{
+                    accessible: true,
+                    accessibilityLabel: 'Favorite sport',
+                    accessibilityHint: 'Double tap to select an option.',
+                    accessibilityRole: "combobox",
                   }}
-                />
+                >
+                  {selectCompany === null ? (
+                    <View style={styles.viewDate}>
+                      <Text style={styles.placeholderDateText}>
+                        {i18n.t("registerUserInformation.pleaseSelect")}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{selectCompany}</Text>
+                    </View>
+                  )}
+                </RNPickerSelect>
                 {validationErrorsCorporation.selectCompany ? (
                   <TextWrapper
                     marginTop="6"
@@ -830,17 +849,27 @@ const RegisterUserInformation = ({ navigation }) => {
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
-              doneText={i18n.t('common.confirm')}
-              items={common.annualIncomeInformation}
-              style={stylesSelect}
               onValueChange={setOpenStoreTime}
-              useNativeAndroidPickerStyle={false}
-              textInputProps={{
-                paddingRight: 0,
-                borderWidth: 0,
-                color: openStoreTime === null ? colors.placeholderDate : colors.textInputColor
-              }}
-            />
+              items={common.annualIncomeInformation}
+              touchableWrapperProps={{
+                    accessible: true,
+                    accessibilityLabel: 'Favorite sport',
+                    accessibilityHint: 'Double tap to select an option.',
+                    accessibilityRole: "combobox",
+                  }}
+            >
+              {openStoreTime === null ? (
+                <View style={styles.viewDate}>
+                  <Text style={styles.placeholderDateText}>
+                    {i18n.t("registerUserInformation.pleaseSelect")}
+                  </Text>
+                </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{openStoreTime}</Text>
+                    </View>
+                  )}
+            </RNPickerSelect>
           </View>
         </View>
       </>

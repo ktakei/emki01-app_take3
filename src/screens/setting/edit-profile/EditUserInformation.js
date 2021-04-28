@@ -20,7 +20,6 @@ import common from '../../../constants/common';
 import { HorizontalContainer, TextWrapper, VerticalContainer } from '../../../styles/styledComponent';
 import companyBusiness from '../../../constants/companyBusiness';
 import { styles, InputTextElement } from '../../../styles/non-auth/registerUserInformation';
-import { stylesSelect, stylesSelectError } from '../../non-auth/RegisterUserInformation';
 import { disableButtonEditAction, editDataStepOneAction } from '../../../store/actions/editProfileActions';
 
 function EditUserInformation () {
@@ -300,7 +299,6 @@ function EditUserInformation () {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
-                  doneText={i18n.t('common.confirm')}
                   items={common.mainBusiness}
                   onValueChange={(value) => {
                     dispatch(disableButtonEditAction(true));
@@ -309,14 +307,25 @@ function EditUserInformation () {
                     }, 'mainBusiness'));
                   }}
                   value={dataStepOne.mainBusiness}
-                  style={validationErrorsIndividual.currentOccupation ? stylesSelectError : stylesSelect}
-                  useNativeAndroidPickerStyle={false}
-                  textInputProps={{
-                    paddingRight: 0,
-                    borderWidth: 0,
-                    color: dataStepOne.mainBusiness === null ? colors.placeholderDate : colors.textInputColor
+                  touchableWrapperProps={{
+                    accessible: true,
+                    accessibilityLabel: 'Favorite sport',
+                    accessibilityHint: 'Double tap to select an option.',
+                    accessibilityRole: "combobox",
                   }}
-                />
+                >
+                  {dataStepOne.mainBusiness === null ? (
+                    <View style={styles.viewDate}>
+                      <Text style={styles.placeholderDateText}>
+                        {i18n.t("registerUserInformation.pleaseSelect")}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{dataStepOne.mainBusiness}</Text>
+                    </View>
+                  )}
+                </RNPickerSelect>
                 {validationErrorsIndividual.currentOccupation ? (
                   <TextWrapper
                     marginTop="6"
@@ -655,7 +664,6 @@ function EditUserInformation () {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
-                  doneText={i18n.t('common.confirm')}
                   items={companyBusiness}
                   onValueChange={(value) => {
                     dispatch(disableButtonEditAction(true));
@@ -664,14 +672,25 @@ function EditUserInformation () {
                     }, 'currentOccupation'));
                   }}
                   value={dataStepOne.currentOccupation}
-                  style={validationErrorsIndividual.mainBusiness ? stylesSelectError : stylesSelect}
-                  useNativeAndroidPickerStyle={false}
-                  textInputProps={{
-                    paddingRight: 0,
-                    borderWidth: 0,
-                    color: dataStepOne.currentOccupation === null ? colors.placeholderDate : colors.textInputColor
+                  touchableWrapperProps={{
+                    accessible: true,
+                    accessibilityLabel: 'Favorite sport',
+                    accessibilityHint: 'Double tap to select an option.',
+                    accessibilityRole: "combobox",
                   }}
-                />
+                >
+                  {dataStepOne.currentOccupation === null ? (
+                    <View style={styles.viewDate}>
+                      <Text style={styles.placeholderDateText}>
+                        {i18n.t("registerUserInformation.pleaseSelect")}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{dataStepOne.currentOccupation}</Text>
+                    </View>
+                  )}
+                </RNPickerSelect>
                 {validationErrorsIndividual.mainBusiness ? (
                   <TextWrapper
                     marginTop="6"
@@ -712,23 +731,33 @@ function EditUserInformation () {
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
-              doneText={i18n.t('common.confirm')}
               items={common.annualIncomeInformation}
-              style={stylesSelect}
-              value={dataStepOne.numberJoin === null ? '' : dataStepOne.numberJoin}
               onValueChange={(value) => {
                 dispatch(editDataStepOneAction({
                   numberJoin: value,
                 }, 'numberJoin'))
                 dispatch(disableButtonEditAction(true))
               }}
-              useNativeAndroidPickerStyle={false}
-              textInputProps={{
-                paddingRight: 0,
-                borderWidth: 0,
-                color: dataStepOne.numberJoin === null ? colors.placeholderDate : colors.textInputColor
+              value={dataStepOne.numberJoin}
+              touchableWrapperProps={{
+                accessible: true,
+                accessibilityLabel: 'Favorite sport',
+                accessibilityHint: 'Double tap to select an option.',
+                accessibilityRole: "combobox",
               }}
-            />
+            >
+              {dataStepOne.numberJoin === null ? (
+                <View style={styles.viewDate}>
+                  <Text style={styles.placeholderDateText}>
+                    {i18n.t("registerUserInformation.pleaseSelect")}
+                  </Text>
+                </View>
+                  ) : (
+                    <View style={styles.viewDate}>
+                      <Text numberOfLines={1} style={styles.colorDropdownText}>{dataStepOne.numberJoin}</Text>
+                    </View>
+                  )}
+            </RNPickerSelect>
           </View>
         </View>
       </>
