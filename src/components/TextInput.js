@@ -13,6 +13,7 @@ const RNSTextInput = ({
   error,
   placeholderTextColor,
   removeText,
+  multiline=true,
   ...restProps
 }) => {
   const finalStyle = [
@@ -33,7 +34,8 @@ const RNSTextInput = ({
         editable={editable || disabled}
         {...restProps}
         style={[finalStyle, { paddingRight: restProps.value !== '' ? 35 : 10 }]}
-        multiline
+        multiline={multiline}
+        numberOfLines={1}
       />
       {removeText && restProps.value !== '' && (
         <TouchableOpacity
@@ -65,12 +67,13 @@ const HEIGHT = 50;
 const styles = StyleSheet.create({
   default: {
     height: HEIGHT,
-    padding: 0,
+    paddingTop: 10,
     color: colors.black,
     borderRadius: 8,
     marginTop: 10,
     paddingLeft: 10,
     paddingRight: 10,
+    paddingBottom: 10,
     fontSize: 14,
     fontFamily: fonts.primaryRegular,
     ...Platform.select({

@@ -84,6 +84,7 @@ const ResetPassword = ({ navigation }) => {
             onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
             error={validationErrors.mailAddress ? validationErrors.mailAddress :
              (hasError ? i18n.t('resetPasswords.userNotFound') : null)}
+            multiline={false}
           />
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent
