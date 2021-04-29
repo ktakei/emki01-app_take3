@@ -36,6 +36,7 @@ function ResetPasswordSuccess({ navigation }){
             <InputText
               editable={false}
               value={dataReset.data || ''}
+              multiline={false}
             />
           </View>
           <View style={styles.wrapperButton}>
