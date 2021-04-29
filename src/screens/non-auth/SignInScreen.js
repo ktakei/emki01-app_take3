@@ -121,6 +121,7 @@ const SignInScreen = ({ navigation }) => {
               onChangeText={text => setEmail(text.replace(/\s/g, ''))}
               error={validationErrors.email}
               keyboardType="email-address"
+              multiline={false}
             />
           </View>
 
@@ -135,6 +136,7 @@ const SignInScreen = ({ navigation }) => {
               onChangeText={text => setPassword(text.replace(/\s/g, ''))}
               secureTextEntry
               error={validationErrors.password ? validationErrors.password : messageError || ''}
+              multiline={false}
             />
           </View>
 
