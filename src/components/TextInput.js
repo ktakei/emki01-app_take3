@@ -33,6 +33,7 @@ const RNSTextInput = ({
         editable={editable || disabled}
         {...restProps}
         style={[finalStyle, { paddingRight: restProps.value !== '' ? 35 : 10 }]}
+        multiline
       />
       {removeText && restProps.value !== '' && (
         <TouchableOpacity
