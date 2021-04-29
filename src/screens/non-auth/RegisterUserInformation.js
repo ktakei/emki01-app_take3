@@ -508,6 +508,7 @@ const RegisterUserInformation = ({ navigation }) => {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
+                  value={selectBusiness}
                   onValueChange={setSelectBusiness}
                   items={common.mainBusiness}
                   touchableWrapperProps={{
@@ -788,6 +789,7 @@ const RegisterUserInformation = ({ navigation }) => {
                     label: i18n.t('registerUserInformation.pleaseSelect'),
                     value: null,
                   }}
+                  value={selectCompany}
                   onValueChange={(value) => setSelectCompany(value)}
                   items={companyBusiness}
                   touchableWrapperProps={{
@@ -849,6 +851,7 @@ const RegisterUserInformation = ({ navigation }) => {
                 label: i18n.t('registerUserInformation.pleaseSelect'),
                 value: null,
               }}
+              value={openStoreTime}
               onValueChange={setOpenStoreTime}
               items={common.annualIncomeInformation}
               touchableWrapperProps={{
