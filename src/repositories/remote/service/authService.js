@@ -21,6 +21,14 @@ function resetPassword(resetPassword: ResetPassword) {
   return post(urls.RESET_PASSWORD, params, requestHeaders);
 }
 
+function checkEmail(params) {
+  const requestHeaders = {
+    [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
+    [headersConst.API_SECURE_KEY]: headersConst.API_KEY
+  };
+  return post(urls.CHECK_EMAIL, params, requestHeaders);
+}
+
 function logout(params = {}) {
   const requestHeaders = {
     [headersConst.CONTENT_TYPE]: headersConst.APPLICATION_JSON,
@@ -73,4 +81,5 @@ module.exports = {
   registerUser,
   uploadImg,
   getProfileOfMe,
+  checkEmail,
 };
