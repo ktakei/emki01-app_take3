@@ -207,6 +207,7 @@ function RegisterItem({ route, navigation }){
                 onChangeText={setProductName}
                 error={validationErrors.productName}
                 removeText={() => setProductName('')}
+                multiline={false}
               />
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>

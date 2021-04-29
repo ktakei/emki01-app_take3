@@ -181,6 +181,7 @@ function EditItem () {
                     'mainProductNames',
                   ));
                 }}
+                multiline={false}
               />
 
               <TextWrapper textAlign='left' marginTop="10" fontSize="16" fontWeight="bold">{i18n.t('registerItem.price')}</TextWrapper>
