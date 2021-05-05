@@ -138,7 +138,7 @@ const isInvalidFrigana = (text) => {
 const isInvalidPhone = (text) => {
   let error = '';
   if (!required(text)) {
-    error = '電話番号を入力してください。';
+    error = '電話番号は正しくありません。';
   } else if (!phone(text)) {
     error = '電話番号を正しく入力してください。';
   } else if (!isNumberForPhone(text)) {
@@ -151,7 +151,7 @@ const isInvalidPhone = (text) => {
 const isInvalidRepresentativePhone = (text) => {
   let error = '';
   if (!required(text)) {
-    error = '代表電話番号を入力してください。';
+    error = '代表電話番号は正しくありません。';
   } else if (!phone(text)) {
     error = '代表電話番号を正しく入力してください。';
   } else if (!isNumberForPhone(text)) {
