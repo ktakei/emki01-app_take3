@@ -69,6 +69,8 @@ function EditActivityField () {
       reject('ImagePicker Error: ', response.error);
     } else if (response.camera) {
       reject('User tapped custom button: ', response.camera);
+    } else if (response.fileSize > configs.TEN_MEGABYTE) {
+      Alert.alert("画像を10Mb以下でアップロードしてください。")
     } else {
       resolve(response);
     }

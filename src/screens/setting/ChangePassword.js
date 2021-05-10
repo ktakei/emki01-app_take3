@@ -104,6 +104,7 @@ export default function ChangePassword({navigation}) {
           value={currentPassword}
           keyboardType="email-address"
           error={validationErrors.currentPassword || validationErrors.passwordExists}
+          multiline={false}
         />
       </View>
 
@@ -125,6 +126,7 @@ export default function ChangePassword({navigation}) {
           value={newPassword}
           keyboardType="email-address"
           error={validationErrors.newPassword}
+          multiline={false}
         />
       </View>
 
@@ -146,6 +148,7 @@ export default function ChangePassword({navigation}) {
           value={newPasswordConfirmation}
           keyboardType="email-address"
           error={validationErrors.newPasswordConfirmation}
+          multiline={false}
         />
       </View>
 

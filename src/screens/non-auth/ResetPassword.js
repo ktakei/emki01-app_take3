@@ -13,9 +13,11 @@ import resetPasswordStyle  from '../../styles/non-auth/resetPasswords';
 import ButtonComponent from '../../components/ButtonComponent';
 import i18n from '../../translations';
 import Validator from '../../utils/validation';
-import { asyncResetPasswordAction } from '../../store/actions/resetPasswordAction';
+import { asyncResetPasswordAction, resetPasswordErrorAction } from '../../store/actions/resetPasswordAction';
 import LoadingComponent from '../../components/LoadingComponent';
 import InputText from '../../components/TextInput';
+
+const authService = require('../../repositories/remote/service/authService');
 
 const ResetPassword = ({ navigation }) => {
   const [mailAddress, setMailAddress] = useState('');
@@ -28,6 +30,7 @@ const ResetPassword = ({ navigation }) => {
   useEffect(() => {
     navigation.addListener('focus', () => {
       setMailAddress('');
+      dispatch(resetPasswordErrorAction(false));
       onSubmitting = false;
     });
   }, []);
@@ -47,7 +50,7 @@ const ResetPassword = ({ navigation }) => {
     return isError;
   };
 
-  const submitResetPassword = () => {
+  const submitResetPassword = async () => {
     Keyboard.dismiss();
     if (onSubmitting) {
       return;
@@ -55,7 +58,12 @@ const ResetPassword = ({ navigation }) => {
     onSubmitting = true;
     if (!isInvalid()) {
       onSubmitting = false;
-      dispatch(asyncResetPasswordAction({email: mailAddress}));
+      const res = await authService.checkEmail({email: mailAddress});
+      if (res.status === 422 && res.type === 'seller') {
+        setValidationErrors({mailAddress: 'このメールは既に「出店場（場所提供者）」に登録しました。'});
+      } else {
+        dispatch(asyncResetPasswordAction({email: mailAddress}));
+      }
     }
   }
 
@@ -84,6 +92,7 @@ const ResetPassword = ({ navigation }) => {
             onChangeText={text => setMailAddress(text.replace(/\s/g, ''))}
             error={validationErrors.mailAddress ? validationErrors.mailAddress :
              (hasError ? i18n.t('resetPasswords.userNotFound') : null)}
+            multiline={false}
           />
           <View style={resetPasswordStyle.wrapperButton}>
             <ButtonComponent

@@ -25,6 +25,8 @@ import LoadingComponent from '../../components/LoadingComponent';
 import delay from '../../utils/delay';
 import ModalTermsOfService from './ModalTermsOfService';
 
+const authService = require('../../repositories/remote/service/authService');
+
 function RegisterUser () {
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.createUser.isLoading);
@@ -78,8 +80,16 @@ function RegisterUser () {
     if (!isInvalid()) {
       onSubmitting = false;
       const data ={email: mailAddress, password, password_confirmation: confirmPassword};
-      dispatch(asyncCheckEmailAction(data));
-      setMessageError('');
+      const res = await authService.checkEmail({email: mailAddress});
+      console.log(res);
+      if(res.status === 422 && res.type === 'seller') {
+        setValidationErrors({mailAddress: "このメールは既に「出店場（場所提供者）」に登録しました。"});
+      } else if (res.status === 422 && res.type === 'user'){
+        setValidationErrors({mailAddress: "このメールアドレスは既に登録済みです"});
+      } else {
+        dispatch(asyncCheckEmailAction(data));
+        setMessageError('');
+      }
     }
     await dispatch(registerUserLoadingAction(false));
   };

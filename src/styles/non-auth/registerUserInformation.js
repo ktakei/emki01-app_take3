@@ -175,6 +175,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 5,
   },
 
+  colorDropdownText: {
+    fontSize: 12,
+    color: colors.textInputColor,
+    right: 0,
+    marginTop: 2,
+  },
+
   colorDateText: {
     fontSize: 12,
     color: colors.textInputColor,

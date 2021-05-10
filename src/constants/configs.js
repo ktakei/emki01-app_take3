@@ -16,9 +16,11 @@ configs.IMAGE_PICKER_OPTIONS = {
     path: 'images',
     privateDirectory: true,
   },
-  maxWidth: 1000,
-  maxHeight: 1000,
+  includeBase64: false,
+  quality: 1,
 };
+
+configs.TEN_MEGABYTE = 10 * 1024 * 1024;
 
 const optionsPicker = [
   i18n.t('pickerImageOptions.takePhotoButtonTitle'),

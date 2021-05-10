@@ -183,6 +183,8 @@ export default function ChatMessage({ route, navigation }) {
           user: {_id: user.id},
         };
         await send(newMessage);
+      } else {
+        Alert.alert("画像を10Mb以下でアップロードしてください。")
       }
       setLoading(false);
     }
