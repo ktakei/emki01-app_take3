@@ -248,6 +248,15 @@ export const styles = StyleSheet.create({
   viewInputProduct: {
     paddingHorizontal: 10
   },
+
+  buttonRemove: {
+    right: 10,
+    marginLeft: 5,
+  },
+
+  marginRight_10: {
+    marginRight: 10,
+  },
 });
 
 export const InputTextElement = styled.TextInput({

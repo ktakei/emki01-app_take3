@@ -8,6 +8,7 @@ import moment from 'moment';
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { useDispatch, useSelector } from 'react-redux';
 import { SceneMap, TabView } from 'react-native-tab-view';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import { VerticalContainer, TextWrapper, HorizontalContainer } from '../../styles/styledComponent';
 import colors from '../../styles/colors';
 import { styles, InputTextElement } from '../../styles/non-auth/registerUserInformation';
@@ -36,8 +37,8 @@ const RegisterUserInformation = ({ navigation }) => {
   const [name, setName] = useState('');
   const [furiName, setFuriName] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectGender, setSelectGender] = useState(0);
-  const [birthday, setBirthday] = useState(currentDate);
+  const [selectGender, setSelectGender] = useState(null);
+  const [birthday, setBirthday] = useState(null);
   const [streetAddress, setStreetAddress] = useState('');
   const [selectBusiness, setSelectBusiness] = useState(null);
 
@@ -224,7 +225,7 @@ const RegisterUserInformation = ({ navigation }) => {
             info = {
               furigana: furiName,
               gender: selectGender,
-              birthday,
+              birthday: birthday ? moment(birthday).format('YYYY/MM/DD') : null,
               address: streetAddress,
               occupation: common.mainBusiness.find(item => item.value === selectBusiness).label,
               ...info
@@ -399,7 +400,7 @@ const RegisterUserInformation = ({ navigation }) => {
                 <Text style={styles.textTitle}>
                   {i18n.t('registerUserInformation.gender')}
                 </Text>
-                <Text style={styles.iconStart}>*</Text>
+                {/* <Text style={styles.iconStart}>*</Text> */}
               </View>
 
               <View style={styles.viewInput}>
@@ -412,7 +413,7 @@ const RegisterUserInformation = ({ navigation }) => {
                   buttonColor={colors.labelColorGrey}
                   labelColor={colors.labelColorGrey}
                   radio_props={common.genderData}
-                  initial={0}
+                  initial={selectGender}
                   formHorizontal
                   labelHorizontal
                   onPress={(item) => setSelectGender(item)}
@@ -427,16 +428,19 @@ const RegisterUserInformation = ({ navigation }) => {
                 <Text style={styles.textTitle}>
                   {i18n.t("registerUserInformation.birthday")}
                 </Text>
-                <Text style={styles.iconStart}>*</Text>
+                {/* <Text style={styles.iconStart}>*</Text> */}
               </View>
 
               <View style={[styles.viewInput, styles.paddingBottom_0 ]}>
                 <View style={styles.col_1}>
                   {birthday === null ? (
                     <TouchableOpacity
-                      style={[styles.placeholderDate, styles.paddingVertical_10]}
+                      style={[styles.placeholderDate, styles.paddingVertical_10, styles.marginRight_10]}
                       activeOpacity={0.8}
-                      onPress={() => setBirthdayVisibility(true)}
+                      onPress={() => {
+                        setBirthdayVisibility(true);
+                        setBirthday(new Date());
+                      }}
                     >
                       <Text style={styles.placeholderDateText}>
                         {i18n.t("searchEvent.pleaseSelectADateAndTime")}
@@ -445,7 +449,14 @@ const RegisterUserInformation = ({ navigation }) => {
                   ) : (
                     <View style={styles.viewDate}>
                       <TouchableOpacity activeOpacity={0.8} onPress={() => setBirthdayVisibility(true)}>
-                        <Text style={styles.colorDateText}>{birthday}</Text>
+                        <Text style={styles.colorDateText}>{moment(birthday).format('YYYY/MM/DD')}</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.buttonRemove}
+                        onPress={() => setBirthday(null)}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                      >
+                        <AntDesign name="closecircle" color={colors.blurYellow} size={20} />
                       </TouchableOpacity>
                     </View>
                   )}
@@ -988,7 +999,7 @@ const RegisterUserInformation = ({ navigation }) => {
             backgroundColor={other ? colors.white : colors.colorDisabled}
             onChangeText={setTypeKnowOther}
             value={typeKnowOther}
-            placeholder={i18n.t('registerUserInformation.EntryField')}
+            placeholder={i18n.t('registerUserInformation.EntryField')} // eslint-disable-next-line
             borderColor={selectIndividual === 0 ?
               (validationErrorsIndividual.other ? colors.red : colors.colorDisabled) :
               (validationErrorsCorporation.other ? colors.red : colors.colorDisabled)

@@ -13,6 +13,7 @@ import RNPickerSelect from 'react-native-picker-select';
 import CheckBox from 'react-native-check-box';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import i18n from '../../../translations';
 import InputText from '../../../components/TextInput';
 import colors from '../../../styles/colors';
@@ -38,7 +39,8 @@ function EditUserInformation () {
     dispatch(disableButtonEditAction(true));
     setBirthdayVisibility(false);
     dispatch(editDataStepOneAction({
-      birthday: moment(date).format('YYYY/MM/DD'),
+      // birthday: moment(date).format('YYYY/MM/DD'),
+      birthday: new Date(date),
     }, 'birthday'))
   };
 
@@ -175,7 +177,7 @@ function EditUserInformation () {
                 <Text style={styles.textTitle}>
                   {i18n.t('registerUserInformation.gender')}
                 </Text>
-                <Text style={styles.iconStart}>*</Text>
+                {/* <Text style={styles.iconStart}>*</Text> */}
               </View>
 
               <View style={styles.viewInput}>
@@ -208,16 +210,19 @@ function EditUserInformation () {
                 <Text style={styles.textTitle}>
                   {i18n.t("registerUserInformation.birthday")}
                 </Text>
-                <Text style={styles.iconStart}>*</Text>
+                {/* <Text style={styles.iconStart}>*</Text> */}
               </View>
 
               <View style={[styles.viewInput, styles.paddingBottom_0 ]}>
                 <View style={styles.col_1}>
                   {dataStepOne.birthday === null ? (
                     <TouchableOpacity
-                      style={[styles.placeholderDate, styles.paddingVertical_10]}
+                      style={[styles.placeholderDate, styles.paddingVertical_10, styles.marginRight_10]}
                       activeOpacity={0.8}
-                      onPress={() => setBirthdayVisibility(true)}
+                      onPress={() => {
+                        setBirthdayVisibility(true);
+                        dispatch(editDataStepOneAction({ birthday: new Date()}, 'birthday'));
+                      }}
                     >
                       <Text style={styles.placeholderDateText}>
                         {i18n.t("searchEvent.pleaseSelectADateAndTime")}
@@ -226,7 +231,17 @@ function EditUserInformation () {
                   ) : (
                     <View style={styles.viewDate}>
                       <TouchableOpacity activeOpacity={0.8} onPress={() => setBirthdayVisibility(true)}>
-                        <Text style={styles.colorDateText}>{dataStepOne.birthday}</Text>
+                        <Text style={styles.colorDateText}>{moment(dataStepOne.birthday).format('YYYY/MM/DD')}</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.buttonRemove}
+                        onPress={() => {
+                          dispatch(disableButtonEditAction(true));
+                          dispatch(editDataStepOneAction({ birthday: null }, 'birthday'));
+                        }}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                      >
+                        <AntDesign name="closecircle" color={colors.blurYellow} size={20} />
                       </TouchableOpacity>
                     </View>
                   )}

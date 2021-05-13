@@ -596,7 +596,7 @@ export default function EditProfile({ navigation }) {
           store_description: dataStepOne.storeDescription,
           gender: dataStepOne.gender,
           furigana: dataStepOne.frigana,
-          birthday: moment(dataStepOne.birthday).format('YYYY-MM-DD'),
+          birthday: dataStepOne.birthday ? moment(dataStepOne.birthday).format('YYYY-MM-DD') : null,
           pro_product: dataStepOne.PRAboutProducts,
           type_know_other: dataStepOne.other ? dataStepOne.otherInput : '',
           // type_car: [...images.vehicle],
