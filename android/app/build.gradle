@@ -130,7 +130,7 @@ android {
         applicationId "com.emki01appuser"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
+        versionCode 10
         versionName "1.0.1"
         multiDexEnabled true
     }

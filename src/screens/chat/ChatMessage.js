@@ -33,50 +33,50 @@ export default function ChatMessage({ route, navigation }) {
   useLayoutEffect(() => {
     navigation.setOptions({
       title: route?.params?.data?.title || '',
-      headerRight: () => (
-        <TouchableOpacity
-          style={{paddingRight: 10}}
-          onPress={() => {
-            Alert.alert(null, i18n.t('chat.confirmReport'),
-              [
-                {
-                  text: i18n.t('common.no'),
-                  onPress: () => {},
-                  style: "cancel"
-                },
-                {
-                  text: i18n.t('common.yes'),
-                  onPress: async () => {
-                    databaseInstance
-                      .ref(`users/${user.id}/${channelData.targetUser}`)
-                      .update({disabled: true})
-                      .then(() => {});
-                    databaseInstance
-                      .ref('/reports')
-                      .push({
-                        channel: channelData.channelKey,
-                        user: user.id,
-                        createdAt: databaseInstance.getServerTime(),
-                      })
-                      .then(() => Alert.alert(
-                        null,
-                        i18n.t('chat.reportSuccess'),
-                        [
-                          { text: "OK", onPress: () => navigation.goBack() }
-                        ],
-                        { cancelable: false }
-                        )
-                      );
-                  }
-                }
-              ],
-              { cancelable: false }
-            );
-          }}
-        >
-          <MaterialIcons style={{color: colors.white}} name="report" size={30} />
-        </TouchableOpacity>
-      ),
+      // headerRight: () => (
+      //   <TouchableOpacity
+      //     style={{paddingRight: 10}}
+      //     onPress={() => {
+      //       Alert.alert(null, i18n.t('chat.confirmReport'),
+      //         [
+      //           {
+      //             text: i18n.t('common.no'),
+      //             onPress: () => {},
+      //             style: "cancel"
+      //           },
+      //           {
+      //             text: i18n.t('common.yes'),
+      //             onPress: async () => {
+      //               databaseInstance
+      //                 .ref(`users/${user.id}/${channelData.targetUser}`)
+      //                 .update({disabled: true})
+      //                 .then(() => {});
+      //               databaseInstance
+      //                 .ref('/reports')
+      //                 .push({
+      //                   channel: channelData.channelKey,
+      //                   user: user.id,
+      //                   createdAt: databaseInstance.getServerTime(),
+      //                 })
+      //                 .then(() => Alert.alert(
+      //                   null,
+      //                   i18n.t('chat.reportSuccess'),
+      //                   [
+      //                     { text: "OK", onPress: () => navigation.goBack() }
+      //                   ],
+      //                   { cancelable: false }
+      //                   )
+      //                 );
+      //             }
+      //           }
+      //         ],
+      //         { cancelable: false }
+      //       );
+      //     }}
+      //   >
+      //     <MaterialIcons style={{color: colors.white}} name="report" size={30} />
+      //   </TouchableOpacity>
+      // ),
     });
   }, []);
 
